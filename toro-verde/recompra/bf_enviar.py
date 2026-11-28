@@ -19,7 +19,17 @@ MAX = int(arg('--max', '300'))
 CIERRE = datetime.datetime(2026, 11, 30, 23, 0)   # UTC = dom 30-11 6 p. m. Bogotá (2 h antes del fin de la promo)
 LISTAS = json.load(open('bf_grupos.json'))      # {grupo: [contactos]} sale de clasificar.py
 NO = {'OPT_OUT', 'NO CASINO', 'Cliente no interesado', 'EVENTO_ADVERSO', 'RESCATE', 'ALTO_RIESGO_DEVOLUCION', 'Novedad',
-      'PEDIDO_EN_CURSO', 'Reparto', 'Oficina', 'Pedido por subir', 'OFERTA BLACK FRIDAY', 'Devuelto', 'Pedido Devuelto'}
+      'PEDIDO_EN_CURSO', 'Reparto', 'Oficina', 'Pedido por subir', 'OFERTA BLACK FRIDAY', 'Devuelto', 'Pedido Devuelto',
+      'Proceso de subida landing', 'Fallo al subir pedido LucidSales', 'Fallo mensaje de confirmacion landing',
+      'FALLO CONFIRMACION LANDIGN', 'Confirmacion landing', 'Guia generada', 'Pendiente UpSell'}
+# Ronald 28-11: «excluyendo pedidos en tránsito o pendientes… hay clientes que recompraron hoy y no se han subido a Sales o Dropi».
+# (1) Teléfonos con pedido en Dropi sin entregar ni cancelar (lista del robot de despacho).
+DROPI_PEND = {'57' + l.strip()[-10:] for l in open('dropi_pendientes.txt') if l.strip()} if os.path.exists('dropi_pendientes.txt') else set()
+# (2) Cualquier pedido en el embudo 705299 de Lucid creado después del 25-oct.
+# (3) Señal de pedido en el chat aunque no se haya subido a ningún lado.
+PEDIDO_CHAT = re.compile(r'resumen de tu pedido|resumen del pedido|total pedido|total a pagar|confirmar pedido|pedido confirmado|'
+                         r'tu pedido (ha sido|fue|qued)|n[uú]mero de gu[ií]a|\bgu[ií]a\b|ya (ped[ií]|compr[eé]|hice el pedido)|'
+                         r'mi pedido|cu[aá]ndo (me )?llega|ya lo ped|lo estoy esperando', re.I)
 ya = {l.split('|')[0] for l in open('bf_enviados.txt')} if os.path.exists('bf_enviados.txt') else set()
 # Ronald 28-11: nunca a quien tenga garantía ni a quien haya escrito con rabia o reclamo («ladrones», «estafa»…).
 import re
@@ -29,11 +39,14 @@ RABIA = re.compile(r'ladr[oó]n|ladrones|estaf|robo|robaron|fraude|enga[ñn]|men
                    r'no (me )?(interesa|mand|escrib|molest)|no m[aá]s mensajes|\bstop\b|\bsalir\b|spam|bloque', re.I)
 GARANTIA = set(json.load(open('bf_garantias.json'))) if os.path.exists('bf_garantias.json') else set()
 def chat_con_rabia(c):
+    # Devuelve el motivo para saltar (rabia o pedido pendiente en el chat), o '' si se puede enviar. Si no se puede leer, se salta.
     d = call(f'/contacts/{c}/messages?limit=30'); d = d.get('data', d) if isinstance(d, dict) else d
+    if isinstance(d, dict) and d.get('_err'): return 'chat no se pudo leer'
     t = d if isinstance(d, str) else json.dumps(d, ensure_ascii=False)
-    cliente = [l for l in re.split(r'\n(?=(?:Yo|Usuario) \()', t) if l.startswith('Usuario')]
-    return any(RABIA.search(l) for l in cliente)
-
+    partes = re.split(r'\n(?=(?:Yo|Usuario) \()', t)
+    if any(RABIA.search(l) for l in partes if l.startswith('Usuario')): return 'reclamo o NO en el chat'
+    if any(PEDIDO_CHAT.search(l) for l in partes[-15:]): return 'pedido pendiente en el chat'
+    return ''
 def call(p, post=False):
     for t in range(6):
         try:
@@ -45,6 +58,14 @@ def call(p, post=False):
             return {'_err': e.code}
         except Exception: time.sleep(3)
     return {'_err': 'red'}
+
+pedidos_recientes = set(); o = 0
+while o < 40000:
+    d = call(f'/pipelines/705299/opportunities?limit=100&offset={o}'); d = d.get('data', d) if isinstance(d, dict) else d
+    if not isinstance(d, list): break
+    pedidos_recientes |= {str(r.get('contact_id')) for r in d if (r.get('created_at') or '') >= '2026-10-26'}
+    if len(d) < 100: break
+    o += 100
 
 ahora = lambda: datetime.datetime.now(datetime.timezone.utc).replace(tzinfo=None)
 if ENVIAR and not (FC and FL): sys.exit('Falta el número de flujo (--flujo N).')
@@ -66,8 +87,13 @@ for g in GRUPOS:
             if i.get('_err') or i.get('live_chat') or i.get('blocked') or str(i.get('subscribed')) == '0' \
                or tags & NO or (li and time.time() - li < 6 * 3600):
                 saltos += 1; continue
-            if c in GARANTIA or chat_con_rabia(c):
-                saltos += 1; open('bf_saltados_rabia.txt', 'a').write(c + '\n'); continue
+            # Cliente que escribió en las últimas 48 h: puede estar pidiendo ahora mismo; no se toca.
+            if g == 'CLIENTES' and li and time.time() - li < 48 * 3600:
+                saltos += 1; continue
+            motivo = ('garantía' if c in GARANTIA else 'pedido pendiente en Dropi' if c in DROPI_PEND
+                      else 'pedido en Lucid después del 25-oct' if c in pedidos_recientes else chat_con_rabia(c))
+            if motivo:
+                saltos += 1; open('bf_saltados.txt', 'a').write(f'{c}|{motivo}\n'); continue
             if ENVIAR:
                 r = call(f'/contacts/{c}/send/{flujo}', post=True)
                 if isinstance(r, dict) and r.get('_err'): errores += 1; continue
