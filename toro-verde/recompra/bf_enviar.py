@@ -13,6 +13,7 @@ API = 'https://panel.lucidbot.co/api'; K = 'x'   # el proxy pone la clave real
 arg = lambda n, d=None: sys.argv[sys.argv.index(n) + 1] if n in sys.argv else d
 ENVIAR = '--enviar' in sys.argv
 FC, FL = arg('--flujo-clientes'), arg('--flujo-leads')
+if arg('--flujo'): FC = FL = arg('--flujo')   # Ronald 28-11: una sola plantilla para todos (black_friday_toroverde)
 GRUPOS = arg('--grupos', 'CLIENTES,A,B').split(',')
 MAX = int(arg('--max', '300'))
 CIERRE = datetime.datetime(2026, 11, 30, 23, 0)   # UTC = dom 30-11 6 p. m. Bogotá (2 h antes del fin de la promo)
@@ -46,7 +47,7 @@ def call(p, post=False):
     return {'_err': 'red'}
 
 ahora = lambda: datetime.datetime.now(datetime.timezone.utc).replace(tzinfo=None)
-if ENVIAR and not (FC and FL): sys.exit('Faltan los números de flujo (--flujo-clientes y --flujo-leads).')
+if ENVIAR and not (FC and FL): sys.exit('Falta el número de flujo (--flujo N).')
 if ahora() > CIERRE: sys.exit('Promo cerrada: no se envía.')
 hora_bog = (ahora() - datetime.timedelta(hours=5)).hour
 if ENVIAR and not 7 <= hora_bog < 20: sys.exit('Fuera de horario (7 a. m. a 8 p. m.).')

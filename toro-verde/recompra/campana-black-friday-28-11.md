@@ -112,3 +112,24 @@ Botones: `Quiero el galón` · `Quiero 2 litros` · `Ahora no`
 | Etiqueta «NO ENVIAR BF LEADS» (743726) | Para filtrar la Difusión de la base grande en el panel | ⏳ Poniéndose a los 2.751 compradores |
 
 Las listas con teléfonos (bf_grupos.json, bf_enviados.txt, registros) se quedan solo en la máquina, no se suben al repositorio.
+
+## Decisión de Ronald (28-11, 5 p. m.): UNA SOLA PLANTILLA para clientes y leads
+Reemplaza a las dos anteriores. Nombre: `black_friday_toroverde` · Marketing · Español (COL) · {{1}} = nombre.
+```
+Hola {{1}} 🔥 Llegó el BLACK FRIDAY Toro Verde y solo dura hasta el domingo a las 8 p. m.
+
+✅ 2 litros a $149.900
+✅ Galón a $239.900 (el que más rinde para la finca)
+✅ Poma de 20 litros a $899.900
+
+📦 Paga cuando lo recibe, en su casa o en la oficina de Interrapidísimo de su pueblo.
+🌽 Semilla de maíz criollo de regalo.
+
+Para que le funcione: agite el envase y use mínimo 130 ml por bomba de 20 litros.
+
+¿Se lo apartamos hoy?
+
+Si no quiere recibir promociones, responda NO.
+```
+Botones (respuesta rápida): `Quiero el galón` · `Quiero 2 litros` · `No, gracias`
+Envío: `python3 -I bf_enviar.py --flujo N --grupos CLIENTES,A,B --max 300 --enviar`
