@@ -8,6 +8,7 @@
 | 3 | Garantías: se comprueba en Dropi que la persona sí nos compró (pedido ENTREGADO). Si tiene varios pedidos, se le pregunta cuál falló | Reclamos de gente que nunca compró (posible estafa) | Búsqueda en Dropi por celular en 5 tramos de 90 días | Activa | Pendiente: casos sin compra detectados |
 | 4 | Pantalla de novedades: resueltas por el bot y por humano, y % entregado de cada grupo | No se sabía si el bot resuelve bien las novedades | — | En cola | — |
 | 5 | Recompra del día 30 por código (recompra.py) | Solo 8,1 % vuelve a comprar en 45 días. Causa de raíz: el flujo «RC S4 - Dia 30 otro lote» casi no sale (de 60 clientes con 32-45 días, solo 3 recibieron algo después del día 25) | Modo prueba con datos reales: 1.533 entregados en el día 20-45 sin volver a pedir; 551 en el día 28-35 (sin poma); 80 aptos hoy | Modo prueba: falta que Ronald confirme que RC S4 no lleva descuento | Estimado: si 4 % de los que reciben el mensaje compra, ~70 pedidos y ~$13 millones más al mes |
+| 6 | Lector automático de comprobantes (leer_comprobante.py): banco, cuenta destino, titular, monto, fecha, referencia; alerta si la referencia ya pagó otro pedido | Esta semana 6 comprobantes llegaron al grupo y solo 1 se procesó (y mal: se aprobó sin valor y se hizo a mano). Causa de raíz: el equipo tenía que escribir «aprobado VALOR BANCO» mirando la foto; si no lo escribía, el pedido quedaba frenado | 4 fotos reales: 4 de 4 leídas bien (banco, monto, cuenta y referencia); detectó que la misma referencia M06465472 entró 2 veces (mismo pedido 98403862, no fraude) | Activa | Ahora basta un «sí» citando el mensaje. Ahorro estimado ~2 min por comprobante y pedidos con abono que ya no se quedan frenados |
 
 ## Cola de tecnología para Confirma+ (Ronald 27-11: «la gente de tecnología también propone»)
 1. **Confirmar en lote**: botón «Confirmar todos los que ya dijeron SÍ» con un solo resumen para revisar.
@@ -20,3 +21,8 @@
 1. **Recompra** (la más grande): 1.533 clientes entregados en el día 20-45 no han vuelto. Recompra a 45 días: 8,1 % (62 de 762). Ticket promedio $197.687.
 2. **Causa de raíz**: los flujos RC S3 (día 25) y RC S4 (día 30) existen en Lucid pero casi no se disparan: 57 de 60 clientes no recibieron ningún mensaje después del día 25.
 3. **Arreglo**: recompra.py dispara RC S4 por API una vez al día a quien recibió hace 28-35 días, no volvió a pedir, no tiene queja ni chat en humano, y no compró poma. Precio normal.
+
+## Análisis 28-11 (Santiago): comprobantes
+1. **Dónde se pierde**: de 6 comprobantes que llegaron al grupo esta semana, solo 1 se procesó (y a mano). Los otros quedaron esperando que alguien escribiera «aprobado VALOR BANCO».
+2. **Causa de raíz**: el robot no sabía leer la foto; todo dependía de que una persona copiara el valor y el banco.
+3. **Arreglo**: leer_comprobante.py (IA de imágenes, una llamada por foto) + basta un «sí». Bonus: control de referencia repetida contra fraude y aviso si la plata fue a una cuenta que no es nuestra.
