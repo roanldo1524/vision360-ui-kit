@@ -101,6 +101,7 @@ for g in GRUPOS:
                 r = call(f'/contacts/{c}/send/{flujo}', post=True)
                 if isinstance(r, dict) and r.get('_err'): errores += 1; continue
                 open('bf_enviados.txt', 'a').write(f"{c}|{ahora().isoformat(timespec='seconds')}\n"); ya.add(c)
+                call(f'/contacts/{c}/tags/575954', post=True)   # Ronald 28-11: etiqueta OFERTA BLACK FRIDAY al enviar
             enviados += 1
             time.sleep(0.4)
 print('BF_ENVIAR', 'REAL' if ENVIAR else 'PRUEBA', 'grupos', GRUPOS, 'enviados' if ENVIAR else 'aptos', enviados,

@@ -1,5 +1,5 @@
 # Black Friday 28-30 nov (Ronald): a todo el que reciba el mensaje masivo y luego haga un pedido, se le pone la
-# etiqueta «OFERTA BLACK FRIDAY» (575954) en Lucid, para que el equipo y el robot de despacho sepan que va con precio BF.
+# etiqueta «VENTA BLACK FRIDAY» (751912) en Lucid (la «OFERTA BLACK FRIDAY» 575954 se pone al enviar), para que el equipo y el robot de despacho sepan que va con precio BF.
 # Cómo sabe quién compró: cada pedido cae en el embudo 705299; si el contacto está en bf_enviados.txt y el pedido se
 # creó DESPUÉS de su envío, se etiqueta. Corre cada 15 min mientras dure la campaña (hasta lun 1-12 12 m.: los pedidos
 # del domingo en la noche también cuentan).
@@ -8,7 +8,7 @@
 import json, os, sys, urllib.request, datetime
 os.chdir(os.path.dirname(os.path.abspath(__file__)))
 API = 'https://panel.lucidbot.co/api'; K = 'x'   # el proxy pone la clave real
-TAG = '575954'                                    # OFERTA BLACK FRIDAY
+TAG = '751912'                                    # VENTA BLACK FRIDAY (quien recibió el masivo y pidió)
 PONER = '--poner' in sys.argv
 FIN = '2026-12-01T17:00:00'                       # UTC = lun 1-12 12 m. Bogotá
 ENV = 'bf_enviados.txt'                           # una línea por envío: contacto|fecha UTC ISO
