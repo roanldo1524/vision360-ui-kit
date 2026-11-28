@@ -7,7 +7,7 @@
 # Cada envío queda en bf_enviados.txt (contacto|fecha) para que bf_etiquetar.py ponga «OFERTA BLACK FRIDAY» a quien compre.
 # Uso:  python3 -I bf_enviar.py --flujo-clientes N --flujo-leads M [--grupos CLIENTES,A,B] [--max 300] [--enviar]
 # Sin --enviar es prueba: dice a cuántos les mandaría y no envía nada.
-import json, os, sys, time, datetime, urllib.request, urllib.error
+import json, os, re, sys, time, datetime, urllib.request, urllib.error
 os.chdir(os.path.dirname(os.path.abspath(__file__)))
 API = 'https://panel.lucidbot.co/api'; K = 'x'   # el proxy pone la clave real
 arg = lambda n, d=None: sys.argv[sys.argv.index(n) + 1] if n in sys.argv else d
@@ -45,7 +45,10 @@ def chat_con_rabia(c):
     t = d if isinstance(d, str) else json.dumps(d, ensure_ascii=False)
     partes = re.split(r'\n(?=(?:Yo|Usuario) \()', t)
     if any(RABIA.search(l) for l in partes if l.startswith('Usuario')): return 'reclamo o NO en el chat'
-    if any(PEDIDO_CHAT.search(l) for l in partes[-15:]): return 'pedido pendiente en el chat'
+    # Solo cuentan los mensajes de los últimos 35 días: el «Resumen de tu pedido» de la compra vieja del cliente no es un pedido pendiente.
+    limite = (ahora() - datetime.timedelta(days=35)).strftime('%Y-%m-%d')
+    recientes = [l for l in partes if (m := re.match(r'(?:Yo|Usuario) \((\d{4}-\d{2}-\d{2})', l)) and m.group(1) >= limite]
+    if any(PEDIDO_CHAT.search(l) for l in recientes): return 'pedido pendiente en el chat'
     return ''
 def call(p, post=False):
     for t in range(6):
