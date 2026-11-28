@@ -1053,3 +1053,4 @@ Carpeta Flujos / Recompra, 20 flujos, todos con Estado y Bandeja de Entrada ence
 - 28-11 4:30 p. m.: vuelta de las 4:19 — reglas confirmaron 2 solas, 0 dudas. dropi_pendientes.txt regenerado. 573138270060 y 573213456857 siguen OJO_YA_SUBIDO (persona).
 - 28-11 5:30 p. m.: vuelta de las 5:19 — 0 dudas, nada que confirmar a mano. dropi_pendientes.txt regenerado.
 - 28-11 5:40 p. m.: arreglo: corregir_confirmados.sh volvía a escribir en cada vuelta la misma dirección de oficina a los pedidos 98669311 (Toribío) y 98665747 (Llorente), porque esas direcciones no tienen número. Ahora solo edita si la dirección cambia.
+- 28-11 5:50 p. m.: CAS_AUTO (Camilo): 49 casos (espera 13, oficina 3, devolución 2, novedad cliente 1, escalar 6, ya cerrados 24); 6 escalados reabiertos en el CAS; 0 PARA_IA; 0 clientes avisados (chats de oficina cerrados).
