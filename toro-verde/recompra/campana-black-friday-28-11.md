@@ -99,3 +99,16 @@ Botones: `Quiero el galón` · `Quiero 2 litros` · `Ahora no`
 2. Filtro: **sin** etiqueta «NO ENVIAR BF LEADS», **sin** OPT_OUT, **sin** «NO CASINO», **sin** «Cliente no interesado», **sin** Novedad.
 3. Si Lucid deja filtrar por fecha: última interacción hasta el 5-11-2026.
 4. Mandar por tandas (por ejemplo 5.000 cada 2 horas), según el límite del número en Meta.
+
+## Ecosistema armado (28-11, 4:50 p. m. — Ronald: «organiza el ecosistema y hagámoslo»)
+| Pieza | Qué hace | Estado |
+|---|---|---|
+| Plantillas `black_friday_clientes` y `black_friday_toroverde` | Mensaje que se puede mandar fuera de las 24 h | ❌ Las crea Ronald en Lucid y me pasa el número de cada flujo |
+| `bf_enviar.py` | Envía por grupos (clientes → leads A → B → C) en tandas de 300, de 7 a. m. a 8 p. m. Para el dom a las 6 p. m. | ✅ Listo (en prueba hasta que lleguen los flujos) |
+| Filtro antes de cada envío | Salta a quien tenga garantía, palabras de reclamo en el chat («ladrones», «estafa», «robo», «no llegó», «no sirve»…), NO/OPT_OUT, novedad, pedido en camino, chat con asesora o que escribió hace menos de 6 h | ✅ Listo |
+| `bf_etiquetar.py` + `bf_vigilar.sh` | Cada 15 min pone «OFERTA BLACK FRIDAY» (575954) a quien recibió el masivo y pidió | ✅ Corriendo hasta el lun 1-12 a las 12 m. |
+| Bot Lucid Sales (regla 00C) | Precio BF hasta el dom a las 8 p. m. para quien recibió el mensaje o tiene la etiqueta | ✅ Listo (LUCID BOT TORO VERDE); se pidió ajuste: no confundirse con la promo y pasar a humano los reclamos |
+| Robot de despacho | No frena el precio BF a quien tenga la etiqueta | ✅ Avisado |
+| Etiqueta «NO ENVIAR BF LEADS» (743726) | Para filtrar la Difusión de la base grande en el panel | ⏳ Poniéndose a los 2.751 compradores |
+
+Las listas con teléfonos (bf_grupos.json, bf_enviados.txt, registros) se quedan solo en la máquina, no se suben al repositorio.

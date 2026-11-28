@@ -1,0 +1,77 @@
+# Black Friday masivo por WhatsApp (Ronald 28-11: «organiza el ecosistema y hagámoslo»).
+# Envía la plantilla aprobada por Meta (vía flujo de Lucid) por grupos, en este orden:
+#   1) CLIENTES (último pedido hasta el 25-oct)  → flujo de black_friday_clientes
+#   2) LEADS A (alta) → 3) LEADS B (media) → 4) LEADS C (baja)  → flujo de black_friday_toroverde
+# Justo antes de cada envío vuelve a revisar al contacto: si dijo NO, tiene novedad/garantía, está con una asesora,
+# tiene pedido en camino o escribió hace menos de 6 h (está comprando o lo atiende el casino), se lo salta.
+# Cada envío queda en bf_enviados.txt (contacto|fecha) para que bf_etiquetar.py ponga «OFERTA BLACK FRIDAY» a quien compre.
+# Uso:  python3 -I bf_enviar.py --flujo-clientes N --flujo-leads M [--grupos CLIENTES,A,B] [--max 300] [--enviar]
+# Sin --enviar es prueba: dice a cuántos les mandaría y no envía nada.
+import json, os, sys, time, datetime, urllib.request, urllib.error
+os.chdir(os.path.dirname(os.path.abspath(__file__)))
+API = 'https://panel.lucidbot.co/api'; K = 'x'   # el proxy pone la clave real
+arg = lambda n, d=None: sys.argv[sys.argv.index(n) + 1] if n in sys.argv else d
+ENVIAR = '--enviar' in sys.argv
+FC, FL = arg('--flujo-clientes'), arg('--flujo-leads')
+GRUPOS = arg('--grupos', 'CLIENTES,A,B').split(',')
+MAX = int(arg('--max', '300'))
+CIERRE = datetime.datetime(2026, 11, 30, 23, 0)   # UTC = dom 30-11 6 p. m. Bogotá (2 h antes del fin de la promo)
+LISTAS = json.load(open('bf_grupos.json'))      # {grupo: [contactos]} sale de clasificar.py
+NO = {'OPT_OUT', 'NO CASINO', 'Cliente no interesado', 'EVENTO_ADVERSO', 'RESCATE', 'ALTO_RIESGO_DEVOLUCION', 'Novedad',
+      'PEDIDO_EN_CURSO', 'Reparto', 'Oficina', 'Pedido por subir', 'OFERTA BLACK FRIDAY', 'Devuelto', 'Pedido Devuelto'}
+ya = {l.split('|')[0] for l in open('bf_enviados.txt')} if os.path.exists('bf_enviados.txt') else set()
+# Ronald 28-11: nunca a quien tenga garantía ni a quien haya escrito con rabia o reclamo («ladrones», «estafa»…).
+import re
+RABIA = re.compile(r'ladr[oó]n|ladrones|estaf|robo|robaron|fraude|enga[ñn]|mentiros|denunci|demand|abogado|superintendencia|\bsic\b|'
+                   r'nunca (me )?lleg|no (me )?lleg[oó]|no sirve|no funcion|no hizo nada|quem[oó]|mat[oó] (el|mi|los)|reclamo|'
+                   r'garant[ií]a|devolu|devu[eé]lv|reembolso|plata de vuelta|p[eé]sim|basura|no vuelvo a comprar|no compro m[aá]s|'
+                   r'no (me )?(interesa|mand|escrib|molest)|no m[aá]s mensajes|\bstop\b|\bsalir\b|spam|bloque', re.I)
+GARANTIA = set(json.load(open('bf_garantias.json'))) if os.path.exists('bf_garantias.json') else set()
+def chat_con_rabia(c):
+    d = call(f'/contacts/{c}/messages?limit=30'); d = d.get('data', d) if isinstance(d, dict) else d
+    t = d if isinstance(d, str) else json.dumps(d, ensure_ascii=False)
+    cliente = [l for l in re.split(r'\n(?=(?:Yo|Usuario) \()', t) if l.startswith('Usuario')]
+    return any(RABIA.search(l) for l in cliente)
+
+def call(p, post=False):
+    for t in range(6):
+        try:
+            r = urllib.request.Request(API + p, headers={'X-ACCESS-TOKEN': K, 'Content-Type': 'application/json'},
+                                       data=b'{}' if post else None, method='POST' if post else 'GET')
+            return json.loads(urllib.request.urlopen(r, timeout=60).read() or b'{}')
+        except urllib.error.HTTPError as e:
+            if e.code == 429: time.sleep(5 * (t + 1)); continue
+            return {'_err': e.code}
+        except Exception: time.sleep(3)
+    return {'_err': 'red'}
+
+ahora = lambda: datetime.datetime.now(datetime.timezone.utc).replace(tzinfo=None)
+if ENVIAR and not (FC and FL): sys.exit('Faltan los números de flujo (--flujo-clientes y --flujo-leads).')
+if ahora() > CIERRE: sys.exit('Promo cerrada: no se envía.')
+hora_bog = (ahora() - datetime.timedelta(hours=5)).hour
+if ENVIAR and not 7 <= hora_bog < 20: sys.exit('Fuera de horario (7 a. m. a 8 p. m.).')
+mapa = {'CLIENTES': [k for k in LISTAS if k.startswith('CLIENTES')], 'A': [k for k in LISTAS if k.startswith('LEADS A')],
+        'B': [k for k in LISTAS if k.startswith('LEADS B')], 'C': [k for k in LISTAS if k.startswith('LEADS C')]}
+enviados = saltos = errores = 0
+for g in GRUPOS:
+    flujo = FC if g == 'CLIENTES' else FL
+    for clave in mapa.get(g, []):
+        for c in LISTAS[clave]:
+            if enviados >= MAX: break
+            if c in ya: continue
+            i = call(f'/contacts/{c}'); i = i.get('data', i)
+            tags = {t.get('name') for t in (call(f'/contacts/{c}/tags') or []) if isinstance(t, dict)}
+            li = float(i.get('last_interaction') or 0) / 1000 if str(i.get('last_interaction') or '').isdigit() else 0
+            if i.get('_err') or i.get('live_chat') or i.get('blocked') or str(i.get('subscribed')) == '0' \
+               or tags & NO or (li and time.time() - li < 6 * 3600):
+                saltos += 1; continue
+            if c in GARANTIA or chat_con_rabia(c):
+                saltos += 1; open('bf_saltados_rabia.txt', 'a').write(c + '\n'); continue
+            if ENVIAR:
+                r = call(f'/contacts/{c}/send/{flujo}', post=True)
+                if isinstance(r, dict) and r.get('_err'): errores += 1; continue
+                open('bf_enviados.txt', 'a').write(f"{c}|{ahora().isoformat(timespec='seconds')}\n"); ya.add(c)
+            enviados += 1
+            time.sleep(0.4)
+print('BF_ENVIAR', 'REAL' if ENVIAR else 'PRUEBA', 'grupos', GRUPOS, 'enviados' if ENVIAR else 'aptos', enviados,
+      'saltados', saltos, 'errores', errores)
