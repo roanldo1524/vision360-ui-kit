@@ -71,6 +71,8 @@ pisos = [
     A(n=9, zona='Marketing', nombre='Marketing y ventas', area='Traer clientes y vender por WhatsApp (lo maneja el chat «LUCID BOT TORO VERDE»)', color='#e06ac0', agentes=[
         A(id='vendedor', nombre='Vendedor de WhatsApp', hace='El bot de Lucid atiende, asesora y arma el resumen del pedido', horas=[], min=[], dato='a cargo del otro chat'),
         A(id='casino', nombre='Casino y remarketing', hace='Promos solo para quien nunca ha comprado, para impulsar el cierre', horas=[], min=[], dato='a cargo del otro chat'),
+        A(id='recompra', nombre='Recompra y fidelización', hace='Busca a quien ya recibió y le toca volver a comprar (día 30, 60, 90), a precio normal; avisa a Logística y deja la campaña lista para aprobar',
+          horas=[], min=[], dato=(lambda r: f"{len(r)} clientes listos para segunda compra · a cargo del otro chat" if r else 'a cargo del otro chat')(leer('recompra_hoy.json', []) or [])),
         A(id='creativa', nombre='Máquina Creativa', hace='Guiones UGC con creadoras; dos aprobaciones humanas: antes de grabar y antes de lanzar', horas=[], min=[], dato='a cargo del otro chat'),
         A(id='pauta', nombre='Analista de pauta', hace='Lee Meta Ads: qué escalar, pausar o renovar', horas=[], min=[], dato='a cargo del otro chat'),
     ]),
@@ -145,7 +147,7 @@ NOMBRES = {'Jefe de inventarios': 'Jorge Salazar', 'Líder de Logística': 'Vale
     'Resolutor de novedades': 'Andrés Gómez', 'Gestor de tickets y CAS': 'Camilo Herrera', 'Abogado de devoluciones': 'Juliana Paredes',
     'Rastreador de oficinas': 'Mateo Castaño', 'Líder de Tecnología': 'Santiago Duarte', 'Monitor de fallas': 'Felipe Ortiz',
     'Auditor de calidad': 'Laura Restrepo', 'Optimizador de procesos': 'Nicolás Vargas', 'Guardián de datos': 'Sara Montoya',
-    'Vendedor de WhatsApp': 'Isabella Cruz', 'Casino y remarketing': 'Tomás Rincón', 'Máquina Creativa': 'Mariana López', 'Analista de pauta': 'David Arango'}
+    'Vendedor de WhatsApp': 'Isabella Cruz', 'Casino y remarketing': 'Tomás Rincón', 'Recompra y fidelización': 'Valeria Ospina', 'Máquina Creativa': 'Mariana López', 'Analista de pauta': 'David Arango'}
 pisos = [
     dict(n=1, tipo='bodega', nombre='Recepción y bodega', area='Recibir la mercancía, guardarla y que nunca falte producto', color='#c9a227',
          agentes=[_cargo(_old['Jefe de inventarios'], 'Bodega')]),
@@ -195,6 +197,7 @@ def _envivo():
            'Abogado de devoluciones': (f"{kpi.get('devolucion', '—')} % de devolución", 'meta 3 %'),
            'Líder de Tecnología': (f'{inn} de 3 innovaciones', 'esta semana'),
            'Casino y remarketing': ('$17 M en ventas', 'desde el 18-11'),
+           'Recompra y fidelización': (f"{len(_j('/tmp/dropi/recompra_hoy.json', []) or [])} clientes listos", 'recompra a 45 días: 8,1 % (meta 15 %)'),
            'Sofía · Garantías': (f'{len(gar)} casos abiertos', f"{sum(1 for g in gar if g.get('categoria') == 'SIN_COMPRA')} sin compra comprobada")}
     out = []
     for quien, r in rep.items():

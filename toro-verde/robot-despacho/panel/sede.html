@@ -265,7 +265,7 @@ function personaje(color, k, mujer){
   if (mujer){ const larga = cil(.15, .17, .38, pelo); larga.position.set(0, 1.55, -.06); g.add(larga); }
   g.userData = {pi, pd, bi, bd, cabeza}; return g;
 }
-const MUJERES = /^(Daniela|Juliana|Valentina|Laura|Sara|Isabella|Mariana)/;
+const MUJERES = /^(Daniela|Juliana|Valentina|Laura|Sara|Isabella|Mariana|Valeria|Sofía)/;
 
 // ================= PISO 1 · Recepción, bodega e inventarios, alistamiento y despachos =================
 const y1 = YS[0];
@@ -415,7 +415,7 @@ const PUESTOS = {
   'Gestor de tickets y CAS':  [-12.4, 1, .6, 0],   'Abogado de devoluciones': [-10, 1, .6, 0], 'Rastreador de oficinas': [-7.6, 1, .6, 0],
   'Líder de Tecnología':      [7.6, 1, -2.7, 0],   'Monitor de fallas': [10, 1, -2.7, 0], 'Auditor de calidad': [12.4, 1, -2.7, 0],
   'Optimizador de procesos':  [8.8, 1, .6, 0],     'Guardián de datos': [11.2, 1, .6, 0],
-  'Vendedor de WhatsApp':     [-4.8, 2, -.8, 0],   'Casino y remarketing': [-2.2, 2, -.8, 0],
+  'Vendedor de WhatsApp':     [-4.8, 2, -.8, 0],   'Casino y remarketing': [-2.2, 2, -.8, 0], 'Recompra y fidelización': [.4, 2, -.8, 0],
   'Máquina Creativa':         [3.4, 2, -2.4, 0],   'Analista de pauta': [5.6, 2, -2.4, 0],
 };
 const gente = {}, clicables = []; let kk = 0;

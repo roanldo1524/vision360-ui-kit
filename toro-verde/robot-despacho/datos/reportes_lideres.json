@@ -65,5 +65,14 @@
   "mejoro": "Encuesta con limón, dosis y tipo de maleza, y evidencias guardadas en Drive por caso.",
   "problema": "68 de 158 celulares con garantía no tienen ningún pedido en Dropi con ese número.",
   "solucion": "Se les pide con qué número, a nombre de quién y en qué fecha recibieron; sin compra no hay garantía."
+ },
+ "Recompra y fidelización": {
+  "area": "Ventas y marketing",
+  "voz": "buttery",
+  "remoto": true,
+  "nuevo": "Nuevo agente en la oficina: busca a los clientes que ya recibieron y les toca volver a comprar (día 30, 60 y 90), siempre a precio normal.",
+  "mejoro": "Primera lista: 551 clientes que recibieron hace 28 a 35 días y no han vuelto; recompra a 45 días hoy: 8,1 %.",
+  "problema": "El flujo del día 30 de Lucid casi no sale: de 60 clientes, solo 3 recibieron algo después del día 25.",
+  "solucion": "Deja la campaña lista para aprobar y le avisa a Logística qué clientes van por su segunda compra."
  }
 }

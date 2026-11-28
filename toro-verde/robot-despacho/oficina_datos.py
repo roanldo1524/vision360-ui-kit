@@ -74,6 +74,14 @@ def eventos():
         tags = [t.get('tag_name') for t in (o.get('tags') or []) if isinstance(t, dict)]
         if 'CONFIRMADO AGENTE' in tags:
             add(_ts(o.get('created_at')), 'Confirmador de pedidos', None, f'confirmó el pedido de {o.get("name", "")} ({o.get("city", "")})', 'confirmado', o.get('id'))
+    # Ronald 28-11: el agente de recompra (chat «Agente de recompra y fidelización») lleva información a otros puestos
+    rp = os.path.join(D, 'recompra_hoy.json')
+    if os.path.exists(rp):
+        rc = _leer('recompra_hoy.json', []) or []
+        aptos = sum(1 for x in rc if x.get('contacto'))
+        if rc:
+            add(os.path.getmtime(rp), 'Recompra y fidelización', 'Líder de Logística', f'{len(rc)} clientes listos para segunda compra (recibieron hace 28 a 35 días)', 'recompra')
+            add(os.path.getmtime(rp) + 1, 'Recompra y fidelización', 'Vendedor de WhatsApp', f'campaña de recompra lista para aprobar: {aptos} contactos aptos, precio normal', 'recompra')
     sal = _leer('salud.json', {})
     p = os.path.join(D, 'salud.json')
     if os.path.exists(p):
