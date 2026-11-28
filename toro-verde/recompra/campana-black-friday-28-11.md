@@ -14,7 +14,7 @@ Fuera de la ventana de 24 h, WhatsApp solo deja escribir con una **plantilla apr
 - Variable {{1}}: nombre (si no hay, «amigo»).
 
 ```
-Hola {{1}} 🔥 Llegó el BLACK FRIDAY de Toro Verde y solo dura hasta el domingo a las 5 p. m.
+Hola {{1}} 🔥 Llegó el BLACK FRIDAY de Toro Verde y solo dura hasta el domingo a las 8 p. m.
 
 ✅ 2 litros a $149.900
 ✅ Galón a $239.900 (el que más rinde para la finca)
@@ -66,7 +66,7 @@ Choca con la regla de CLAUDE.md («a clientes que ya compraron, precio normal»)
 
 ### Versión para clientes con precio BF: `black_friday_clientes` (Marketing)
 ```
-Hola {{1}} 🌱 Gracias por confiar en Toro Verde. Por ser cliente, le guardamos el precio BLACK FRIDAY hasta el domingo a las 5 p. m.:
+Hola {{1}} 🌱 Gracias por confiar en Toro Verde. Por ser cliente, le guardamos el precio BLACK FRIDAY hasta el domingo a las 8 p. m.:
 
 ✅ 2 litros a $149.900
 ✅ Galón a $239.900
@@ -79,3 +79,11 @@ Recuerde: agite el envase y use mínimo 130 ml por bomba de 20 litros.
 Si no quiere recibir mensajes, responda NO.
 ```
 Botones: `Quiero el galón` · `Quiero 2 litros` · `Ahora no`
+
+## Decisión de Ronald (28-11, ~3:45 p. m.)
+- Sí al precio BF para estos clientes, como excepción solo para esta campaña. El cierre pasa a ser el **domingo 30-11 a las 8:00 p. m.**
+- **Clientes aptos: 1.267.** Revisados uno por uno en Lucid: compraron hace 20 días o más, sin pedido en los últimos 20 días, sin garantía, sin NO/OPT_OUT/Novedad y sin chat en modo humano.
+  - 20-45 días: 180 · 46-90: 186 · 91-180: 159 · más de 180: 742
+  - Quedan por fuera 428 con el chat en modo humano y 19 que Lucid no dejó leer.
+- Costo: 1.267 × ~$55 ≈ **$70.000**. Estimado: 40-75 pedidos ≈ $10-19 M.
+- El bot (Lucid Sales) y el robot de despacho se configuran desde el chat LUCID BOT TORO VERDE: precio BF a quien tenga la etiqueta 575954, hasta el dom 8 p. m.
