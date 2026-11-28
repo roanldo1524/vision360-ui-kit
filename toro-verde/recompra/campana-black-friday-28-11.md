@@ -180,3 +180,24 @@ Para que le rinda en el lote: agite el envase y eche mínimo 130 ml por bomba de
 Si no quiere más mensajes, responda NO.
 ```
 Botones (respuesta rápida): `Quiero el galón` · `Quiero 2 litros` · `No, gracias`
+
+## ✅ VERSIÓN FINAL APROBADA POR RONALD (28-11, 6 p. m.) — ESTA ES LA QUE SE CREA
+Inspirada en el mensaje de Titanturk. Sin línea de dosis (es mensaje de venta, no de uso) y con 2 botones.
+- Nombre: `black_friday_toroverde` · Marketing · Español (COL) · Encabezado: IMAGEN `recompra/black_friday_cuadrada.jpg` · {{1}} = nombre
+```
+{{1}}, buenas. Usted nos escribió por Toro Verde y este BLACK FRIDAY Toro Verde le tenemos precio especial:
+
+✅ 2 litros: $149.900
+✅ Galón de 4 litros: $239.900
+✅ Poma de 20 litros: $899.900
+
+🌽 Y le regalamos semilla de maíz criollo.
+
+No paga nada antes: paga cuando el pedido ya esté en sus manos, en la casa o en la oficina de Interrapidísimo de su pueblo.
+
+El último día es este domingo 30 de noviembre, hasta las 8 de la noche. Después vuelve al precio normal.
+
+¿Le separamos su pedido?
+```
+- Pie: `No acumulable. Si no quiere más promociones, escriba NO`
+- Botones (respuesta rápida): `Quiero mi oferta` · `Tengo una pregunta`
