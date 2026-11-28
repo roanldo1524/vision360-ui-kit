@@ -209,6 +209,9 @@ Taloneras 9 % (11) · Paraguas 0 % (11) · Chaleco 0 % (7).
 - 27-nov 4:25 p. m.: 419 tibios, 46 ya compraron → **165 enviados, 0 fallos** (hoy 565). Total: 2.174 personas.
   Pedidos de gente que recibió el casino: 16 = **$1.637.300** (hoy 5 = $424.700), 0 con el premio. Hoy 43 pedidos en total.
   Dropi: el pedido trabado de hoy (…9262) ya no aparece con error.
+- 28-nov 10:33 a. m.: 540 tibios, 70 ya compraron → **400 enviados (tope; 51 quedaron), 0 fallos**. Total: 2.569 personas.
+  Pedidos de gente que recibió el casino: 20 = **$2.134.200** (ayer 27-nov: 7 = $682.700, de 71 pedidos del día), 0 con
+  el premio. Sin errores de Dropi desde ayer.
 - Ronald (24-nov): en este chat SOLO datos de La Bodeguita; no compararla ni mencionar Toro Verde.
 - Pendiente técnico: la foto de la máquina y los sonidos del casino todavía se cargan desde el almacenamiento de
   Shopify de otra tienda (no se ve marca). Pasarlos a un alojamiento propio de La Bodeguita.
