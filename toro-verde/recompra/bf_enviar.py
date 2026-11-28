@@ -16,6 +16,7 @@ FC, FL = arg('--flujo-clientes'), arg('--flujo-leads')
 if arg('--flujo'): FC = FL = arg('--flujo')   # Ronald 28-11: una sola plantilla para todos (black_friday_toroverde)
 GRUPOS = arg('--grupos', 'CLIENTES,A,B').split(',')
 MAX = int(arg('--max', '300'))
+PARTE, DE = [int(x) for x in arg('--parte', '0/1').split('/')]   # varios envíos al tiempo sin repetir contacto
 CIERRE = datetime.datetime(2026, 11, 30, 23, 0)   # UTC = dom 30-11 6 p. m. Bogotá (2 h antes del fin de la promo)
 LISTAS = json.load(open('bf_grupos.json'))      # {grupo: [contactos]} sale de clasificar.py
 NO = {'OPT_OUT', 'NO CASINO', 'Cliente no interesado', 'EVENTO_ADVERSO', 'RESCATE', 'ALTO_RIESGO_DEVOLUCION', 'Novedad',
@@ -74,7 +75,7 @@ ahora = lambda: datetime.datetime.now(datetime.timezone.utc).replace(tzinfo=None
 if ENVIAR and not (FC and FL): sys.exit('Falta el número de flujo (--flujo N).')
 if ahora() > CIERRE: sys.exit('Promo cerrada: no se envía.')
 hora_bog = (ahora() - datetime.timedelta(hours=5)).hour
-if ENVIAR and not 7 <= hora_bog < 20: sys.exit('Fuera de horario (7 a. m. a 8 p. m.).')
+if ENVIAR and not 7 <= hora_bog < 18: sys.exit('Fuera de horario (7 a. m. a 6 p. m.; Ronald 28-11: después de las 6 es tarde para el campesino).')
 mapa = {'CLIENTES': [k for k in LISTAS if k.startswith('CLIENTES')], 'A': [k for k in LISTAS if k.startswith('LEADS A')],
         'B': [k for k in LISTAS if k.startswith('LEADS B')], 'C': [k for k in LISTAS if k.startswith('LEADS C')]}
 enviados = saltos = errores = 0
@@ -83,7 +84,7 @@ for g in GRUPOS:
     for clave in mapa.get(g, []):
         for c in LISTAS[clave]:
             if enviados >= MAX: break
-            if c in ya: continue
+            if c in ya or int(c) % DE != PARTE: continue
             i = call(f'/contacts/{c}'); i = i.get('data', i)
             tags = {t.get('name') for t in (call(f'/contacts/{c}/tags') or []) if isinstance(t, dict)}
             li = float(i.get('last_interaction') or 0) / 1000 if str(i.get('last_interaction') or '').isdigit() else 0
@@ -103,6 +104,7 @@ for g in GRUPOS:
                 open('bf_enviados.txt', 'a').write(f"{c}|{ahora().isoformat(timespec='seconds')}\n"); ya.add(c)
                 call(f'/contacts/{c}/tags/575954', post=True)   # Ronald 28-11: etiqueta OFERTA BLACK FRIDAY al enviar
             enviados += 1
-            time.sleep(0.4)
+            if ENVIAR and (ahora() - datetime.timedelta(hours=5)).hour >= 18: break
+            time.sleep(0.05)
 print('BF_ENVIAR', 'REAL' if ENVIAR else 'PRUEBA', 'grupos', GRUPOS, 'enviados' if ENVIAR else 'aptos', enviados,
       'saltados', saltos, 'errores', errores)
