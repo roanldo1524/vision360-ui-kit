@@ -55,6 +55,12 @@ for f in sorted(glob.glob(f'{W}/respuestas/*.json')):
     if not POS.search(texto):
         hechos[clave] = 'no entendida'; continue
     v = monto(texto); banco = (BANCO.search(texto).group(0).upper() if BANCO.search(texto) else '')
+    # Ronald 28-11: el robot ya leyó la foto (banco, cuenta destino, monto). Si la lectura es limpia y el equipo dice solo «sí», vale lo leído.
+    lect = ref.get('lectura') or {}
+    if v is None and lect.get('monto') and lect.get('cuenta_nuestra') and not lect.get('dudas') and not lect.get('repetido'):
+        v = int(lect['monto']); banco = banco or (lect.get('banco') or '')
+    if lect.get('repetido') and not re.search(r'aprob', texto, re.I):
+        hechos[clave] = 'comprobante repetido sin aprobación explícita'; al_grupo(f"🚨 El comprobante de {nombre} (pedido {pedido}) ya se usó en el pedido {lect['repetido']}. Para despacharlo escriban «aprobado VALOR BANCO»."); n += 1; continue
     ver = node('reemplazo.js', 'ver', str(pedido))
     try: o = json.loads(ver.strip().splitlines()[-1])
     except Exception: hechos[clave] = 'no se pudo leer el pedido en Dropi'; continue
@@ -77,7 +83,7 @@ for f in sorted(glob.glob(f'{W}/respuestas/*.json')):
                   f"⚠️ No pude actualizar el pedido {pedido} en Dropi. Karen, revísalo: descontar ${v:,.0f} del total y confirmar.").replace(',', '.'), karen=not ok)
     hoy = (datetime.datetime.now(datetime.timezone.utc) - datetime.timedelta(hours=5))
     reg.append({'fecha': hoy.strftime('%d/%m/%Y'), 'mes': hoy.month, 'cliente': nombre, 'telefono': cel, 'pedido': pedido, 'producto': '',
-                'abono': v, 'banco': banco, 'motivo': 'A/ VOLUNTARIO', 'imagen': ref.get('imagen', ''), 'estado': estado, 'aprobo': aprobo, 'registrado': False})
+                'abono': v, 'banco': banco, 'motivo': 'A/ VOLUNTARIO', 'imagen': ref.get('imagen', ''), 'referencia': lect.get('referencia', ''), 'cuenta_destino': lect.get('cuenta_destino', ''), 'estado': estado, 'aprobo': aprobo, 'registrado': False})
     hechos[clave] = estado; n += 1
 if ENVIAR:
     json.dump(reg, open(REG, 'w'), ensure_ascii=False); json.dump(hechos, open(HECHOS, 'w'), ensure_ascii=False)

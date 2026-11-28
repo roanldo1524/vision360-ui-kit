@@ -122,8 +122,14 @@ for c, r in reg.items():
             os.makedirs('/tmp/wa/salida', exist_ok=True); img = ''
             if urls:
                 img = f'/tmp/wa/comp_{c}.jpg'; open(img, 'wb').write(urllib.request.urlopen(urls[-1], timeout=40).read())
-            json.dump({'grupo': os.environ.get('WA_GRUPO', ''), 'imagen': img, 'pedido': r['pedido'], 'cel': c[2:], 'nombre': r['nombre'], 'total': r.get('total'),
-                       'texto': f"💰 Comprobante de anticipo\nCliente: {r['nombre']}\nCelular: {c[2:]}\nPedido Dropi: {r['pedido']}\nValor del pedido: ${(r.get('total') or 0):,.0f}".replace(',', '.') + "\nEstado: POR VALIDAR (revisar en Bancolombia)"},
+            try:
+                import sys; sys.path.insert(0, '/home/user/vision360-ui-kit/toro-verde/robot-despacho'); import leer_comprobante as lector
+                lect, lt = lector.revisar(img, r['pedido']) if img else ({}, '')
+            except Exception: lect, lt = {}, ''
+            pie = ("\n👉 Si la plata está en la cuenta, respondan CITANDO este mensaje solo «sí» y el robot descuenta lo leído y lo despacha."
+                   if lect and lector.aprobable(lect, r.get('total')) else "\n👉 Respondan CITANDO: «aprobado VALOR BANCO» (ej.: aprobado 50000 nequi).")
+            json.dump({'grupo': os.environ.get('WA_GRUPO', ''), 'imagen': img, 'pedido': r['pedido'], 'cel': c[2:], 'nombre': r['nombre'], 'total': r.get('total'), 'lectura': lect,
+                       'texto': f"💰 Comprobante de anticipo\nCliente: {r['nombre']}\nCelular: {c[2:]}\nPedido Dropi: {r['pedido']}\nValor del pedido: ${(r.get('total') or 0):,.0f}".replace(',', '.') + "\nEstado: POR VALIDAR (revisar en Bancolombia)" + (f"\n{lt}" if lt else '') + pie},
                       open(f'/tmp/wa/salida/{int(time.time())}_{c}.json', 'w'), ensure_ascii=False)
         except Exception as e: print('WA_GRUPO_ERROR', str(e)[:60])
 if nuevos:
