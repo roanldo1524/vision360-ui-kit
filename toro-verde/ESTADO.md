@@ -1052,3 +1052,4 @@ Carpeta Flujos / Recompra, 20 flujos, todos con Estado y Bandeja de Entrada ence
 - 28-11 4:10 p. m.: para el masivo Black Friday (pedido de Ronald vía agente de recompra): toro-verde/recompra/dropi_pendientes.txt con 1.113 teléfonos que tienen un pedido de los últimos 35 días sin entregar ni cancelar (se excluyen del masivo). Se regenera con robot-despacho/recompra_pendientes.py en cada vuelta de los :19.
 - 28-11 4:30 p. m.: vuelta de las 4:19 — reglas confirmaron 2 solas, 0 dudas. dropi_pendientes.txt regenerado. 573138270060 y 573213456857 siguen OJO_YA_SUBIDO (persona).
 - 28-11 5:30 p. m.: vuelta de las 5:19 — 0 dudas, nada que confirmar a mano. dropi_pendientes.txt regenerado.
+- 28-11 5:40 p. m.: arreglo: corregir_confirmados.sh volvía a escribir en cada vuelta la misma dirección de oficina a los pedidos 98669311 (Toribío) y 98665747 (Llorente), porque esas direcciones no tienen número. Ahora solo edita si la dirección cambia.

@@ -11,7 +11,7 @@ for x in json.load(open('confirmados.json')):
   d=re.sub(r'\s+',' ',x.get('dir') or '').strip(' ,')
   if re.search(r'oficina|reclam',d,re.I) and not re.search(r'\d',d):
     n=o.dir_oficina(x.get('state'),x.get('city'),d)
-    if n: print(f\"{x['id']}\t{n}\")" > dir_ofi_conf.tsv 2>/dev/null
+    if n and re.sub(r'\s+',' ',n).strip(' ,').upper()!=d.upper(): print(f\"{x['id']}\t{n}\")" > dir_ofi_conf.tsv 2>/dev/null
 [ -s dir_ofi_conf.tsv ] && node dir_lote.js dir_ofi_conf.tsv | sed 's/^/OFICINA_PUNTO /'
 python3 -I -c "
 import json
