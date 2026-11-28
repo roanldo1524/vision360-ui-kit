@@ -14,7 +14,7 @@ Fuera de la ventana de 24 h, WhatsApp solo deja escribir con una **plantilla apr
 - Variable {{1}}: nombre (si no hay, «amigo»).
 
 ```
-Hola {{1}} 🔥 Llegó el BLACK FRIDAY de Toro Verde y solo dura hasta el domingo a las 8 p. m.
+Hola {{1}} 🔥 Llegó el BLACK FRIDAY Toro Verde y solo dura hasta el domingo a las 8 p. m.
 
 ✅ 2 litros a $149.900
 ✅ Galón a $239.900 (el que más rinde para la finca)
@@ -66,7 +66,7 @@ Choca con la regla de CLAUDE.md («a clientes que ya compraron, precio normal»)
 
 ### Versión para clientes con precio BF: `black_friday_clientes` (Marketing)
 ```
-Hola {{1}} 🌱 Gracias por confiar en Toro Verde. Por ser cliente, le guardamos el precio BLACK FRIDAY hasta el domingo a las 8 p. m.:
+Hola {{1}} 🌱 Gracias por confiar en Toro Verde. Por ser cliente, le guardamos el precio BLACK FRIDAY Toro Verde hasta el domingo a las 8 p. m.:
 
 ✅ 2 litros a $149.900
 ✅ Galón a $239.900
