@@ -133,3 +133,27 @@ Si no quiere recibir promociones, responda NO.
 ```
 Botones (respuesta rápida): `Quiero el galón` · `Quiero 2 litros` · `No, gracias`
 Envío: `python3 -I bf_enviar.py --flujo N --grupos CLIENTES,A,B --max 300 --enviar`
+
+## VERSIÓN FINAL de la plantilla (28-11, 5:30 p. m.) — reemplaza todas las anteriores
+- Nombre: `black_friday_toroverde` · Categoría: Marketing · Idioma: Español (COL)
+- Encabezado: IMAGEN → `recompra/black_friday_ultimas_horas.jpg` («Últimas horas», 3 envases, precios, maíz criollo de regalo)
+- Variable {{1}}: nombre (si no hay: «amigo»)
+
+```
+{{1}}, se nos acaba el BLACK FRIDAY Toro Verde ⏰
+
+Hasta este domingo a las 8 p. m. tiene precio especial:
+🟢 2 litros: $149.900
+🟢 Galón (4 litros): $239.900
+🟢 Poma de 20 litros: $899.900
+
+🌽 Con su pedido le regalamos semilla de maíz criollo.
+📦 Paga cuando lo recibe, en su casa o en la oficina de Interrapidísimo.
+
+Recuerde: agite el envase y use mínimo 130 ml por bomba de 20 litros.
+
+Toque un botón y se lo apartamos ya 👇
+
+Si no quiere recibir promociones, responda NO.
+```
+Botones (respuesta rápida): `Quiero el galón` · `Quiero 2 litros` · `No, gracias`
