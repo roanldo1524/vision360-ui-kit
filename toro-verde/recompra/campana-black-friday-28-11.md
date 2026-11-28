@@ -87,3 +87,15 @@ Botones: `Quiero el galón` · `Quiero 2 litros` · `Ahora no`
   - Quedan por fuera 428 con el chat en modo humano y 19 que Lucid no dejó leer.
 - Costo: 1.267 × ~$55 ≈ **$70.000**. Estimado: 40-75 pedidos ≈ $10-19 M.
 - El bot (Lucid Sales) y el robot de despacho se configuran desde el chat LUCID BOT TORO VERDE: precio BF a quien tenga la etiqueta 575954, hasta el dom 8 p. m.
+
+## Base revisada (28-11, 4:30 p. m.) — remarketing de WhatsApp
+- **Clientes (20 días o más, sin pedido en camino, sin garantía, sin NO, sin chat humano): 1.267.** Este envío lo hago yo por la API con la plantilla `black_friday_clientes`.
+- **Leads que nunca compraron, con su último mensaje el 5-11 o antes, encontrados por los 72 anuncios: 642.** Por mes: agosto 55, septiembre 185, octubre 365, 1-5 nov 37.
+- La API de Lucid solo encuentra contactos por anuncio (2.201 en total). El resto de los ~48.000 solo se alcanza desde **Difusión en el panel de Lucid**.
+- Para que la Difusión no le llegue a ningún comprador, creé la etiqueta **«NO ENVIAR BF LEADS» (743726)** y se la estoy poniendo a los 2.751 contactos con pedido en el embudo 705299.
+
+### Cómo hace Ronald la Difusión de leads en Lucid
+1. Difusión → nueva → plantilla `black_friday_toroverde`.
+2. Filtro: **sin** etiqueta «NO ENVIAR BF LEADS», **sin** OPT_OUT, **sin** «NO CASINO», **sin** «Cliente no interesado», **sin** Novedad.
+3. Si Lucid deja filtrar por fecha: última interacción hasta el 5-11-2026.
+4. Mandar por tandas (por ejemplo 5.000 cada 2 horas), según el límite del número en Meta.
