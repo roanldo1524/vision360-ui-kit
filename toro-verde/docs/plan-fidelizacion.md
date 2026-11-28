@@ -166,7 +166,44 @@ Horario de envío: 6-8 a. m. o 6-8 p. m. Una sola plantilla de marketing por per
 
 ---
 
-## 7. Lo que necesito de Ronald
+## 7. Lo que aprendí de los grandes (investigación 28-11)
+
+Pedido de Ronald: «que aprenda de los grandes: referentes de YouTube, y aplique esas estrategias por WhatsApp». Aviso honesto: no puedo ver videos. Trabajé con resúmenes y transcripciones de terceros y con la documentación oficial. Lo marco donde aplica.
+
+| # | Qué enseña el referente | Fuente | Cómo lo aplicamos en Toro Verde |
+|---|---|---|---|
+| 1 | **El cliente se queda si llega rápido a su primer resultado («punto de activación»).** El primer mes decide: acompañar, fijar expectativas y cumplir lo prometido en la venta. | Alex Hormozi, video «How to Get Your Customers to Stay FOREVER» (YouTube -j8_YCWZ05Q, resumen de SozAI) y su lista de 14 estrategias contra la baja de clientes (resumen en Skool) | El «aha» de Toro Verde es **ver la maleza seca al día 3-7**. Por eso el mensaje del día 7 es lo primero que se prende y no vende: verifica 130 ml, agitar y día seco, y rescata al que echó poco. |
+| 2 | **Preguntar a los que se van por qué se van, y a los fieles por qué se quedan, y copiar lo segundo.** | Hormozi (mismos resúmenes) | La plantilla de rescate del día 90 pregunta antes de vender («Me fue bien / Todavía tengo / No me funcionó / Compré otro»). Las respuestas se guardan y se leen cada lunes. A los VIP se les pregunta qué los hace volver: eso va a los anuncios y al bot. |
+| 3 | **Bono de continuidad:** un regalo que vale más que lo que paga, solo para quien se compromete a seguir. | Hormozi, «$100M Money Models», parte 7: Continuity Offers (resúmenes de Shortform y Margin Notes) | **Reserva de Temporada** (sin descuento): quien aparta hoy su segunda pasada recibe despacho prioritario, semilla de maíz y calendario de pasadas de su cultivo. El precio es el normal; lo que se premia es el compromiso, no se baja el precio. |
+| 4 | **El recordatorio de reposición se manda según cuánto dura el producto: muy temprano lo ignoran, muy tarde ya compró en otra parte.** El flujo se corta solo cuando el cliente vuelve a comprar. | Klaviyo, plantilla «Repeat purchase / Replenishment» y ayuda de SMS; agencia Flowium | Lo ponemos con fecha: día 25-35 (nuestra mediana es 33 días) y día 50-75. **Regla nueva del robot:** quien hizo un pedido nuevo sale de toda la secuencia ese mismo día. |
+| 5 | **Mensaje antes de que llegue el pedido** para que el cliente lo reciba con ganas y no se arrepienta. | Ezra Firestone (citado en guía de Retently sobre correos post-compra) | Mensaje de «va en camino» con los 3 errores que hacen que un herbicida no funcione (dosis 130 ml, agitar el envase, no aplicar con lluvia). Es de utilidad y además baja los rechazos en puerta. Lo coordino con el robot de despacho, que maneja los mensajes de guía. |
+| 6 | **Sorpresa sin condiciones** (un regalo inesperado, una nota personal) y **pedir referidos solo después de una buena experiencia.** | Recharge, guía «Surprise and delight»; Privy, «engage customers post-purchase» | A quien responde «Seca y limpia» en el día 7: audio corto de agradecimiento de la asesora. El mensaje de referidos «vecino a vecino» solo va a quien tiene la etiqueta SATISFECHO, nunca a todos. |
+| 7 | **Fidelizar por WhatsApp no es mandar promociones a todos:** mensajes personales, a tiempo, por segmento. | Wati, «10 estrategias de retención»; Zenvia, «Cómo aumentar la tasa de recompra» | Cada plantilla va a un segmento con su motivo (día exacto, cultivo, lo que compró). Nada de envíos a toda la base. |
+| 8 | **Una encuesta por WhatsApp que se convierte en mejoras visibles sube la recompra** (Infobip reporta un caso con +11 % en dos semanas; dato del proveedor, sin verificar). | Infobip, «Cómo crear una encuesta en WhatsApp y fidelizar» | Encuesta de 1 pregunta con botones en el día 14 («¿Cuántas bombas le quedan?»). Quien dice «ya se me acabó» salta directo a la oferta de segunda pasada. |
+| 9 | **Meta limita cuántas plantillas de marketing le llegan a cada persona**, y los bloqueos y reportes de los últimos 7 días bajan la calidad del número y pueden pausar una plantilla. Si la persona responde, se abre la ventana de 24 h y ahí los mensajes no cuentan contra el límite. | Meta, documentación oficial «Per-user marketing template message limits» y calidad del número | Ya está en las reglas: 1 plantilla de marketing cada 14 días por persona (casino incluido), tandas de 300, frenar si el número baja a amarillo. Truco: **toda plantilla termina en pregunta con botón**, porque la respuesta abre las 24 h para seguir conversando gratis. |
+| 10 | **En Colombia, el sorteo donde gana el azar es juego promocional y necesita autorización previa** de Coljuegos si es en 2 o más departamentos (póliza, plan de premios, respuesta en unos 15 días). Las redes sociales también entran. | Coljuegos, Decreto 1068 de 2015 y comunicados de 2021 (Portafolio, Noticias RCN) | El club de clientes usa **premios sin azar** (todo el que mande foto recibe semilla; la mejor foto la elige el equipo) hasta que se tramite el permiso. Se lo aviso también al chat del casino por la ruleta. |
+| 11 | Los referentes de dropshipping en Colombia (por ejemplo, el blog de Andrey Business) hablan casi solo de confirmar pedidos contra entrega y recuperar carritos por WhatsApp; **no encontré datos serios de recompra** de ellos. | andreybusiness.com, guías de flujos de WhatsApp y carritos | Lo útil: el flujo para «cuando el cliente no responde» (segundo toque corto a las 24-48 h, dentro de la ventana). Sus cifras no tienen fuente: no las uso como meta. |
+
+**Lo que cambia en el plan por esta investigación:**
+- Primero se prende el **día 7 (resultado)**, luego el **día 25-35 (segunda pasada)** y después el rescate. Primero el resultado, después la venta.
+- **Corte automático:** quien vuelve a comprar sale de toda la secuencia.
+- **Toda plantilla cierra con pregunta y botones** para abrir la ventana de 24 h.
+- **Reserva de Temporada** como bono de continuidad, sin bajar el precio.
+- Nada de sorteos con azar sin permiso de Coljuegos.
+
+Fuentes:
+- [Hormozi — How to Get Your Customers to Stay FOREVER (resumen SozAI)](https://sozai.app/transcript/get-customers-to-stay-forever/) · [resumen en Glasp](https://glasp.co/youtube/-j8_YCWZ05Q) · [14 estrategias contra la baja (Skool)](https://www.skool.com/acceleratoruniversity/churn-checklist-alex-hormozis-14-strategies)
+- [Hormozi — $100M Money Models, Continuity Offers (Shortform)](https://www.shortform.com/podcast/episode/the-game-w-alex-hormozi-2025-08-19-episode-summary-part-7-continuity-offers-100m-money-models-audiobook-ep-944) · [Margin Notes, bono de continuidad](https://margin-notes-site.pages.dev/p/framework/continuity-bonus-offer-structure.html)
+- [Klaviyo — plantilla de recompra](https://www.klaviyo.com/features/flow-templates/repeat-purchase) · [Klaviyo — SMS en el flujo de recompra](https://help.klaviyo.com/hc/en-us/articles/16318679373595) · [Flowium — replenishment](https://flowium.com/blog/replenishment-marketing/)
+- [Retently — flujo post-compra (Ezra Firestone)](https://www.retently.com/blog/post-purchase-email-flow-ecommerce/) · [Recharge — surprise and delight](https://getrecharge.com/?p=23203) · [Privy — post-compra](https://www.privy.com/blog/engage-customers-post-purchase)
+- [Wati — retención](https://www.wati.io/es/blog/10-estrategias-de-retencion-de-clientes-para-propietarios-de-negocios-en-shopify/) · [Zenvia — tasa de recompra](https://zenvia.com/es/blog/aumentar-tasa-recompra/) · [Infobip — encuestas por WhatsApp](https://www.infobip.com/es/blog/como-crear-encuesta-en-whatsapp-y-fidelizar-clientes)
+- [Meta — límites de plantillas de marketing por usuario](https://developers.facebook.com/documentation/business-messaging/whatsapp/templates/marketing-templates/per-user-limits/)
+- [Coljuegos — sorteos en redes (Portafolio)](https://www.portafolio.co/negocios/empresas/coljuegos-rifas-virtuales-giveaways-y-concursos-en-redes-sociales-tendran-regulacion-558137) · [Decreto 1068 de 2015](https://cancilleria.gov.co/sites/default/files/Normograma/docs/pdf/decreto_1068_2015_pr024.pdf)
+- [Andrey Business — flujos de WhatsApp cuando el cliente no responde](https://www.andreybusiness.com/colombia/blog/la-guia-definitiva-para-flujo-de-mensajes-de-whatsapp-cuando-tus-clientes-no-res)
+
+---
+
+## 8. Lo que necesito de Ronald
 1. Crear en Lucid las plantillas A (`seguimiento_lote_toroverde`), B (`segunda_pasada_toroverde`), C (`segunda_aplicacion_toroverde`) y D (`rescate_lote_toroverde`), cada una con su flujo, y pasarme los números de flujo.
 2. **No crear `casino_recompra`** (da descuento a clientes).
 3. Confirmar la tabla de precios normales (1 L, 2 L, galón, poma). El «galón Cliente Toro $249.900» de octubre es un descuento a clientes: ¿se deja o se queda en precio normal? Recomiendo precio normal.
