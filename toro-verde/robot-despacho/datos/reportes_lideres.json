@@ -11,10 +11,10 @@
  "Confirmador de pedidos": {
   "area": "Robot de confirmación",
   "voz": "glassy",
-  "nuevo": "Confirma en modo humano, cambia oficina a Interrapidísimo y pone la dirección de la oficina sola. Notas del robot en Dropi apagadas (Ronald).",
-  "mejoro": "27-11: salieron 155 pedidos, el robot confirmó 110 (70 %); unos 80 solo con reglas, sin IA. Semana 48: robot entrega 95 % de lo resuelto vs persona 93 %.",
-  "problema": "Lo que más frena: «recibe poco» (44), «otro» (41), sin «confirmar» en el chat (34) y flete sobre el tope (25); la persona aprobó la mitad de esos.",
-  "solucion": "Revisar los 41 «otro» para convertirlos en reglas, y que el bot pida «confirmar» antes de cerrar el chat."
+  "nuevo": "Hoy 28-11: 94 pedidos salieron y el robot confirmó 76 solo (80 %). Black Friday aceptado hasta el domingo 8 p. m., y clientes con etiqueta OFERTA BLACK FRIDAY ya no se frenan por precio.",
+  "mejoro": "Confirmación del robot: 73 % al mediodía → 80 % al cierre. Entrega de lo que confirma el robot esta semana: 97 % (79 entregados, 2 devueltos), igual o mejor que lo confirmado por persona (96 %).",
+  "problema": "Lo que más frena y luego aprueba una persona: «recibe poco» (50 frenados, 30 aprobados) y flete sobre el tope (30 frenados, 22 aprobados).",
+  "solucion": "Ronald decide si se ajustan esas dos reglas; sin su visto bueno no se aflojan (plata y fletes)."
  },
  "Gestor de tickets y CAS": {
   "area": "Logística y CAS",
