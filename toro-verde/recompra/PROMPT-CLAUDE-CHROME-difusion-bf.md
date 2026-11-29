@@ -22,6 +22,7 @@ A QUIÉN
   9. RESCATE
   10. EVENTO_ADVERSO
   11. ALTO_RIESGO_DEVOLUCION
+  12. Etiquetas de pedido o de compra (cualquiera de estas significa que ya compró o tiene un pedido en proceso): PEDIDO_EN_CURSO, Pedido por subir, Proceso de subida landing, Confirmacion landing, Pedido subido LucidSales, Guia generada, Reparto, Oficina, Agregado a Pedidos, CLIENTE CONFIRMO, Compra realizada, Compra Realizada Lucid Sales, Entrega realizada, Entregado, Pedido Entregado, Subido Shopify, Shopify, Devuelto, Pedido Devuelto, Devolucion realizada, CLIENTE_TORO, RECOMPRA, RECURRENTE
 - Si el panel deja filtrar por «última interacción», excluye también a quien escribió en las últimas 24 horas.
 - Excluye contactos bloqueados o dados de baja (no suscritos).
 
