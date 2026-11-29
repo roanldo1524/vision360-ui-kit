@@ -70,6 +70,10 @@ if modo == 'noche' and os.path.exists('/tmp/wa/auth/creds.json'):
             for quien, x in nuevos:
                 g.append(f"• *{NOM.get(quien, quien)}*: {x.get('nuevo', '')}" + (f" {x['mejoro']}" if x.get('mejoro') and x.get('mejoro') not in x.get('nuevo', '') else ''))
                 if x.get('problema'): g.append(f"   ⚠️ {x['problema']} → {x.get('solucion', '')}")
+        # aviso puntual para el equipo (una sola noche): /tmp/dropi/aviso_cierre.txt
+        AV = '/tmp/dropi/aviso_cierre.txt'
+        if os.path.exists(AV):
+            g += ["", "📌 " + open(AV).read().strip()]; os.rename(AV, AV + '.enviado')
         json.dump({k: v for k, v in lid.items() if not k.startswith('_')}, open(SNAP, 'w'), ensure_ascii=False, indent=1)
         os.makedirs('/tmp/wa/salida', exist_ok=True)
         json.dump({'grupo': 'ESTRATEGICO CDR', 'mencionar': [], 'texto': '\n'.join(g)[:3800]},
