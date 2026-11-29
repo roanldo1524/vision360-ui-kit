@@ -1089,3 +1089,10 @@ Carpeta Flujos / Recompra, 20 flujos, todos con Estado y Bandeja de Entrada ence
 - …1058 Fernando: quiere 2 galones ($479.800) por transferencia; la corrección automática le habló de «2 litros» por error; se le aclaró.
 - En modo humano por caso de servicio (…5047, …9261, …0406, …4165): se les avisó que una asesora les escribe el lunes.
 - Pendiente: el aviso al chat LUCID BOT sobre el «modo posventa» que no deja vender a clientes viejos no salió (lo frenó la ventana de aprobación).
+
+### 29-11, 5:00-5:10 p. m. · Chats en modo humano y extensión de la oferta (agente de recompra)
+- Corte 4:54 p. m.: remarketing 129 ventas · $31,4 M (difusión 123 + lista del sábado 6). Día: 315 pedidos ≈ $64,3 M. CPA difusión ≈ $13.300; conversión 0,41 % (sábado 0,95 %).
+- **Ronald pidió extender el Black Friday «toda la noche» (hasta las 11:59 p. m. de hoy).** Se pasó al chat LUCID BOT para que cambie la regla 00C (mensaje entregado). Sin envío masivo de aviso.
+- Revisados 56 chats en modo humano con actividad hoy. Con intención de compra, respondidos con precios y pidiendo datos: …9558, …4144, …7521, …0909, …5572, …6379. **…7308 Duarty confirmó la poma ($899.900, oficina Interrapidísimo Isnos): falta subir el pedido a mano.**
+- 37 casos de servicio (reclamos, estado de pedido) recibieron el aviso de «asesora el lunes». **…8535 Julio dice que transfirió $269.000 por un galón y envió comprobante: validar el lunes (y el precio BF es $239.900).**
+- Alguien del equipo respondió a mano a …6712 a las 4:34 p. m.; no se tocó.
