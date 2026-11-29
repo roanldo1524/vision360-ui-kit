@@ -22,7 +22,10 @@ TEXTO = ("{n}quedó pendiente su pedido de Toro Verde 🌱\n\n"
          "🌽 Con semilla de maíz criollo de regalo. No paga nada hasta tenerlo en sus manos.\n\n"
          "Para dejárselo separado solo necesito dos cosas: cuál quiere y su municipio. ¿Se lo aparto?")
 NO = {'OPT_OUT', 'NO CASINO', 'Cliente no interesado', 'EVENTO_ADVERSO', 'RESCATE', 'Novedad', 'VENTA BLACK FRIDAY', 'PEDIDO_EN_CURSO', 'Pedido por subir'}
-MAL = re.compile(r'\bno\b.{0,15}(interesa|gracias|quiero|mand|escrib|molest)|no m[aá]s|\bstop\b|\bsalir\b|estaf|ladr|denunci|no sirve|no funcion|garant|reclamo|devol', re.I)
+MAL = re.compile(r'\bno\b.{0,15}(interesa|gracias|quiero|mand|escrib|molest)|no m[aá]s|\bstop\b|\bsalir\b|estaf|ladr|robo|robar|fraude|enga[ñn]|mentir|denunci|demand|'
+                 r'no sirv|no funcion|no (me )?(mat[oó]|sec[oó]|hizo|sirvi[oó]|funcion[oó])|no hace nada|\bmalo\b|\bmala\b|mal[ií]simo|p[eé]sim|basura|porquer|'
+                 r'garant|reclamo|devol|devu[eé]lv|reembols|plata de vuelta|no (me )?lleg|nunca (me )?lleg|quem[oó]|da[ñn][oó]', re.I)
+GAR = set(json.load(open('bf_garantias.json'))) if os.path.exists('bf_garantias.json') else set()
 hechos = set(open('bf_visto.txt').read().split()) if os.path.exists('bf_visto.txt') else set()
 previos = set(open('bf_empujon_texto.txt').read().split()) if os.path.exists('bf_empujon_texto.txt') else set()
 pend = {'57' + l.strip()[-10:] for f in ('dropi_pendientes.txt', 'dropi_no_clasifican.txt') if os.path.exists(f) for l in open(f) if l.strip()}
@@ -34,18 +37,19 @@ ahora = datetime.datetime.now(datetime.timezone.utc).replace(tzinfo=None) - date
 if ENVIAR and not 7 <= ahora.hour < 18: sys.exit('Fuera de horario')
 hoy0 = datetime.datetime(2026, 11, 29, 5, 0, tzinfo=datetime.timezone.utc).timestamp()
 ok = salto = 0
-for c in sorted(cand - hechos - previos - pend):
+for c in sorted(cand - hechos - previos - pend - GAR):
     i = call(f'/contacts/{c}'); i = i.get('data', i) if isinstance(i, dict) else {}
     li = int(i['last_interaction']) / 1000 if str(i.get('last_interaction') or '').isdigit() else 0
     if not i.get('id') or i.get('live_chat') or i.get('blocked') or li < hoy0 or time.time() - li < 90 * 60: continue   # no escribió hoy, o está chateando
     tags = {t.get('name') for t in (call(f'/contacts/{c}/tags') or []) if isinstance(t, dict)}
     if tags & NO: salto += 1; continue
-    d = call(f'/contacts/{c}/messages?limit=14'); d = d.get('data', d) if isinstance(d, dict) else d
+    d = call(f'/contacts/{c}/messages?limit=30'); d = d.get('data', d) if isinstance(d, dict) else d
     t = d if isinstance(d, str) else json.dumps(d, ensure_ascii=False)
     p = [x for x in re.split(r'\n(?=(?:Yo|Usuario) \()', t) if '2026-11-29' in x[:40]]
     if not p or not p[-1].startswith('Yo'): salto += 1; continue                       # el último mensaje es del cliente: no está «en visto»
     if 'Resumen de tu pedido' in ' '.join(p) or 'Gracias por confirmar' in ' '.join(p): salto += 1; continue   # ya está pidiendo o pidió
-    if any(MAL.search(x) for x in p if x.startswith('Usuario')): salto += 1; continue
+    todo = re.split(r'\n(?=(?:Yo|Usuario) \()', t)
+    if any(MAL.search(x) for x in todo if x.startswith('Usuario')) or re.search(r'garant[ií]a|posventa|asesor de servicio', ' '.join(x for x in todo if x.startswith('Yo')), re.I): salto += 1; continue
     if not any(x.startswith('Usuario') for x in p): continue
     if ENVIAR:
         n = re.sub(r'[^A-Za-zÁÉÍÓÚáéíóúÑñ ]', '', i.get('first_name') or '').strip().split(' ')[0].capitalize()
