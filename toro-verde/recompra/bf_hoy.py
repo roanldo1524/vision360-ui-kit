@@ -1,5 +1,5 @@
 # Ventas de HOY: difusión (etiqueta OFERTA BLACK FRIDAY y no está en bf_enviados), envíos de ayer y resto (pauta).
-import json,urllib.request,urllib.error,time,datetime,collections,os
+import re,json,urllib.request,urllib.error,time,datetime,collections,os
 os.chdir(os.path.dirname(os.path.abspath(__file__)))
 API='https://panel.lucidbot.co/api'
 def get(p):
@@ -24,7 +24,15 @@ for r in v.values():
     c=str(r['contact_id']); val=int(float(r.get('value') or 0))
     if c in env: ay.append(val); continue
     tg={t.get('name') for t in (get(f'/contacts/{c}/tags') or []) if isinstance(t,dict)}
-    (dif if 'OFERTA BLACK FRIDAY' in tg else otros).append(val)
+    if 'OFERTA BLACK FRIDAY' in tg:
+        # El embudo a veces queda con $0 o $99.000 aunque el pedido sea otro: manda el último «Resumen de tu pedido» del chat.
+        if val in (0, 99000, 94050):
+            m=get(f'/contacts/{c}/messages?limit=25'); m=m.get('data',m) if isinstance(m,dict) else m
+            t=m if isinstance(m,str) else json.dumps(m,ensure_ascii=False); k=t.rfind('Resumen de tu pedido')
+            x=re.search(r'Total pedido:\*?\s*💰?\s*\$?\s*([\d\.]+)',t[k:k+700]) if k>=0 else None
+            if x: val=int(x.group(1).replace('.',''))
+        dif.append(val)
+    else: otros.append(val)
 print((datetime.datetime.now(datetime.UTC)-datetime.timedelta(hours=5)).strftime('%d-%m %H:%M'))
 print('DIFUSION HOY',len(dif),sum(dif),dict(collections.Counter(dif)))
 print('de ayer, pedidos hoy',len(ay),sum(ay)); print('otros (pauta)',len(otros),sum(otros)); print('TOTAL DIA',len(v))
