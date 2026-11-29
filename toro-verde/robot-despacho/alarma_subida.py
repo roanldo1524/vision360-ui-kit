@@ -8,7 +8,7 @@
 # reporte del equipo (una sola vez por día) y lo imprime. Causas típicas: stock agotado, producto desactivado, integración caída.
 # Uso: python3 -I alarma_subida.py            → revisa ahora
 #      python3 -I alarma_subida.py --repaso   → repasa el día con los datos reales: ¿a qué hora habría sonado?
-import json, os, re, sys, datetime as dt, urllib.request
+import json, os, re, sys, datetime as dt, urllib.request, urllib.error
 API = 'https://panel.lucidbot.co/api'
 ETAPAS = ('Pedidos Subidos', 'Error al subir', 'Corregido - Por Subir')
 MIN_PEDIDOS, MIN_MINUTOS = 6, 45   # repaso 15 al 29-11: con 6 suena solo cuando de verdad se frenó (28-11 y 29-11)
@@ -17,9 +17,16 @@ AVISO = '/tmp/dropi/aviso_cierre.txt'
 utc = dt.datetime.now(dt.timezone.utc).replace(tzinfo=None)
 
 def get(p):
-    r = urllib.request.Request(API + p, headers={'X-ACCESS-TOKEN': 'x'})
-    d = json.loads(urllib.request.urlopen(r, timeout=60).read())
-    return d.get('data', d) if isinstance(d, dict) else d
+    import time
+    for i in range(5):   # Lucid limita las consultas seguidas (429): se espera y se reintenta
+        try:
+            r = urllib.request.Request(API + p, headers={'X-ACCESS-TOKEN': 'x'})
+            d = json.loads(urllib.request.urlopen(r, timeout=60).read())
+            time.sleep(0.4)
+            return d.get('data', d) if isinstance(d, dict) else d
+        except urllib.error.HTTPError as e:
+            if e.code != 429 or i == 4: raise
+            time.sleep(15 * (i + 1))
 
 def oportunidades(horas=30):
     """Oportunidades del embudo 705299 creadas en las últimas `horas` (hora UTC de Lucid)."""
