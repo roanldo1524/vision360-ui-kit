@@ -32,6 +32,7 @@ for x in d:
     t_desp = next((tt for tt, s in hs if EN_DC.search(s)), None)
     motivo = None
     intentos = sum(1 for s in antes if s in ('INTENTO DE ENTREGA', 'NOVEDAD'))
+    if any('OFICINA' in s for s in antes): continue   # 29-11: estuvo en oficina y el cliente no reclamó: no es devolución injustificada
     if intentos >= 2: continue   # desde el 2º intento no aplica (28-11: Dropi negó las 9 del ticket 159637423 por «la transportadora cumplió los intentos»)
     plazo = 7 if 'INTER' in (x['dc'] or '').upper() else 30
     if t_dev and (datetime.datetime.now().timestamp() - t_dev) > plazo * 86400: continue   # fuera de plazo
