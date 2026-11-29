@@ -9,6 +9,7 @@
 | 4 | Pantalla de novedades: resueltas por el bot y por humano, y % entregado de cada grupo | No se sabía si el bot resuelve bien las novedades | — | En cola | — |
 | 5 | Recompra del día 30 por código (recompra.py) | Solo 8,1 % vuelve a comprar en 45 días. Causa de raíz: el flujo «RC S4 - Dia 30 otro lote» casi no sale (de 60 clientes con 32-45 días, solo 3 recibieron algo después del día 25) | Modo prueba con datos reales: 1.533 entregados en el día 20-45 sin volver a pedir; 551 en el día 28-35 (sin poma); 80 aptos hoy | Modo prueba: falta que Ronald confirme que RC S4 no lleva descuento | Estimado: si 4 % de los que reciben el mensaje compra, ~70 pedidos y ~$13 millones más al mes |
 | 6 | Lector automático de comprobantes (leer_comprobante.py): banco, cuenta destino, titular, monto, fecha, referencia; alerta si la referencia ya pagó otro pedido | Esta semana 6 comprobantes llegaron al grupo y solo 1 se procesó (y mal: se aprobó sin valor y se hizo a mano). Causa de raíz: el equipo tenía que escribir «aprobado VALOR BANCO» mirando la foto; si no lo escribía, el pedido quedaba frenado | 4 fotos reales: 4 de 4 leídas bien (banco, monto, cuenta y referencia); detectó que la misma referencia M06465472 entró 2 veces (mismo pedido 98403862, no fraude) | Activa | Ahora basta un «sí» citando el mensaje. Ahorro estimado ~2 min por comprobante y pedidos con abono que ya no se quedan frenados |
+| 7 | Alarma «Lucid no pasa a Dropi» (alarma_subida.py): cada vuelta compara la hora del último pedido creado en Dropi con los pedidos que Lucid ya marca como subidos | El 29-11 se agotó el stock a las 8:35 a. m. y ningún pedido pasó a Dropi por horas: 173 pedidos de Black Friday represados, y al principio se creyó que «los clientes no confirman». Causa de raíz: nadie comparaba lo que Lucid da por subido con lo que de verdad llega a Dropi | Repaso con datos reales del 15 al 29-11 (3.104 oportunidades de Lucid, 3.833 pedidos de Dropi): con 6 pedidos y 45 min suena el 28-11 a las 3:30 p. m. (7 pedidos frenados; ese día se subieron 2 a mano) y el 29-11 a las 6:00 a. m. (34 frenados). El 24-11 con 5 sonaba por pedidos de la noche: por eso el mínimo quedó en 6 | Activa (en el bucle, de 6 a. m. a 9 p. m.) | Hoy habría avisado a las 9:20 a. m., con 42 pedidos frenados, en vez de enterarnos en la tarde con más de 130. Cada hora frenada en Black Friday son ~25 pedidos que se enfrían |
 
 ## Cola de tecnología para Confirma+ (Ronald 27-11: «la gente de tecnología también propone»)
 1. **Confirmar en lote**: botón «Confirmar todos los que ya dijeron SÍ» con un solo resumen para revisar.
@@ -26,3 +27,19 @@
 1. **Dónde se pierde**: de 6 comprobantes que llegaron al grupo esta semana, solo 1 se procesó (y a mano). Los otros quedaron esperando que alguien escribiera «aprobado VALOR BANCO».
 2. **Causa de raíz**: el robot no sabía leer la foto; todo dependía de que una persona copiara el valor y el banco.
 3. **Arreglo**: leer_comprobante.py (IA de imágenes, una llamada por foto) + basta un «sí». Bonus: control de referencia repetida contra fraude y aviso si la plata fue a una cuenta que no es nuestra.
+
+## Análisis 29-11 (Santiago): pedidos que no llegan a Dropi
+1. **Dónde se pierde**: el 29-11 (Black Friday) se frenaron 173 pedidos de Lucid sin llegar a Dropi desde las 8:35 a. m. Es la venta más grande de la semana parada.
+2. **Causa de raíz**: el stock se acabó en Dropi y Lucid igual marcaba «Pedidos Subidos». Ningún programa comparaba lo de Lucid con lo de Dropi, así que nadie lo vio a tiempo.
+3. **Arreglo**: alarma_subida.py (solo código, cero IA) compara las dos cosas cada vuelta y deja el aviso. Lo represado se migra con migrar_represados.py cuando haya stock.
+
+## Antes y después de la semana (23 al 29-11)
+| Número | Antes (23-11) | Después (29-11) |
+|---|---|---|
+| Innovaciones | 0 | 7 (meta 3): 5 activas, 1 en prueba, 1 en cola |
+| Confirmados por el robot sin persona | a mano casi todo | 80 % (76 de 94, 28-11) |
+| Entrega de lo confirmado por el robot | sin medir | 97 % |
+| Comprobantes procesados sin escribir el valor | 1 de 6 | basta un «sí» (lector activo) |
+| Pedidos que Lucid no sube a Dropi | nadie lo veía | alarma activa; 173 represados listos para migrar el 30-11 |
+| Recompra a 45 días | 8,1 % | 8,1 % (recompra.py en prueba: falta el sí de Ronald a RC S4) |
+| Servidor apagado | se duerme cada hora | igual (falta VPS: decisión de Ronald) |

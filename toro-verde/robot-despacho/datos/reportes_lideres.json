@@ -19,10 +19,10 @@
  "Gestor de tickets y CAS": {
   "area": "Logística y CAS",
   "voz": "rounded",
-  "nuevo": "Regla nueva: «destinatario desconocido / validar con el cliente» ya se responde sola con los datos del cliente y la petición de no devolver.",
-  "mejoro": "Vuelta 5:23 p. m.: 42 casos leídos, solo 1 necesitó IA; 41 los resolvió el código.",
-  "problema": "3 paquetes en oficina con el chat del cliente cerrado (no se les pudo avisar): Roberto Pérez, Luis Ernesto Cárdenas, Diego Alexander.",
-  "solucion": "Cuando Ronald active la plantilla de rastreo de oficina, se les avisa aunque el chat esté cerrado."
+  "nuevo": "Hoy 29-11: 8 quejas puestas (Interrapidísimo 3, Envia 4, Coordinadora 1) y 6 escaladas cuando la IA de Dropi las cerró sin resolver.",
+  "mejoro": "De 94 guías con queja anterior, 55 ya se movieron. 0 casos necesitaron IA.",
+  "problema": "La IA del CAS de Dropi cierra la queja con una respuesta genérica sin mover la guía.",
+  "solucion": "El robot pide asesor humano (escala) en la siguiente vuelta, sin que una persona lo haga."
  },
  "Rastreador de oficinas": {
   "area": "Rastreo al cliente",
@@ -43,10 +43,10 @@
  "Líder de Tecnología": {
   "area": "Tecnología e innovación",
   "voz": "glassy",
-  "nuevo": "Lector automático de comprobantes: el robot lee la foto del pago (Nequi o Bancolombia, a qué cuenta llegó, monto y referencia) y avisa si la misma referencia ya pagó otro pedido.",
-  "mejoro": "Semana 6 de 3. Probado con 4 fotos reales: 4 de 4 bien leídas. Antes, de 6 comprobantes de la semana solo 1 se procesó.",
-  "problema": "El equipo tenía que escribir «aprobado VALOR BANCO» mirando cada foto; si no lo hacía, el pedido con abono quedaba frenado.",
-  "solucion": "Ahora basta responder «sí» citando el mensaje: el robot usa el monto leído, descuenta el abono y despacha. Una persona solo confirma que la plata sí llegó al banco."
+  "nuevo": "Alarma «Lucid no pasa a Dropi»: cada vuelta compara el último pedido que llegó a Dropi con los que Lucid ya da por subidos. Si se frenan 6 o más por 45 minutos, avisa.",
+  "mejoro": "Semana 7 de 3. Repaso de 2 semanas con datos reales: habría sonado solo los 2 días en que sí se frenó (28-11 y 29-11). Hoy habría avisado a las 9:20 a. m. con 42 pedidos frenados, no en la tarde con más de 130.",
+  "problema": "Se agotó el stock en Dropi y Lucid seguía marcando «Pedidos Subidos»: 173 pedidos de Black Friday quedaron represados y nadie lo vio a tiempo.",
+  "solucion": "La alarma deja el aviso para el equipo y para Ronald. Lo represado se migra el lunes 30-11 con migrar_represados.py apenas haya stock, con su precio de Black Friday."
  },
  "Casino y remarketing": {
   "area": "Marketing y remarketing",
