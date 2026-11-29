@@ -1098,3 +1098,6 @@ Carpeta Flujos / Recompra, 20 flujos, todos con Estado y Bandeja de Entrada ence
 - 4 anuncios ganadores de los últimos 7 días: FRK002 AD 3 (20 ventas, $22.078), FK006 AD 2 (69 ventas, $21.441), Valentina ADS 2 (43 ventas, $20.186) y TV68V Mónica ADS 3 (18 ventas, $14.651).
 - Publicada activa. Meta la estaba revisando (en proceso). El público similar tarda horas en llenarse: rinde más desde mañana.
 - Ojo: el texto de FRK002 y FK006 dice «amigable con el medio ambiente» y «químicos que dañan tu tierra». Se acerca a las palabras prohibidas; conviene cambiarlo en la próxima pieza.
+- Más tarde (Ronald: «los 7 mejores anuncios… que hoy nos traigan 100 ventas más… con post id»): la campaña de público similar quedó con 7 anuncios (se sumaron TORO CLAUDE AD 1, TV85 AD 1 y EDITADOS CLD AD 1). Todos usan el creativo original, así conservan los me gusta y comentarios (es lo mismo que el post ID).
+- Subidas de hoy a lo que vende barato: ESCALADO POST ID $150k→$195k, TORO CLAUDE Copia $150k→$195k, FK004 $190.613→$247.797, FRK002 $67.682→$87.987, RESCATE GUISEL $481.970→$578.364 (+20 %), TV54 Carlos $127.500→$165.750 y FK005 $53.986→$70.182. Son unos $350.000 más al día. Verificado en vivo.
+- Pendiente para mañana: armar el público similar de los que COMPRARON (con la lista de teléfonos de pedidos de Lucid). Es mejor que el de los que escribieron.
