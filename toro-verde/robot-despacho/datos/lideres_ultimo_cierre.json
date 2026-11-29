@@ -10,10 +10,10 @@
  "Confirmador de pedidos": {
   "area": "Robot de confirmación",
   "voz": "glassy",
-  "nuevo": "Confirma en modo humano, cambia oficina a Interrapidísimo y pone la dirección de la oficina sola. Notas del robot en Dropi apagadas (Ronald).",
-  "mejoro": "27-11: salieron 155 pedidos, el robot confirmó 110 (70 %); unos 80 solo con reglas, sin IA. Semana 48: robot entrega 95 % de lo resuelto vs persona 93 %.",
-  "problema": "Lo que más frena: «recibe poco» (44), «otro» (41), sin «confirmar» en el chat (34) y flete sobre el tope (25); la persona aprobó la mitad de esos.",
-  "solucion": "Revisar los 41 «otro» para convertirlos en reglas, y que el bot pida «confirmar» antes de cerrar el chat."
+  "nuevo": "Hoy 28-11: 94 pedidos salieron y el robot confirmó 76 solo (80 %). Black Friday aceptado hasta el domingo 8 p. m., y clientes con etiqueta OFERTA BLACK FRIDAY ya no se frenan por precio.",
+  "mejoro": "Confirmación del robot: 73 % al mediodía → 80 % al cierre. Entrega de lo que confirma el robot esta semana: 97 % (79 entregados, 2 devueltos), igual o mejor que lo confirmado por persona (96 %).",
+  "problema": "Lo que más frena y luego aprueba una persona: «recibe poco» (50 frenados, 30 aprobados) y flete sobre el tope (30 frenados, 22 aprobados).",
+  "solucion": "Ronald decide si se ajustan esas dos reglas; sin su visto bueno no se aflojan (plata y fletes)."
  },
  "Gestor de tickets y CAS": {
   "area": "Logística y CAS",
@@ -42,10 +42,10 @@
  "Líder de Tecnología": {
   "area": "Tecnología e innovación",
   "voz": "glassy",
-  "nuevo": "Recompra: encontramos que la oferta del día 30 («RC S4 otro lote») casi no sale. Programa recompra.py listo en modo prueba.",
-  "mejoro": "Semana 4 de 3. Se midió la fuga: solo 3 de 60 clientes con más de 32 días recibieron algo después del día 25; recompra a 45 días: 8,1 %.",
-  "problema": "551 clientes que ya recibieron hace 28 a 35 días no han vuelto a comprar y nadie les escribe.",
-  "solucion": "Cuando Ronald confirme que el flujo RC S4 no lleva descuento, se activa: hasta 80 por día, una vez por cliente, a precio normal."
+  "nuevo": "Lector automático de comprobantes: el robot lee la foto del pago (Nequi o Bancolombia, a qué cuenta llegó, monto y referencia) y avisa si la misma referencia ya pagó otro pedido.",
+  "mejoro": "Semana 6 de 3. Probado con 4 fotos reales: 4 de 4 bien leídas. Antes, de 6 comprobantes de la semana solo 1 se procesó.",
+  "problema": "El equipo tenía que escribir «aprobado VALOR BANCO» mirando cada foto; si no lo hacía, el pedido con abono quedaba frenado.",
+  "solucion": "Ahora basta responder «sí» citando el mensaje: el robot usa el monto leído, descuenta el abono y despacha. Una persona solo confirma que la plata sí llegó al banco."
  },
  "Casino y remarketing": {
   "area": "Marketing y remarketing",
@@ -64,5 +64,14 @@
   "mejoro": "Encuesta con limón, dosis y tipo de maleza, y evidencias guardadas en Drive por caso.",
   "problema": "68 de 158 celulares con garantía no tienen ningún pedido en Dropi con ese número.",
   "solucion": "Se les pide con qué número, a nombre de quién y en qué fecha recibieron; sin compra no hay garantía."
+ },
+ "Recompra y fidelización": {
+  "area": "Ventas y marketing",
+  "voz": "buttery",
+  "remoto": true,
+  "nuevo": "Nuevo agente en la oficina: busca a los clientes que ya recibieron y les toca volver a comprar (día 30, 60 y 90), siempre a precio normal.",
+  "mejoro": "Primera lista: 551 clientes que recibieron hace 28 a 35 días y no han vuelto; recompra a 45 días hoy: 8,1 %.",
+  "problema": "El flujo del día 30 de Lucid casi no sale: de 60 clientes, solo 3 recibieron algo después del día 25.",
+  "solucion": "Deja la campaña lista para aprobar y le avisa a Logística qué clientes van por su segunda compra."
  }
 }

@@ -16,7 +16,7 @@ def reg(f):
     return {}
 a, b = desde.timestamp(), hasta.timestamp()
 q = [v for v in reg('quejas_reg.json').values() if a <= v.get('ultima', 0) < b]
-dv = [v for v in reg('devol_reg.json').values() if a <= v.get('fecha', 0) < b]
+dv = [v for v in reg('devol_reg.json').values() if a <= v.get('fecha', 0) < b and v.get('ticket')]  # sin ticket = no se reclamó
 tk = sorted({v.get('ticket') for v in dv if v.get('ticket')})
 conf = r['conf_robot'] + r['conf_humano']; pct = round(100 * r['conf_robot'] / conf) if conf else 0
 dia = 'ayer' if modo == 'manana' else 'hoy'
