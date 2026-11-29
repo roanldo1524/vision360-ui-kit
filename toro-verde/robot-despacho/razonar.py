@@ -149,6 +149,16 @@ for d in det:
         if vc and abs(vc - d['total']) > 1:
             if vc in PRECIOS and len(d['items']) == 1: editar['precio'] = int(round(vc / max(1, d['items'][0]['q'])))
             else: motivos.append(f'precio distinto: Dropi {d["total"]:.0f}, chat {vc:.0f}')
+    # Ronald 29-11 (Black Friday): pedidos que el bot armó con precio de catálogo pero al cliente se le prometió BF por chat.
+    # datos/precio_bf_forzado.json = {"últimos 4 del celular": precio BF}. Solo baja de catálogo/descuento al BF de esa misma presentación.
+    _PF = {}
+    for _p in ('/home/user/vision360-ui-kit/toro-verde/robot-despacho/datos/precio_bf_forzado.json', os.path.join(os.path.dirname(os.path.abspath(__file__)), 'precio_bf_forzado.json')):
+        try: _PF = json.load(open(_p)); break
+        except Exception: pass
+    _bf = _PF.get((d.get('phone') or '')[-4:]) if BLACK else None
+    _de = {149900: (169000, 152100), 239900: (269000, 242100), 899900: (995000, 895500), 479800: (538000, 484200)}
+    if _bf and 'precio' not in editar and len(d['items']) == 1 and round(d['total']) in _de.get(_bf, ()):
+        editar['precio'] = int(round(_bf / max(1, d['items'][0]['q'])))
     # 2) Transportadora con la que mejor recibe
     ca = (d.get('huella') or {}).get('context_analysis') or {}; hc = {}
     for sec in (ca.get('my_shop') or {}, ca.get('other_shops') or {}):
