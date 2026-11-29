@@ -77,7 +77,8 @@ if ahora() > CIERRE: sys.exit('Promo cerrada: no se envía.')
 hora_bog = (ahora() - datetime.timedelta(hours=5)).hour
 if ENVIAR and not 7 <= hora_bog < 18: sys.exit('Fuera de horario (7 a. m. a 6 p. m.; Ronald 28-11: después de las 6 es tarde para el campesino).')
 mapa = {'CLIENTES': [k for k in LISTAS if k.startswith('CLIENTES')], 'A': [k for k in LISTAS if k.startswith('LEADS A')],
-        'B': [k for k in LISTAS if k.startswith('LEADS B')], 'C': [k for k in LISTAS if k.startswith('LEADS C')]}
+        'B': [k for k in LISTAS if k.startswith('LEADS B')], 'C': [k for k in LISTAS if k.startswith('LEADS C')],
+        'S1': [k for k in LISTAS if k.startswith('S1')], 'S2': [k for k in LISTAS if k.startswith('S2')]}   # segundo envío del 29-11
 enviados = saltos = errores = 0
 for g in GRUPOS:
     flujo = FC if g == 'CLIENTES' else FL
