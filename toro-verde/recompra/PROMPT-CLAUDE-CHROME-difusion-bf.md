@@ -23,7 +23,7 @@ A QUIÉN
   10. EVENTO_ADVERSO
   11. ALTO_RIESGO_DEVOLUCION
   12. Etiquetas de pedido o de compra (cualquiera de estas significa que ya compró o tiene un pedido en proceso): PEDIDO_EN_CURSO, Pedido por subir, Proceso de subida landing, Confirmacion landing, Pedido subido LucidSales, Guia generada, Reparto, Oficina, Agregado a Pedidos, CLIENTE CONFIRMO, Compra realizada, Compra Realizada Lucid Sales, Entrega realizada, Entregado, Pedido Entregado, Subido Shopify, Shopify, Devuelto, Pedido Devuelto, Devolucion realizada, CLIENTE_TORO, RECOMPRA, RECURRENTE
-- Si el panel deja filtrar por «última interacción», excluye también a quien escribió en las últimas 24 horas.
+- FECHAS (muy importante): solo contactos cuya ÚLTIMA INTERACCIÓN (último mensaje que nos escribieron) sea del 8 de noviembre de 2026 o ANTES. Quien nos escribió del 9 de noviembre en adelante NO recibe esta difusión (a esos los atiende otra campaña). Usa el filtro de «última interacción» / «last interaction» / «último mensaje recibido». Si el panel no tiene ese filtro pero sí «fecha de suscripción» o «fecha de creación», NO lo reemplaces por tu cuenta: detente y dime qué filtros de fecha hay.
 - Excluye contactos bloqueados o dados de baja (no suscritos).
 
 CÓMO
