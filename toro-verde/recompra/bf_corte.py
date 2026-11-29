@@ -28,6 +28,7 @@ while True:
     if len(d) < 100: break
     o += 100
 FIX = {269000: ('galón', '$239.900'), 169000: ('2 litros', '$149.900'), 995000: ('poma', '$899.900')}
+v = list({str(r.get('id')): r for r in v}.values())   # la paginación repite filas cuando entran pedidos nuevos
 camp = []; mal = []; nuevos_fix = 0
 for r in v:
     c = str(r['contact_id']); val = int(float(r.get('value') or 0))
