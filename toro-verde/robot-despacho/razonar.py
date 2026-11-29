@@ -15,7 +15,9 @@ PRECIOS = {99000, 169000, 269000, 89100, 152100, 242100, 995000, 895500}
 # Ronald 28-11 (chat del agente de recompra): cierre movido al domingo 30-11 a las 8:00 p. m. (= 01:00 UTC del 1-12), y EXCEPCIÓN solo para esta
 # campaña: también clientes que ya compraron, si en Lucid tienen la etiqueta «OFERTA BLACK FRIDAY» (id 575954). Sin etiqueta: precio normal.
 import datetime as _dt
-BLACK = {149900, 239900, 899900} if _dt.datetime.utcnow() < _dt.datetime(2026, 12, 1, 1, 0) else set()
+# Ronald 28-11 ~10 p. m. (chat LUCID BOT, respondió «precio black friday»): precio BF PARA TODOS (ya compró o no) hasta el domingo 30-11 8 p. m.
+# 2 L $149.900 · galón $239.900 · poma $899.900 · 2 galones $479.800. El litro BF $89.100 sigue solo con la etiqueta OFERTA BLACK FRIDAY.
+BLACK = {149900, 239900, 899900, 479800} if _dt.datetime.utcnow() < _dt.datetime(2026, 12, 1, 1, 0) else set()
 PRECIOS |= BLACK
 LITROS = {'LITRO': 1, 'GALON': 4, 'POMA': 20, '2 LITROS': 2}
 FLETE_MAX = 30000  # Ronald 21-11: más de $30.000 de envío → revisión humana
@@ -121,7 +123,8 @@ for d in det:
             x = x.get('data', x) if isinstance(x, dict) else {}
             return any(str((t.get('id') if isinstance(t, dict) else '')) == '575954' or 'OFERTA BLACK FRIDAY' in str(t.get('name') if isinstance(t, dict) else t).upper() for t in (x.get('tags') or []))
         except Exception: return False
-    if round(d['total']) in BLACK and ya_compro and _tag_bf(d.get('chat') or '57' + (d.get('phone') or '')): ya_compro = 0   # cliente con etiqueta de la campaña BF
+    if round(d['total']) in BLACK and ya_compro: ya_compro = 0   # BF para todos hasta el dom 30-11 8 p. m.
+    if round(d['total']) == 89100 and ya_compro and BLACK and _tag_bf(d.get('chat') or '57' + (d.get('phone') or '')): ya_compro = 0   # litro BF: solo con etiqueta
     if round(d['total']) in DESC and ya_compro: motivos.append(f'ya nos había comprado ({ya_compro} entregados) y lleva precio con descuento ${d["total"]:,.0f}: decidir el precio'.replace(',', '.'))
     # 3) Precio del chat
     if f and not motivos and 'cantidad' not in editar:
