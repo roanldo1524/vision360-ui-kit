@@ -220,6 +220,9 @@ Taloneras 9 % (11) · Paraguas 0 % (11) · Chaleco 0 % (7).
 - ⚠️⚠️ 29-nov: TODOS los pedidos de SH CUBRE CANAS fallan al subir a Dropi («Producto 2 no existe»), de todos los colores
   (negro, rubio, castaño claro, castaño oscuro). Producto 2 = el OBSEQUIO que el bot agrega. 7 trabados desde el 28-nov
   ≈ $549.300 (Lucid 8022224, 345044, 868743, 227697, 9607962, 489717, 340484). Urge corregir el obsequio en Lucid/Dropi.
+- 29-nov 4:23 p. m.: 350 tibios, 33 ya compraron → **129 enviados, 0 fallos** (hoy 483). Total: 3.192 personas.
+  Pedidos de gente que recibió el casino: hoy 4 = $496.000; acumulado 30 = **$3.363.800**; 0 con el premio. Hoy 29 pedidos.
+  Dropi: 8 pedidos trabados desde el 28-nov (cubre canas, obsequio). Sin nuevos desde las 10:30.
 - Ronald (24-nov): en este chat SOLO datos de La Bodeguita; no compararla ni mencionar Toro Verde.
 - Pendiente técnico: la foto de la máquina y los sonidos del casino todavía se cargan desde el almacenamiento de
   Shopify de otra tienda (no se ve marca). Pasarlos a un alojamiento propio de La Bodeguita.
