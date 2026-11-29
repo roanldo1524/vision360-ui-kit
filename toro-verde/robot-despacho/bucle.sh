@@ -8,6 +8,8 @@ while true; do
   R=/home/user/vision360-ui-kit/toro-verde/robot-despacho; V=/tmp/claude-0/-home-user-vision360-ui-kit/e5356e22-aa29-59c6-b4c4-4ff8cf2bcd7f/scratchpad/visual
   H=$(TZ=America/Bogota date +%H)
   if [ "$H" -ge 5 ] && [ "$H" -lt 21 ]; then (cd /tmp/dropi && timeout 400 node hoy.js >/dev/null 2>&1); fi
+  # Innovación 7 (29-11): alarma si los pedidos de Lucid dejan de llegar a Dropi (stock agotado o integración caída)
+  if [ "$H" -ge 6 ] && [ "$H" -lt 21 ]; then timeout 120 python3 -I $R/alarma_subida.py >> /tmp/robot/alarma_subida.log 2>&1; fi
   # Ronald 26-11: «el CAS es prioridad, automático, sin consumo agresivo de tokens»: agente del CAS en código cada 2 h de 8 a. m. a 6 p. m.
   if [ "$H" -ge 8 ] && [ "$H" -le 18 ] && [ $((10#$H % 2)) -eq 0 ] && [ "$(cat /tmp/dropi/cas_auto.hora 2>/dev/null)" != "$(date +%F)-$H" ]; then
     echo "$(date +%F)-$H" > /tmp/dropi/cas_auto.hora

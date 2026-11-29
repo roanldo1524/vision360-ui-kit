@@ -12,7 +12,7 @@
 | Entrega de lo confirmado por el robot | 97 % (semana 48) | ≥ 95 % |
 | Recompra a 45 días | 8,1 % | 15 % |
 | Comprobantes procesados sin escribir el valor | lector nuevo (28-11) | 100 % |
-| Pedidos de Lucid que no suben a Dropi | 2 a mano hoy | 0 |
+| Pedidos de Lucid que no suben a Dropi | 29-11: 173 represados (sin stock); alarma activa desde hoy | 0 |
 | Horas al día en que el sistema está apagado (servidor dormido) | se apaga cada hora y se revive | 0 |
 | Conversión del chat (lead → pedido) | por medir | subir 20 % |
 
@@ -21,7 +21,7 @@
 2. **Confirmación frenada por reglas de plata**: «recibe poco» (50 frenados, 30 aprobados por persona) y flete sobre el tope (30 frenados, 22 aprobados). Propuesta medida para que Ronald decida; no se aflojan solas.
 3. **Conversión del chat de Lucid**: medir en qué mensaje se cae el cliente (pidió precio y no compró, pidió resumen y no aceptó) y qué respuesta lo recupera. Es lo que más ventas da.
 4. **Recompra día 30/60/90**: recompra.py listo en prueba; falta el visto bueno de Ronald a RC S4 (sin descuento).
-5. **Pedidos de Lucid que fallan al subir** («Producto 2 no existe» por el obsequio): que el robot quite la línea del obsequio y reintente solo.
+5. **Pedidos de Lucid que fallan al subir** (la alarma alarma_subida.py ya avisa si se frenan todos; falta el reintento solo) («Producto 2 no existe» por el obsequio): que el robot quite la línea del obsequio y reintente solo.
 6. **Aviso de guía con modo de uso** («va en camino» + 130 ml + agite el envase): baja rechazos en puerta; falta plantilla aprobada.
 7. **Garantías**: encuesta y evidencias ya automáticas; falta que el Excel se llene sin aprobaciones manuales.
 8. **Pantallas (panel y sede)**: se generan solas; la publicación depende de una aprobación.
