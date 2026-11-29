@@ -1079,3 +1079,13 @@ Carpeta Flujos / Recompra, 20 flujos, todos con Estado y Bandeja de Entrada ence
 - 29-11 1:36 p. m. — BF corte: difusión de hoy 115 pedidos $27,7 M (48 de 2 L, 47 galones, 8 pomas), CPA ≈ $14.300; sin ventas nuevas de la difusión en los últimos 20 min. Día completo: 268 pedidos ≈ $55,5 M (115 campaña, 148 pauta, 5 de ayer). 7 pedidos con precio de catálogo corregidos por chat. Segundo envío (S1/S2, ~1.950 clientes) preparado; espera el «dale» de Ronald.
 - 29-11 1:50 p. m. — BF: Ronald pide escribirles sin plantilla a quienes respondieron hoy y dejaron en visto. recompra/bf_visto.py envía un texto de cierre gratis (ventana de 24 h) a quien respondió hoy, tiene nuestro mensaje de último, lleva 90 min callado y no ha pedido; solo contactos que puedo encontrar (envío de ayer y clientes hallados por municipio con etiqueta OFERTA BLACK FRIDAY).
 - 29-11 2:40 p. m. — BF corte: difusión de hoy 120 pedidos $28,7 M (50 galones, 50 de 2 L, 8 pomas), CPA ≈ $13.700. Día: 284 pedidos ≈ $58,5 M (120 campaña, 159 pauta, 5 de ayer). Texto de cierre gratis enviado a 36 personas que respondieron hoy y dejaron en visto (filtro de quejas/garantías sobre los últimos 30 mensajes). Respondí 5 chats de venta que el bot dejó sin atender o trató como posventa (…7670 galón Dagua, …9875 litro, …7308 poma Isnos, …3805 poma, …4983 galón). Aviso a LUCID BOT TORO VERDE sobre el modo posventa: no salió (la llamada quedó sin aprobar).
+
+### 29-11, 3:41-4:15 p. m. · Corte y cierre de chats abiertos (agente de recompra)
+- **Remarketing de hoy (Difusión): 122 pedidos · $29,1 M** (53 de 2 L, 50 galones, 8 pomas). Lista del sábado: 5 pedidos hoy · $0,57 M. Pauta: 171 pedidos · $30,6 M. **Día completo: 298 pedidos ≈ $60,3 M** (récord anterior: 197).
+- Poma de …2094 cotizada a $995.000: corregida por chat a $899.900 (falta corregirla en Dropi).
+- Revisión de 83 conversaciones de hoy sin pedido (sin reclamos): 46 ya tenían recordatorio; se envió 1 más («en visto»).
+- Cerrada la venta de …7670 (galón, confirmó 2:47 p. m.).
+- **…7308 Duarty: quiere POMA $899.900, oficina Interrapidísimo de Isnos (Huila).** Está en modo humano, el bot no le toma el pedido: se le mandó el resumen y se le pidió confirmar. **Hay que subir ese pedido a mano.**
+- …1058 Fernando: quiere 2 galones ($479.800) por transferencia; la corrección automática le habló de «2 litros» por error; se le aclaró.
+- En modo humano por caso de servicio (…5047, …9261, …0406, …4165): se les avisó que una asesora les escribe el lunes.
+- Pendiente: el aviso al chat LUCID BOT sobre el «modo posventa» que no deja vender a clientes viejos no salió (lo frenó la ventana de aprobación).
