@@ -17,7 +17,13 @@ PRECIOS = {99000, 169000, 269000, 89100, 152100, 242100, 995000, 895500}
 import datetime as _dt
 # Ronald 28-11 ~10 p. m. (chat LUCID BOT, respondió «precio black friday»): precio BF PARA TODOS (ya compró o no) hasta el domingo 30-11 8 p. m.
 # 2 L $149.900 · galón $239.900 · poma $899.900 · 2 galones $479.800. Ronald 29-11: el litro NO lleva BF ($99.000).
-BLACK = {149900, 239900, 899900, 479800} if _dt.datetime.utcnow() < _dt.datetime(2026, 12, 1, 1, 0) else set()
+# Ronald 29-11 7:40 a. m.: BF solo por WhatsApp hasta HOY domingo 29 a las 8 p. m. (01:00 UTC del 30) para todos; el lunes 30 hasta las 8 p. m.
+# solo para quien recibió la plantilla BF (etiqueta OFERTA BLACK FRIDAY 575954 o VENTA BLACK FRIDAY 751912). «Que suba con el PRECIO REAL DE VENTA».
+_AHORA = _dt.datetime.utcnow()
+BLACK = {149900, 239900, 899900, 479800} if _AHORA < _dt.datetime(2026, 12, 1, 1, 0) else set()
+BF_SOLO_ETIQUETA = _dt.datetime(2026, 11, 30, 1, 0) <= _AHORA < _dt.datetime(2026, 12, 1, 1, 0)
+BF_ERRATAS = {149000: 149900, 239000: 239900}   # Lucid Sales a veces trae el BF sin los 900
+LITRO_BF_OK = ('2438', '2306', '9551', '2939')  # los únicos con litro a $89.100 (Ronald 29-11)
 PRECIOS |= BLACK
 LITROS = {'LITRO': 1, 'GALON': 4, 'POMA': 20, '2 LITROS': 2}
 FLETE_MAX = 30000  # Ronald 21-11: más de $30.000 de envío → revisión humana
@@ -121,15 +127,25 @@ for d in det:
             import urllib.request as _u
             x = json.loads(_u.urlopen(_u.Request(f'https://panel.lucidbot.co/api/contacts/{c}', headers={'X-ACCESS-TOKEN': 'x'}), timeout=30).read())
             x = x.get('data', x) if isinstance(x, dict) else {}
-            return any(str((t.get('id') if isinstance(t, dict) else '')) == '575954' or 'OFERTA BLACK FRIDAY' in str(t.get('name') if isinstance(t, dict) else t).upper() for t in (x.get('tags') or []))
+            return any(str((t.get('id') if isinstance(t, dict) else '')) in ('575954', '751912') or 'BLACK FRIDAY' in str(t.get('name') if isinstance(t, dict) else t).upper() for t in (x.get('tags') or []))
         except Exception: return False
-    if round(d['total']) in BLACK and ya_compro: ya_compro = 0   # BF para todos hasta el dom 30-11 8 p. m.
-    # Ronald 29-11: el LITRO ya no tiene precio BF (queda $99.000); un litro a $89.100 de quien ya compró va a revisión humana.
-    if round(d['total']) in DESC and ya_compro: motivos.append(f'ya nos había comprado ({ya_compro} entregados) y lleva precio con descuento ${d["total"]:,.0f}: decidir el precio'.replace(',', '.'))
+    # precio real de venta = el del chat si es un precio válido (BF corregido), si no el de Dropi
+    try: _vc = float(re.sub(r'[^\d.]', '', (f or {}).get('valor') or '') or 0)
+    except Exception: _vc = 0
+    _vc = BF_ERRATAS.get(round(_vc), _vc) if BLACK else _vc
+    precio_real = round(_vc) if _vc in PRECIOS else round(d['total'])
+    tel = (d.get('phone') or '')[-10:]
+    if precio_real in BLACK:
+        if BF_SOLO_ETIQUETA and not _tag_bf(d.get('chat') or '57' + tel): motivos.append(f'precio Black Friday ${precio_real:,.0f} el lunes sin la plantilla BF: decidir el precio'.replace(',', '.'))
+        ya_compro = 0   # BF para todos (domingo) o con plantilla (lunes)
+    if precio_real == 89100 and BLACK and tel.endswith(LITRO_BF_OK): ya_compro = 0   # litro BF ya ofrecido por escrito
+    elif precio_real == 89100 and BLACK: motivos.append('litro a $89.100: el litro ya no lleva Black Friday ($99.000), decidir el precio')
+    if precio_real in DESC and ya_compro: motivos.append(f'ya nos había comprado ({ya_compro} entregados) y lleva precio con descuento ${d["total"]:,.0f}: decidir el precio'.replace(',', '.'))
     # 3) Precio del chat
     if f and not motivos and 'cantidad' not in editar:
         try: vc = float(re.sub(r'[^\d.]', '', f['valor']) or 0)
         except Exception: vc = 0
+        vc = BF_ERRATAS.get(round(vc), vc) if BLACK else vc
         if vc and abs(vc - d['total']) > 1:
             if vc in PRECIOS and len(d['items']) == 1: editar['precio'] = int(round(vc / max(1, d['items'][0]['q'])))
             else: motivos.append(f'precio distinto: Dropi {d["total"]:.0f}, chat {vc:.0f}')
