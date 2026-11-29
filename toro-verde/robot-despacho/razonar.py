@@ -24,6 +24,12 @@ BLACK = {149900, 239900, 899900, 479800} if _AHORA < _dt.datetime(2026, 12, 1, 1
 BF_SOLO_ETIQUETA = _dt.datetime(2026, 11, 30, 1, 0) <= _AHORA < _dt.datetime(2026, 12, 1, 1, 0)
 BF_ERRATAS = {149000: 149900, 239000: 239900}   # Lucid Sales a veces trae el BF sin los 900
 LITRO_BF_OK = ('2438', '2306', '9551', '2939')  # los únicos con litro a $89.100 (Ronald 29-11)
+BF_SET = {149900, 239900, 899900, 479800}
+BLACK_GLOBAL, PRECIOS_BASE = set(BLACK), set(PRECIOS)
+# Ronald 29-11: se agotó el stock; los pedidos BF represados en Lucid Sales se suben martes/miércoles y se confirman CON su precio BF
+# aunque ya haya pasado el cierre (lista: datos/represados_sin_stock_29-11.json). Vale hasta el 10-12.
+try: REPRESADOS = {str(x.get('contacto') or '')[-10:] for x in json.load(open('/home/user/vision360-ui-kit/toro-verde/robot-despacho/datos/represados_sin_stock_29-11.json'))} if _AHORA < _dt.datetime(2026, 12, 10) else set()
+except Exception: REPRESADOS = set()
 PRECIOS |= BLACK
 LITROS = {'LITRO': 1, 'GALON': 4, 'POMA': 20, '2 LITROS': 2}
 FLETE_MAX = 30000  # Ronald 21-11: más de $30.000 de envío → revisión humana
@@ -50,6 +56,8 @@ def litros_chat(txt):
 acc = []
 RURAL = {}  # id → oficina para direcciones rurales (Ronald 26-11)
 for d in det:
+    BLACK = BLACK_GLOBAL or (BF_SET if (d.get('phone') or '')[-10:] in REPRESADOS else set())
+    PRECIOS = PRECIOS_BASE | BLACK
     motivos, editar = [], {}
     f = luc.get(d.get('chat') or '57' + d['phone'])
     oficina = bool(re.search(r'oficina|reclama|interrap', (d['dir'] or '').lower()))
