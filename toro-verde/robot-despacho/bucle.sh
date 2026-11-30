@@ -11,7 +11,8 @@ while true; do
   # Innovación 7 (29-11): alarma si los pedidos de Lucid dejan de llegar a Dropi (stock agotado o integración caída)
   if [ "$H" -ge 6 ] && [ "$H" -lt 21 ]; then timeout 120 python3 -I $R/alarma_subida.py >> /tmp/robot/alarma_subida.log 2>&1; fi
   # Ronald 26-11: «el CAS es prioridad, automático, sin consumo agresivo de tokens»: agente del CAS en código cada 2 h de 8 a. m. a 6 p. m.
-  if [ "$H" -ge 8 ] && [ "$H" -le 18 ] && [ $((10#$H % 2)) -eq 0 ] && [ "$(cat /tmp/dropi/cas_auto.hora 2>/dev/null)" != "$(date +%F)-$H" ]; then
+  # Ronald 30-11: «el confirmador es lo más importante»: el CAS va UNA vez al día (1 p. m.) para no frenar la confirmación.
+  if [ "$H" -eq 13 ] && [ "$(cat /tmp/dropi/cas_auto.hora 2>/dev/null)" != "$(date +%F)-$H" ]; then
     echo "$(date +%F)-$H" > /tmp/dropi/cas_auto.hora
     (cd /tmp/dropi && cp $R/cas_auto.py $R/cas_hilos.js . && timeout 600 node cas_bandeja.js >/dev/null 2>&1 && python3 -I $R/cas_conversar.py >/dev/null 2>&1 && timeout 1800 python3 -I cas_auto.py --enviar --max 25 >> /tmp/robot/cas_auto.log 2>&1)
   fi
