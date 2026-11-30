@@ -30,5 +30,7 @@ while true; do
   (cd $R/panel && python3 -I generar_torre.py $V/sede.html sede.html >/dev/null 2>&1)
   echo "--- $(TZ=America/Bogota date '+%d-%m %H:%M') fin de vuelta" >> /tmp/robot/bucle.log
   # Ronald 26-11: «a las 9 a. m. todo confirmado»: cada 15 min de 5 a 9 a. m.; después, cada 30 min (Ronald 26-11 1 p. m.: «veo que estás confirmando pocas»)
-  if [ "$(TZ=America/Bogota date +%-H)" -lt 9 ]; then sleep 900; else sleep 1800; fi
+  # Ronald 30-11: «en la mañana, antes de las 2, más intenso; después de las 2 por bloques»: hasta la 1:59 p. m. vuelta seguida (5 min de
+  # descanso); desde las 2 p. m., una vuelta por hora.
+  if [ "$(TZ=America/Bogota date +%-H)" -lt 14 ]; then sleep 300; else sleep 3600; fi
 done
