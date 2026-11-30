@@ -88,6 +88,7 @@ Plantilla `black_friday_toroverde` (flujo 1795900646222): imagen cuadrada + 3 pr
 - Qué se vendió en la difusión: 60 de 2 litros, 54 galones (+2 a precio lleno), 9 pomas, 1 pedido de 2 galones.
 - **La mitad del remarketing fue recompra:** a las 8 p. m., 72 de 142 pedidos eran de clientes con «Entrega realizada» ($20,3 M, ticket ~$282.000) y 70 de personas que nunca habían comprado ($12,5 M, ticket ~$179.000). En todo el día hubo 108 pedidos de recompra ($28,6 M).
 - Estado de los 382 pedidos a las 9:41 p. m.: 308 subidos ($64,2 M), 37 corregidos por subir ($4,4 M), 12 con error al subir ($3,2 M), 25 pendientes de confirmar ($1,4 M).
+- **Ojo con el conteo:** los 382 son registros del embudo (incluye sin confirmar, errores y 7 repetidos). **Ventas confirmadas del día: 341 ≈ $68,3 M; remarketing confirmado: 129 · $29,8 M** (CPA real de la difusión ≈ $13.400). En la próxima campaña, reportar por etapa desde el primer corte.
 - La meta de $100 M no se alcanzó: el día cerró cerca de $74 M.
 
 ### Aprendizajes nuevos de la tarde

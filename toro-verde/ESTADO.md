@@ -1110,3 +1110,8 @@ Carpeta Flujos / Recompra, 20 flujos, todos con Estado y Bandeja de Entrada ence
 - La oferta sigue hasta las 11:59 p. m.; el número final de la noche se saca el lunes temprano.
 - **Decisión de Ronald (8 p. m.): NO se manda segundo mensaje.** Los grupos S1/S2 quedan sin enviar.
 - Pendiente lunes: actualizar la hoja de Karen (id `1KSwaEHnRisMkk9q7lu_e7VxADw481eJNt0DRReycehA`) con los 12 errores al subir, los 37 por subir y lo de la noche; borrar la hoja vieja de Drive; guardar los precios normales/BF en Lucid Sales según corresponda.
+
+### 29-11, 9:55 p. m. · CORRECCIÓN del cierre (Ronald: «en Sales solo hay 350»)
+- Los «382 pedidos» eran REGISTROS del embudo de Lucid, que incluye resúmenes sin confirmar, errores al subir y 7 repetidos. **Ventas confirmadas del día: 341 (307 subidas $63,9 M + 34 por subir $4,4 M) ≈ $68,3 M**, que cuadra con los ~350 de Lucid Sales. Aparte: 11 con error al subir ($2,3 M) y 24 sin confirmar ($1,3 M).
+- **Remarketing confirmado: 129 ventas · $29,8 M** (125 subidas + 4 por subir); más 3 con error ($1,2 M) y 10 sin confirmar. Pauta confirmada: 212 · $38,5 M.
+- Para próximos cortes: reportar siempre por etapa y sin repetidos, no el total de registros.
