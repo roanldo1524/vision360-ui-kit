@@ -226,6 +226,10 @@ Taloneras 9 % (11) · Paraguas 0 % (11) · Chaleco 0 % (7).
 - 30-nov 10:34 a. m.: 531 tibios, 37 ya compraron → **399 enviados (tope; 81 quedaron), 0 fallos**. Total: 3.585 personas.
   Pedidos de gente que recibió el casino: 36 = **$3.621.800** (ayer 29-nov: 5 = $625.000, de 45 del día); 0 con el premio.
   Dropi: los 8 cubre canas trabados ya no aparecen con error (alguien los corrigió). Queda 1 nuevo (…2177).
+- 30-nov: Ronald avisa que NO se está viendo el enlace del casino. La foto con pie de foto (caption) sale en Lucid como
+  «[Complex Message]» y no hay forma de confirmar que el texto llegue. Cambio: casino_envio.py vuelve a mandar
+  2 mensajes (foto + texto con el enlace). Posible causa de 0 jugadas desde el 24-nov. Pendiente: decidir si se reenvía
+  el texto a los 399 de hoy.
 - Ronald (24-nov): en este chat SOLO datos de La Bodeguita; no compararla ni mencionar Toro Verde.
 - Pendiente técnico: la foto de la máquina y los sonidos del casino todavía se cargan desde el almacenamiento de
   Shopify de otra tienda (no se ve marca). Pasarlos a un alojamiento propio de La Bodeguita.
