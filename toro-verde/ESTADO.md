@@ -1121,3 +1121,9 @@ Carpeta Flujos / Recompra, 20 flujos, todos con Estado y Bandeja de Entrada ence
 - **9 pedidos confirmados NO entraron a Sales (~$2,0 M):** …1481 poma $899.900 (correo mal escrito), …5079 y …9330 galones, …5862 2 L, …5313, …0711, …6462, …1187 y «Rosa» (Honda) litros. Causa principal: el bot deja vacío el departamento cuando el cliente escribe ciudad y departamento juntos («Faltan campos obligatorios»).
 - Prueba en …9330: poner el departamento por API y lanzar «Subir nuevamente - LucidSales» (flujo 1773882547097) NO sirve: el flujo vuelve a guardar los datos viejos. No se insistió para no duplicar. Avisado el chat LUCID BOT.
 - Los 9 quedaron en la hoja de Karen (filas 113-121, prioridad 1) con todos los datos para subirlos a mano. El enlace al inbox de la hoja ya quedó con la dirección correcta: `https://panel.lucidbot.co/en/inbox?acc=1618008&id=<contacto>`.
+
+### 29-11, 10:50 p. m. · 6 de los 9 pedidos con error YA subidos a Lucid Sales
+- **Cómo se resuben (sirve para el futuro):** el flujo «Subir nuevamente - LucidSales» (1773882547097) arma el pedido desde el campo «Resumen del pedido» (880500). Hay que corregir AHÍ el texto («Departamento: X, Ciudad: Y»), además de Provincia (624797) y Ciudad (55820), y luego lanzar el flujo. Al cliente no le llega mensaje. Antes de lanzar, revisar que no tenga ya Id_lucidsales, para no duplicar.
+- Subidos: …9330 (8360677), …5862 (8360710), …5313 (8360734), …5079 (8360771), …0711 (8360879), …6462 (8360915).
+- **Siguen sin subir:** …1481 Turbopesca, poma $899.900 (Sales rechaza el «Obsequio: Semilla de maíz» como producto: subir a mano sin ese renglón); …1187 (sin ciudad ni dirección) y «Rosa» de Honda (sin teléfono).
+- Hoja de Karen actualizada (filas 113-119).
