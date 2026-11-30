@@ -1,4 +1,5 @@
 // Confirma (status PENDIENTE) y etiqueta (REVISAR HUMANO) según /tmp/dropi/plan.json. Uso: node confirmar.js [max]
+if(require("fs").existsSync("/tmp/dropi/PAUSA_CONFIRMAR")){console.log("PAUSA_CONFIRMAR: no se confirma");process.exit(0)}
 const {chromium}=require('playwright');const fs=require('fs');
 const MAX=parseInt(process.argv[2]||'999');const TAG=93484;
 (async()=>{const plan=JSON.parse(fs.readFileSync('/tmp/dropi/plan.json'));
