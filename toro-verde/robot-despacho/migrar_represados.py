@@ -3,6 +3,9 @@
 # más nuevo, con el mismo flujo de subida que usa revisar.sh (1773882547097). No duplica: salta a quien ya tiene un pedido abierto en Dropi.
 # Uso: python3 -I migrar_represados.py            → PRUEBA (solo lista)
 #      python3 -I migrar_represados.py --enviar   → los manda (de a uno, con pausa)
+# BLOQUEADO por Ronald 30-11: «si no hay stock no lo hagas tú tampoco, porque se convierte en reproceso; esos pedidos los subiré yo
+# siempre manual». El robot NUNCA vuelve a migrar pedidos represados por falta de stock.
+import sys as _s; _s.exit('BLOQUEADO: Ronald sube a mano los pedidos represados por falta de stock (30-11)')
 # Después, el robot los confirma con su precio BF (razonar.py reconoce los celulares de la lista).
 import json, re, sys, time, urllib.request
 ENVIAR = '--enviar' in sys.argv
