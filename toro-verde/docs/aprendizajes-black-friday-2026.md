@@ -91,6 +91,11 @@ Plantilla `black_friday_toroverde` (flujo 1795900646222): imagen cuadrada + 3 pr
 - **Ojo con el conteo:** los 382 son registros del embudo (incluye sin confirmar, errores y 7 repetidos). **Ventas confirmadas del día: 341 ≈ $68,3 M; remarketing confirmado: 129 · $29,8 M** (CPA real de la difusión ≈ $13.400). En la próxima campaña, reportar por etapa desde el primer corte.
 - La meta de $100 M no se alcanzó: el día cerró cerca de $74 M.
 
+### Cierre final (lunes 30-11, 8:30 a. m., con la noche incluida)
+- **Domingo: 360 ventas confirmadas ≈ $71,5 M.** Remarketing: 132 ventas ≈ $30,3 M. Pauta: 228 ≈ $41,2 M.
+- **Campaña completa: 141 ventas ≈ $31,7 M, conversión 0,45 %, CPA ≈ $12.300, ~$18 vendidos por cada $1.**
+- **10 pedidos confirmados no entraron solos a Lucid Sales** porque el bot dejó vacío el departamento. Se resuben corrigiendo el campo «Resumen del pedido» y lanzando el flujo «Subir nuevamente - LucidSales»; 7 se recuperaron así. El bot ya tiene regla para separar ciudad y departamento.
+
 ### Aprendizajes nuevos de la tarde
 - **Los chats en «modo humano» casi nunca son ventas:** de 56 con actividad, 7 tenían intención de compra; el resto eran reclamos («no me funcionó») o estado de pedido. Mandar la oferta a clientes viejos despierta reclamos: hay que tener quién los atienda.
 - **El bot trataba al cliente viejo como «posventa» y no le vendía.** Se corrigió a las 5:45 p. m.; debe quedar así desde antes del envío.

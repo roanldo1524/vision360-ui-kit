@@ -1127,3 +1127,11 @@ Carpeta Flujos / Recompra, 20 flujos, todos con Estado y Bandeja de Entrada ence
 - Subidos: …9330 (8360677), …5862 (8360710), …5313 (8360734), …5079 (8360771), …0711 (8360879), …6462 (8360915).
 - **Siguen sin subir:** …1481 Turbopesca, poma $899.900 (Sales rechaza el «Obsequio: Semilla de maíz» como producto: subir a mano sin ese renglón); …1187 (sin ciudad ni dirección) y «Rosa» de Honda (sin teléfono).
 - Hoja de Karen actualizada (filas 113-119).
+
+### 30-11, 8:30 a. m. · CIERRE FINAL del domingo de Black Friday (hasta medianoche)
+- **Ventas confirmadas del domingo 29-11: 360 pedidos ≈ $71,5 M** (324 subidos $66,8 M + 35 corregidos ya en Sales $4,5 M + 1 resubido hoy). Sin confirmar: 15 clientes ($1,2 M). Registros del embudo: 388 (381 clientes).
+- **Remarketing confirmado el domingo: 132 ventas ≈ $30,3 M** (128 subidas + 4 corregidas); falta la poma de Turbopesca ($899.900) por subir a mano. Pauta confirmada: 228 · $41,2 M.
+- Campaña completa (sábado 9 + domingo 132): **141 ventas ≈ $31,7 M** con ~$1,73 M en mensajes: conversión 0,45 %, CPA ≈ $12.300.
+- El chat LUCID BOT cerró el Black Friday a las 12:05 a. m.: bot en precios normales (2 L $169.000, galón $269.000, poma $995.000, litro $99.000). Excepción solo hoy hasta las 8 p. m. para quien cite el «30» de la plantilla. **No enviar más mensajes con precio BF.**
+- Pedidos con error que siguen sin subir: …1481 Turbopesca (poma; subir a mano sin el renglón de la semilla), …1187, …3610 y «Rosa» de Honda (faltan datos). Resubido hoy: …2581 (8369513).
+- Disparador de vigilancia desactivado. Hoja de Karen al día (123 filas).
