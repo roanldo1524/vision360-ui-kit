@@ -12,13 +12,13 @@
   assign a1 = lista | times: 3
   assign a2 = lista | times: 6
   assign a3 = lista | times: 9
-  assign g_files = 'au-sol-patio.png|au-navidad-patio.webp|au-mandala-real.webp|au-velitas-real.webp|au-sol-balcon.png|au-cerca-real.webp|au-kit3-real.webp|au-familia-real.webp' | split: '|'
-  assign g_caps = '-|Así se ve en Navidad|Un mandala gigante por lámpara|Noche de Velitas|También en el balcón|El calado, de cerca|Cada kit trae 3 lámparas|Para compartir en familia' | split: '|'
-  assign g_alts = 'Dos lámparas AURA en la pared del patio con mandalas de colores alrededor|Patio en Navidad con pesebre, velitas y lámparas AURA en la pared|Lámpara AURA en la pared proyectando un mandala de colores|Entrada de casa en Noche de Velitas con tres lámparas AURA en la pared|Lámpara AURA en la pared de un balcón|Lámpara AURA de cerca y colgada en la pared|Kit de tres lámparas AURA sobre una mesa|Familia en la terraza con dos lámparas AURA en la pared' | split: '|'
+  assign g_files = 'au-lugar-pared.jpg|au-lugar-balcon.jpg|au-lugar-sendero.jpg|au-lugar-negocio.jpg' | split: '|'
+  assign g_caps = '-|En el balcón|En el sendero|En tu negocio' | split: '|'
+  assign g_alts = 'Lámparas AURA en una pared de patio con mandalas rojo y azul|Lámpara AURA en un balcón de Medellín al atardecer|Lámparas AURA en un sendero de jardín de noche|Lámparas AURA en la entrada de un restaurante|' | split: '|'
 -%}
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700&family=Montserrat:wght@500;700;800&display=swap" onload="this.onload=null;this.rel='stylesheet'"><noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700&family=Montserrat:wght@500;700;800&display=swap"></noscript>
-{%- if section.settings.foto_1 -%}<link rel="preload" as="image" href="{{ 'au-mandala-real.webp' | file_url }}&width=720" fetchpriority="high">{%- else -%}<link rel="preload" as="image" href="{{ 'au-mandala-real.webp' | file_url }}&width=720" fetchpriority="high">{%- endif -%}
+{%- if section.settings.foto_1 -%}<link rel="preload" as="image" href="{{ 'au-vid-real.webp' | file_url }}&width=720" fetchpriority="high">{%- else -%}<link rel="preload" as="image" href="{{ 'au-vid-real.webp' | file_url }}&width=720" fetchpriority="high">{%- endif -%}
 <style>#es-sticky{opacity:0!important;pointer-events:none!important}#au-apps{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}#au-host{display:block}</style>
 <style id="au-es">
 /* Formulario EasySell, solo en la página AURA (no toca otros productos) */
@@ -688,18 +688,16 @@ addEventListener('error',function(e){var m=(e&&e.message)||'';if(/java object is
     <div class="w">
       <div class="gal">
         <div class="gstage"><div class="slides" id="slides" aria-label="Fotos de la lámpara">
-{%- for n in (1..8) -%}
+{%- for n in (1..4) -%}
             {%- assign k_img = 'foto_' | append: n -%}{%- assign k_txt = 'texto_' | append: n -%}
             {%- assign idx = n | minus: 1 -%}
             {%- assign g_img = section.settings[k_img] -%}
             {%- assign g_txt = section.settings[k_txt] | default: g_caps[idx] -%}
             {%- if g_txt == '-' -%}{%- assign g_txt = '' -%}{%- endif -%}
-            {%- if n == 1 -%}<figure class="gv"><video muted loop playsinline preload="none" poster="{{ 'au-mandala-real.webp' | file_url }}&width=720" data-src="{{ 'au-vid-real.mp4' | file_url }}#t=18.6" data-start="18.6" data-end="30.6" aria-label="Video real de la lámpara AURA proyectando mandalas de colores en la pared de noche"></video><span class="gcap">Video real · así se ve de noche</span></figure>{%- endif -%}
+            {%- if n == 1 -%}<figure class="gv"><video muted loop playsinline preload="none" poster="{{ 'au-vid-real.webp' | file_url }}&width=720" data-src="{{ 'au-vid-real.mp4' | file_url }}#t=18.6" data-start="18.6" data-end="30.6" aria-label="Video real de la lámpara AURA proyectando mandalas de colores en la pared de noche"></video><span class="gcap">Video real · así se ve de noche</span></figure>{%- endif -%}
             <figure>
             {%- if g_img -%}
               <img src="{{ g_img | image_url: width: 900 }}" srcset="{{ g_img | image_url: width: 540 }} 540w, {{ g_img | image_url: width: 720 }} 720w, {{ g_img | image_url: width: 900 }} 900w, {{ g_img | image_url: width: 1080 }} 1080w" sizes="(min-width:900px) 620px, 100vw" alt="{{ g_img.alt | default: g_alts[idx] | escape }}" width="900" height="900" {% if n == 1 %}fetchpriority="high"{% else %}loading="lazy"{% endif %} decoding="async">
-            {%- elsif n == 1 -%}
-              <img src="{{ 'au-hero-900.webp' | file_url }}" srcset="{{ 'au-hero-600.webp' | file_url }} 600w, {{ 'au-hero-900.webp' | file_url }} 900w" sizes="(min-width:900px) 620px, 100vw" alt="{{ g_alts[0] | escape }}" width="900" height="900" fetchpriority="high" decoding="async">
             {%- else -%}
               {%- assign g_f = g_files[idx] | file_url -%}
               <img src="{{ g_f }}&width=900" srcset="{{ g_f }}&width=540 540w, {{ g_f }}&width=720 720w, {{ g_f }}&width=900 900w, {{ g_f }}&width=1080 1080w" sizes="(min-width:900px) 620px, 100vw" alt="{{ g_alts[idx] | escape }}" width="900" height="900" {% if n == 1 %}fetchpriority="high"{% else %}loading="lazy"{% endif %} decoding="async">
@@ -712,8 +710,8 @@ addEventListener('error',function(e){var m=(e&&e.message)||'';if(/java object is
         <button class="garr gprev" id="gprev" type="button" aria-label="Foto anterior" disabled><svg viewBox="0 0 24 24" fill="none" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 6l-6 6 6 6"/></svg></button>
         <button class="garr gnext" id="gnext" type="button" aria-label="Foto siguiente"><svg viewBox="0 0 24 24" fill="none" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg></button>
         <span class="gcount" id="gcount" aria-hidden="true">1 / 9</span>
-        <div class="dots" id="gdots" aria-hidden="true"><b class="on"></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b></div>
-        <div class="thumbs" id="thumbs">{%- for n in (1..8) -%}{%- assign k_img = 'foto_' | append: n -%}{%- assign idx = n | minus: 1 -%}{%- assign g_img = section.settings[k_img] -%}{%- if n == 1 -%}<button type="button" aria-label="Ver video" class="tv on"><img src="{{ 'au-mandala-real.webp' | file_url }}&width=140" alt="" loading="lazy" width="64" height="64"><i aria-hidden="true"></i></button>{%- endif -%}<button type="button" aria-label="Ver foto {{ n }}"><img src="{% if g_img %}{{ g_img | image_url: width: 140 }}{% else %}{{ g_files[idx] | file_url }}&width=140{% endif %}" alt="" loading="lazy" width="64" height="64"></button>{%- endfor -%}</div>
+        <div class="dots" id="gdots" aria-hidden="true"><b class="on"></b><b></b><b></b><b></b><b></b></div>
+        <div class="thumbs" id="thumbs">{%- for n in (1..4) -%}{%- assign k_img = 'foto_' | append: n -%}{%- assign idx = n | minus: 1 -%}{%- assign g_img = section.settings[k_img] -%}{%- if n == 1 -%}<button type="button" aria-label="Ver video" class="tv on"><img src="{{ 'au-vid-real.webp' | file_url }}&width=140" alt="" loading="lazy" width="64" height="64"><i aria-hidden="true"></i></button>{%- endif -%}<button type="button" aria-label="Ver foto {{ n }}"><img src="{% if g_img %}{{ g_img | image_url: width: 140 }}{% else %}{{ g_files[idx] | file_url }}&width=140{% endif %}" alt="" loading="lazy" width="64" height="64"></button>{%- endfor -%}</div>
       </div>
 
       <div class="info">
