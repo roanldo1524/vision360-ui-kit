@@ -641,6 +641,32 @@ addEventListener('error',function(e){var m=(e&&e.message)||'';if(/java object is
 }
 .ct-page .cut{display:none!important}
 .ct-page .dn,.ct-page .vs,.ct-page .uses,.ct-page .box,.ct-page .ins,.ct-page .faq,.ct-page .close,.ct-page .rec,.ct-page .short{content-visibility:auto;contain-intrinsic-size:auto 620px}
+.ct-page .gift{display:flex;align-items:center;gap:12px;margin:14px 0 4px;padding:12px 14px;border-radius:14px;background:#FFF6E8;border:1px solid rgba(232,150,46,.28)}
+.ct-page .gift img{flex:none;width:56px;height:56px;border-radius:10px;object-fit:cover}
+.ct-page .gift b{display:block;font:700 14px/1.25 var(--text);color:var(--ink)}
+.ct-page .gift small{display:block;margin-top:2px;font:500 12.5px/1.35 var(--text);color:#5E574D}
+.ct-page .lug{padding:56px 0 24px}
+.ct-page .lug-tabs{display:flex;gap:8px;overflow-x:auto;margin:18px 0 14px;padding-bottom:4px;scrollbar-width:none}
+.ct-page .lug-tabs::-webkit-scrollbar{display:none}
+.ct-page .lug-tabs button{flex:none;min-height:44px;padding:0 18px;border-radius:999px;border:1px solid var(--line);background:var(--ground);color:var(--ink);font:600 15px/1 var(--text);cursor:pointer;-webkit-tap-highlight-color:transparent;touch-action:manipulation;transition:transform 160ms cubic-bezier(.23,1,.32,1),background-color 200ms ease,color 200ms ease}
+.ct-page .lug-tabs button:active{transform:scale(.97)}
+.ct-page .lug-tabs button[aria-selected="true"]{background:var(--ink);color:#fff;border-color:var(--ink)}
+.ct-page .lug-p{position:relative;margin:0;border-radius:24px;overflow:hidden;background:#12151c;aspect-ratio:4/5;max-height:620px}
+.ct-page .lug-p[hidden]{display:none}
+.ct-page .lug-p img{width:100%;height:100%;object-fit:cover;display:block}
+.ct-page .lug-p figcaption{position:absolute;left:0;right:0;bottom:0;padding:44px 18px 18px;background:linear-gradient(to top,rgba(10,12,18,.85),rgba(10,12,18,0));color:#fff}
+.ct-page .lug-p figcaption b{display:block;font:700 19px/1.2 var(--text)}
+.ct-page .lug-p figcaption span{display:block;margin-top:4px;font:500 14.5px/1.4 var(--text);color:#E6E2DB}
+@media (prefers-reduced-motion:no-preference){.ct-page .lug-p.on{animation:lugin 320ms cubic-bezier(.23,1,.32,1)}@keyframes lugin{from{opacity:.0;transform:scale(.985)}}}
+.ct-page .pasos{padding:48px 0 56px;background:#FBF6EF}
+.ct-page .p4{list-style:none;display:grid;gap:14px;margin:20px 0 0;padding:0}
+.ct-page .p4 li{display:grid;grid-template-columns:96px 1fr;gap:14px;align-items:center;position:relative}
+.ct-page .p4 figure{margin:0;border-radius:16px;overflow:hidden;aspect-ratio:1/1}
+.ct-page .p4 img{width:100%;height:100%;object-fit:cover;display:block}
+.ct-page .p4 b{position:absolute;left:-6px;top:-6px;display:grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--ink);color:#fff;font:700 14px/1 var(--text)}
+.ct-page .p4 h3{font:700 17px/1.2 var(--text);color:var(--ink)}
+.ct-page .p4 p{margin-top:3px;font:500 14.5px/1.4 var(--text);color:#5E574D}
+@media (min-width:900px){.ct-page .p4{grid-template-columns:repeat(4,1fr)}.ct-page .p4 li{grid-template-columns:1fr}.ct-page .lug-stage{max-width:760px}}
 </style>
 <div class="ct-page" id="ct-root">
 
@@ -717,6 +743,7 @@ addEventListener('error',function(e){var m=(e&&e.message)||'';if(/java object is
           </div>
         </div>
 
+        <div class="gift"><img src="{{ 'au-regalo-guia.jpg' | file_url }}&width=200" onerror="this.remove()" alt="" width="64" height="64" loading="lazy"><div><b>Regalo: guía de decoración con luz</b><small>Gratis en los kits de 6 y 9 lámparas, te llega por WhatsApp</small></div></div>
         <div class="buybtn">
           <button class="cta js-order" type="button" id="mainBtn"><span id="btnTxt">Pedir mi kit de 3</span><span class="sep">·</span><span id="btnPrice">{{ k1 | times: 100 | money_without_trailing_zeros }}</span></button>
           <div class="micro"><span><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7h11v9H3zM14 10h4l3 3v3h-7"/><circle cx="7" cy="17.5" r="1.5"/><circle cx="17" cy="17.5" r="1.5"/></svg>Envío gratis</span><span>Pagas al recibir</span><span>Llega en 2 a 5 días hábiles</span></div>
@@ -836,8 +863,8 @@ addEventListener('error',function(e){var m=(e&&e.message)||'';if(/java object is
     </div>
   </section>
 
-  <!-- 17b · Dónde ponerla -->
-  <section class="uses">
+  <!-- 17b · Dónde ponerla (reemplazada por el explorador) -->
+  <section class="uses cut">
     <div class="w">
       <h2 class="rv">Donde la pongas,<br><em>pinta la noche</em></h2>
       <div class="ut rv">
@@ -890,6 +917,20 @@ addEventListener('error',function(e){var m=(e&&e.message)||'';if(/java object is
     </div>
   </section>
 
+  <!-- 17c · Mira cómo se ve en tu casa -->
+  <section class="lug" aria-labelledby="lugT">
+    <div class="w">
+      <h2 class="rv" id="lugT">Mira cómo se ve<br><em>en tu casa</em></h2>
+      <div class="lug-tabs rv" role="tablist" aria-label="Lugares donde puedes ponerla"><button type="button" role="tab" id="lt0" aria-controls="lp0" aria-selected="true" data-i="0">Pared</button><button type="button" role="tab" id="lt1" aria-controls="lp1" aria-selected="false" data-i="1">Balcón</button><button type="button" role="tab" id="lt2" aria-controls="lp2" aria-selected="false" data-i="2">Sendero</button><button type="button" role="tab" id="lt3" aria-controls="lp3" aria-selected="false" data-i="3">Negocio</button></div>
+      <div class="lug-stage rv">
+      <figure class="lug-p on" id="lp0" role="tabpanel" aria-labelledby="lt0"><img src="{{ 'au-lugar-pared.jpg' | file_url }}&width=800" onerror="this.onerror=null;this.src='{{ 'au-sol-patio.png' | file_url }}&width=800'" alt="En la pared" width="800" height="1000"><figcaption><b>En la pared</b><span>Cuélgala donde le dé el sol de día y de noche llena la pared de mandalas de colores.</span></figcaption></figure>
+      <figure class="lug-p" id="lp1" role="tabpanel" aria-labelledby="lt1" hidden><img src="{{ 'au-lugar-balcon.jpg' | file_url }}&width=800" onerror="this.onerror=null;this.src='{{ 'au-vid-3.webp' | file_url }}&width=800'" alt="En el balcón o la terraza" loading="lazy" width="800" height="1000"><figcaption><b>En el balcón o la terraza</b><span>Hecha para exterior: aguanta lluvia y sol, sin cables ni tomacorrientes.</span></figcaption></figure>
+      <figure class="lug-p" id="lp2" role="tabpanel" aria-labelledby="lt2" hidden><img src="{{ 'au-lugar-sendero.jpg' | file_url }}&width=800" onerror="this.onerror=null;this.src='{{ 'au-sendero.jpg' | file_url }}&width=800'" alt="En el jardín o el sendero" loading="lazy" width="800" height="1000"><figcaption><b>En el jardín o el sendero</b><span>Pon varias y marca el camino de noche. Se prenden solas cuando oscurece.</span></figcaption></figure>
+      <figure class="lug-p" id="lp3" role="tabpanel" aria-labelledby="lt3" hidden><img src="{{ 'au-lugar-negocio.jpg' | file_url }}&width=800" onerror="this.onerror=null;this.src='{{ 'au-mandala-real.webp' | file_url }}&width=800'" alt="En tu negocio o restaurante" loading="lazy" width="800" height="1000"><figcaption><b>En tu negocio o restaurante</b><span>Un ambiente distinto cada noche, sin instalar nada eléctrico.</span></figcaption></figure>
+      </div>
+    </div>
+  </section>
+
   <!-- 19 · Qué trae tu kit -->
   <section class="box">
     <div class="w">
@@ -907,7 +948,7 @@ addEventListener('error',function(e){var m=(e&&e.message)||'';if(/java object is
 
   <!-- 20 · Detalle: instalación -->
   <section class="qmid cut" aria-label="Reseña de cliente"><div class="w"><figure class="qm rv"><div class="rst" role="img" aria-label="5 de 5 estrellas"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.6 7.7l5.8-.8z"/></svg><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.6 7.7l5.8-.8z"/></svg><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.6 7.7l5.8-.8z"/></svg><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.6 7.7l5.8-.8z"/></svg><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.6 7.7l5.8-.8z"/></svg></div><blockquote>“Para decorar se vieron espectaculares aquí en el restaurante. Quiero que me vendan otras 9.”</blockquote><figcaption><span class="av" aria-hidden="true">A</span><span><b>Andrés T.</b><small>Las usa en su restaurante · WhatsApp</small></span></figcaption></figure></div></section>
-  <section class="ins">
+  <section class="ins cut">
     <div class="w">
       <div class="pics rv"><video class="lzv" muted loop playsinline preload="none" width="300" height="300" data-poster="{{ 'au-colgar-poster.webp' | file_url }}" data-src="{{ 'au-colgar-loop.mp4' | file_url }}" aria-label="Cómo se pone la lámpara en la pared"></video><div class="pic2"><img src="{{ 'au-sol-instalar.png' | file_url }}&width=400" alt="Lámpara puesta en la pared con el panel al frente" loading="lazy" width="300" height="300"><span class="tagp"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.7" stroke-linecap="round"><rect x="4" y="6" width="16" height="12" rx="2"/><path d="M4 12h16M12 6v12"/></svg><b>Panel al frente</b><small>Recibe el sol</small></span></div></div>
       <div>
@@ -916,6 +957,21 @@ addEventListener('error',function(e){var m=(e&&e.message)||'';if(/java object is
       </div>
     </div>
   </section>
+
+  <!-- 20b · Cómo se cuelga, en 4 pasos -->
+  <section class="pasos" aria-labelledby="pasT">
+    <div class="w">
+      <h2 class="rv" id="pasT">Se cuelga en un minuto,<br><em>en 4 pasos</em></h2>
+      <ol class="p4">
+        <li class="rv"><figure><img src="{{ 'au-paso-1.jpg' | file_url }}&width=500" onerror="this.onerror=null;this.src='{{ 'au-sol-instalar.png' | file_url }}&width=500'" alt="Paso 1: Pon un gancho" loading="lazy" width="500" height="500"></figure><b aria-hidden="true">1</b><div><h3>Pon un gancho</h3><p>Un clavo o gancho donde le dé el sol de día.</p></div></li>
+        <li class="rv"><figure><img src="{{ 'au-paso-2.jpg' | file_url }}&width=500" onerror="this.onerror=null;this.src='{{ 'au-sol-instalar.png' | file_url }}&width=500'" alt="Paso 2: Cuelga la lámpara" loading="lazy" width="500" height="500"></figure><b aria-hidden="true">2</b><div><h3>Cuelga la lámpara</h3><p>Sin cables y sin electricista.</p></div></li>
+        <li class="rv"><figure><img src="{{ 'au-paso-3.jpg' | file_url }}&width=500" onerror="this.onerror=null;this.src='{{ 'au-sol-instalar.png' | file_url }}&width=500'" alt="Paso 3: Déjala al sol" loading="lazy" width="500" height="500"></figure><b aria-hidden="true">3</b><div><h3>Déjala al sol</h3><p>De día carga sola con su panel.</p></div></li>
+        <li class="rv"><figure><img src="{{ 'au-paso-4.jpg' | file_url }}&width=500" onerror="this.onerror=null;this.src='{{ 'au-sol-instalar.png' | file_url }}&width=500'" alt="Paso 4: Disfruta la noche" loading="lazy" width="500" height="500"></figure><b aria-hidden="true">4</b><div><h3>Disfruta la noche</h3><p>Cuando oscurece se prende sola.</p></div></li>
+        </ol>
+    </div>
+  </section>
+
+
 
   <!-- 21 · Imagen grande -->
   <section class="hero2 cut">
@@ -1022,6 +1078,9 @@ function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('show');cl
 const clr=n=>{try{window.clarity&&clarity('event',n)}catch(_){}};
 root.addEventListener('click',e=>{if(e.target.closest('.js-order')&&!e.target.closest('.wh'))clr('abre_formulario')},true);
 document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('.es-modal button,.es-modal [type="submit"]');if(b&&/pedir|comprar|completar|confirmar|enviar|finalizar/i.test(b.textContent||''))clr('envia_pedido')},true);
+(function(){const tabs=$$('.lug-tabs button'),ps=$$('.lug-p');if(!tabs.length)return;
+  const go=i=>{tabs.forEach((t,k)=>{t.setAttribute('aria-selected',k===i?'true':'false');t.tabIndex=k===i?0:-1});ps.forEach((p,k)=>{const on=k===i;p.classList.toggle('on',on);p.hidden=!on});try{window.clarity&&clarity('event','lugar_'+(i+1))}catch(_){}};
+  tabs.forEach((t,i)=>{t.addEventListener('click',()=>go(i));t.addEventListener('keydown',e=>{if(e.key==='ArrowRight'){go((i+1)%tabs.length);tabs[(i+1)%tabs.length].focus()}if(e.key==='ArrowLeft'){go((i+tabs.length-1)%tabs.length);tabs[(i+tabs.length-1)%tabs.length].focus()}})})})();
 function order(e){if(e)e.preventDefault();
   const es=document.getElementById('es-sticky')||document.querySelector('.es-button:not(.js-order),[data-es-button]');
   if(es){es.click();let n=0;(function pick(){const qo=document.querySelectorAll('.es-modal .es-qo-container');if(qo[kit-1]){qo[kit-1].click()}else if(n++<30){setTimeout(pick,150)}})();return}
