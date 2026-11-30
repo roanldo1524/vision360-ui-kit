@@ -34,6 +34,11 @@ except Exception: REPRESADOS = set()
 # Ronald 30-11: el stock se agotó el sábado 28-11 ~11 a. m.; todo pedido aceptado en Lucid hasta el domingo 29-11 a medianoche lleva su precio BF
 try: REPRESADOS |= {str(x.get('contacto') or '')[-10:] for x in json.load(open('/home/user/vision360-ui-kit/toro-verde/robot-despacho/datos/bf_sabado_domingo.json'))} if _AHORA < _dt.datetime(2026, 12, 10) else set()
 except Exception: pass
+# Ronald 30-11: BF solo sábado 28-11 desde las 4 p. m. hasta el domingo a medianoche; Shopify y lo de antes de las 4 p. m. van a precio normal
+try: REPRESADOS -= set(json.load(open('/home/user/vision360-ui-kit/toro-verde/robot-despacho/datos/bf_excluir.json')))
+except Exception: pass
+# El resumen de Lucid de estos clientes trae el precio de catálogo, pero se les prometió BF: para comparar, el precio del chat se lee como BF
+A_BF = {169000: 149900, 269000: 239900, 995000: 899900, 538000: 479800}
 PRECIOS |= BLACK
 LITROS = {'LITRO': 1, 'GALON': 4, 'POMA': 20, '2 LITROS': 2}
 FLETE_MAX = 30000  # Ronald 21-11: más de $30.000 de envío → revisión humana
@@ -146,6 +151,7 @@ for d in det:
     try: _vc = float(re.sub(r'[^\d.]', '', (f or {}).get('valor') or '') or 0)
     except Exception: _vc = 0
     _vc = BF_ERRATAS.get(round(_vc), _vc) if BLACK else _vc
+    if BLACK and (d.get('phone') or '')[-10:] in REPRESADOS: _vc = A_BF.get(round(_vc), _vc)
     precio_real = round(_vc) if _vc in PRECIOS else round(d['total'])
     tel = (d.get('phone') or '')[-10:]
     if precio_real in BLACK:
@@ -159,6 +165,7 @@ for d in det:
         try: vc = float(re.sub(r'[^\d.]', '', f['valor']) or 0)
         except Exception: vc = 0
         vc = BF_ERRATAS.get(round(vc), vc) if BLACK else vc
+        if BLACK and (d.get('phone') or '')[-10:] in REPRESADOS: vc = A_BF.get(round(vc), vc)
         if vc and abs(vc - d['total']) > 1:
             if vc in PRECIOS and len(d['items']) == 1: editar['precio'] = int(round(vc / max(1, d['items'][0]['q'])))
             else: motivos.append(f'precio distinto: Dropi {d["total"]:.0f}, chat {vc:.0f}')
