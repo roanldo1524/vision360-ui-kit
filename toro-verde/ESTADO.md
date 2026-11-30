@@ -1141,3 +1141,4 @@ Carpeta Flujos / Recompra, 20 flujos, todos con Estado y Bandeja de Entrada ence
 - Pendiente: el lunes 30 a las 8:05 p. m. quitar la regla 00C.
 - 30-11 5:35 a. m. — Vuelta :19: oficinas de Interrapidísimo actualizadas (1.402). Lucid subió 2 en error (…7827, …3936); …2581 no sube (faltan campos). Represados: 262 (sigue sin stock). 0 fichas, 0 tareas, 0 comprobantes.
 - 30-11 6:25 a. m. — Vuelta :19: Lucid subió 2 en error (Olga Lucía Montoya …4075, Queremal, 2 L $169.000 — salió OJO_CANTIDAD: revisar que llegue como 2 litros; y …2598). Over Ruiz …3610 no sube: falta ciudad, departamento y dirección. 0 fichas, 0 tareas. Represados: 262.
+- 30-11 7:25 a. m. — Vuelta :19: Lucid subió 2 en error (…6338, …5301). Represados sin llegar a Dropi: 290 (sin stock). Reporte de la mañana enviado con el formato nuevo (365 ventas aceptadas ayer, ~$72,7 M). 0 fichas, 0 tareas.
