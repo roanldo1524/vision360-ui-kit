@@ -40,6 +40,18 @@ for x in ops:
     # Lucid da created_at en UTC (verificado con el pedido de prueba); si llegara en hora de Bogotá, igual sirve: solo cuenta lo posterior
     if cre >= env and (cre - env).days < 3:
         casino = 'BODEGUITA10' in (x.get('title') or '').upper() or 'CASINO' in (x.get('title') or '').upper()
+        if not casino:  # el título del pedido no trae la nota: se mira el chat
+            try:
+                chat = get(f'/contacts/{c}/messages?limit=40'); chat = chat.get('data', chat)
+                casino = bool(re.search(r'(?i)quiero mi premio|BODEGUITA10|gan[eé] en el casino|felicitaciones, ganaste', str(chat)))
+            except Exception:
+                pass
+        if casino:  # etiqueta en Lucid «CASINO BODEGUITA10» (id 507846) para que el equipo lo vea
+            try:
+                urllib.request.urlopen(urllib.request.Request(f'https://panel.lucidbot.co/api/contacts/{c}/tags/507846', data=b'', method='POST',
+                    headers={'X-ACCESS-TOKEN': 'proxy-injected', 'Content-Type': 'application/x-www-form-urlencoded'}), timeout=40)
+            except Exception:
+                pass
         ventas.append((env.astimezone(BOG).date().isoformat(), c, plata(x.get('title')), casino))
 
 por_dia = {}

@@ -242,6 +242,11 @@ Taloneras 9 % (11) · Paraguas 0 % (11) · Chaleco 0 % (7).
   1 Tensor de cadena gris a $68.400 (normal $75.900), 7 min después del envío; el bot aplicó bien el 10 % y el resumen
   salió con el precio con descuento. Confirma que el pie de foto ocultaba el texto (causa de 0 jugadas del 24 al 30-nov).
   Hoy 62 pedidos en total; 14 de gente que recibió el casino ($1.215.410). Acumulado 45 = $4.598.310.
+- 30-nov: Ronald pide que los clientes del casino queden ETIQUETADOS. Creadas en Lucid: «CASINO ENVIADO» (id 164228) y
+  «CASINO BODEGUITA10» (id 507846). Crear: POST /accounts/tags (formulario name=…). Poner: POST /contacts/{id}/tags/{tag_id}.
+  casino_envio.py pone «CASINO ENVIADO» a cada envío exitoso; casino_medir.py pone «CASINO BODEGUITA10» a quien compra con
+  el premio (lo detecta en el chat, porque el título del pedido NO trae la nota). Agustín (…9623) ya etiquetado.
+  Se etiquetan con «CASINO ENVIADO» los ~3.776 que ya lo recibieron. Tabla de precios: bodeguita/casino/precios-casino.md.
 - Ronald (24-nov): en este chat SOLO datos de La Bodeguita; no compararla ni mencionar Toro Verde.
 - Pendiente técnico: la foto de la máquina y los sonidos del casino todavía se cargan desde el almacenamiento de
   Shopify de otra tienda (no se ve marca). Pasarlos a un alojamiento propio de La Bodeguita.

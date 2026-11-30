@@ -283,6 +283,11 @@ for i, (c, nom, p) in enumerate(lista[:MAX]):
             {'message': {'text': txt}}]})
         if 'true' in json.dumps(r).lower():
             ok += 1
+            try:  # etiqueta en Lucid: «CASINO ENVIADO» (id 164228)
+                pide(urllib.request.Request(API + f'/contacts/{c}/tags/164228', data=b'', method='POST',
+                     headers={'X-ACCESS-TOKEN': 'proxy-injected', 'Content-Type': 'application/x-www-form-urlencoded'}))
+            except Exception:
+                pass
             if not PRUEBA:
                 reg[c] = ahora.isoformat()
         else:
