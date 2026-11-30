@@ -197,11 +197,11 @@ def texto_bono(s, prod):
     if len(op) == 1:
         l, pr = op[0]
         return (f"{s} 🎁 *¡Tienes un BONO de {MM(pr - D10(pr))} para canjear!*\n\n"
-                f"Es para tu *{nb.lower()}*: te queda en *{MM(D10(pr))}* en vez de ~{MM(pr)}~\n\n"
+                f"Es para: *{nb}*. Te queda en *{MM(D10(pr))}* en vez de ~{MM(pr)}~\n\n"
                 "👉 Responde *SÍ* y te lo enviamos. Pagas al recibir.\n⏰ Tu bono vence hoy a medianoche.")
     filas = '\n'.join(f"• {l}: *{MM(D10(pr))}* en vez de ~{MM(pr)}~" for l, pr in op)
     return (f"{s} 🎁 *¡Tienes un BONO de hasta {MM(max(pr - D10(pr) for _, pr in op))} para canjear!*\n\n"
-            f"Es para tu *{nb.lower()}*:\n{filas}\n\n"
+            f"Es para: *{nb}*\n{filas}\n\n"
             "👉 Responde *SÍ* y dinos cuál quieres. Pagas al recibir.\n⏰ Tu bono vence hoy a medianoche.")
 
 
