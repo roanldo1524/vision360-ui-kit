@@ -1121,3 +1121,4 @@ Carpeta Flujos / Recompra, 20 flujos, todos con Estado y Bandeja de Entrada ence
 - 29-11 5:25 p. m. — Vuelta :19: Lucid subió el pedido de Eduar Suárez Negrete …5017 (Chigorodó, 1 galón $239.900 BF; salió OJO_CANTIDAD pero el resumen dice 1 galón: revisar cantidad cuando llegue a Dropi). Represados por stock: 206. 0 fichas, 0 tareas, 0 comprobantes.
 - 29-11 5:40 p. m. — CAS_AUTO: 49 casos (ESPERA 11, OFICINA 1, DEVOLUCION 1, ESCALAR 6, ya cerrados 30); 6 mensajes al CAS (escalados los 6 casos de quejas de hoy, la IA de Dropi los cerró sin resolver); 0 clientes avisados; 0 PARA_IA.
 - 29-11 6:25 p. m. — Vuelta :19: 0 fichas, 0 tareas, 0 comprobantes. …5313 no subió desde Lucid («Faltan campos obligatorios»). Represados por stock: 223. Remarketing BF hoy (Lucid, 6 p. m.): 130 clientes, ~$29,7 M (113 en Pedidos Subidos).
+- 29-11 7:25 p. m. — Vuelta :19: Lucid subió 1 pedido en error (…8682); represados por stock: 235. 0 fichas, 0 tareas, 0 comprobantes.
