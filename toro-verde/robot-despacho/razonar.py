@@ -145,7 +145,7 @@ for d in det:
     precio_real = round(_vc) if _vc in PRECIOS else round(d['total'])
     tel = (d.get('phone') or '')[-10:]
     if precio_real in BLACK:
-        if BF_SOLO_ETIQUETA and not _tag_bf(d.get('chat') or '57' + tel): motivos.append(f'precio Black Friday ${precio_real:,.0f} el lunes sin la plantilla BF: decidir el precio'.replace(',', '.'))
+        if BF_SOLO_ETIQUETA and tel not in REPRESADOS and not _tag_bf(d.get('chat') or '57' + tel): motivos.append(f'precio Black Friday ${precio_real:,.0f} el lunes sin la plantilla BF: decidir el precio'.replace(',', '.'))
         ya_compro = 0   # BF para todos (domingo) o con plantilla (lunes)
     if precio_real == 89100 and BLACK and tel.endswith(LITRO_BF_OK): ya_compro = 0   # litro BF ya ofrecido por escrito
     elif precio_real == 89100 and BLACK: motivos.append('litro a $89.100: el litro ya no lleva Black Friday ($99.000), decidir el precio')
