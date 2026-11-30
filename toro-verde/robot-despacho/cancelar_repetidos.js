@@ -9,9 +9,7 @@ let auth=null;p.on('request',r=>{const h=r.headers();if(!auth&&h['x-authorizatio
 await p.goto('https://app.dropi.co/dashboard/orders',{waitUntil:'networkidle',timeout:60000});
 const call=(m,u,body)=>p.evaluate(async([m,u,body,a])=>{const r=await fetch('https://api.dropi.co/api'+u,{method:m,headers:{'x-authorization':a,'accept':'application/json','content-type':'application/json'},body:body?JSON.stringify(body):undefined});let j=null;try{j=await r.json()}catch(e){};return {s:r.status,j}},[m,u,body,auth]);
 // etiqueta PEDIDO REPETIDO: se busca entre las etiquetas de la cuenta; si no existe, se intenta crear
-let tag=null;const t=await call('GET','/tags?result_number=500');const lt=((t.j&&(t.j.objects||t.j.data))||[]);
-const f=lt.find(x=>/REPETID/i.test(x.tag_name||x.name||''));if(f)tag=f.id;
-if(!tag&&!PRUEBA){const n=await call('POST','/tags',{tag_name:'PEDIDO REPETIDO',color:'#6c757d'});tag=n.j&&(n.j.objects||n.j.data||{}).id||null;console.log('TAG_NUEVA',n.s,tag)}
+let tag=44411;  // etiqueta de Dropi «CAN/PEDIDO REPETIDO» (ya existe en la cuenta)
 console.log('TAG',tag);let ok=0,mal=0;
 for(const x of L){const d=await call('GET','/orders/myorders/'+x.cancelar);const o=(d.j&&d.j.objects)||{};
   if(o.status!=='PENDIENTE CONFIRMACION'){console.log('SALTA',x.cancelar,o.status);continue}

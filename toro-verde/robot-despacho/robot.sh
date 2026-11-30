@@ -1,5 +1,7 @@
 #!/bin/bash
 # Robot de despacho (v2): lee Dropi → razona con el chat de Lucid y las reglas de Ronald → edita (precio/transportadora) → confirma → etiqueta lo demás.
+# Ronald 30-11: «una vez estén todos subidos te indico para que empieces a confirmar». Mientras exista este archivo, no se confirma nada.
+[ -f /tmp/dropi/PAUSA_CONFIRMAR ] && { echo PAUSA_CONFIRMAR: $(cat /tmp/dropi/PAUSA_CONFIRMAR); exit 0; }
 cd "$(dirname "$0")/.." || exit 1
 # Una sola vuelta a la vez (Ronald 23-11: robot cada 15 min): si otra sigue corriendo, esta no arranca.
 if [ -z "$ROBOT_SEGUNDA" ]; then exec 9>/tmp/dropi/robot.lock; flock -n 9 || { echo ROBOT_OCUPADO; exit 0; }; fi  # la segunda vuelta ya tiene el candado de la primera
