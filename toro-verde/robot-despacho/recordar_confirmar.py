@@ -24,7 +24,7 @@ if not 6 <= hora < 20: print('RECORDAR_CONFIRMAR fuera de horario'); raise Syste
 def get(p): return json.loads(urllib.request.urlopen(urllib.request.Request(API + p, headers={'X-ACCESS-TOKEN': K}), timeout=40).read())
 def post(p, body=None):
     return urllib.request.urlopen(urllib.request.Request(API + p, data=json.dumps(body or {}).encode(), headers={'X-ACCESS-TOKEN': K, 'Content-Type': 'application/json'}, method='POST'), timeout=40).read().decode()
-det = {d['id']: d for d in json.load(open('/tmp/dropi/detalle.json'))}
+det = {d['id']: d for d in json.load(open('/tmp/dropi/detalle.json')) if d.get('id')}
 def aclarar(c, dato):
     urllib.request.urlopen(urllib.request.Request(f'{API}/contacts/{c}/custom_fields/{CAMPO_DATO2}', data=urllib.parse.urlencode({'value': re.sub(r'\s+', ' ', dato)[:300]}).encode(), headers={'X-ACCESS-TOKEN': K, 'Content-Type': 'application/x-www-form-urlencoded'}, method='POST'), timeout=40).read()
     return post(f'/contacts/{c}/send/{FLUJO_ACLARAR}')

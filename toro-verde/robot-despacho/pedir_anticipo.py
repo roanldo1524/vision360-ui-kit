@@ -34,7 +34,7 @@ def imagenes(c):
     return len([l for l in usr if '[Image]' in l]), [re.search(r'https?://\S+', l).group(0) for l in usr if '[Image]' in l and re.search(r'https?://\S+', l)]
 
 h = datetime.datetime.now(datetime.timezone(datetime.timedelta(hours=-5))).hour
-det = {d['id']: d for d in json.load(open('/tmp/dropi/detalle.json'))}
+det = {d['id']: d for d in json.load(open('/tmp/dropi/detalle.json')) if d.get('id')}
 enviados = 0
 if 7 <= h < 21:
     for a in json.load(open('/tmp/dropi/acciones.json')):

@@ -7,7 +7,7 @@ if '--ids' in sys.argv:
     pedidos = [x for x in json.load(open('/tmp/dropi/confirmados.json')) if x['id'] in ids]
 else:
     ok = {a['id'] for a in json.load(open('/tmp/dropi/acciones.json')) if a['accion'] == 'CONFIRMAR'}
-    pedidos = [d for d in json.load(open('/tmp/dropi/detalle.json')) if d['id'] in ok]
+    pedidos = [d for d in json.load(open('/tmp/dropi/detalle.json')) if d.get('id') in ok]
 for p in pedidos:
     n = limpiar(p.get('dir'), p.get('colonia') or '')
     if n: print(f"{p['id']}\t{n}")

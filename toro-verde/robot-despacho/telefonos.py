@@ -63,6 +63,6 @@ if cambios and not os.environ.get('SECO'):  # SECO=1 solo muestra, no cambia
     print(out.strip())
     ok = {int(l.split()[1]): l.split()[4] for l in out.splitlines() if l.startswith('TEL_OK')}
     for d in det:
-        if d['id'] in ok: d['phone'] = ok[d['id']]
+        if d.get('id') in ok: d['phone'] = ok[d['id']]
     json.dump(det, open('/tmp/dropi/detalle.json', 'w'), ensure_ascii=False)
 print('TELEFONOS revisados', len(det), 'sin chat ni pedido', len(sin), 'corregidos', len(cambios))

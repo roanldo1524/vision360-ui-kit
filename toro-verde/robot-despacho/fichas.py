@@ -10,7 +10,7 @@ def chat(c):
     except Exception: return '(no pude leer el chat)'
     partes = re.split(r'\n(?=(?:Yo|Usuario) \()', t)
     return '\n'.join(p.strip()[:350] for p in partes[-18:])
-plan = json.load(open('/tmp/dropi/plan.json')); det = {d['id']: d for d in json.load(open('/tmp/dropi/detalle.json'))}
+plan = json.load(open('/tmp/dropi/plan.json')); det = {d['id']: d for d in json.load(open('/tmp/dropi/detalle.json')) if d.get('id')}
 acc = {a['id']: a for a in json.load(open('/tmp/dropi/acciones.json'))}
 dec = {f['contacto']: f for f in json.load(open('robot/decision.json'))}
 out = []

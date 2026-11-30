@@ -7,7 +7,7 @@ const f=d=>d.toISOString().slice(0,10);
 const lista=await call(`/orders/myorders/v2?exportAs=orderByRow&orderBy=id&orderDirection=desc&result_number=300&start=0&textToSearch=&status=PENDIENTE%20CONFIRMACION&supplier_id=false&user_id=1024715&from=${f(new Date(Date.now()-10*864e5))}&until=${f(new Date())}&filter_date_by=FECHA%20DE%20CREADO`);
 if(!lista||!lista.isSuccess){console.log('SESION_DROPI_CAIDA');process.exit(2)}
 const out=[];
-for(const x of lista.objects||[]){const d=(await call('/orders/myorders/'+x.id))||{};const o=d.objects||x;const tel=String(o.phone||'').slice(-10);
+for(const x of lista.objects||[]){const d=(await call('/orders/myorders/'+x.id))||{};const o=(d.objects&&d.objects.id)?d.objects:x;  // si Dropi no devuelve el detalle, se usa la fila de la lista (con su id)const tel=String(o.phone||'').slice(-10);
   const h=await huella(tel);
   const otros=((await call(`/orders/myorders/v2?exportAs=orderByRow&orderBy=id&orderDirection=desc&result_number=20&start=0&textToSearch=${tel}&status=null&supplier_id=false&user_id=1024715&from=${f(new Date(Date.now()-30*864e5))}&until=${f(new Date())}&filter_date_by=FECHA%20DE%20CREADO`))||{}).objects||[];
   out.push({id:o.id,shop_order_id:o.shop_order_id,status:o.status,phone:tel,name:o.name,surname:o.surname,dir:o.dir,city:o.city,state:o.state,total:+o.total_order,flete:+(o.shipping_amount||0),dc:(o.distribution_company||{}).id,rate:o.rate_type,tags:(o.tags||[]).map(t=>t.tag_name||t.name),

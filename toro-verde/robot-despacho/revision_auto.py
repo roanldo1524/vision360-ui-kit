@@ -97,7 +97,7 @@ def revisar(d):
 
 if __name__ == '__main__':
     modo = sys.argv[1] if len(sys.argv) > 1 else 'partir'
-    det = {d['id']: d for d in json.load(open('/tmp/dropi/detalle.json'))}
+    det = {d['id']: d for d in json.load(open('/tmp/dropi/detalle.json')) if d.get('id')}
     if modo == 'probar':
         for i in sys.argv[2:]: print(i, *revisar(det.get(int(i)) or {}))
         sys.exit()

@@ -37,7 +37,7 @@ def dir_oficina(estado, ciudad, dirx):
     return f'{o}, {SUF}'
 if __name__ == '__main__':
     os.chdir(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
-    det = {d['id']: d for d in json.load(open('/tmp/dropi/detalle.json'))}
+    det = {d['id']: d for d in json.load(open('/tmp/dropi/detalle.json')) if d.get('id')}
     for a in json.load(open('/tmp/dropi/acciones.json')):
         if a['accion'] not in ('CONFIRMAR', 'EDITAR_Y_CONFIRMAR'): continue
         d = det.get(a['id']) or {}; dirx = re.sub(r'\s+', ' ', (d.get('dir') or '')).strip(' ,')

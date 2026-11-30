@@ -6,7 +6,7 @@ K = open('lucidbot.key').read().strip(); REG = '/tmp/dropi/aclaraciones.json'
 reg = json.load(open(REG)) if os.path.exists(REG) else {}
 h = datetime.datetime.now(datetime.timezone(datetime.timedelta(hours=-5))).hour
 if not 7 <= h < 21: print('ACLARAR fuera de horario'); raise SystemExit
-det = {d['id']: d for d in json.load(open('/tmp/dropi/detalle.json'))}
+det = {d['id']: d for d in json.load(open('/tmp/dropi/detalle.json')) if d.get('id')}
 def get(p): return json.loads(urllib.request.urlopen(urllib.request.Request('https://panel.lucidbot.co/api' + p, headers={'X-ACCESS-TOKEN': K}), timeout=40).read())
 n = 0
 for a in json.load(open('/tmp/dropi/acciones.json')):
