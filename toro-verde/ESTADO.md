@@ -1147,3 +1147,4 @@ Carpeta Flujos / Recompra, 20 flujos, todos con Estado y Bandeja de Entrada ence
 - 30-11 8:35 a. m. — Vuelta :19: Lucid subió 3 en error; represados sin llegar a Dropi: 310 (sin stock). 0 fichas, 0 tareas.
 - 30-11 9:00 a. m. — Arreglo: la vuelta liviana se caía (KeyError 'id') porque un pedido de Dropi llegó sin detalle. detalle.js ahora usa la fila de la lista si el detalle falla, y los programas que leen detalle.json saltan filas sin id.
 - 30-11 9:10 a. m. — Quejas CAS: 19 puestas (18 nuevas: Envia 12, Interrapidísimo 5, Coordinadora 1; 1 seguimiento Envia). 1 falla de pantalla (98323808 Envia Santa Marta, se reintenta) y 2 sin caso. Guías quietas bajaron de 253 a 186; de 112 con queja, 57 ya se movieron.
+- 30-11 9:25 a. m. — Vuelta :19: Lucid subió 2 en error; represados: 309 (sin stock). 0 fichas, 0 tareas.
