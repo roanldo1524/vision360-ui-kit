@@ -6,7 +6,7 @@
 # Después, el robot los confirma con su precio BF (razonar.py reconoce los celulares de la lista).
 import json, re, sys, time, urllib.request
 ENVIAR = '--enviar' in sys.argv
-LISTA = '/home/user/vision360-ui-kit/toro-verde/robot-despacho/datos/represados_sin_stock_29-11.json'
+LISTA = next((a.split('=',1)[1] for a in sys.argv if a.startswith('--lista=')), '/home/user/vision360-ui-kit/toro-verde/robot-despacho/datos/represados_sin_stock_29-11.json')
 HECHOS = '/tmp/dropi/migrados.json'
 FLUJO = '1773882547097'
 API = 'https://panel.lucidbot.co/api'
@@ -17,7 +17,9 @@ abiertos = set()
 for f in ('/tmp/dropi/hoy1.json', '/tmp/dropi/hoy35.json'):
     try:
         for o in json.load(open(f)):
-            if o.get('status') not in ('CANCELADO', 'ENTREGADO'): abiertos.add(str(o.get('phone') or '')[-10:])
+            # solo cuenta como «ya está en Dropi» un pedido creado desde que se agotó el stock (29-11 8:35 a. m.);
+            # un pedido viejo en tránsito es otra compra y no debe frenar la migración
+            if o.get('status') != 'CANCELADO' and (o.get('created') or '') >= '2026-11-29T08:35': abiertos.add(str(o.get('phone') or '')[-10:])
     except Exception: pass
 lista = json.load(open(LISTA))
 n = s_ab = s_hecho = s_etapa = 0
