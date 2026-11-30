@@ -667,6 +667,7 @@ addEventListener('error',function(e){var m=(e&&e.message)||'';if(/java object is
 .ct-page .p4 h3{font:700 17px/1.2 var(--text);color:var(--ink)}
 .ct-page .p4 p{margin-top:3px;font:500 14.5px/1.4 var(--text);color:#5E574D}
 @media (min-width:900px){.ct-page .p4{grid-template-columns:repeat(4,1fr)}.ct-page .p4 li{grid-template-columns:1fr}.ct-page .lug-stage{max-width:760px}}
+.ct-page .pasos-img{margin:0;border-radius:24px;overflow:hidden;aspect-ratio:1/1;background:#FBF6EF;max-width:620px;margin-inline:auto}.ct-page .pasos-img img{width:100%;height:100%;object-fit:cover;display:block}
 </style>
 <div class="ct-page" id="ct-root">
 
@@ -961,13 +962,8 @@ addEventListener('error',function(e){var m=(e&&e.message)||'';if(/java object is
   <!-- 20b · Cómo se cuelga, en 4 pasos -->
   <section class="pasos" aria-labelledby="pasT">
     <div class="w">
-      <h2 class="rv" id="pasT">Se cuelga en un minuto,<br><em>en 4 pasos</em></h2>
-      <ol class="p4">
-        <li class="rv"><figure><img src="{{ 'au-paso-1.jpg' | file_url }}&width=500" onerror="this.onerror=null;this.src='{{ 'au-sol-instalar.png' | file_url }}&width=500'" alt="Paso 1: Pon un gancho" loading="lazy" width="500" height="500"></figure><b aria-hidden="true">1</b><div><h3>Pon un gancho</h3><p>Un clavo o gancho donde le dé el sol de día.</p></div></li>
-        <li class="rv"><figure><img src="{{ 'au-paso-2.jpg' | file_url }}&width=500" onerror="this.onerror=null;this.src='{{ 'au-sol-instalar.png' | file_url }}&width=500'" alt="Paso 2: Cuelga la lámpara" loading="lazy" width="500" height="500"></figure><b aria-hidden="true">2</b><div><h3>Cuelga la lámpara</h3><p>Sin cables y sin electricista.</p></div></li>
-        <li class="rv"><figure><img src="{{ 'au-paso-3.jpg' | file_url }}&width=500" onerror="this.onerror=null;this.src='{{ 'au-sol-instalar.png' | file_url }}&width=500'" alt="Paso 3: Déjala al sol" loading="lazy" width="500" height="500"></figure><b aria-hidden="true">3</b><div><h3>Déjala al sol</h3><p>De día carga sola con su panel.</p></div></li>
-        <li class="rv"><figure><img src="{{ 'au-paso-4.jpg' | file_url }}&width=500" onerror="this.onerror=null;this.src='{{ 'au-sol-instalar.png' | file_url }}&width=500'" alt="Paso 4: Disfruta la noche" loading="lazy" width="500" height="500"></figure><b aria-hidden="true">4</b><div><h3>Disfruta la noche</h3><p>Cuando oscurece se prende sola.</p></div></li>
-        </ol>
+      <h2 class="rv" id="pasT" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">Se cuelga en un minuto, en 4 pasos</h2>
+      <figure class="pasos-img rv"><img src="{{ 'au-pasos.jpg' | file_url }}&width=750" srcset="{{ 'au-pasos.jpg' | file_url }}&width=480 480w,{{ 'au-pasos.jpg' | file_url }}&width=750 750w,{{ 'au-pasos.jpg' | file_url }}&width=1100 1100w" sizes="(min-width:900px) 620px,100vw" alt="Se instala en 4 pasos: 1 pon un chazo, 2 asegura la lámpara, 3 déjala en el sol, 4 se enciende automáticamente" width="1100" height="1100" loading="lazy"></figure>
     </div>
   </section>
 
