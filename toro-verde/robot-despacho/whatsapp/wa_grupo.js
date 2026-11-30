@@ -51,6 +51,13 @@ async function despachar() {
   for (const f of fs.readdirSync(SAL).filter(x => x.endsWith('.json')).sort()) {
     const p = path.join(SAL, f); let j;
     try { j = JSON.parse(fs.readFileSync(p, 'utf8')); } catch (e) { continue; }
+    // Ronald 29-11: «si puedes eliminar, elimina ese mensaje para todos». {"borrar": "<id del mensaje que envió el robot>"} → se borra para todos.
+    if (j.borrar) {
+      try { const m = leerIds()[j.borrar]; if (!m) { log('BORRAR_SIN_ID', j.borrar); fs.renameSync(p, path.join(ENV, f)); continue; }
+            await sock.sendMessage(m.jid, { delete: { remoteJid: m.jid, fromMe: true, id: j.borrar } }); fs.renameSync(p, path.join(ENV, f)); log('BORRADO', j.borrar, m.archivo); }
+      catch (e) { log('BORRAR_ERROR', f, e.message); }
+      continue;
+    }
     const conf = (() => { try { return fs.readFileSync(path.join(BASE, 'grupo.txt'), 'utf8').trim(); } catch (e) { return ''; } })();
     const jid = buscaGrupo(j.grupo || conf || process.env.WA_GRUPO || '');
     if (!jid) { log('SIN_GRUPO', f, j.grupo); continue; }
