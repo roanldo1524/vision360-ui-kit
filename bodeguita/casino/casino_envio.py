@@ -16,6 +16,7 @@ API = 'https://panel.lucidbot.co/api'
 ENVIAR = '--enviar' in sys.argv
 PRUEBA = sys.argv[sys.argv.index('--prueba') + 1] if '--prueba' in sys.argv else ''
 MAX = int(sys.argv[sys.argv.index('--max') + 1]) if '--max' in sys.argv else 400
+MODO = sys.argv[sys.argv.index('--modo') + 1] if '--modo' in sys.argv else 'casino'  # casino | bono
 REG = 'enviados.json'  # {contacto: fecha ISO del último envío}  (no se sube al repo)
 reg = json.load(open(REG)) if os.path.exists(REG) else {}
 PAGINA = 'https://casino-labodeguita.vercel.app/'
@@ -113,7 +114,9 @@ def opciones(p):
 
 
 def bonito(nombre):
-    n = re.sub(r'\s+', ' ', nombre.replace('+ OBSEQUIO', '').replace('SH ', 'SHAMPOO ')).strip()
+    n = nombre.upper().replace('+', ' ').replace('OBSEQUIO', ' ').replace(' S ANGELES', ' SECRETO DE ÁNGELES')
+    n = re.sub(r'^SH ', 'SHAMPOO ', n.strip())
+    n = re.sub(r'\s+', ' ', n).strip()
     return n[:1].upper() + n[1:].lower()
 
 
@@ -161,6 +164,52 @@ def ultimo_producto(c, por_defecto):
     return por_defecto
 
 
+BONO_DIR = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'bono')
+RAW = 'https://raw.githubusercontent.com/roanldo1524/vision360-ui-kit/claude/casino-bodeguita/bodeguita/bono/img/'
+MM = lambda x: '$' + f'{x:,}'.replace(',', '.')
+D10 = lambda x: -(-int(x * 0.9) // 100) * 100  # 10 % redondeado a favor de la tienda (nunca más del 10 %)
+
+
+def foto_bono(prod):
+    """Foto del bono de ESE producto con su valor. Si no existe (producto nuevo o precio nuevo), la crea y la sube."""
+    op = PROD[prod]
+    ahorro = max(pr - D10(pr) for _, pr in op)
+    slug = re.sub(r'[^a-z0-9]+', '_', unicodedata.normalize('NFD', prod).encode('ascii', 'ignore').decode().lower()).strip('_')
+    nombre = f'{slug}_{ahorro}.jpg'
+    ruta = os.path.join(BONO_DIR, 'img', nombre)
+    if not os.path.exists(ruta):
+        import subprocess
+        subprocess.run(['node', os.path.join(BONO_DIR, 'foto.js'), MM(ahorro), bonito(prod), 'HASTA' if len(op) > 1 else '', ruta], check=True)
+        repo = os.path.abspath(os.path.join(BONO_DIR, '..', '..'))
+        subprocess.run(['git', '-C', repo, 'add', ruta], check=True)
+        subprocess.run(['git', '-C', repo, 'commit', '-q', '-m', f'Bodeguita: foto del bono {nombre}'], check=True)
+        for t in range(4):
+            if subprocess.run(['git', '-C', repo, 'push', '-q', 'origin', 'claude/casino-bodeguita']).returncode == 0:
+                break
+            time.sleep(2 ** (t + 1))
+        time.sleep(5)
+    return RAW + nombre, ahorro
+
+
+def texto_bono(s, prod):
+    op = PROD[prod]
+    nb = bonito(prod)
+    if len(op) == 1:
+        l, pr = op[0]
+        return (f"{s} 🎁 *¡Tienes un BONO de {MM(pr - D10(pr))} para canjear!*\n\n"
+                f"Es para tu *{nb.lower()}*: te queda en *{MM(D10(pr))}* en vez de ~{MM(pr)}~\n\n"
+                "👉 Responde *SÍ* y te lo enviamos. Pagas al recibir.\n⏰ Tu bono vence hoy a medianoche.")
+    filas = '\n'.join(f"• {l}: *{MM(D10(pr))}* en vez de ~{MM(pr)}~" for l, pr in op)
+    return (f"{s} 🎁 *¡Tienes un BONO de hasta {MM(max(pr - D10(pr) for _, pr in op))} para canjear!*\n\n"
+            f"Es para tu *{nb.lower()}*:\n{filas}\n\n"
+            "👉 Responde *SÍ* y dinos cuál quieres. Pagas al recibir.\n⏰ Tu bono vence hoy a medianoche.")
+
+
+if '--solo-fotos' in sys.argv:  # crea/actualiza la foto del bono de cada producto del catálogo y sale
+    for p in PROD:
+        print(p, '->', foto_bono(p)[0])
+    sys.exit(0)
+
 ads = {a: p['nombre_del_producto'].strip() for p in mapa.get('match_de_producto', [])
        if p['nombre_del_producto'].strip() in PROD for a in p['ad_ids']}
 
@@ -193,9 +242,12 @@ if '--mostrar' in sys.argv:  # muestra qué producto y premio le tocaría a los 
     for c, n, p in random.sample(lista, min(len(lista), int(sys.argv[sys.argv.index('--mostrar') + 1]))):
         u = ultimo_producto(c, p)
         print(' …' + c[-4:], '| anuncio:', p, '| último preguntado:', u, '|', PROD[u])
+        if MODO == 'bono':
+            print('   ' + texto_bono('¡Hola!', u).replace(chr(10), chr(10) + '   '))
         time.sleep(0.3)
 if not (ENVIAR or PRUEBA):
     sys.exit(0)
+
 
 MENSAJES = [  # v2 (24-nov): explica en una línea y da 2 caminos; anoche 2 preguntaron «¿cómo se juega?»
     "{s} 🎁 *Te ganaste 3 tiros GRATIS* en el Casino La Bodeguita: puedes llevarte *10% de descuento* en tu {prod} 💰\n\n🎰 Juega aquí (toca el enlace): {u}\n\n💬 ¿Sin tiempo para jugar? Responde *QUIERO MI PREMIO* y te lo aplico de una.\n\n⏰ Vence hoy a medianoche · Pagas al recibir",
@@ -216,13 +268,18 @@ for i, (c, nom, p) in enumerate(lista[:MAX]):
     o = '|'.join(f'{l}~{pr}' for l, pr in PROD[p])
     u = PAGINA + '?' + urllib.parse.urlencode({'n': n, 't': nb, 'o': o, 'utm_source': 'whatsapp', 'utm_campaign': 'casino_bodeguita'})
     s = f"¡Hola {n}! 👋" if n else "¡Hola! 👋"
-    txt = random.choice(MENSAJES).format(s=s, u=u, prod=nb.lower())
+    if MODO == 'bono':
+        img, _ = foto_bono(p)
+        txt = texto_bono(s, p)
+    else:
+        img = IMAGEN
+        txt = random.choice(MENSAJES).format(s=s, u=u, prod=nb.lower())
     try:
         # Un solo mensaje: la foto con el texto debajo (pie de foto). Ronald lo aprobó el 24-nov.
         r = post(f'/contacts/{c}/send_content', {'messages': [
             # 30-nov: la foto con pie de foto no mostraba el texto/enlace de forma confiable y el bot no lo leía.
             # Ahora van 2 mensajes seguidos: la foto y luego el texto con el enlace (el bot sí lee el texto).
-            {'message': {'attachment': {'type': 'image', 'payload': {'url': IMAGEN}}}},
+            {'message': {'attachment': {'type': 'image', 'payload': {'url': img}}}},
             {'message': {'text': txt}}]})
         if 'true' in json.dumps(r).lower():
             ok += 1

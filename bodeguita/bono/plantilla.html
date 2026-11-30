@@ -1,0 +1,24 @@
+<!doctype html><html><head><meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@700;800&family=Barlow+Condensed:wght@800;900&display=swap" rel="stylesheet">
+<style>*{margin:0;box-sizing:border-box}
+body{width:1024px;height:1280px;font-family:Barlow,sans-serif;background:radial-gradient(120% 80% at 50% 0%,#1d1d1d,#050505 70%);color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:34px;overflow:hidden;position:relative}
+.marca{font:900 54px/1 "Barlow Condensed";letter-spacing:6px;color:#fff}
+.pill{background:#c8f520;color:#043434;font:800 40px/1 Barlow;padding:14px 34px;border-radius:99px;box-shadow:0 0 40px rgba(200,245,32,.6)}
+.cupon{position:relative;width:860px;padding:54px 40px 50px;border-radius:36px;background:linear-gradient(160deg,#fff3b0,#ffd54a 35%,#e0a100 75%,#b97f00);box-shadow:0 30px 80px rgba(255,190,40,.35),inset 0 0 0 6px rgba(255,255,255,.35);text-align:center;color:#2a1a00}
+.cupon:before,.cupon:after{content:"";position:absolute;top:50%;width:70px;height:70px;margin-top:-35px;border-radius:50%;background:#0b0b0b}
+.cupon:before{left:-35px}.cupon:after{right:-35px}
+.t1{font:900 70px/1 "Barlow Condensed";letter-spacing:4px;text-transform:uppercase}
+.hasta{font:800 40px/1 Barlow;margin-top:14px;opacity:.85}
+.valor{font:900 230px/0.95 "Barlow Condensed";letter-spacing:-2px;margin-top:6px;text-shadow:0 6px 0 rgba(120,70,0,.35)}
+.prod{font:900 60px/1.05 "Barlow Condensed";text-transform:uppercase;margin-top:18px;padding-top:22px;border-top:4px dashed rgba(60,30,0,.45)}
+.pie{font:700 38px/1.3 Barlow;color:#eee;text-align:center}
+.pie b{color:#c8f520}
+.mon{position:absolute;font-size:90px;filter:drop-shadow(0 8px 10px rgba(0,0,0,.5))}
+</style></head><body>
+<div class="mon" style="top:60px;left:70px">🪙</div><div class="mon" style="top:120px;right:80px">💰</div><div class="mon" style="bottom:90px;left:110px">💰</div><div class="mon" style="bottom:140px;right:90px">🪙</div>
+<div class="marca">LA BODEGUITA</div>
+<div class="pill">🎁 GANASTE UN BONO</div>
+<div class="cupon"><div class="t1">Bono de descuento</div><div class="hasta" id="h"></div><div class="valor" id="v"></div><div class="prod" id="p"></div></div>
+<div class="pie">Responde <b>SÍ</b> y te lo enviamos · Pagas al recibir<br>⏰ Vence hoy a medianoche</div>
+<script>var q=new URLSearchParams(location.search);document.getElementById('v').textContent=q.get('v');document.getElementById('p').textContent=q.get('p');document.getElementById('h').textContent=q.get('h')||'';if(!q.get('h'))document.getElementById('h').style.display='none'</script>
+</body></html>
