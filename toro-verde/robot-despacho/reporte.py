@@ -89,33 +89,20 @@ if modo == 'noche' and os.path.exists('/tmp/wa/auth/creds.json'):
         for x in (reg('garantias_filas.json') or []): gar[x.get('categoria')] = gar.get(x.get('categoria'), 0) + 1
         pend = {str(o['id']): o for o in hoyj if o.get('status') == 'PENDIENTE CONFIRMACION'}
         persona = [(pend[i], m) for i, m in (reg('vetos.json') or {}).items() if i in pend]
-        g = [f"🌙 *Cierre del día · El Toro* ({ahora.strftime('%d/%m')})", "",
-             f"🛒 Ventas del chat (Lucid): *{v_ok}* aceptadas · {mill(v_val)}" + (f" · {v_et.get('Pendiente por confirmar')} sin aceptar" if v_et.get('Pendiente por confirmar') else ''),
-             f"📦 Llegaron a Dropi: *{len(ped)}* (ayer a esta hora {ayer}) · ${valor/1e6:.1f} millones sin cancelados · cancelados {canc}" + (f" · ⚠️ {rep['represados']} represados sin llegar" if rep.get('alarma') else ''),
-             f"✅ Confirmados: *{conf}* → robot {r['conf_robot']} ({pct} %) · equipo {r['conf_humano']}  (meta: 95 % robot)",
-             f"🏷️ Pendientes por confirmar: {r['pendientes']} ({r['en_revision']} en revisión humana)",
-             f"🔧 Novedades resueltas: {r['nov_sol']} · abiertas: {r['nov_abiertas']}",
-             f"📨 Quejas a transportadoras: {len(q)}" + (f" · casos CAS leídos por el robot: {sum(v for k, v in cas.items() if k != 'ya_cerrado')}" if cas else ''),
-             f"💰 Abonos aprobados hoy: {len(ab_hoy)}" + (f" (${sum(x.get('abono') or 0 for x in ab_hoy):,.0f})".replace(',', '.') if ab_hoy else '')]
-        if gar: g.append(f"🛡️ Garantías abiertas: 💰 plata {gar.get('PLATA', 0)} · 📞 llamar {gar.get('LLAMAR', 0)} · ❓ faltan datos {gar.get('FALTAN_DATOS', 0)}")
+        # Ronald 29-11: «que sea fácil, directo y simple»: ventas reales, lo que no llegó, confirmados de todos, y lo que necesita una persona.
+        g = [f"🌙 *Cierre del día {ahora.strftime('%d/%m')} · Toro Verde*", "",
+             f"🛒 *Ventas del día:* {v_ok} pedidos aceptados por los clientes en el chat · aprox. *{mill(v_val)}*",
+             f"📦 Llegaron a Dropi: {len(ped)} (ayer a esta hora {ayer})" + (f" · cancelados {canc}" if canc else '')
+             + (f"\n⏳ *Sin llegar a Dropi:* {rep['represados']} desde las {rep['ultimo_dropi_bogota'][6:]} (revisar stock)" if rep.get('alarma') else ''),
+             f"✅ Confirmados: {conf} (robot {r['conf_robot']} · equipo {r['conf_humano']}) · faltan {r['pendientes']}",
+             f"📨 Quejas a transportadoras: {len(q)} · 🔧 Novedades abiertas: {r['nov_abiertas']}"]
         if persona:
-            g += ["", "*Necesitan una persona:*"] + [f"• {o.get('name', '')} {o.get('phone', '')} ({o['id']}): {str(m)[:220]}" for o, m in persona[:8]]
-        # agentes: solo los que cambiaron su reporte desde el cierre anterior (lo viejo no se repite)
-        SNAP = '/home/user/vision360-ui-kit/toro-verde/robot-despacho/datos/lideres_ultimo_cierre.json'
-        antes = json.load(open(SNAP)) if os.path.exists(SNAP) else {}
-        NOM = {'Líder de Logística': 'Valentina (líder)', 'Confirmador de pedidos': 'Daniela (confirmación)', 'Gestor de tickets y CAS': 'Camilo (CAS)',
-               'Rastreador de oficinas': 'Mateo (rastreo)', 'Abogado de devoluciones': 'Juliana (devoluciones)', 'Líder de Tecnología': 'Santiago (tecnología)',
-               'Casino y remarketing': 'Tomás (marketing)'}
-        nuevos = [(k, x) for k, x in lid.items() if not k.startswith('_') and antes.get(k) != x]
-        if nuevos:
-            g += ["", "*Lo que hizo cada agente hoy:*"]
-            for quien, x in nuevos:
-                g.append(f"• *{NOM.get(quien, quien)}*: {x.get('nuevo', '')}" + (f" {x['mejoro']}" if x.get('mejoro') and x.get('mejoro') not in x.get('nuevo', '') else ''))
-                if x.get('problema'): g.append(f"   ⚠️ {x['problema']} → {x.get('solucion', '')}")
+            g += ["", "*Necesitan una persona:*"] + [f"• {o.get('name', '')} {o.get('phone', '')}: {str(m)[:120]}" for o, m in persona[:5]]
         # aviso puntual para el equipo (una sola noche): /tmp/dropi/aviso_cierre.txt
         AV = '/tmp/dropi/aviso_cierre.txt'
         if os.path.exists(AV):
             g += ["", "📌 " + open(AV).read().strip()]; os.rename(AV, AV + '.enviado')
+        SNAP = '/home/user/vision360-ui-kit/toro-verde/robot-despacho/datos/lideres_ultimo_cierre.json'
         json.dump({k: v for k, v in lid.items() if not k.startswith('_')}, open(SNAP, 'w'), ensure_ascii=False, indent=1)
         os.makedirs('/tmp/wa/salida', exist_ok=True)
         json.dump({'grupo': 'ESTRATEGICO CDR', 'mencionar': [], 'texto': '\n'.join(g)[:3800]},
