@@ -1102,3 +1102,11 @@ Carpeta Flujos / Recompra, 20 flujos, todos con Estado y Bandeja de Entrada ence
 - **Black Friday extendido hasta las 11:59 p. m. de hoy** (Ronald lo confirmó en el chat LUCID BOT; regla 00C cambiada allá; cierre automático movido a las 12:05 a. m. del lunes). Hoy el bot también les vende a clientes viejos que pidan precio.
 - Corte 6:41 p. m.: remarketing 136 ventas ≈ $32,6 M (difusión 129 + lista del sábado 7); pauta 212 · $36,8 M; **día 348 pedidos ≈ $69,5 M**.
 - Hoja de Drive para Karen rehecha: **111 casos**, con comprobantes de pago por revisar (11), posibles transferencias (13), garantías (16) y desplegable de estado. **Hoja vigente: id `1KSwaEHnRisMkk9q7lu_e7VxADw481eJNt0DRReycehA`.** La primera (id `1SQdWW…`) quedó vieja: no se pudo renombrar (la ventana de aprobación cortó la acción); Ronald puede borrarla.
+
+### 29-11, 9:41 p. m. · CIERRE del domingo de Black Friday (agente de recompra)
+- **Día: 382 pedidos ≈ $74,2 M** (récord anterior 197). Remarketing 144 pedidos ≈ $34,3 M (difusión 135 + lista del sábado 9); pauta 238 · $39,9 M.
+- Campaña completa: 153 pedidos, conversión 0,49 %, CPA ≈ $11.300. Recompra del día: 108 pedidos · $28,6 M (corte 8 p. m.).
+- Estado: 308 subidos, 37 corregidos por subir, 12 con error al subir, 25 pendientes de confirmar.
+- La oferta sigue hasta las 11:59 p. m.; el número final de la noche se saca el lunes temprano.
+- **Decisión de Ronald (8 p. m.): NO se manda segundo mensaje.** Los grupos S1/S2 quedan sin enviar.
+- Pendiente lunes: actualizar la hoja de Karen (id `1KSwaEHnRisMkk9q7lu_e7VxADw481eJNt0DRReycehA`) con los 12 errores al subir, los 37 por subir y lo de la noche; borrar la hoja vieja de Drive; guardar los precios normales/BF en Lucid Sales según corresponda.

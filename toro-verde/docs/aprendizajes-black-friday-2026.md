@@ -1,6 +1,6 @@
 # Aprendizajes del remarketing Black Friday (28-29 nov 2026)
 
-Para repetirlo mejor en la próxima fecha especial. Datos al corte del 29-11 a las 11:55 a. m.; el cierre final se agrega al terminar el día.
+Para repetirlo mejor en la próxima fecha especial. Los cortes de la mañana están abajo; **el cierre del domingo a las 9:41 p. m. está en la sección «Cierre»** (la oferta se extendió hasta las 11:59 p. m.).
 
 ## Qué se hizo
 | Envío | Cuándo | A quién | Mensajes | Costo aprox. |
@@ -73,6 +73,28 @@ Plantilla `black_friday_toroverde` (flujo 1795900646222): imagen cuadrada + 3 pr
 - **Meta realista:** una base de 30.000 leads viejos da 100-150 pedidos en un día, no 500.
 - **Un solo mensaje por persona por día.** El refuerzo, si se hace, al día siguiente o con 7 horas de diferencia y solo si el número sigue en verde.
 - **Legal:** sorteos con azar necesitan permiso de Coljuegos; palabras prohibidas y dosis en mensajes de uso siguen aplicando.
+
+## Cierre del domingo 29-11 (corte 9:41 p. m.)
+| | Pedidos | Valor |
+|---|---|---|
+| Difusión del domingo (29.818 mensajes) | 135 | $32,3 M |
+| Lista del sábado (1.583 mensajes), pedidos del domingo | 9 | $2,0 M |
+| **Remarketing del domingo** | **144** | **≈ $34,3 M** |
+| Pauta | 238 | $39,9 M |
+| **Día completo** | **382** | **≈ $74,2 M** (récord anterior: 197 pedidos) |
+
+- **Campaña completa (sábado + domingo): 153 pedidos con 31.401 mensajes (~$1,73 M). Conversión 0,49 %. CPA ≈ $11.300. Unos $21 vendidos por cada $1.**
+- Difusión sola: 0,45 % de conversión, CPA ≈ $12.100. Lista del sábado: 18 pedidos (9 + 9), 1,1 %, CPA ≈ $4.800.
+- Qué se vendió en la difusión: 60 de 2 litros, 54 galones (+2 a precio lleno), 9 pomas, 1 pedido de 2 galones.
+- **La mitad del remarketing fue recompra:** a las 8 p. m., 72 de 142 pedidos eran de clientes con «Entrega realizada» ($20,3 M, ticket ~$282.000) y 70 de personas que nunca habían comprado ($12,5 M, ticket ~$179.000). En todo el día hubo 108 pedidos de recompra ($28,6 M).
+- Estado de los 382 pedidos a las 9:41 p. m.: 308 subidos ($64,2 M), 37 corregidos por subir ($4,4 M), 12 con error al subir ($3,2 M), 25 pendientes de confirmar ($1,4 M).
+- La meta de $100 M no se alcanzó: el día cerró cerca de $74 M.
+
+### Aprendizajes nuevos de la tarde
+- **Los chats en «modo humano» casi nunca son ventas:** de 56 con actividad, 7 tenían intención de compra; el resto eran reclamos («no me funcionó») o estado de pedido. Mandar la oferta a clientes viejos despierta reclamos: hay que tener quién los atienda.
+- **El bot trataba al cliente viejo como «posventa» y no le vendía.** Se corrigió a las 5:45 p. m.; debe quedar así desde antes del envío.
+- **Extender la oferta hasta la medianoche** sirvió para no perder a los que escriben tarde; decidirlo desde el principio y ponerlo en la plantilla.
+- **Entregar a la asesora una hoja con los pendientes** (pagos por validar, pedidos por subir, garantías) al cerrar el día.
 
 ## Archivos
 - Campaña y textos: `toro-verde/recompra/campana-black-friday-28-11.md`
