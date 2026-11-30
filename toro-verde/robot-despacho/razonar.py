@@ -30,6 +30,9 @@ BLACK_GLOBAL, PRECIOS_BASE = set(BLACK), set(PRECIOS)
 # aunque ya haya pasado el cierre (lista: datos/represados_sin_stock_29-11.json). Vale hasta el 10-12.
 try: REPRESADOS = {str(x.get('contacto') or '')[-10:] for x in json.load(open('/home/user/vision360-ui-kit/toro-verde/robot-despacho/datos/represados_sin_stock_29-11.json'))} if _AHORA < _dt.datetime(2026, 12, 10) else set()
 except Exception: REPRESADOS = set()
+# Ronald 30-11: el stock se agotó el sábado 28-11 ~11 a. m.; todo pedido aceptado en Lucid hasta el domingo 29-11 a medianoche lleva su precio BF
+try: REPRESADOS |= {str(x.get('contacto') or '')[-10:] for x in json.load(open('/home/user/vision360-ui-kit/toro-verde/robot-despacho/datos/bf_sabado_domingo.json'))} if _AHORA < _dt.datetime(2026, 12, 10) else set()
+except Exception: pass
 PRECIOS |= BLACK
 LITROS = {'LITRO': 1, 'GALON': 4, 'POMA': 20, '2 LITROS': 2}
 FLETE_MAX = 30000  # Ronald 21-11: más de $30.000 de envío → revisión humana
