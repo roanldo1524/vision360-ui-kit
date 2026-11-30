@@ -1135,3 +1135,9 @@ Carpeta Flujos / Recompra, 20 flujos, todos con Estado y Bandeja de Entrada ence
 - El chat LUCID BOT cerró el Black Friday a las 12:05 a. m.: bot en precios normales (2 L $169.000, galón $269.000, poma $995.000, litro $99.000). Excepción solo hoy hasta las 8 p. m. para quien cite el «30» de la plantilla. **No enviar más mensajes con precio BF.**
 - Pedidos con error que siguen sin subir: …1481 Turbopesca (poma; subir a mano sin el renglón de la semilla), …1187, …3610 y «Rosa» de Honda (faltan datos). Resubido hoy: …2581 (8369513).
 - Disparador de vigilancia desactivado. Hoja de Karen al día (123 filas).
+
+### 30-11, 9:40 a. m. · Registro de garantías actualizado (pedido de Ronald)
+- Agregados **43 casos nuevos (GRT-R158 a GRT-R200)** a la hoja de Drive «Registro Garantías Toro Verde – Robot (Sofía)» (id `18KcF1y96d9z01lYYsNZTP-00qi3ps4c0BXg4nS0k2lA`), filas 159-201, con el mismo formato. Salen de revisar 3.100 chats con actividad del 26 al 30-11; 15 casos ya estaban en el registro y no se repitieron.
+- Clasificación: 26 para llamar, 9 faltan datos y fotos, 8 decide Ronald (plata/daño). El más delicado: GRT-R182 (amenaza con demanda por estafa). GRT-R193 y R198 son la misma clienta con dos números.
+- Aprendizaje: 32 de los 43 reclamos llegaron como respuesta al mensaje masivo del Black Friday a clientes viejos. Para la próxima: no enviar oferta a quien tenga garantía abierta en este registro, y tener asesora ese día.
+- Ojo: la numeración GRT-R la lleva el robot de garantías (Sofía); avisarle para que siga desde GRT-R201.
