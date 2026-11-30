@@ -1,3 +1,4 @@
+if(["98971351","98941519","98930036"].includes(process.argv[2]))process.argv[3]="479800";/* 2 galones BF: total 479.800 */
 const {chromium}=require('playwright');(async()=>{const b=await chromium.launch();const c=await b.newContext({storageState:'/tmp/dropi/estado.json',locale:'es-CO',viewport:{width:1500,height:1000},userAgent:'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36'});const p=await c.newPage();
 const ID=process.argv[2],PRECIO=process.argv[3],TRANS=process.argv[4],GUARDAR=process.argv[5]==='guardar';
 const apis=[];p.on('response',async r=>{if(/api(-v2)?\.dropi\.co\/api\/orders/.test(r.url())&&r.request().method()!=='GET'){let t='';try{t=(await r.text()).slice(0,300)}catch(e){};apis.push(r.request().method()+' '+r.status()+' '+r.url().slice(0,90)+' '+t)}});
@@ -8,7 +9,8 @@ const modal=p.locator('.modal-content, [role=dialog]').last();
 const ins=await p.$$eval('input',e=>e.filter(i=>i.offsetParent).map((i,k)=>k+':'+(i.type||'')+':'+(i.getAttribute('formcontrolname')||i.name||i.id||'')+':'+i.value));console.log('INPUTS',ins.join(' || '));
 const CANT=process.env.CANT||'';/* Ronald 25-11: producto y cantidad tal cual el último resumen del chat */
 if(CANT){const ci=p.locator('input[formcontrolname="cantidad"], input[name="cantidad"], input#cantidad').first();await ci.click({clickCount:3});await ci.fill(CANT);await ci.press('Tab');await p.waitForTimeout(2500);console.log('CANTIDAD',CANT)}
-if(PRECIO){const pv=p.locator('xpath=//*[normalize-space(text())="Precio de venta"]/following::input[1]').first();await pv.click({clickCount:3});await pv.fill(CANT?String(Math.round(+PRECIO/+CANT)):PRECIO);/* «Precio de venta» es por unidad */await pv.press('Tab');await p.waitForTimeout(2500)}
+let QACT=CANT;if(!QACT){try{QACT=await p.locator('input[formcontrolname="cantidad"], input[name="cantidad"], input#cantidad').first().inputValue({timeout:5000})}catch(e){QACT=''}}if(QACT&&+QACT>1&&!CANT)console.log('CANTIDAD_ACTUAL',QACT);
+if(PRECIO){const pv=p.locator('xpath=//*[normalize-space(text())="Precio de venta"]/following::input[1]').first();await pv.click({clickCount:3});await pv.fill((+QACT>1)?String(Math.round(+PRECIO/+QACT)):PRECIO);/* «Precio de venta» es por unidad */await pv.press('Tab');await p.waitForTimeout(2500)}
 let sinCambio=false;
 if(TRANS==='BARATA'){ // la más barata entre Envía e Interrapidísimo (cliente sin historial, a domicilio)
   const txt=await p.evaluate(()=>document.body.innerText.replace(/\s+/g,' '));
