@@ -56,6 +56,7 @@ def litros_chat(txt):
 acc = []
 RURAL = {}  # id → oficina para direcciones rurales (Ronald 26-11)
 for d in det:
+    if not d.get('id') or 'dir' not in d: continue   # pedido que Dropi no devolvió completo: se revisa en la próxima vuelta
     BLACK = BLACK_GLOBAL or (BF_SET if (d.get('phone') or '')[-10:] in REPRESADOS else set())
     PRECIOS = PRECIOS_BASE | BLACK
     motivos, editar = [], {}
