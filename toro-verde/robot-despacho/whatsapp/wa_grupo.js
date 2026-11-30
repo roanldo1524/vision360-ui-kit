@@ -61,6 +61,11 @@ async function despachar() {
     const conf = (() => { try { return fs.readFileSync(path.join(BASE, 'grupo.txt'), 'utf8').trim(); } catch (e) { return ''; } })();
     const jid = buscaGrupo(j.grupo || conf || process.env.WA_GRUPO || '');
     if (!jid) { log('SIN_GRUPO', f, j.grupo); continue; }
+    // Ronald 30-11: «no estás autorizado a escribir en otros grupos, solo ESTRATÉGICO, Toro Verde y a Ronald al interno».
+    // (El grupo de comprobantes se mantiene porque ahí el robot pone los pagos que Ronald aprueba, 26-11.)
+    { const nom = ((grupos[jid] || {}).subject || '').toUpperCase();
+      const ok = jid.endsWith('@s.whatsapp.net') ? jid.startsWith('573218940042') : /ESTRATEGICO|ESTRATÉGICO|EL TORO CDR|TORO VERDE|COMPROBANTES DE PAGO/.test(nom);
+      if (!ok) { log('BLOQUEADO_GRUPO_NO_AUTORIZADO', f, nom || jid); fs.renameSync(p, path.join(ENV, 'BLOQUEADO_' + f)); continue; } }
     try {
       // Ronald 26-11: «mencionar a Ronaldo, a Karen y a Leidy» → @ en el texto + mentions (números en /tmp/wa/mencionar.txt o en j.mencionar)
       const men = (j.mencionar || (() => { try { return fs.readFileSync(path.join(BASE, 'mencionar.txt'), 'utf8').split(/\s+/).filter(Boolean); } catch (e) { return []; } })()).map(n => n.replace(/\D/g, '')).filter(Boolean);
