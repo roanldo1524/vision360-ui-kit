@@ -12,10 +12,10 @@ while true; do
   if [ "$H" -ge 6 ] && [ "$H" -lt 21 ]; then timeout 120 python3 -I $R/alarma_subida.py >> /tmp/robot/alarma_subida.log 2>&1; fi
   # Ronald 26-11: «el CAS es prioridad, automático, sin consumo agresivo de tokens»: agente del CAS en código cada 2 h de 8 a. m. a 6 p. m.
   # Ronald 30-11: «CAS conversar con transportadoras debe ser constante para responderles», pero sin frenar al confirmador:
-  # cada 2 horas de 7 a. m. a 7 p. m., EN SEGUNDO PLANO (el bucle sigue confirmando) y nunca dos a la vez (flock).
-  if [ "$H" -ge 7 ] && [ "$H" -le 19 ] && [ $((10#$H % 2)) -eq 1 ] && [ "$(cat /tmp/dropi/cas_auto.hora 2>/dev/null)" != "$(date +%F)-$H" ]; then
+  # Ronald 30-11: «unas veces al día y que no tarde tanto»: 9 a. m., 1 p. m. y 5 p. m., máx. 15 casos y 15 min, EN SEGUNDO PLANO (el bucle sigue confirmando) y nunca dos a la vez (flock).
+  if { [ "$H" -eq 9 ] || [ "$H" -eq 13 ] || [ "$H" -eq 17 ]; } && [ "$(cat /tmp/dropi/cas_auto.hora 2>/dev/null)" != "$(date +%F)-$H" ]; then
     echo "$(date +%F)-$H" > /tmp/dropi/cas_auto.hora
-    (setsid flock -n /tmp/dropi/cas.lock bash -c "cd /tmp/dropi && cp $R/cas_auto.py $R/cas_hilos.js . && timeout 600 node cas_bandeja.js >/dev/null 2>&1 && python3 -I $R/cas_conversar.py >/dev/null 2>&1 && timeout 1800 python3 -I cas_auto.py --enviar --max 25 >> /tmp/robot/cas_auto.log 2>&1" </dev/null >/dev/null 2>&1 &)
+    (setsid flock -n /tmp/dropi/cas.lock bash -c "cd /tmp/dropi && cp $R/cas_auto.py $R/cas_hilos.js . && timeout 600 node cas_bandeja.js >/dev/null 2>&1 && python3 -I $R/cas_conversar.py >/dev/null 2>&1 && timeout 900 python3 -I cas_auto.py --enviar --max 15 >> /tmp/robot/cas_auto.log 2>&1" </dev/null >/dev/null 2>&1 &)
   fi
   # Rastreo humanizado al cliente (sin IA)
   # Ronald 26-11: Lucid ya avisa por estado; rastreo.py solo INSISTE (2 y 4 días en oficina sin que el cliente responda).
