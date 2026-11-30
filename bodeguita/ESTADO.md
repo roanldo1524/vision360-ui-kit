@@ -230,6 +230,13 @@ Taloneras 9 % (11) · Paraguas 0 % (11) · Chaleco 0 % (7).
   «[Complex Message]» y no hay forma de confirmar que el texto llegue. Cambio: casino_envio.py vuelve a mandar
   2 mensajes (foto + texto con el enlace). Posible causa de 0 jugadas desde el 24-nov. Pendiente: decidir si se reenvía
   el texto a los 399 de hoy.
+- 30-nov: Ronald aprueba cambiar el casino por un BONO EN PLATA según el producto, que se actualice solo con el catálogo.
+  Hecho: `bodeguita/bono/` (plantilla.html + foto.js); casino_envio.py tiene `--modo bono` (foto del bono del último
+  producto preguntado + texto «Tienes un BONO de $X… responde SÍ») y `--solo-fotos`. Si un producto es nuevo o cambia de
+  precio, crea su foto, la sube al repo y la usa (raw.githubusercontent …/claude/casino-bodeguita/bodeguita/bono/img/).
+  34 fotos creadas. Bot: regla 0 punto 9 «BONO LA BODEGUITA» (respaldo bdg/botf/456432_antes_bono_*.json).
+  FALTA: prueba a Ronald (tiene que escribir «hola» al bot) y su visto bueno → cambiar la tarea programada a `--modo bono`.
+  Catálogo: IMÁN «1 unidad = 0 pesos» (error; solo 2 und $129.900). El shampoo ahora se llama «SH CUBRE CANAS S ANGELES OBSEQUIO».
 - Ronald (24-nov): en este chat SOLO datos de La Bodeguita; no compararla ni mencionar Toro Verde.
 - Pendiente técnico: la foto de la máquina y los sonidos del casino todavía se cargan desde el almacenamiento de
   Shopify de otra tienda (no se ve marca). Pasarlos a un alojamiento propio de La Bodeguita.
