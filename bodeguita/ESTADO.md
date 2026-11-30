@@ -237,6 +237,11 @@ Taloneras 9 % (11) · Paraguas 0 % (11) · Chaleco 0 % (7).
   34 fotos creadas. Bot: regla 0 punto 9 «BONO LA BODEGUITA» (respaldo bdg/botf/456432_antes_bono_*.json).
   FALTA: prueba a Ronald (tiene que escribir «hola» al bot) y su visto bueno → cambiar la tarea programada a `--modo bono`.
   Catálogo: IMÁN «1 unidad = 0 pesos» (error; solo 2 und $129.900). El shampoo ahora se llama «SH CUBRE CANAS S ANGELES OBSEQUIO».
+- 30-nov 4:29 p. m.: con foto + texto en 2 mensajes: 536 tibios, 54 ya compraron → **193 enviados, 0 fallos** (hoy 592).
+  El enlace ahora SÍ se ve en el chat (190 de 193). **PRIMERA VENTA CON EL CASINO**: Agustín, Medellín (…9623, Lucid 621864),
+  1 Tensor de cadena gris a $68.400 (normal $75.900), 7 min después del envío; el bot aplicó bien el 10 % y el resumen
+  salió con el precio con descuento. Confirma que el pie de foto ocultaba el texto (causa de 0 jugadas del 24 al 30-nov).
+  Hoy 62 pedidos en total; 14 de gente que recibió el casino ($1.215.410). Acumulado 45 = $4.598.310.
 - Ronald (24-nov): en este chat SOLO datos de La Bodeguita; no compararla ni mencionar Toro Verde.
 - Pendiente técnico: la foto de la máquina y los sonidos del casino todavía se cargan desde el almacenamiento de
   Shopify de otra tienda (no se ve marca). Pasarlos a un alojamiento propio de La Bodeguita.
