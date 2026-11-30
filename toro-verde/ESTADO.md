@@ -1115,3 +1115,9 @@ Carpeta Flujos / Recompra, 20 flujos, todos con Estado y Bandeja de Entrada ence
 - Los «382 pedidos» eran REGISTROS del embudo de Lucid, que incluye resúmenes sin confirmar, errores al subir y 7 repetidos. **Ventas confirmadas del día: 341 (307 subidas $63,9 M + 34 por subir $4,4 M) ≈ $68,3 M**, que cuadra con los ~350 de Lucid Sales. Aparte: 11 con error al subir ($2,3 M) y 24 sin confirmar ($1,3 M).
 - **Remarketing confirmado: 129 ventas · $29,8 M** (125 subidas + 4 por subir); más 3 con error ($1,2 M) y 10 sin confirmar. Pauta confirmada: 212 · $38,5 M.
 - Para próximos cortes: reportar siempre por etapa y sin repetidos, no el total de registros.
+
+### 29-11, 10:20 p. m. · Pedidos sin subir a Sales (Ronald: «que no queden volando ni repetidos»)
+- Los 37 de «Corregido - Por Subir» SÍ están en Lucid Sales (tienen «Pedido subido LucidSales»). Los 2 clientes con dos registros «subidos» (…9800, …4627) tienen un solo pedido en Sales (se actualizó, no se duplicó).
+- **9 pedidos confirmados NO entraron a Sales (~$2,0 M):** …1481 poma $899.900 (correo mal escrito), …5079 y …9330 galones, …5862 2 L, …5313, …0711, …6462, …1187 y «Rosa» (Honda) litros. Causa principal: el bot deja vacío el departamento cuando el cliente escribe ciudad y departamento juntos («Faltan campos obligatorios»).
+- Prueba en …9330: poner el departamento por API y lanzar «Subir nuevamente - LucidSales» (flujo 1773882547097) NO sirve: el flujo vuelve a guardar los datos viejos. No se insistió para no duplicar. Avisado el chat LUCID BOT.
+- Los 9 quedaron en la hoja de Karen (filas 113-121, prioridad 1) con todos los datos para subirlos a mano. El enlace al inbox de la hoja ya quedó con la dirección correcta: `https://panel.lucidbot.co/en/inbox?acc=1618008&id=<contacto>`.
