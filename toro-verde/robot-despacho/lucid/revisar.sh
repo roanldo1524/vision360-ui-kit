@@ -1,4 +1,6 @@
 cd "$(dirname "$0")"; [ -s lucidbot.key ] || { echo "SIN_LLAVE"; echo FIN; exit 0; }
+# Ronald 30-11: sistema en pausa mientras Karen sube pedidos a mano (no resubir nada a Dropi).
+[ -f /tmp/dropi/PAUSA_CONFIRMAR ] && { echo PAUSA_SUBIDAS: $(cat /tmp/dropi/PAUSA_CONFIRMAR); exit 0; }
 K=$(cat lucidbot.key); rm -rf oh; mkdir oh
 for off in $(seq 0 100 3000); do curl -s -H "X-ACCESS-TOKEN: $K" "https://panel.lucidbot.co/api/pipelines/705299/opportunities?limit=100&offset=$off" > oh/$off.json; n=$(python3 -c "import json;print(len(json.load(open('oh/$off.json')).get('data',[])))" 2>/dev/null); [ "$n" = "100" ] || break; done
 python3 -W ignore -c "
