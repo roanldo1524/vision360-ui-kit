@@ -20,8 +20,9 @@ import datetime as _dt
 # Ronald 29-11 7:40 a. m.: BF solo por WhatsApp hasta HOY domingo 29 a las 8 p. m. (01:00 UTC del 30) para todos; el lunes 30 hasta las 8 p. m.
 # solo para quien recibió la plantilla BF (etiqueta OFERTA BLACK FRIDAY 575954 o VENTA BLACK FRIDAY 751912). «Que suba con el PRECIO REAL DE VENTA».
 _AHORA = _dt.datetime.utcnow()
-BLACK = {149900, 239900, 899900, 479800} if _AHORA < _dt.datetime(2026, 12, 1, 1, 0) else set()
-BF_SOLO_ETIQUETA = _dt.datetime(2026, 11, 30, 1, 0) <= _AHORA < _dt.datetime(2026, 12, 1, 1, 0)
+# Ronald 30-11: los represados BF (lista REPRESADOS) se confirman con precio BF hasta el 10-12; nadie más.
+BLACK = {149900, 239900, 899900, 479800} if _AHORA < _dt.datetime(2026, 12, 10, 1, 0) else set()
+BF_SOLO_ETIQUETA = _dt.datetime(2026, 11, 30, 1, 0) <= _AHORA < _dt.datetime(2026, 12, 10, 1, 0)
 BF_ERRATAS = {149000: 149900, 239000: 239900}   # Lucid Sales a veces trae el BF sin los 900
 LITRO_BF_OK = ('2438', '2306', '9551', '2939')  # los únicos con litro a $89.100 (Ronald 29-11)
 BF_SET = {149900, 239900, 899900, 479800}
@@ -30,6 +31,9 @@ BLACK_GLOBAL, PRECIOS_BASE = set(BLACK), set(PRECIOS)
 # aunque ya haya pasado el cierre (lista: datos/represados_sin_stock_29-11.json). Vale hasta el 10-12.
 try: REPRESADOS = {str(x.get('contacto') or '')[-10:] for x in json.load(open('/home/user/vision360-ui-kit/toro-verde/robot-despacho/datos/represados_sin_stock_29-11.json'))} if _AHORA < _dt.datetime(2026, 12, 10) else set()
 except Exception: REPRESADOS = set()
+# Ronald 30-11: el stock se agotó el sábado 28-11 ~11 a. m.; todo pedido aceptado en Lucid hasta el domingo 29-11 a medianoche lleva su precio BF
+try: REPRESADOS |= {str(x.get('contacto') or '')[-10:] for x in json.load(open('/home/user/vision360-ui-kit/toro-verde/robot-despacho/datos/bf_sabado_domingo.json'))} if _AHORA < _dt.datetime(2026, 12, 10) else set()
+except Exception: pass
 PRECIOS |= BLACK
 LITROS = {'LITRO': 1, 'GALON': 4, 'POMA': 20, '2 LITROS': 2}
 FLETE_MAX = 30000  # Ronald 21-11: más de $30.000 de envío → revisión humana
@@ -94,7 +98,7 @@ for d in det:
     # Ronald 26-11: «clientes que tienen más del 50 % de devolución deben solicitar abono» (pedir_anticipo.py les pide el abono); 50 % o menos se confirma.
     # Ronald 27-11 (EXCEPCIÓN): si tiene UNA sola devolución más que entregas (p. ej. 0 y 1, o 2 y 3), se le pidió anticipo y no respondió,
     # pedir_anticipo.py le manda el audio «te damos la oportunidad sin anticipo» y anota el pedido en excepcion_audio.json → aquí ya no frena.
-    _exc = d['id'] in EXCEPCION and dev - ent == 1
+    _exc = False   # Ronald 30-11: excepción sin anticipo EN PAUSA (clientes con muchas devoluciones no van contra entrega). Antes: d['id'] in EXCEPCION and dev - ent == 1
     if ent + dev > 0 and dev / (ent + dev) > 0.5 and not _exc: motivos.append(f'recibe solo el {round(100*ent/(ent+dev))} % ({ent} entregados, {dev} devueltos)')
     if re.search(r'riesgosa|cr[ií]tica', gp.get('risk_label') or '', re.I): motivos.append(f'Dropi lo marca {gp.get("risk_label")}')
     # Repetido en Dropi
@@ -164,7 +168,7 @@ for d in det:
     for _p in ('/home/user/vision360-ui-kit/toro-verde/robot-despacho/datos/precio_bf_forzado.json', os.path.join(os.path.dirname(os.path.abspath(__file__)), 'precio_bf_forzado.json')):
         try: _PF = json.load(open(_p)); break
         except Exception: pass
-    _bf = _PF.get((d.get('phone') or '')[-4:]) if BLACK else None
+    _bf = (_PF.get((d.get('phone') or '')[-10:]) or _PF.get((d.get('phone') or '')[-4:])) if (BLACK or (d.get('phone') or '')[-10:] in REPRESADOS) else None
     _de = {149900: (169000, 152100), 239900: (269000, 242100), 899900: (995000, 895500), 479800: (538000, 484200)}
     if _bf and 'precio' not in editar and len(d['items']) == 1 and round(d['total']) in _de.get(_bf, ()):
         editar['precio'] = int(round(_bf / max(1, d['items'][0]['q'])))

@@ -66,6 +66,9 @@ if 7 <= h < 21:
 # proceso de confirmación». El audio dice que le damos la oportunidad SIN anticipo. Se manda una sola vez, 3 h o más después de pedir el
 # anticipo, si no mandó comprobante ni escribió nada, con el chat abierto y sin modo humano. El pedido queda en excepcion_audio.json y
 # razonar.py ya no lo frena por devoluciones (el resto de reglas sigue igual). Si devuelve 2 o más que lo que recibe, sigue el anticipo.
+# Ronald 30-11 (chat de pauta): «cuando se le manda el flujo para clientes con muchas devoluciones, esos clientes no se les puede contraentrega».
+# La excepción del 27-11 (audio «oportunidad sin anticipo») queda EN PAUSA hasta que Ronald confirme.
+EXCEPCION_ACTIVA = False
 AUDIO = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'audios', 'anticipo_sin_respuesta.ogg')
 EXC = '/tmp/dropi/excepcion_audio.json'; exc = json.load(open(EXC)) if os.path.exists(EXC) else {}
 def url_audio():
@@ -96,6 +99,7 @@ if 7 <= h < 21 and os.path.exists(AUDIO):
         lt = (((dd.get('huella') or {}).get('global_profile') or {}).get('lifetime_totals') or {})
         ent, dev = int(lt.get('delivered') or r.get('ent') or 0), int(lt.get('returned') or r.get('dev') or 0)
         if dev - ent != 1: continue
+        if not EXCEPCION_ACTIVA: continue   # Ronald 30-11: «clientes con muchas devoluciones no se les puede contraentrega» → excepción en pausa
         if respondio(c, r['enviado']): continue
         try:
             info = get(f'/contacts/{c}')
