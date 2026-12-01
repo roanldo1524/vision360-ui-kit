@@ -19,10 +19,10 @@
  "Gestor de tickets y CAS": {
   "area": "Logística y CAS",
   "voz": "rounded",
-  "nuevo": "Hoy 29-11: 8 quejas puestas (Interrapidísimo 3, Envia 4, Coordinadora 1) y 6 escaladas cuando la IA de Dropi las cerró sin resolver.",
-  "mejoro": "De 94 guías con queja anterior, 55 ya se movieron. 0 casos necesitaron IA.",
-  "problema": "La IA del CAS de Dropi cierra la queja con una respuesta genérica sin mover la guía.",
-  "solucion": "El robot pide asesor humano (escala) en la siguiente vuelta, sin que una persona lo haga."
+  "nuevo": "Hoy 1-12 (5 p. m.): 81 casos revisados; 8 mensajes al CAS (26 en espera, 5 escalados, 4 de oficina, 2 devoluciones). 40 ya cerrados.",
+  "mejoro": "Solo 2 de 81 casos necesitaron IA (2 %); ahora tienen regla y la próxima vez los resuelve el código.",
+  "problema": "Respuestas de espera o de cierre («se validará con la agencia», «presentamos disculpas») caían en OTRO y pedían IA.",
+  "solucion": "Regla nueva en cas_auto.py: se clasifican como ESPERA y el robot vuelve a revisar en la siguiente vuelta."
  },
  "Rastreador de oficinas": {
   "area": "Rastreo al cliente",
