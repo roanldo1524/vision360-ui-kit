@@ -112,11 +112,19 @@ open('/tmp/dropi/garantia_contactos.txt', 'w').write('\n'.join(sorted({r['contac
 # dice que nos compró); si tiene varios pedidos, preguntar cuál no le sirvió; preguntar la fecha en que compró».
 # Se buscan TODOS los pedidos del celular en Dropi (~15 meses). Solo hay garantía con un pedido ENTREGADO.
 import subprocess
-compras = {}
-try:
-    subprocess.run(['node', 'compras_tel.js'] + [r['contact_id'][2:] for r in casos], cwd='/tmp/dropi', capture_output=True, timeout=60 + 25 * len(casos))
-    compras = json.load(open('/tmp/dropi/compras_tel.json'))
-except Exception as ex: print('COMPRAS_ERROR', str(ex)[:80])
+# 1-12: con muchos casos la consulta tardaba más de 15 min y la vuelta se cortaba sin enviar nada. Ahora se guarda en caché
+# (/tmp/dropi/compras_cache.json) y en cada vuelta solo se consultan hasta 25 celulares nuevos; los demás quedan para la siguiente.
+CACHE = '/tmp/dropi/compras_cache.json'
+try: compras = json.load(open(CACHE))
+except Exception: compras = {}
+nuevos = [t for t in dict.fromkeys(r['contact_id'][2:] for r in casos) if not isinstance(compras.get(t), list)][:25]
+if nuevos:
+    try:
+        subprocess.run(['node', 'compras_tel.js'] + nuevos, cwd='/tmp/dropi', capture_output=True, timeout=60 + 25 * len(nuevos))
+        compras.update(json.load(open('/tmp/dropi/compras_tel.json')))
+        json.dump(compras, open(CACHE, 'w'))
+    except Exception as ex: print('COMPRAS_ERROR', str(ex)[:80])
+print('COMPRAS consultados', len(nuevos), '| en caché', sum(isinstance(v, list) for v in compras.values()), '| casos', len(casos))
 def entregados(tel):
     x = compras.get(tel)
     if x is None or isinstance(x, dict): return None  # no se pudo consultar → revisión manual, no se escribe
