@@ -285,3 +285,8 @@ Taloneras 9 % (11) · Paraguas 0 % (11) · Chaleco 0 % (7).
   Referencia Toro Verde 18–23 nov: 2.523 recibieron, 67 ventas, $11,5 M; el 22 compró el 1,2 %.
 - Mejorar con datos, un cambio a la vez: si no juegan → cambiar mensaje/imagen; si juegan y no piden → cambiar premio.
 - Las tareas automáticas (10 a. m., 4 p. m. y 9 p. m. de Bogotá) se programan SOLO con la aprobación de Ronald.
+
+### 2026-12-01 10:10 a. m. (Bogotá) — envío automático
+- Enviados 312, fallos 0 (401 tibios, 73 ya habían comprado y se sacaron). Total histórico: 4.081 personas.
+- Envío del 30-nov: 8 pedidos (≈ $818.710), 4 con premio (…9623 $68.400, …9416 $90.000, …5145 $116.100, …4177 $77.310 = $351.810).
+- Envío del 1-dic: aún 0 pedidos (se acaba de mandar).
