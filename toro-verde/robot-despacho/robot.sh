@@ -22,6 +22,15 @@ timeout 900 python3 -W ignore -I robot/telefonos.py | grep -E "^TEL_|^TELEFONOS"
 python3 -I -c "import json;open('robot/contactos_dropi.txt','w').write('\n'.join(d.get('chat') or '57'+d['phone'] for d in json.load(open('/tmp/dropi/detalle.json'))))"
 timeout 1200 python3 -W ignore -I robot/decidir.py --contactos robot/contactos_dropi.txt | head -1
 python3 -I robot/razonar.py | head -1
+# Ronald 30-11 (aprendizaje del día): CONFIRMAR PRIMERO lo que ya está listo y después hacer los ajustes. Antes se esperaba a terminar
+# 40-80 ajustes (40 s cada uno) + segunda vuelta, y si la vuelta se cortaba no se confirmaba nada. Mismo filtro de seguridad (revision_auto).
+if [ ! -f /tmp/dropi/PAUSA_CONFIRMAR ]; then
+  python3 -I -c "
+import json;a=json.load(open('/tmp/dropi/acciones.json'))
+json.dump({'confirmar':[{'id':x['id'],'n':x['nombre']} for x in a if x['accion']=='CONFIRMAR'],'etiquetar':[]},open('/tmp/dropi/plan.json','w'),ensure_ascii=False)"
+  python3 -I robot/revision_auto.py partir | grep -E "^AUTO" | sed 's/^/PRIMERO_/'
+  bash robot/conf_seguro.sh | awk -F' \\| ' '{print $1}' | sort | uniq -c | sed 's/^ */CONFIRMADO_PRIMERO /'
+fi
 # Ediciones (precio del chat / transportadora con la que recibe): Dropi crea un ID nuevo; se confirma en la siguiente vuelta tras volver a razonar.
 python3 -I -c "
 import json;a=json.load(open('/tmp/dropi/acciones.json'))
@@ -77,7 +86,7 @@ if [ -n "$ROBOT_PAUSA" ]; then
   # Ronald 25-11: «muy poca IA». Las reglas (revision_auto.py) confirman de una lo SEGURO; solo las DUDAS quedan en fichas para la IA.
   # Si la IA no las revisa en 2 h (sin cupo), pasan solas a REVISAR HUMANO para Karen: el sistema nunca se queda quieto.
   python3 -I robot/revision_auto.py partir | grep -E "^AUTO"
-  (cd /tmp/dropi && node confirmar.js) | awk -F' \\| ' '{print $1}' | sort | uniq -c | sed 's/^ */AUTO_CONFIRMAR /'
+  bash robot/conf_seguro.sh | awk -F' \\| ' '{print $1}' | sort | uniq -c | sed 's/^ */AUTO_CONFIRMAR /'
   python3 -I -c "
 import json,os
 E='/tmp/dropi/etiquetados.json';ya=set(json.load(open(E))) if os.path.exists(E) else set()
@@ -85,7 +94,7 @@ p=json.load(open('/tmp/dropi/plan.json'));json.dump(sorted(ya|{x['id'] for x in 
   python3 -I robot/revision_auto.py resto
   python3 -I robot/fichas.py; rm -f /tmp/dropi/vetados.txt; echo ESPERA_REVISION_DEL_AGENTE; exit 0
 fi
-(cd /tmp/dropi && node confirmar.js) | awk -F' \\| ' '{print $1}' | sort | uniq -c
+bash robot/conf_seguro.sh | awk -F' \\| ' '{print $1}' | sort | uniq -c
 python3 -I -c "
 import json,os
 E='/tmp/dropi/etiquetados.json';ya=set(json.load(open(E))) if os.path.exists(E) else set()
