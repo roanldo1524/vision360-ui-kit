@@ -1,0 +1,419 @@
+{% comment %}
+  YUNABI · Landing "Plan Manada" (celular primero, carga rápida).
+  Estructura: caja de compra arriba (como Lummia) + secciones del brief "Hell Yes Offer".
+  Todo en Shadow DOM, sin librerías, sin imágenes obligatorias: cada foto es un espacio que se llena con un archivo
+  y, si no existe, muestra un dibujo limpio. Reglas: /CLAUDE.md.
+{% endcomment %}
+{%- liquid
+  assign p1 = section.settings.precio_1 | default: 99900
+  assign p2 = section.settings.precio_2 | default: 139900
+  assign p3 = section.settings.precio_3 | default: 199900
+  assign t2 = section.settings.tachado_2 | default: 199800
+  assign t3 = section.settings.tachado_3 | default: 399600
+  assign wa = section.settings.whatsapp | default: '573113854058'
+-%}
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Quicksand:wght@400;500;600;700&display=swap" onload="this.onload=null;this.rel='stylesheet'"><noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Quicksand:wght@400;500;600;700&display=swap"></noscript>
+<style>header,footer,.shopify-section-group-header-group,.shopify-section-group-footer-group,#shopify-section-header,#shopify-section-footer{display:none!important}body{margin:0;background:#F7F5DE}#es-sticky{opacity:0!important;pointer-events:none!important}#ym-apps{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}#ym-host{display:block;min-height:100vh}</style>
+<div id="ym-apps" aria-hidden="true">{%- for block in section.blocks -%}{%- if block.type == '@app' -%}{% render block %}{%- endif -%}{%- endfor -%}</div>
+<div style="display:none">{%- form 'product', product, id: 'ym-product-form' -%}<input type="hidden" name="id" value="{{ product.selected_or_first_available_variant.id }}"><input type="hidden" name="quantity" value="1">{%- endform -%}</div>
+<script>(function(){try{var pm=window.postMessage;if(pm&&!pm.__ym){var w=function(){try{return pm.apply(this,arguments)}catch(e){}};w.__ym=1;window.postMessage=w}}catch(e){}
+addEventListener('error',function(e){var m=(e&&e.message)||'';if(/java object is gone|Script error/i.test(m)){if(e.preventDefault)e.preventDefault();return true}},true)})();</script>
+<div id="ym-host"></div>
+
+<template id="ym-tpl"><style>
+.y{--cream:#F7F5DE;--brown:#512B21;--orange:#FC5A2B;--amber:#F1B32C;--body:#6B5A52;--line:rgba(81,43,33,.10);--card:rgba(255,255,255,.55);--ease:cubic-bezier(.23,1,.32,1);
+  --disp:'Fredoka','Trebuchet MS',system-ui,sans-serif;--txt:'Quicksand',system-ui,sans-serif;
+  display:block;background:var(--cream);color:var(--brown);font:500 16px/1.6 var(--txt);-webkit-font-smoothing:antialiased;overflow-x:clip;padding-bottom:78px}
+:where(.y) *{box-sizing:border-box;margin:0;padding:0}
+:where(.y) :is(img,svg){display:block;max-width:100%}
+:where(.y) button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+:where(.y) :is(h1,h2,h3){font-family:var(--disp);font-weight:600;letter-spacing:-.025em;line-height:1.08;text-wrap:balance;color:var(--brown)}
+:where(.y) p{text-wrap:pretty}
+.w{width:100%;max-width:560px;margin:0 auto;padding:0 20px}
+.lb{display:inline-block;font:700 11px/1 var(--txt);letter-spacing:.15em;text-transform:uppercase;color:var(--orange)}
+.sec{padding:72px 0 0;content-visibility:auto;contain-intrinsic-size:auto 640px}
+.sec h2{font-size:clamp(28px,7.6vw,36px);margin-top:10px}
+.lead{margin-top:12px;color:var(--body);font-size:16.5px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:20px;box-shadow:0 4px 20px -2px rgba(81,43,33,.05),0 2px 8px -1px rgba(81,43,33,.03)}
+svg.ic{width:24px;height:24px;fill:none;stroke:var(--brown);stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+/* barra */
+.bar{position:sticky;top:0;z-index:30;background:var(--brown);color:#FFF6E3;text-align:center;padding:9px 14px;font:700 12.5px/1.3 var(--txt);letter-spacing:.01em}
+/* galería */
+.gal{margin:12px 12px 0;max-width:536px;margin-inline:auto;border-radius:24px;overflow:hidden;background:#EFE9C6;aspect-ratio:1/1;position:relative}
+.gal img,.gal svg.art{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.gal img{z-index:1}
+.gal .tag{position:absolute;z-index:2;left:12px;top:12px;padding:7px 11px;border-radius:99px;background:var(--brown);color:#FFF6E3;font:700 10.5px/1 var(--txt);letter-spacing:.14em;text-transform:uppercase}
+/* compra */
+.buy{padding-top:22px}
+.buy h1{font-size:clamp(31px,9vw,42px);margin-top:10px}
+.sub{margin-top:12px;color:var(--body);font-size:16.5px;line-height:1.55}
+.pts{list-style:none;margin-top:16px;display:grid;gap:9px}
+.pts li{display:flex;gap:10px;align-items:flex-start;font:600 15.5px/1.4 var(--txt)}
+.pts svg{flex:none;width:20px;height:20px;margin-top:1px;stroke:var(--orange);stroke-width:2.2}
+.plans{display:grid;gap:10px;margin-top:20px}
+.pl{position:relative;display:grid;grid-template-columns:22px 1fr auto;align-items:center;gap:12px;text-align:left;padding:15px 16px;border-radius:16px;background:#FFFDF2;border:1px solid var(--line);box-shadow:0 4px 20px -2px rgba(81,43,33,.05);transition:transform 200ms var(--ease),border-color 200ms,box-shadow 200ms}
+.pl:active{transform:scale(.98)}
+.pl .rd{width:20px;height:20px;border-radius:50%;border:1.5px solid rgba(81,43,33,.3);display:grid;place-items:center}
+.pl .rd::after{content:"";width:10px;height:10px;border-radius:50%;background:var(--brown);transform:scale(.4);opacity:0;transition:transform 220ms var(--ease),opacity 160ms}
+.pl.on{border-color:var(--amber);box-shadow:0 0 0 1.5px var(--amber),0 8px 30px rgba(81,43,33,.08)}
+.pl.on .rd{border-color:var(--brown)}.pl.on .rd::after{transform:scale(1);opacity:1}
+.pl strong{display:block;font:700 16px/1.2 var(--txt)}
+.pl small{display:block;margin-top:2px;font:600 12.5px/1.3 var(--txt);color:var(--body)}
+.pl .pp{text-align:right}.pl .pp b{display:block;font:700 18px/1.1 var(--disp);letter-spacing:-.02em}
+.pl .pp s{display:block;margin-top:3px;font:500 12px/1 var(--txt);color:#9C8A80}
+.pl .rb{position:absolute;right:14px;top:-9px;padding:5px 9px;border-radius:99px;background:var(--amber);color:var(--brown);font:700 10px/1 var(--txt);letter-spacing:.12em;text-transform:uppercase}
+.cta{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;min-height:60px;margin-top:18px;padding:0 20px;border-radius:99px;background:var(--orange);color:#fff;font:700 17px/1.1 var(--txt);text-align:center;box-shadow:0 14px 28px -12px rgba(252,90,43,.55);transition:transform 200ms ease-out}
+.cta:active{transform:scale(.98)}
+@media (hover:hover){.cta:hover{transform:scale(1.01)}}
+.fear{margin-top:12px;text-align:center;font:600 13px/1.45 var(--txt);color:var(--body)}
+.gar{display:flex;gap:12px;align-items:center;margin-top:16px;padding:14px 16px}
+.gar b{display:block;font:700 15px/1.25 var(--txt)}.gar span{display:block;margin-top:2px;font:500 13.5px/1.4 var(--txt);color:var(--body)}
+/* problema */
+.three{display:grid;gap:10px;margin-top:22px}
+.three .card{padding:18px}
+.three h3{font:700 16.5px/1.25 var(--txt);margin-top:10px;letter-spacing:-.01em}
+.three p{margin-top:4px;font-size:15px;color:var(--body)}
+.txt{margin-top:14px;color:var(--body);font-size:16.5px}
+/* qué es: bento asimétrico */
+.bento{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:22px}
+.bento .card{padding:18px 16px}
+.bento .card:first-child{grid-column:span 2}
+.bento b{display:block;margin-top:10px;font:700 15.5px/1.25 var(--txt)}
+.bento span{display:block;margin-top:3px;font-size:14.5px;line-height:1.45;color:var(--body)}
+.art-box{margin-top:22px;border-radius:24px;overflow:hidden;aspect-ratio:4/3;position:relative;background:#EFE9C6}
+.art-box img,.art-box svg.art{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}.art-box img{z-index:1}
+.small{margin-top:14px;font:600 13.5px/1.5 var(--txt);color:var(--body)}
+/* peso */
+.wsel{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:20px}
+.wsel button{min-height:64px;padding:8px;border-radius:16px;background:#FFFDF2;border:1px solid var(--line);font:700 14.5px/1.2 var(--txt);transition:transform 160ms var(--ease),background-color 200ms,color 200ms}
+.wsel button:active{transform:scale(.97)}
+.wsel button[aria-pressed="true"]{background:var(--brown);color:#FFF6E3;border-color:var(--brown)}
+.wout{margin-top:14px;padding:18px;display:none}
+.wout.on{display:block;animation:fi 260ms var(--ease)}
+@keyframes fi{from{opacity:0;transform:translateY(6px)}}
+.wout h3{font:700 19px/1.2 var(--disp)}
+.wout p{margin-top:8px;font-size:15.5px;color:var(--body)}
+.wout .cta{margin-top:14px;min-height:54px}
+/* comparación */
+.tw{margin-top:20px;overflow-x:auto;border-radius:20px;scrollbar-width:none}.tw::-webkit-scrollbar{display:none}
+table{width:100%;min-width:480px;border-collapse:separate;border-spacing:0;font:600 14px/1.3 var(--txt);background:#FFFDF2;border:1px solid var(--line);border-radius:20px;overflow:hidden}
+th,td{padding:13px 10px;text-align:center;border-top:1px solid var(--line)}
+th{background:var(--brown);color:#FFF6E3;font:700 12.5px/1.2 var(--txt);border-top:0}
+td:first-child,th:first-child{text-align:left;padding-left:14px;position:sticky;left:0;background:inherit}
+td:first-child{background:#FFFDF2}th:first-child{background:var(--brown)}
+.yn{background:rgba(241,179,44,.2);font-weight:700}th.yn{background:var(--orange);color:#fff}
+.no{color:#B06A5A}.ok{color:#3F7A3A}
+/* oferta */
+.offer{display:grid;gap:14px;margin-top:22px}
+.of{position:relative;padding:20px 18px}
+.of.big{background:#FFFBE9;border:2px solid var(--amber);box-shadow:0 30px 60px -15px rgba(81,43,33,.14),0 15px 30px -10px rgba(81,43,33,.06)}
+.of .rb{position:absolute;left:18px;top:-11px;padding:6px 11px;border-radius:99px;background:var(--amber);color:var(--brown);font:700 10.5px/1 var(--txt);letter-spacing:.13em;text-transform:uppercase}
+.of h3{font:700 22px/1.1 var(--disp);margin-top:4px}
+.of .pr{display:flex;align-items:baseline;gap:10px;margin-top:10px;flex-wrap:wrap}
+.of .pr b{font:700 36px/1 var(--disp);letter-spacing:-.03em}.of .pr s{font:500 16px/1 var(--txt);color:#9C8A80}
+.of .pf{margin-top:4px;font:700 14px/1.3 var(--txt);color:var(--orange)}
+.of ul{list-style:none;margin-top:14px;display:grid;gap:8px}
+.of li{display:flex;gap:9px;font:600 14.5px/1.35 var(--txt)}
+.of li svg{flex:none;width:18px;height:18px;margin-top:1px;stroke:var(--orange);stroke-width:2.4}
+.of .gift{margin-top:12px;padding:10px 12px;border-radius:12px;background:rgba(241,179,44,.2);font:700 13.5px/1.35 var(--txt)}
+.of .cta{margin-top:16px}
+.solid{margin-top:14px;text-align:center;font:700 14px/1.4 var(--txt)}
+.trust{margin-top:10px;display:flex;flex-wrap:wrap;justify-content:center;gap:6px 14px;font:600 13px/1.3 var(--txt);color:var(--body)}
+/* bonos */
+.bon{display:grid;gap:10px;margin-top:22px}
+.bn{display:grid;grid-template-columns:84px 1fr;gap:14px;align-items:center;padding:12px}
+.bn .im{border-radius:14px;aspect-ratio:1;position:relative;overflow:hidden;background:#EFE9C6}
+.bn .im img,.bn .im svg.art{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}.bn .im img{z-index:1}
+.bn b{display:block;font:700 16px/1.25 var(--txt)}.bn p{margin-top:3px;font-size:14.5px;line-height:1.45;color:var(--body)}
+.bn em{display:inline-block;margin-top:6px;font:700 12.5px/1 var(--txt);font-style:normal;color:var(--orange)}.bn em s{color:#9C8A80;margin-right:6px}
+/* garantía */
+.g3{display:grid;gap:10px;margin-top:22px;counter-reset:g}
+.g3 .card{display:grid;grid-template-columns:44px 1fr;gap:14px;padding:18px}
+.g3 .n{font:700 40px/1 var(--disp);color:var(--amber)}
+.g3 b{display:block;font:700 16.5px/1.25 var(--txt)}.g3 p{margin-top:3px;font-size:15px;color:var(--body)}
+.seal{display:grid;place-items:center;margin:22px auto 0;width:128px;height:128px;border-radius:50%;background:var(--brown);color:#FFF6E3;text-align:center;font:600 15px/1.15 var(--disp);padding:16px;box-shadow:0 0 0 5px var(--cream),0 0 0 7px var(--amber)}
+.seal small{display:block;margin-top:2px;font:700 9.5px/1 var(--txt);letter-spacing:.14em;text-transform:uppercase;color:var(--amber)}
+/* línea de tiempo */
+.tl{list-style:none;margin-top:22px;position:relative;padding-left:26px}
+.tl::before{content:"";position:absolute;left:7px;top:6px;bottom:6px;width:2px;background:rgba(81,43,33,.15);border-radius:2px}
+.tl li{position:relative;padding:0 0 20px}.tl li:last-child{padding-bottom:0}
+.tl li::before{content:"";position:absolute;left:-26px;top:5px;width:16px;height:16px;border-radius:50%;background:var(--cream);border:3px solid var(--orange)}
+.tl b{display:block;font:700 17px/1.2 var(--disp)}.tl span{display:block;margin-top:3px;font-size:15.5px;color:var(--body)}
+/* faq */
+.faq{margin-top:20px;border-radius:24px;padding:4px 18px}
+.faq details{border-top:1px solid var(--line)}.faq details:first-child{border-top:0}
+.faq summary{list-style:none;display:flex;align-items:center;justify-content:space-between;gap:14px;min-height:56px;padding:14px 0;cursor:pointer;font:700 15.5px/1.3 var(--txt);-webkit-tap-highlight-color:transparent}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary i{flex:none;width:18px;height:18px;position:relative;transition:transform 260ms var(--ease)}
+.faq summary i::before,.faq summary i::after{content:"";position:absolute;left:3px;right:3px;top:8px;height:1.8px;border-radius:2px;background:var(--brown)}
+.faq summary i::after{transform:rotate(90deg)}
+.faq details[open] summary i{transform:rotate(45deg)}
+.faq .a{display:grid;grid-template-rows:0fr;transition:grid-template-rows 260ms var(--ease)}
+.faq details[open] .a{grid-template-rows:1fr}
+.faq .a>div{overflow:hidden}.faq .a p{padding:0 0 16px;color:var(--body);font-size:15.5px}
+/* cierre */
+.end{margin:72px 12px 0;max-width:536px;margin-inline:auto;padding:34px 22px 26px;border-radius:28px;background:var(--brown);color:#FFF6E3;text-align:center;content-visibility:auto;contain-intrinsic-size:auto 420px}
+.end h2{color:#FFF6E3;font-size:clamp(27px,7.4vw,34px)}
+.end p{margin-top:10px;color:#E8D9C2;font-size:16px}
+.end .trust{color:#E8D9C2}
+.legal{margin:28px auto 0;max-width:560px;padding:0 20px;text-align:center;font:500 12.5px/1.65 var(--txt);color:#8A766C}
+.legal a{color:inherit;text-decoration:underline;text-underline-offset:3px}
+/* testimonios ocultos */
+.tst[hidden]{display:none}
+/* barra fija */
+.sb{position:fixed;left:0;right:0;bottom:0;z-index:40;padding:10px 14px calc(10px + env(safe-area-inset-bottom));background:rgba(247,245,222,.9);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border-top:1px solid var(--line);transform:translateY(110%);transition:transform 260ms var(--ease)}
+.sb.on{transform:none}.sb .cta{margin:0;min-height:54px;max-width:520px;margin-inline:auto}
+.toast{position:fixed;left:50%;bottom:96px;transform:translate(-50%,10px);opacity:0;padding:12px 16px;border-radius:12px;background:var(--brown);color:#fff;font:600 14px/1.3 var(--txt);transition:opacity 200ms,transform 200ms var(--ease);pointer-events:none;z-index:50;max-width:90vw}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+.rvl{opacity:0;transform:translateY(12px);transition:opacity 420ms var(--ease),transform 420ms var(--ease)}.rvl.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){.rvl{opacity:1;transform:none;transition:none}.y *{transition-duration:0ms!important;animation:none!important}}
+@media (min-width:900px){.w{max-width:620px}.y{padding-bottom:0}.sb{display:none}}
+</style>
+<main class="y" id="y">
+<div class="bar">🎄 Precio de Navidad: 4 frascos a mitad de precio · Pagas al recibir · Envío gratis</div>
+
+<section aria-label="Producto">
+  <div class="gal">
+    <svg class="art" viewBox="0 0 400 400" aria-hidden="true"><rect width="400" height="400" fill="#EFE9C6"/><circle cx="200" cy="220" r="150" fill="#F7F5DE"/><rect x="140" y="130" width="120" height="170" rx="22" fill="#512B21"/><rect x="132" y="104" width="136" height="38" rx="14" fill="#FC5A2B"/><rect x="156" y="178" width="88" height="82" rx="12" fill="#F7F5DE"/><text x="200" y="228" text-anchor="middle" font-family="Fredoka,sans-serif" font-weight="600" font-size="22" fill="#512B21">Yunabi</text></svg>
+    <img src="{{ 'yunabi-hero.webp' | file_url }}&width=720" srcset="{{ 'yunabi-hero.webp' | file_url }}&width=480 480w,{{ 'yunabi-hero.webp' | file_url }}&width=720 720w,{{ 'yunabi-hero.webp' | file_url }}&width=1080 1080w" sizes="(min-width:600px) 536px,100vw" alt="Perro recibiendo un bocado Yunabi con el frasco al lado" width="720" height="720" fetchpriority="high" decoding="async" onerror="this.remove()">
+    <span class="tag">Hecho en Colombia</span>
+  </div>
+  <div class="w buy" id="oferta">
+    <span class="lb">Para perros y gatos · Hecho en Colombia</span>
+    <h1>El multivitamínico natural que tu perro te pide todos los días</h1>
+    <p class="sub">Bocados horneados con órganos de res, verduras y fibra prebiótica. Sin colorantes ni conservantes. Un solo gesto al día para apoyar su digestión, su energía, sus huesos y sus articulaciones.</p>
+    <ul class="pts">
+      <li><svg class="ic" viewBox="0 0 24 24"><path d="M5 12l4 4 10-10"/></svg>Se lo come solo: sin pastillas escondidas en la comida</li>
+      <li><svg class="ic" viewBox="0 0 24 24"><path d="M5 12l4 4 10-10"/></svg>Reemplaza 3 o 4 productos por uno</li>
+      <li><svg class="ic" viewBox="0 0 24 24"><path d="M5 12l4 4 10-10"/></svg>Si no se lo come, te devolvemos tu plata</li>
+    </ul>
+    <div class="plans" role="radiogroup" aria-label="Elige tu plan">
+      <button class="pl on" type="button" role="radio" aria-checked="true" data-k="3"><span class="rb">Mitad de precio</span><span class="rd"></span><span><strong>Plan Manada · 4 frascos</strong><small id="pl3"></small></span><span class="pp"><b>{{ p3 | times: 100 | money_without_trailing_zeros }}</b><s>{{ t3 | times: 100 | money_without_trailing_zeros }}</s></span></button>
+      <button class="pl" type="button" role="radio" aria-checked="false" data-k="2"><span class="rb">El más elegido</span><span class="rd"></span><span><strong>Kit Mes · 2 frascos</strong><small id="pl2"></small></span><span class="pp"><b>{{ p2 | times: 100 | money_without_trailing_zeros }}</b><s>{{ t2 | times: 100 | money_without_trailing_zeros }}</s></span></button>
+      <button class="pl" type="button" role="radio" aria-checked="false" data-k="1"><span class="rd"></span><span><strong>Kit Prueba · 1 frasco</strong><small id="pl1"></small></span><span class="pp"><b>{{ p1 | times: 100 | money_without_trailing_zeros }}</b></span></button>
+    </div>
+    <button class="cta js-order" type="button" id="heroBtn"><span id="heroTxt">Quiero el Plan Manada</span><span>→</span></button>
+    <p class="fear">Pagas al recibir · Envío gratis · Garantía triple · Hecho en Colombia</p>
+    <div class="card gar"><svg class="ic" viewBox="0 0 24 24" style="width:30px;height:30px"><path d="M12 3l7 3v5c0 5-3 8-7 10-4-2-7-5-7-10V6z"/><path d="M9 12l2 2 4-4"/></svg><div><b>Triple Garantía · El perro manda</b><span>Si no se lo come con ganas, te devolvemos el 100%.</span></div></div>
+  </div>
+</section>
+
+<section class="sec"><div class="w">
+  <span class="lb rvl">¿Cuánto pesa tu peludo?</span>
+  <h2 class="rvl">Te decimos cuánto le toca y cuánto le dura</h2>
+  <div class="wsel rvl" role="group" aria-label="Peso de tu perro">
+    <button type="button" data-w="1" aria-pressed="false">Hasta 10 kg</button><button type="button" data-w="2" aria-pressed="false">De 10 a 25 kg</button><button type="button" data-w="3" aria-pressed="false">Más de 25 kg</button>
+  </div>
+  <div class="wout card" id="wout" aria-live="polite">
+    <h3 id="wTitle"></h3><p id="wDur"></p><p id="wExtra"></p>
+    <button class="cta" type="button" id="wBtn">Ver su kit recomendado →</button>
+  </div>
+</div></section>
+
+<section class="sec"><div class="w">
+  <span class="lb rvl">El problema</span>
+  <h2 class="rvl">No le estás fallando a tu peludo. Solo te ha faltado un sistema.</h2>
+  <p class="txt rvl">Compras la pastilla y te la escupe. Compras el snack y es puro colorante. Compras otro producto para las articulaciones y a la semana ya se te olvidó dárselo. Gastas plata, te sientes culpable, y él no recibe ese cuidado extra todos los días.</p>
+  <div class="three">
+    <div class="card rvl"><svg class="ic" viewBox="0 0 24 24"><rect x="3" y="9" width="18" height="6" rx="3" transform="rotate(-35 12 12)"/><path d="M9.5 8.5l5 5"/></svg><h3>Las pastillas</h3><p>Hay que esconderlas, las escupe y a la semana te rindes.</p></div>
+    <div class="card rvl"><svg class="ic" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="9" cy="10" r=".8"/><circle cx="14" cy="9" r=".8"/><circle cx="13" cy="14" r=".8"/></svg><h3>Los snacks comerciales</h3><p>Mucho sabor, colorantes y poco que lo cuide.</p></div>
+    <div class="card rvl"><svg class="ic" viewBox="0 0 24 24"><path d="M3 4h3l2.5 11h9L20 7H7"/><circle cx="10" cy="19" r="1.3"/><circle cx="17" cy="19" r="1.3"/></svg><h3>Comprar 3 o 4 productos</h3><p>Sale caro, confunde y nadie es constante.</p></div>
+  </div>
+</div></section>
+
+<section class="sec"><div class="w">
+  <span class="lb rvl">Qué es Yunabi</span>
+  <h2 class="rvl">Un solo bocado. Todo lo que necesita su rutina.</h2>
+  <div class="art-box rvl"><svg class="art" viewBox="0 0 400 300" aria-hidden="true"><rect width="400" height="300" fill="#EFE9C6"/><circle cx="120" cy="150" r="46" fill="#512B21"/><circle cx="210" cy="120" r="38" fill="#FC5A2B"/><circle cx="270" cy="190" r="44" fill="#F1B32C"/><circle cx="170" cy="215" r="30" fill="#512B21" opacity=".8"/></svg><img src="{{ 'yunabi-bocados.webp' | file_url }}&width=720" alt="Bocados Yunabi fuera del frasco con zanahoria, verduras y órganos de res" width="720" height="540" loading="lazy" decoding="async" onerror="this.remove()"></div>
+  <div class="bento">
+    <div class="card rvl"><svg class="ic" viewBox="0 0 24 24"><path d="M6 6a3 3 0 1 1 3 4l6 6a3 3 0 1 1-4 3L5 13a3 3 0 0 1 1-7z"/></svg><b>Proteína de órganos de res</b><span>Acompaña su energía, sus huesos y sus articulaciones.</span></div>
+    <div class="card rvl"><svg class="ic" viewBox="0 0 24 24"><path d="M12 21V8M12 8c-4 0-6-2-6-5 4 0 6 2 6 5zM12 12c4 0 6-2 6-5-4 0-6 2-6 5z"/></svg><b>Fibra prebiótica</b><span>Apoya una digestión sana.</span></div>
+    <div class="card rvl"><svg class="ic" viewBox="0 0 24 24"><path d="M12 3c4 2 7 6 7 10a7 7 0 0 1-14 0c0-4 3-8 7-10z"/></svg><b>Verduras reales</b><span>Ingredientes que puedes leer en la etiqueta.</span></div>
+    <div class="card rvl" style="grid-column:span 2"><svg class="ic" viewBox="0 0 24 24"><path d="M12 3l7 3v5c0 5-3 8-7 10-4-2-7-5-7-10V6z"/></svg><b>Sin colorantes ni conservantes</b><span>Horneado en Colombia, sin aditivos artificiales.</span></div>
+  </div>
+  <p class="small">Complementa la alimentación. No reemplaza la consulta veterinaria.</p>
+</div></section>
+
+<section class="sec"><div class="w">
+  <span class="lb rvl">Lo que usas hoy vs. Yunabi</span>
+  <h2 class="rvl">Compáralo tú mismo</h2>
+  <div class="tw rvl"><table>
+    <tr><th></th><th>Snack comercial</th><th>Pastillas</th><th>3 o 4 productos</th><th class="yn">Yunabi</th></tr>
+    <tr><td>Se lo come solo</td><td class="ok">✔</td><td class="no">✘</td><td>Depende</td><td class="yn ok">✔</td></tr>
+    <tr><td>Aporta más que sabor</td><td class="no">✘</td><td class="ok">✔</td><td class="ok">✔</td><td class="yn ok">✔</td></tr>
+    <tr><td>Sin aditivos artificiales</td><td class="no">✘</td><td>Depende</td><td>Depende</td><td class="yn ok">✔</td></tr>
+    <tr><td>Fácil de sostener todos los días</td><td class="ok">✔</td><td class="no">✘</td><td class="no">✘</td><td class="yn ok">✔</td></tr>
+  </table></div>
+</div></section>
+
+<section class="sec" id="plan"><div class="w">
+  <span class="lb rvl">La oferta</span>
+  <h2 class="rvl">Elige el plan de tu peludo</h2>
+  <p class="lead rvl">Precio de Navidad hasta el 31 de diciembre · Pagas cuando te llegue</p>
+  <div class="offer">
+    <div class="card of big rvl" data-k="3"><span class="rb">Mitad de precio</span>
+      <h3>Plan Manada · 4 frascos</h3>
+      <div class="art-box" style="margin-top:12px;aspect-ratio:16/10"><svg class="art" viewBox="0 0 400 250" aria-hidden="true"><rect width="400" height="250" fill="#EFE9C6"/><g fill="#512B21"><rect x="50" y="70" width="64" height="110" rx="12"/><rect x="128" y="70" width="64" height="110" rx="12"/><rect x="206" y="70" width="64" height="110" rx="12"/><rect x="284" y="70" width="64" height="110" rx="12"/></g><g fill="#FC5A2B"><rect x="46" y="56" width="72" height="22" rx="8"/><rect x="124" y="56" width="72" height="22" rx="8"/><rect x="202" y="56" width="72" height="22" rx="8"/><rect x="280" y="56" width="72" height="22" rx="8"/></g></svg><img src="{{ 'yunabi-manada.webp' | file_url }}&width=720" alt="Los 4 frascos del Plan Manada con la placa QR" width="720" height="450" loading="lazy" decoding="async" onerror="this.remove()"></div>
+      <div class="pr"><b>{{ p3 | times: 100 | money_without_trailing_zeros }}</b><s>{{ t3 | times: 100 | money_without_trailing_zeros }}</s></div>
+      <div class="pf" id="of3"></div>
+      <ul>
+        <li><svg class="ic" viewBox="0 0 24 24"><path d="M5 12l4 4 10-10"/></svg>4 frascos de 80 bocados</li>
+        <li><svg class="ic" viewBox="0 0 24 24"><path d="M5 12l4 4 10-10"/></svg>Placa QR para el collar</li>
+        <li><svg class="ic" viewBox="0 0 24 24"><path d="M5 12l4 4 10-10"/></svg>Plan de Bienestar con el nombre de tu perro</li>
+        <li><svg class="ic" viewBox="0 0 24 24"><path d="M5 12l4 4 10-10"/></svg>Guía "24 y 31 sin miedo a la pólvora"</li>
+        <li><svg class="ic" viewBox="0 0 24 24"><path d="M5 12l4 4 10-10"/></svg>Línea Yunabi por WhatsApp y video "Cómo darle Yunabi"</li>
+        <li><svg class="ic" viewBox="0 0 24 24"><path d="M5 12l4 4 10-10"/></svg>Regalo de cumpleaños y Reto Manada 60</li>
+        <li><svg class="ic" viewBox="0 0 24 24"><path d="M5 12l4 4 10-10"/></svg>Cliente fundador: 15% de por vida y precio congelado 2027 (primeros 500)</li>
+        <li><svg class="ic" viewBox="0 0 24 24"><path d="M5 12l4 4 10-10"/></svg>Navidad Solidaria: 10 bocados a un perro de refugio</li>
+      </ul>
+      <div class="gift">Te llevas $269.900 en bonos</div>
+      <button class="cta js-order" type="button" data-k="3">Pedir este kit · Pago contra entrega</button>
+    </div>
+    <div class="card of rvl" data-k="2"><span class="rb">El más elegido</span>
+      <h3>Kit Mes · 2 frascos</h3>
+      <div class="pr"><b>{{ p2 | times: 100 | money_without_trailing_zeros }}</b><s>{{ t2 | times: 100 | money_without_trailing_zeros }}</s></div>
+      <div class="pf" id="of2"></div>
+      <ul>
+        <li><svg class="ic" viewBox="0 0 24 24"><path d="M5 12l4 4 10-10"/></svg>2 frascos · envío gratis</li>
+        <li><svg class="ic" viewBox="0 0 24 24"><path d="M5 12l4 4 10-10"/></svg>Plan de Bienestar y guía de la pólvora</li>
+        <li><svg class="ic" viewBox="0 0 24 24"><path d="M5 12l4 4 10-10"/></svg>Video "Cómo darle Yunabi", regalo de cumpleaños y Reto Manada 60</li>
+      </ul>
+      <button class="cta js-order" type="button" data-k="2">Pedir este kit · Pago contra entrega</button>
+    </div>
+    <div class="card of rvl" data-k="1">
+      <h3>Kit Prueba · 1 frasco</h3>
+      <div class="pr"><b>{{ p1 | times: 100 | money_without_trailing_zeros }}</b></div>
+      <div class="pf">Para probar · envío incluido</div>
+      <button class="cta js-order" type="button" data-k="1">Pedir este kit · Pago contra entrega</button>
+    </div>
+  </div>
+  <p class="solid rvl">🐾 Navidad Solidaria: por cada Plan Manada, donamos 10 bocados a un perro de refugio.</p>
+  <div class="trust rvl"><span>🔒 Pagas en efectivo cuando recibes</span><span>🚚 Envío a todo Colombia</span><span>↩️ Triple Garantía</span></div>
+</div></section>
+
+<section class="sec"><div class="w">
+  <span class="lb rvl">Y eso no es todo</span>
+  <h2 class="rvl">Además, con tu pedido recibes</h2>
+  <div class="bon">
+    <div class="card bn rvl"><div class="im"><svg class="art" viewBox="0 0 100 100" aria-hidden="true"><rect width="100" height="100" fill="#EFE9C6"/><circle cx="50" cy="50" r="26" fill="#512B21"/><rect x="40" y="40" width="20" height="20" fill="#F7F5DE"/></svg><img src="{{ 'yunabi-placa.webp' | file_url }}&width=240" alt="Placa QR de Yunabi en un collar" width="240" height="240" loading="lazy" onerror="this.remove()"></div><div><b>Placa QR para su collar</b><p>Si se asusta con la pólvora y se escapa, quien lo encuentre escanea y te llama.</p><em><s>$35.000</s>GRATIS</em></div></div>
+    <div class="card bn rvl"><div class="im"><svg class="art" viewBox="0 0 100 100" aria-hidden="true"><rect width="100" height="100" fill="#EFE9C6"/><rect x="26" y="18" width="48" height="64" rx="6" fill="#FC5A2B"/><rect x="34" y="30" width="32" height="6" fill="#F7F5DE"/></svg><img src="{{ 'yunabi-guia.webp' | file_url }}&width=240" alt="Portada de la guía 24 y 31 sin miedo a la pólvora" width="240" height="240" loading="lazy" onerror="this.remove()"></div><div><b>Guía "24 y 31 sin miedo a la pólvora"</b><p>Trucos caseros para calmarlo, la comida de Navidad que lo enferma y qué hacer si se pierde.</p><em><s>$25.000</s>GRATIS</em></div></div>
+    <div class="card bn rvl"><div class="im"><svg class="art" viewBox="0 0 100 100" aria-hidden="true"><rect width="100" height="100" fill="#EFE9C6"/><rect x="24" y="16" width="52" height="68" rx="6" fill="#F7F5DE" stroke="#512B21" stroke-width="3"/><path d="M34 34h32M34 46h32M34 58h20" stroke="#512B21" stroke-width="3"/></svg><img src="{{ 'yunabi-plan.webp' | file_url }}&width=240" alt="Plan de Bienestar de Max" width="240" height="240" loading="lazy" onerror="this.remove()"></div><div><b>Plan de Bienestar con el nombre de tu perro</b><p>Su porción exacta, su calendario de 60 días y una rutina para su edad y su raza. Hecho para él.</p><em><s>$60.000</s>GRATIS</em></div></div>
+  </div>
+</div></section>
+
+<section class="sec"><div class="w">
+  <div class="seal rvl"><div>Triple Garantía<small>El perro manda</small></div></div>
+  <h2 class="rvl" style="text-align:center;margin-top:20px">O le encanta, o te devolvemos tu plata</h2>
+  <div class="g3">
+    <div class="card rvl"><span class="n">1</span><div><b>El perro es el juez (7 días)</b><p>Si no se lo come con ganas, te devolvemos el 100% de tu dinero. No devuelves nada.</p></div></div>
+    <div class="card rvl"><span class="n">2</span><div><b>Plan completo (60 días)</b><p>Termina el plan, llena tu checklist y, si no ves cambio en al menos una de estas 4 cosas (apetito, energía, digestión o cómo se mueve), te devolvemos el 100%. Sin discusión.</p></div></div>
+    <div class="card rvl"><span class="n">3</span><div><b>Nadie pierde</b><p>No nos devuelves el frasco. Dónalo a un refugio y mándanos la foto.</p></div></div>
+  </div>
+  <p class="txt rvl" style="text-align:center;font-weight:700;color:var(--brown)">Pagas cuando te llega, y aun así te cubrimos 60 días. El único riesgo lo corremos nosotros.</p>
+</div></section>
+
+<section class="sec"><div class="w">
+  <span class="lb rvl">Qué vas a ver</span>
+  <h2 class="rvl">Tus primeros 60 días con Yunabi</h2>
+  <ol class="tl rvl">
+    <li><b>Día 1</b><span>Lo recibe y te pide otro.</span></li>
+    <li><b>Semana 1</b><span>La rutina ya es automática: él mismo te la recuerda.</span></li>
+    <li><b>Día 30</b><span>Revisas tu checklist: apetito, energía, digestión y cómo se mueve.</span></li>
+    <li><b>Día 60</b><span>Plan completo. Sigues con tu precio de cliente fundador.</span></li>
+  </ol>
+</div></section>
+
+<section class="sec tst" hidden aria-hidden="true"><div class="w"><!-- Testimonios: se activan cuando haya videos reales de clientes (15 s + nombre, ciudad y perro). No llenar con ejemplos. --></div></section>
+
+<section class="sec"><div class="w">
+  <span class="lb rvl">Preguntas</span>
+  <h2 class="rvl">Antes de pedir</h2>
+  <div class="faq card rvl">
+    <details><summary>¿Y si mi perro no se lo come?<i></i></summary><div class="a"><div><p>Te devolvemos el 100% de tu dinero. Esa es la capa 1 de nuestra garantía.</p></div></div></details>
+    <details><summary>¿Sirve para gatos?<i></i></summary><div class="a"><div><p>Sí, Yunabi es para perros y gatos. Para gatos, la porción es la de hasta 10 kg: 2 bocados al día.</p></div></div></details>
+    <details><summary>¿Cuántos le doy al día?<i></i></summary><div class="a"><div><p>Hasta 10 kg: 2. De 10 a 25 kg: 4. Más de 25 kg: 5. Te llega todo explicado en su Plan de Bienestar.</p></div></div></details>
+    <details><summary>¿Es un medicamento?<i></i></summary><div class="a"><div><p>No. Es alimentación complementaria natural: lo acompaña todos los días, pero no reemplaza la consulta veterinaria.</p></div></div></details>
+    <details><summary>¿Cómo pago?<i></i></summary><div class="a"><div><p>En efectivo cuando te llega el pedido. No pagas nada por adelantado.</p></div></div></details>
+    <details><summary>¿Cuánto tarda?<i></i></summary><div class="a"><div><p>Entre 2 y 5 días hábiles según tu ciudad. {{ section.settings.texto_entrega }}</p></div></div></details>
+    <details><summary>¿Cuánto le dura?<i></i></summary><div class="a"><div><p>Cada frasco trae 80 bocados. Usa el selector de peso de arriba para ver cuánto le dura a tu peludo.</p></div></div></details>
+    <details><summary>¿Qué tiene?<i></i></summary><div class="a"><div><p>Proteína de órganos de res, verduras y fibra prebiótica. Sin colorantes ni conservantes.</p></div></div></details>
+    <details><summary>¿Cómo funciona la placa QR?<i></i></summary><div class="a"><div><p>Te llega en la caja con una tarjeta. Escaneas, registras tu celular y listo: si alguien lo encuentra, escanea y te llama.</p></div></div></details>
+  </div>
+</div></section>
+
+<section class="end rvl">
+  <h2>Un solo gesto al día. Todo el cuidado que se merece.</h2>
+  <p>Precio de Navidad hasta el 31 de diciembre. {{ section.settings.texto_entrega }}</p>
+  <button class="cta js-order" type="button" data-k="3">Quiero el Plan Manada · Pago contra entrega →</button>
+  <div class="trust" style="margin-top:14px"><span>Pagas al recibir</span><span>Envío gratis</span><span>Garantía triple</span><span>Hecho en Colombia</span></div>
+</section>
+<p class="legal">Yunabi · Hecho en Colombia · <a href="https://wa.me/{{ wa }}">WhatsApp 311 385 4058</a> · <a href="/policies/shipping-policy">Envíos</a> · <a href="/policies/refund-policy">Garantía</a> · <a href="/policies/privacy-policy">Privacidad</a><br>Yunabi es alimentación complementaria para perros y gatos. No es un medicamento y no reemplaza la consulta veterinaria.</p>
+
+<div class="sb" id="sb"><button class="cta js-order" type="button"><span id="sbTxt">Pedir ahora · Pagas al recibir</span></button></div>
+<div class="toast" id="toast" role="status"></div>
+</main></template>
+
+<script>
+(function(){
+const host=document.getElementById('ym-host');if(!host||host.shadowRoot)return;
+const root=host.attachShadow({mode:'open'});root.appendChild(document.getElementById('ym-tpl').content.cloneNode(true));
+const $=s=>root.querySelector(s),$$=s=>[...root.querySelectorAll(s)];
+const P={1:{{ p1 }},2:{{ p2 }},3:{{ p3 }}},F={1:1,2:2,3:4},TA={2:{{ t2 }},3:{{ t3 }}},T={1:'Kit Prueba',2:'Kit Mes',3:'Plan Manada'};
+const fmt=n=>'$'+Math.round(n).toLocaleString('es-CO');
+const clr=n=>{try{window.clarity&&clarity('event',n)}catch(_){}};
+const vib=ms=>{try{navigator.vibrate&&navigator.vibrate(ms)}catch(_){}};
+function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('show');clearTimeout(toast.t);toast.t=setTimeout(()=>t.classList.remove('show'),2600)}
+let kit=3;
+[1,2,3].forEach(k=>{const e=fmt(P[k]/F[k])+' por frasco';const a=$('#pl'+k);if(a)a.textContent=e;const b=$('#of'+k);if(b)b.textContent=e+(TA[k]?' · ahorras '+fmt(TA[k]-P[k])+(k===3?' (50%)':''):'')});
+const setKit=k=>{if(k!==kit){clr('elige_kit_'+F[k]);vib(10)}kit=k;$$('.pl').forEach(b=>{const on=+b.dataset.k===k;b.classList.toggle('on',on);b.setAttribute('aria-checked',on)});$('#heroTxt').textContent=k===3?'Quiero el Plan Manada':'Quiero el '+T[k]};
+$$('.pl').forEach(b=>b.addEventListener('click',()=>setKit(+b.dataset.k)));
+/* pedido: abre EasySell con el kit (el orden de las ofertas en EasySell: 1 frasco, 2 frascos, 4 frascos) */
+function order(k){if(k)kit=k;
+  try{sessionStorage.setItem('yunabi_kit',T[kit]);}catch(_){}
+  const es=document.getElementById('es-sticky')||document.querySelector('.es-button:not(.js-order),[data-es-button]');
+  if(es){es.click();let n=0;(function pick(){const qo=document.querySelectorAll('.es-modal .es-qo-container');if(qo[kit-1]){qo[kit-1].click()}else if(n++<30){setTimeout(pick,150)}})();return}
+  const f=document.getElementById('ym-product-form');if(f){f.querySelector('[name=quantity]').value=F[kit];f.submit();return}
+  toast('No pudimos abrir el formulario. Recarga la página e inténtalo de nuevo.');
+}
+root.addEventListener('click',e=>{const b=e.target.closest('.js-order');if(b){e.preventDefault();clr('abre_formulario');try{window.fbq&&fbq('track','AddToCart',{value:P[+b.dataset.k||kit],currency:'COP',content_name:T[+b.dataset.k||kit]})}catch(_){}order(+b.dataset.k||0)}},true);
+document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('.es-modal button,.es-modal [type="submit"]');if(b&&/pedir|comprar|completar|confirmar|enviar|finalizar/i.test(b.textContent||''))clr('envia_pedido')},true);
+/* selector de peso */
+const W={1:{r:'hasta 10 kg',b:2,days:[40,80,160]},2:{r:'de 10 a 25 kg',b:4,days:[20,40,80]},3:{r:'más de 25 kg',b:5,days:[16,32,64]}};
+const wo=$('#wout');let w=0;
+$$('.wsel button').forEach(btn=>btn.addEventListener('click',()=>{w=+btn.dataset.w;$$('.wsel button').forEach(x=>x.setAttribute('aria-pressed',x===btn));const d=W[w],mp=d.days[2];
+  $('#wTitle').textContent='Su porción: '+d.b+' bocados al día';
+  $('#wDur').textContent='Con el Plan Manada le dura '+d.days[2]+' días: '+fmt(P[3]/d.days[2])+' al día.';
+  $('#wExtra').textContent=w===1?'¿Tienes 2 o más mascotas? El Plan Manada te sale a mitad de precio.':w===3?'Un perro de más de 25 kg se come un frasco en 16 días. El Plan Manada le alcanza para más de 2 meses.':'';
+  $('#wExtra').style.display=$('#wExtra').textContent?'block':'none';
+  wo.classList.remove('on');void wo.offsetWidth;wo.classList.add('on');
+  try{sessionStorage.setItem('yunabi_peso',d.r)}catch(_){}clr('seleccion_peso_'+w);try{window.fbq&&fbq('trackCustom','SeleccionPeso',{rango:d.r})}catch(_){}
+  wo.dataset.k=w===1?2:3}));
+$('#wBtn').addEventListener('click',()=>{const k=+wo.dataset.k||3;setKit(k);$('#plan').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'})});
+/* barra fija */
+const sb=$('#sb'),hb=$('#heroBtn'),eb=$('.end');let hv=true,ev=false;const upd=()=>sb.classList.toggle('on',!hv&&!ev);
+if('IntersectionObserver' in window){
+  new IntersectionObserver(en=>{hv=en[0].isIntersecting||en[0].boundingClientRect.top>0;upd()}).observe(hb);
+  new IntersectionObserver(en=>{ev=en[0].isIntersecting;upd()}).observe(eb);
+  const io=new IntersectionObserver(en=>en.forEach(x=>{if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target)}}),{rootMargin:'0px 0px -6% 0px'});
+  $$('.rvl').forEach(el=>io.observe(el));
+}else{$$('.rvl').forEach(el=>el.classList.add('in'));sb.classList.add('on')}
+try{window.fbq&&fbq('track','ViewContent',{content_name:'Yunabi Plan Manada'})}catch(_){}
+})();
+</script>
+
+{% schema %}
+{
+  "name": "Yunabi · Plan Manada",
+  "settings": [
+    {"type":"number","id":"precio_1","label":"Kit Prueba, 1 frasco (pesos)","default":99900},
+    {"type":"number","id":"precio_2","label":"Kit Mes, 2 frascos","default":139900},
+    {"type":"number","id":"tachado_2","label":"Precio tachado del Kit Mes","default":199800},
+    {"type":"number","id":"precio_3","label":"Plan Manada, 4 frascos","default":199900},
+    {"type":"number","id":"tachado_3","label":"Precio tachado del Plan Manada","default":399600},
+    {"type":"text","id":"whatsapp","label":"WhatsApp (solo números, con 57)","default":"573113854058"},
+    {"type":"text","id":"texto_entrega","label":"Frase de entrega de Navidad (dejar vacía si no está confirmada)","info":"Ej: Si pides antes del 17 de diciembre, te llega antes del 24.","default":""}
+  ],
+  "blocks": [ {"type":"@app"} ]
+}
+{% endschema %}

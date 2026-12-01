@@ -1,0 +1,16 @@
+{
+  "sections": {
+    "main": {
+      "type": "yunabi-manada",
+      "blocks": {
+        "easysell_cod": {
+          "type": "shopify://apps/easysell-cod-form/blocks/app-block/7bfd0a95-6839-4f02-b2ee-896832dbe67e",
+          "settings": { "product": "yunabi-galleta-multivitaminica" }
+        }
+      },
+      "block_order": ["easysell_cod"],
+      "settings": { "precio_1": 99900, "precio_2": 139900, "tachado_2": 199800, "precio_3": 199900, "tachado_3": 399600 }
+    }
+  },
+  "order": ["main"]
+}
