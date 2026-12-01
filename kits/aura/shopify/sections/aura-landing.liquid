@@ -671,16 +671,16 @@ addEventListener('error',function(e){var m=(e&&e.message)||'';if(/java object is
 .ct-page .xmas .sky{position:absolute;left:0;right:0;top:0;height:60px;pointer-events:none}
 .ct-page .xmas .sky{position:absolute;left:0;right:0;top:0;height:64px;overflow:hidden;pointer-events:none}
 .ct-page .xmas .sleigh{position:absolute;top:4px;left:-120px;width:104px;height:auto;animation:reno 13s linear infinite}
-.ct-page .xmas .s2{animation-delay:-4.4s;top:8px}.ct-page .xmas .s3{animation-delay:-8.8s}
+.ct-page .xmas .s2{animation-delay:-2.6s}.ct-page .xmas .s3{animation-delay:-5.2s}.ct-page .xmas .s4{animation-delay:-7.8s}.ct-page .xmas .s5{animation-delay:-10.4s}
 .ct-page .xmas .line{position:absolute;left:0;right:0;top:62px;height:1px;background:repeating-linear-gradient(90deg,transparent 0 6px,rgba(244,235,221,.2) 6px 10px)}
-@keyframes reno{0%{left:-120px;transform:translateY(0)}25%{transform:translateY(-3px)}50%{transform:translateY(2px)}75%{transform:translateY(-3px)}100%{left:100%;transform:translateY(0)}}
+@keyframes reno{0%{left:-110px;transform:translateY(0)}25%{transform:translateY(-3px)}50%{transform:translateY(2px)}75%{transform:translateY(-3px)}100%{left:100%;transform:translateY(0)}}
 .ct-page .xmas .w{position:relative;display:flex;align-items:center;gap:12px;padding-top:70px;padding-bottom:12px}
 .ct-page .xmas .xt{flex:1;min-width:0}.ct-page .xmas .xt b{display:block;font:800 15px/1.15 var(--display);letter-spacing:-.02em;color:#fff}.ct-page .xmas .xt span{display:block;margin-top:2px;font:500 12.5px/1.3 var(--text);color:#CFE0D3}
 .ct-page .xmas .pbtn{flex:none}
 .ct-page .snow{position:fixed;inset:0;pointer-events:none;z-index:15;overflow:hidden;opacity:0;transition:opacity 700ms ease-out}.ct-page .snow.on{opacity:1}
 .ct-page .snow i{position:absolute;top:-12px;width:var(--s);height:var(--s);border-radius:50%;background:#fff;opacity:var(--o);box-shadow:0 0 6px rgba(255,255,255,.7);animation:snow var(--d) linear var(--l) infinite}
 @keyframes snow{to{transform:translate3d(var(--x),105vh,0)}}
-@media (prefers-reduced-motion:reduce){.ct-page .snow{display:none}.ct-page .xmas .sleigh{animation:none;left:12px}.ct-page .xmas .s2{left:130px}.ct-page .xmas .s3{left:248px}}
+@media (prefers-reduced-motion:reduce){.ct-page .snow{display:none}.ct-page .xmas .sleigh{animation:none;left:12px}.ct-page .xmas .s2{left:100px}.ct-page .xmas .s3{left:200px}.ct-page .xmas .s4{left:300px}.ct-page .xmas .s5{display:none}}
 </style>
 <div class="ct-page" id="ct-root">
 
@@ -689,7 +689,7 @@ addEventListener('error',function(e){var m=(e&&e.message)||'';if(/java object is
 
   <!-- 2 · Banner de Navidad con renos -->
   <div class="xmas" id="promo" aria-label="Navidad AURA">
-    <div class="sky" aria-hidden="true"><img class="sleigh s1" src="{{ 'au-trineo.png' | file_url }}&width=300" alt="" width="104" height="63" decoding="async"><img class="sleigh s2" src="{{ 'au-trineo.png' | file_url }}&width=300" alt="" width="104" height="63" decoding="async"><img class="sleigh s3" src="{{ 'au-trineo.png' | file_url }}&width=300" alt="" width="104" height="63" decoding="async"><i class="line"></i></div>
+    <div class="sky" aria-hidden="true"><img class="sleigh s1" src="{{ 'au-trineo.png' | file_url }}&width=300" alt="" width="104" height="63" decoding="async"><img class="sleigh s2" src="{{ 'au-trineo.png' | file_url }}&width=300" alt="" width="104" height="63" decoding="async"><img class="sleigh s3" src="{{ 'au-trineo.png' | file_url }}&width=300" alt="" width="104" height="63" decoding="async"><img class="sleigh s4" src="{{ 'au-trineo.png' | file_url }}&width=300" alt="" width="104" height="63" decoding="async"><img class="sleigh s5" src="{{ 'au-trineo.png' | file_url }}&width=300" alt="" width="104" height="63" decoding="async"><i class="line"></i></div>
     
     <div class="w"><div class="xt"><b>Navidad AURA</b><span>Llena tu casa de mandalas de colores · Envío gratis</span></div><button class="pbtn js-order" type="button">Pedir</button></div>
   </div>
