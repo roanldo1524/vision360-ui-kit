@@ -13,7 +13,7 @@
   assign wa = section.settings.whatsapp | default: '573113854058'
 -%}
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Quicksand:wght@400;500;600;700&display=swap" onload="this.onload=null;this.rel='stylesheet'"><noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Quicksand:wght@400;500;600;700&display=swap"></noscript>
+<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700;800&display=swap" onload="this.onload=null;this.rel='stylesheet'"><noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700;800&display=swap"></noscript>
 <style>header,footer,.shopify-section-group-header-group,.shopify-section-group-footer-group,#shopify-section-header,#shopify-section-footer{display:none!important}body{margin:0;background:#F7F5DE}#es-sticky{opacity:0!important;pointer-events:none!important}#ym-apps{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}#ym-host{display:block;min-height:100vh}</style>
 <div id="ym-apps" aria-hidden="true">{%- for block in section.blocks -%}{%- if block.type == '@app' -%}{% render block %}{%- endif -%}{%- endfor -%}</div>
 <div style="display:none">{%- form 'product', product, id: 'ym-product-form' -%}<input type="hidden" name="id" value="{{ product.selected_or_first_available_variant.id }}"><input type="hidden" name="quantity" value="1">{%- endform -%}</div>
@@ -23,13 +23,13 @@ addEventListener('error',function(e){var m=(e&&e.message)||'';if(/java object is
 
 <template id="ym-tpl"><style>
 .y{--cream:#F7F5DE;--brown:#512B21;--orange:#FC5A2B;--amber:#F1B32C;--body:#6B5A52;--line:rgba(81,43,33,.10);--card:rgba(255,255,255,.55);--ease:cubic-bezier(.23,1,.32,1);
-  --disp:'Fredoka','Trebuchet MS',system-ui,sans-serif;--txt:'Quicksand',system-ui,sans-serif;
-  display:block;background:var(--cream);color:var(--brown);font:500 16px/1.6 var(--txt);-webkit-font-smoothing:antialiased;overflow-x:clip;padding-bottom:78px}
+  --disp:'Hanken Grotesk',system-ui,-apple-system,'Segoe UI',sans-serif;--txt:'Hanken Grotesk',system-ui,-apple-system,'Segoe UI',sans-serif;
+  display:block;background:var(--cream);color:var(--brown);font:400 16.5px/1.6 var(--txt);-webkit-font-smoothing:antialiased;overflow-x:clip;padding-bottom:78px}
 :where(.y) *{box-sizing:border-box;margin:0;padding:0}
 :where(.y) :is(img,svg){display:block;max-width:100%}
 :where(.y) button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
-:where(.y) :is(h1,h2,h3){font-family:var(--disp);font-weight:600;letter-spacing:-.025em;line-height:1.08;text-wrap:balance;color:var(--brown)}
-:where(.y) p{text-wrap:pretty}
+:where(.y) :is(h1,h2,h3){font-family:var(--disp);font-weight:800;letter-spacing:-.035em;line-height:1.12;text-wrap:balance;color:var(--brown)}
+:where(.y) h3{font-weight:700;letter-spacing:-.02em}:where(.y) p{text-wrap:pretty}
 .w{width:100%;max-width:560px;margin:0 auto;padding:0 20px}
 .lb{display:inline-block;font:700 11px/1 var(--txt);letter-spacing:.15em;text-transform:uppercase;color:var(--orange)}
 .sec{padding:72px 0 0;content-visibility:auto;contain-intrinsic-size:auto 640px}
