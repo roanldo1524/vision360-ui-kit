@@ -170,7 +170,7 @@ var h='<h2>10% de descuento</h2><div class="cifra" id="cifra">$0</div><p class="
 h+=P.map(function(x,k){var t="Hola, pedí mi deseo en la fuente de La Bodeguita y gané 10% de descuento. Código BODEGUITA10. Quiero "+x[0]+" a "+MM(x[2])+".";return'<a class="prod'+(k==0?" top1":"")+'" href="https://wa.me/'+W+'?text='+encodeURIComponent(t)+'"><span class="n">'+x[0]+'</span><span class="d"><span><s>'+MM(x[1])+'</s></span><b>'+MM(x[2])+'</b></span><span class="a">Ahorras '+MM(x[1]-x[2])+(x[3]?" · El que más ahorra":"")+'</span></a>'}).join("");
 h+='<p class="pie">Pagas al recibir en tu casa · Vence hoy a medianoche</p>';
 var p=$("premio");p.innerHTML=h;p.style.display="block";p.querySelectorAll("a").forEach(function(a,k){a.addEventListener("click",function(){ev("fuente_reclama_"+PK+"_"+(k+1))})});
-var el=$("cifra"),t0=performance.now();(function c(t){var r=Math.min(1,(t-t0)/2200),v=Math.round(TOPE*(1-Math.pow(1-r,3))/100)*100;el.textContent=MM(v);if(r<1)requestAnimationFrame(c);else el.textContent=MM(TOPE)})(t0);setTimeout(function(){el.textContent=MM(TOPE)},2600);
+var el=$("cifra"),t0=performance.now();(function c(t){var r=Math.min(1,(t-t0)/2200),v=Math.round(TOPE*(1-Math.pow(1-r,3))/100)*100;el.textContent=MM(v);if(r<1)requestAnimationFrame(c);else el.textContent=MM(TOPE)})(t0);setTimeout(function(){el.textContent=MM(TOPE)},2300);
 setTimeout(function(){p.scrollIntoView({behavior:"smooth",block:"center"})},300)}
 })();
 </script>
