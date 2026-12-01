@@ -16,7 +16,7 @@ API = 'https://panel.lucidbot.co/api'
 ENVIAR = '--enviar' in sys.argv
 PRUEBA = sys.argv[sys.argv.index('--prueba') + 1] if '--prueba' in sys.argv else ''
 MAX = int(sys.argv[sys.argv.index('--max') + 1]) if '--max' in sys.argv else 400
-MODO = sys.argv[sys.argv.index('--modo') + 1] if '--modo' in sys.argv else 'casino'  # casino | bono | fuente
+MODO = sys.argv[sys.argv.index('--modo') + 1] if '--modo' in sys.argv else 'casino'  # casino | bono | fuente | mitad (prueba A/B fuente vs casino)
 REG = 'enviados.json'  # {contacto: fecha ISO del último envío}  (no se sube al repo)
 reg = json.load(open(REG)) if os.path.exists(REG) else {}
 PAGINA = 'https://casino-labodeguita.vercel.app/'
@@ -260,6 +260,8 @@ MENSAJE_F = ("{s} 🪙 *Tienes 4 monedas de la suerte* en la Fuente de los Deseo
              "🌿 Entra aquí (toca el enlace): {u}\n\n"
              "💬 ¿Sin tiempo? Responde *QUIERO MI PREMIO* y te lo aplico de una.\n\n"
              "⏰ Vence hoy a medianoche · Pagas al recibir")
+VAR = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'variantes.json')  # qué recibió cada uno (no se sube: datos de clientes)
+var = json.load(open(VAR)) if os.path.exists(VAR) else {}
 ok = fail = 0
 for i, (c, nom, p) in enumerate(lista[:MAX]):
     n = re.sub(r'[^A-Za-zÁÉÍÓÚáéíóúÑñ ]', '', nom).strip().split(' ')[0].capitalize() if nom else ''
@@ -272,14 +274,15 @@ for i, (c, nom, p) in enumerate(lista[:MAX]):
         except Exception:
             continue
     p = ultimo_producto(c, p)  # el premio va sobre el ÚLTIMO producto que preguntó
+    modo = MODO if MODO != 'mitad' else ('fuente' if i % 2 == 0 else 'casino')  # prueba A/B: uno y uno
     nb = bonito(p)
     o = '|'.join(f'{l}~{pr}' for l, pr in PROD[p])
     u = PAGINA + '?' + urllib.parse.urlencode({'n': n, 't': nb, 'o': o, 'utm_source': 'whatsapp', 'utm_campaign': 'casino_bodeguita'})
     s = f"¡Hola {n}! 👋" if n else "¡Hola! 👋"
-    if MODO == 'bono':
+    if modo == 'bono':
         img, _ = foto_bono(p)
         txt = texto_bono(s, p)
-    elif MODO == 'fuente':
+    elif modo == 'fuente':
         img = IMAGEN_F
         u = PAGINA_F + '?' + urllib.parse.urlencode({'n': n, 't': nb, 'o': o, 'utm_source': 'whatsapp', 'utm_campaign': 'fuente_bodeguita'})
         txt = MENSAJE_F.format(s=s, u=u, prod=nb.lower())
@@ -302,12 +305,13 @@ for i, (c, nom, p) in enumerate(lista[:MAX]):
                 pass
             if not PRUEBA:
                 reg[c] = ahora.isoformat()
+                var[c] = modo
         else:
             fail += 1
     except Exception:
         fail += 1
     if i % 20 == 0:
-        json.dump(reg, open(REG, 'w'))
+        json.dump(reg, open(REG, 'w')); json.dump(var, open(VAR, 'w'))
     time.sleep(0.5)
-json.dump(reg, open(REG, 'w'))
-print('ENVIADOS', ok, 'FALLOS', fail)
+json.dump(reg, open(REG, 'w')); json.dump(var, open(VAR, 'w'))
+print('ENVIADOS', ok, 'FALLOS', fail, '| por versión:', {k: sum(1 for c in var if var[c] == k and reg.get(c) == ahora.isoformat()) for k in ('casino', 'fuente')})
