@@ -1,0 +1,206 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0f2a1c">
+<title>La Fuente de los Deseos · La Bodeguita</title>
+<meta property="og:title" content="🪙 Tienes una moneda de la suerte">
+<meta property="og:description" content="Lánzala a la fuente del bosque y pide tu deseo. Vence hoy a medianoche.">
+<meta property="og:image" content="https://raw.githubusercontent.com/roanldo1524/vision360-ui-kit/claude/casino-bodeguita/bodeguita/casino/web/fuente/fuente-wa.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;1,500&family=Nunito:wght@400;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--oro:#f3c969;--oro2:#b8862b;--hoja:#1f4d2e;--noche:#0b1f15;--crema:#fff6df}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html,body{height:100%;background:var(--noche);color:var(--crema);font-family:Nunito,system-ui,sans-serif;overflow-x:hidden}
+#esc{position:fixed;inset:0;overflow:hidden}
+#esc svg.bg{position:absolute;inset:0;width:100%;height:100%}
+.rayo{position:absolute;top:-10%;width:22%;height:85%;background:linear-gradient(180deg,rgba(255,236,170,.35),rgba(255,236,170,0));filter:blur(8px);transform-origin:top;animation:rayo 9s ease-in-out infinite alternate;mix-blend-mode:screen;pointer-events:none}
+@keyframes rayo{from{opacity:.35;transform:rotate(18deg)}to{opacity:.75;transform:rotate(23deg)}}
+.lu{position:absolute;width:5px;height:5px;border-radius:50%;background:#fff3a0;box-shadow:0 0 10px 3px rgba(255,240,140,.8);animation:lu 7s ease-in-out infinite;pointer-events:none}
+@keyframes lu{0%,100%{transform:translate(0,0);opacity:.15}50%{transform:translate(var(--x),var(--y));opacity:1}}
+.agua{animation:brillo 3.2s ease-in-out infinite}
+@keyframes brillo{0%,100%{opacity:.55}50%{opacity:.95}}
+.chorro{stroke-dasharray:6 9;animation:cae .9s linear infinite}
+@keyframes cae{to{stroke-dashoffset:-30}}
+.onda{position:absolute;border:2px solid rgba(220,250,255,.8);border-radius:50%;transform:translate(-50%,-50%) scale(.1);animation:onda 2.2s ease-out forwards;pointer-events:none}
+@keyframes onda{to{transform:translate(-50%,-50%) scale(1);opacity:0}}
+.gota{position:absolute;width:6px;height:9px;border-radius:50% 50% 50% 50%/60% 60% 40% 40%;background:#d9f6ff;pointer-events:none;animation:gota .9s cubic-bezier(.2,.7,.4,1) forwards}
+@keyframes gota{0%{transform:translate(0,0)}55%{transform:translate(calc(var(--dx)*.7),var(--up))}100%{transform:translate(var(--dx),10px);opacity:0}}
+.chispa{position:absolute;width:4px;height:4px;border-radius:50%;background:#fff6c0;box-shadow:0 0 8px 2px #ffd970;pointer-events:none;animation:sube 2.6s ease-out forwards}
+@keyframes sube{to{transform:translate(var(--dx),-55vh);opacity:0}}
+#luz{position:absolute;left:50%;bottom:30%;width:60px;height:0;transform:translateX(-50%);background:linear-gradient(0deg,rgba(255,228,140,.9),rgba(255,228,140,0));filter:blur(6px);transition:height 1.6s ease-out,opacity 1.6s;opacity:0;pointer-events:none}
+#luz.on{height:70vh;opacity:1}
+/* capa de interfaz */
+#ui{position:relative;z-index:5;background:linear-gradient(180deg,rgba(6,22,13,.72),rgba(6,22,13,.35) 22%,rgba(6,22,13,0) 34%);min-height:100%;display:flex;flex-direction:column;align-items:center;padding:calc(18px + env(safe-area-inset-top)) 16px calc(18px + env(safe-area-inset-bottom))}
+.marca{font:800 12px Nunito;letter-spacing:.28em;color:var(--oro);opacity:.9;text-transform:uppercase}
+h1{font:600 clamp(30px,8.5vw,46px)/1.05 "Cormorant Garamond",serif;text-align:center;margin-top:8px;text-shadow:0 2px 18px rgba(0,0,0,.6)}
+h1 i{color:var(--oro);font-style:italic}
+.sub{max-width:420px;text-align:center;font-size:16px;line-height:1.45;margin-top:10px;color:#f4ecd4;text-shadow:0 1px 10px rgba(0,0,0,.8)}
+#zona{flex:1;min-height:42vh}
+#moneda{position:fixed;left:50%;bottom:calc(92px + env(safe-area-inset-bottom));width:84px;height:84px;margin-left:-42px;border-radius:50%;z-index:8;cursor:pointer;touch-action:none;
+background:radial-gradient(circle at 32% 28%,#fff6c8 0 8%,#f6d77c 22%,#d9a23a 55%,#9a6a1c 100%);box-shadow:0 0 0 3px #e7b94e inset,0 0 0 7px rgba(120,80,20,.35) inset,0 10px 30px rgba(0,0,0,.5),0 0 40px rgba(255,210,110,.55);
+display:flex;align-items:center;justify-content:center;font:700 italic 30px "Cormorant Garamond",serif;color:#7a4e12;text-shadow:0 1px 0 #ffe9a8;animation:flota 2.4s ease-in-out infinite}
+@keyframes flota{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+#moneda.vuela{animation:none}
+#pista{position:fixed;left:0;right:0;bottom:calc(52px + env(safe-area-inset-bottom));text-align:center;font-weight:700;font-size:15px;z-index:7;color:#fff3cf;text-shadow:0 1px 8px #000;animation:late 1.6s ease-in-out infinite}
+@keyframes late{50%{opacity:.45}}
+#son{position:fixed;top:calc(10px + env(safe-area-inset-top));right:12px;z-index:20;background:rgba(0,0,0,.35);border:1px solid rgba(255,255,255,.25);color:#fff;border-radius:20px;padding:6px 11px;font:700 13px Nunito}
+/* entrada */
+#entra{position:fixed;inset:0;z-index:30;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;padding:24px;text-align:center;background:radial-gradient(ellipse at 50% 60%,rgba(20,60,35,.55),rgba(6,16,10,.96));transition:opacity 1.2s}
+#entra.fuera{opacity:0;pointer-events:none}
+#entra p{max-width:360px;font-size:18px;line-height:1.5;color:#f4ecd4}
+#entra p b{color:var(--oro)}
+.btn{display:inline-block;border:0;border-radius:40px;padding:16px 28px;font:800 18px Nunito;color:#3b2606;background:linear-gradient(180deg,#ffe39a,#e2ac3f);box-shadow:0 8px 24px rgba(226,172,63,.45),0 0 0 2px #fff2c4 inset;cursor:pointer}
+.aud{font-size:13px!important;opacity:.75}
+/* premio */
+#premio{display:none;width:100%;max-width:440px;margin-top:10px;background:rgba(12,32,20,.82);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border:1px solid rgba(243,201,105,.5);border-radius:22px;padding:20px 16px;box-shadow:0 20px 60px rgba(0,0,0,.55);animation:aparece 1s ease-out}
+@keyframes aparece{from{opacity:0;transform:translateY(30px) scale(.96)}}
+#premio h2{font:600 30px/1.1 "Cormorant Garamond",serif;text-align:center;color:var(--oro)}
+#premio .cifra{text-align:center;font:800 42px Nunito;color:#fff;margin:6px 0 2px;text-shadow:0 0 24px rgba(255,214,110,.6)}
+#premio .txt{text-align:center;font-size:15px;line-height:1.45;color:#eadfc0;margin-bottom:14px}
+.prod{display:block;text-decoration:none;color:#2a1a04;background:linear-gradient(180deg,#fff7df,#f5e2ad);border-radius:16px;padding:13px 14px;margin-top:10px;box-shadow:0 4px 14px rgba(0,0,0,.3)}
+.prod.top1{box-shadow:0 0 0 3px var(--oro),0 6px 22px rgba(243,201,105,.45)}
+.prod .n{display:block;font-weight:800;font-size:16px}
+.prod .d{display:flex;justify-content:space-between;align-items:baseline;margin-top:4px;font-size:14px}
+.prod .d b{font-size:20px;color:#1f6b35}
+.prod s{opacity:.55;margin-right:6px}
+.prod .a{display:inline-block;margin-top:6px;font-size:12px;font-weight:800;background:#1f6b35;color:#fff;border-radius:12px;padding:3px 9px}
+.pie{text-align:center;font-size:13px;color:#cfc4a5;margin-top:14px}
+</style></head><body>
+<div id="esc">
+<svg class="bg" viewBox="0 0 400 800" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+<defs>
+<linearGradient id="cielo" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f7d99a"/><stop offset=".35" stop-color="#9cc58a"/><stop offset=".7" stop-color="#2f6b43"/><stop offset="1" stop-color="#0f2a1c"/></linearGradient>
+<radialGradient id="sol" cx=".72" cy=".12" r=".5"><stop offset="0" stop-color="#fff8d8" stop-opacity=".95"/><stop offset="1" stop-color="#fff8d8" stop-opacity="0"/></radialGradient>
+<linearGradient id="piedra" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#c9c0a8"/><stop offset="1" stop-color="#6f6a58"/></linearGradient>
+<linearGradient id="musgo" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7fa35a"/><stop offset="1" stop-color="#3f6b33"/></linearGradient>
+<radialGradient id="aguaG" cx=".5" cy=".45" r=".6"><stop offset="0" stop-color="#bff0f0"/><stop offset=".6" stop-color="#4fa6a8"/><stop offset="1" stop-color="#1f5d63"/></radialGradient>
+</defs>
+<rect width="400" height="800" fill="url(#cielo)"/><rect width="400" height="800" fill="url(#sol)"/>
+<!-- árboles lejanos -->
+<g fill="#4d8656" opacity=".55"><path d="M-20 520 Q20 300 60 520Z"/><path d="M40 520 Q90 260 140 520Z"/><path d="M260 520 Q310 270 360 520Z"/><path d="M330 520 Q380 300 430 520Z"/><path d="M150 520 Q200 330 250 520Z"/></g>
+<!-- árboles cercanos -->
+<g fill="#21472c"><rect x="18" y="200" width="26" height="420"/><path d="M-60 330 Q30 40 120 330Z"/><path d="M-50 230 Q30 -20 110 230Z"/>
+<rect x="352" y="180" width="28" height="440"/><path d="M280 320 Q366 20 460 320Z"/><path d="M290 220 Q366 -40 450 220Z"/></g>
+<!-- pasto -->
+<path d="M0 560 Q100 530 200 545 T400 540 V800 H0Z" fill="#2f5e34"/>
+<path d="M0 610 Q120 585 200 600 T400 595 V800 H0Z" fill="#244a2a"/>
+<g fill="#f2e7c8" opacity=".9"><circle cx="40" cy="600" r="3"/><circle cx="70" cy="620" r="2.5"/><circle cx="345" cy="605" r="3"/><circle cx="370" cy="630" r="2.5"/><circle cx="300" cy="640" r="2"/></g>
+<g fill="#f5b7c8"><circle cx="55" cy="640" r="3"/><circle cx="330" cy="660" r="3"/></g>
+<!-- fuente -->
+<g transform="translate(200 610)">
+<ellipse cx="0" cy="60" rx="175" ry="34" fill="#000" opacity=".35"/>
+<path d="M-160 0 Q-160 58 0 62 Q160 58 160 0" fill="url(#piedra)"/>
+<ellipse cx="0" cy="0" rx="160" ry="38" fill="#d8cfb6"/>
+<ellipse cx="0" cy="2" rx="146" ry="31" fill="url(#aguaG)"/>
+<ellipse class="agua" cx="-30" cy="-2" rx="80" ry="10" fill="#e8ffff" opacity=".6"/>
+<path d="M-150 10 Q-120 30 -90 18" stroke="url(#musgo)" stroke-width="7" fill="none" stroke-linecap="round"/>
+<path d="M95 22 Q125 34 150 12" stroke="url(#musgo)" stroke-width="6" fill="none" stroke-linecap="round"/>
+<!-- columna y taza -->
+<rect x="-14" y="-120" width="28" height="122" fill="url(#piedra)"/>
+<path d="M-60 -120 Q0 -92 60 -120" fill="#bdb49b"/><ellipse cx="0" cy="-120" rx="60" ry="13" fill="#d8cfb6"/><ellipse cx="0" cy="-119" rx="52" ry="9" fill="url(#aguaG)"/>
+<path d="M-6 -150 Q0 -160 6 -150 L4 -122 H-4Z" fill="#cfc6ad"/>
+<g stroke="#dff7ff" stroke-width="3" fill="none" stroke-linecap="round" opacity=".9">
+<path class="chorro" d="M0 -152 Q-30 -190 -56 -122"/><path class="chorro" d="M0 -152 Q30 -190 56 -122"/>
+<path class="chorro" d="M-55 -116 Q-80 -60 -95 -6"/><path class="chorro" d="M55 -116 Q80 -60 95 -6"/>
+<path class="chorro" d="M-30 -110 Q-40 -60 -48 -4" opacity=".6"/><path class="chorro" d="M30 -110 Q40 -60 48 -4" opacity=".6"/></g>
+</g>
+</svg>
+<div class="rayo" style="left:52%"></div><div class="rayo" style="left:68%;animation-delay:-4s;width:14%"></div><div class="rayo" style="left:36%;animation-delay:-2s;width:10%"></div>
+<div id="luz"></div>
+</div>
+
+<button id="son" type="button">🔊 Sonido</button>
+<div id="ui">
+<div class="marca">La Bodeguita</div>
+<h1 id="tit">La fuente de <i>los deseos</i></h1>
+<p class="sub" id="sub">¿Te acuerdas cuando de niño tirabas una moneda a la fuente y pedías un deseo? Hoy tienes una.</p>
+<div id="zona"></div>
+<div id="premio"></div>
+</div>
+<div id="moneda" role="button" aria-label="Lanzar la moneda">LB</div>
+<div id="pista">👆 Toca o desliza la moneda hacia la fuente</div>
+
+<div id="entra">
+<div class="marca">La Bodeguita</div>
+<h1>La fuente de <i>los deseos</i></h1>
+<p id="hola">Tienes <b>una moneda de la suerte</b>. Cierra los ojos un segundo, respira… y pide tu deseo.</p>
+<button class="btn" id="go" type="button">Entrar al bosque 🌿</button>
+<p class="aud">Sube el volumen: tiene sonidos del bosque 🎧</p>
+</div>
+
+<script>
+(function(){
+var W="573233080393",$=function(i){return document.getElementById(i)};
+var CAT={afilador:["Afilador de cadena",[["1 afilador",129000]]],detector:["Detector de metales TS-80",[["1 detector",109000]]],iman:["Imán de neodimio",[["1 imán",99000]]],pelador:["Dúo pelador raspador",[["1 combo (2 peladores)",85900]]],ventilador:["Ventilador solar",[["2 ventiladores",219900],["1 ventilador",129900]]],tensor:["Tensor de cadena",[["2 tensores",99900],["1 tensor",75900]]],canas:["Shampoo cubre canas",[["3 shampoos",129900],["2 shampoos",99900],["1 shampoo",69900]]],mandala:["Luces mandala solar",[["9 lámparas",259900],["6 lámparas",199900],["3 lámparas",109900]]]};
+var q=new URLSearchParams(location.search),PK=CAT[q.get("p")]?q.get("p"):"afilador",PR=CAT[PK];
+(function(){var t=(q.get("t")||"").trim().slice(0,60),o=(q.get("o")||"").split("|").map(function(x){var y=x.split("~");return[(y[0]||"").slice(0,40),parseInt(y[1],10)]}).filter(function(x){return x[0]&&x[1]>=10000&&x[1]<=5000000});if(t&&o.length){PR=[t,o.slice(0,4)];PK=t.toLowerCase().replace(/[^a-z0-9]+/g,"_").slice(0,30)}})();
+var D10=function(x){return Math.ceil(x*.9/100)*100},MM=function(x){return"$"+x.toLocaleString("es-CO")},TOPE=Math.max.apply(null,PR[1].map(function(o){return o[1]-D10(o[1])}));
+var nom=(q.get("n")||"").replace(/[^A-Za-zÁÉÍÓÚáéíóúÑñ ]/g,"").trim().split(" ")[0];
+if(nom){nom=nom.charAt(0).toUpperCase()+nom.slice(1).toLowerCase();$("hola").innerHTML=nom+", tienes <b>una moneda de la suerte</b>. Cierra los ojos un segundo, respira… y pide tu deseo."}
+window.clarity=window.clarity||function(){(window.clarity.q=window.clarity.q||[]).push(arguments)};function ev(n){try{window.clarity("event",n)}catch(x){}}
+try{window.clarity("set","juego","fuente");window.clarity("set","producto",PK);window.clarity("set","origen",q.get("utm_source")||"directo")}catch(x){}ev("fuente_abre");
+function vib(p){try{navigator.vibrate&&navigator.vibrate(p)}catch(x){}}
+
+/* luciérnagas */
+for(var k=0;k<18;k++){var l=document.createElement("i");l.className="lu";l.style.left=Math.random()*100+"%";l.style.top=(30+Math.random()*60)+"%";l.style.setProperty("--x",(Math.random()*80-40)+"px");l.style.setProperty("--y",(Math.random()*-80)+"px");l.style.animationDelay=(-Math.random()*7)+"s";l.style.animationDuration=(5+Math.random()*5)+"s";$("esc").appendChild(l)}
+
+/* ===== sonidos del bosque, hechos en vivo (nada se descarga) ===== */
+var ac,master,son=true,amb=[];
+function ctx(){if(!ac){ac=new(window.AudioContext||window.webkitAudioContext)();master=ac.createGain();master.gain.value=.9;master.connect(ac.destination)}if(ac.state=="suspended")ac.resume();return ac}
+function ruido(seg){var b=ac.createBuffer(1,ac.sampleRate*seg,ac.sampleRate),d=b.getChannelData(0),u=0;for(var i=0;i<d.length;i++){var w=Math.random()*2-1;u=(u+.02*w)/1.02;d[i]=u*3.5}return b}
+function arroyo(){var s=ac.createBufferSource();s.buffer=ruido(4);s.loop=true;var f=ac.createBiquadFilter();f.type="bandpass";f.frequency.value=900;f.Q.value=.6;var g=ac.createGain();g.gain.value=0;
+var lfo=ac.createOscillator(),lg=ac.createGain();lfo.frequency.value=.13;lg.gain.value=350;lfo.connect(lg);lg.connect(f.frequency);lfo.start();
+s.connect(f);f.connect(g);g.connect(master);s.start();g.gain.linearRampToValueAtTime(.22,ac.currentTime+3);amb.push(g)}
+function burbuja(){if(!son||!ac)return;var t=ac.currentTime,o=ac.createOscillator(),g=ac.createGain(),f0=500+Math.random()*900;o.type="sine";o.frequency.setValueAtTime(f0,t);o.frequency.exponentialRampToValueAtTime(f0*1.9,t+.06);g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.04,t+.01);g.gain.exponentialRampToValueAtTime(.0005,t+.09);o.connect(g);g.connect(master);o.start(t);o.stop(t+.1)}
+function pajaro(){if(!son||!ac)return;var t=ac.currentTime,n=2+Math.floor(Math.random()*4),base=2400+Math.random()*1600,pan=ac.createStereoPanner?ac.createStereoPanner():null;if(pan){pan.pan.value=Math.random()*1.6-.8;pan.connect(master)}
+for(var i=0;i<n;i++){var o=ac.createOscillator(),g=ac.createGain(),a=t+i*(.11+Math.random()*.05);o.type="sine";o.frequency.setValueAtTime(base,a);o.frequency.exponentialRampToValueAtTime(base*(1.25+Math.random()*.4),a+.05);o.frequency.exponentialRampToValueAtTime(base*.9,a+.09);g.gain.setValueAtTime(0,a);g.gain.linearRampToValueAtTime(.035,a+.015);g.gain.exponentialRampToValueAtTime(.0005,a+.1);o.connect(g);g.connect(pan||master);o.start(a);o.stop(a+.12)}}
+var PENTA=[523.25,587.33,659.25,783.99,880,1046.5,1174.66,1318.5];
+function campana(f,t,v,dur){if(!ac)return;t=t||ac.currentTime;[1,2.76,5.4].forEach(function(m,j){var o=ac.createOscillator(),g=ac.createGain();o.type="sine";o.frequency.value=f*m;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime((v||.06)/(j+1),t+.01);g.gain.exponentialRampToValueAtTime(.0003,t+(dur||2.5)/(j+1));o.connect(g);g.connect(master);o.start(t);o.stop(t+(dur||2.5))})}
+function brisa(){if(!son||!ac)return;campana(PENTA[Math.floor(Math.random()*5)],0,.025,3)}
+var timers=[];
+function arranca(){ctx();arroyo();
+timers.push(setInterval(function(){if(Math.random()<.7)burbuja()},260));
+timers.push(setInterval(function(){if(Math.random()<.45)pajaro()},2300));
+timers.push(setInterval(function(){if(Math.random()<.35)brisa()},3100));}
+function tin(){campana(2093,0,.09,1.2);campana(3136,ac.currentTime+.05,.04,.8)}
+function chapuzon(){var t=ac.currentTime,s=ac.createBufferSource();s.buffer=ruido(1);var f=ac.createBiquadFilter();f.type="lowpass";f.frequency.setValueAtTime(3000,t);f.frequency.exponentialRampToValueAtTime(300,t+.5);var g=ac.createGain();g.gain.setValueAtTime(.5,t);g.gain.exponentialRampToValueAtTime(.001,t+.7);s.connect(f);f.connect(g);g.connect(master);s.start(t);s.stop(t+.8);
+for(var i=0;i<6;i++)setTimeout(burbuja,80+i*70)}
+function magia(){var t=ac.currentTime;[0,1,2,3,4,5,6,7].forEach(function(k){campana(PENTA[k],t+k*.13,.07,2.8)});
+/* acorde suave y tibio que se queda sonando */
+[261.63,329.63,392,523.25].forEach(function(f){var o=ac.createOscillator(),g=ac.createGain();o.type="sine";o.frequency.value=f;g.gain.setValueAtTime(0,t+.9);g.gain.linearRampToValueAtTime(.05,t+2);g.gain.exponentialRampToValueAtTime(.0005,t+8);o.connect(g);g.connect(master);o.start(t+.9);o.stop(t+8.2)})}
+$("son").onclick=function(){son=!son;this.textContent=son?"🔊 Sonido":"🔇 Sin sonido";if(ac)master.gain.linearRampToValueAtTime(son?.9:0,ac.currentTime+.4);ev(son?"fuente_con_sonido":"fuente_sin_sonido")};
+
+/* ===== entrada ===== */
+var hoy=new Date().toLocaleDateString("en-CA",{timeZone:"America/Bogota"}),st={};try{st=JSON.parse(localStorage.getItem("lbFuente1")||"{}")}catch(x){}if(st.d!=hoy)st={d:hoy,u:0};
+function guarda(){try{localStorage.setItem("lbFuente1",JSON.stringify(st))}catch(x){}}
+$("go").onclick=function(){ev("fuente_entra");try{arranca()}catch(x){}$("entra").classList.add("fuera");vib(20);if(st.u){lanzada(true)}};
+
+/* ===== lanzar la moneda ===== */
+var m=$("moneda"),usada=false,y0=null;
+m.addEventListener("pointerdown",function(e){y0=e.clientY;try{m.setPointerCapture(e.pointerId)}catch(x){}});
+m.addEventListener("pointerup",function(e){var dy=y0==null?0:y0-e.clientY;y0=null;lanza(dy>30?Math.min(1.3,.9+dy/600):1)});
+function destino(){var r=document.querySelector("#esc svg.bg").getBoundingClientRect(),s=Math.max(r.width/400,r.height/800),ox=r.left+(r.width-400*s)/2,oy=r.top+(r.height-800*s);return{x:ox+(200+(Math.random()*120-60))*s,y:oy+(612+Math.random()*10)*s,s:s}}
+function lanza(fz){if(usada)return;usada=true;ctx();ev("fuente_lanza");vib(30);$("pista").style.display="none";m.classList.add("vuela");try{tin()}catch(x){}
+var r=m.getBoundingClientRect(),x0=r.left+r.width/2,y00=r.top+r.height/2,d=destino(),t0=performance.now(),D=1300,alto=Math.max(160,(y00-d.y)*.9*fz+120);
+(function paso(t){var p=Math.min(1,(t-t0)/D),x=x0+(d.x-x0)*p,y=y00+(d.y-y00)*p-alto*4*p*(1-p),sc=1-.72*p,rot=p*1440;
+m.style.left=x+"px";m.style.top=y+"px";m.style.bottom="auto";m.style.marginLeft="-42px";m.style.marginTop="-42px";m.style.transform="scale("+sc+") rotateY("+rot+"deg)";
+if(p<1)requestAnimationFrame(paso);else cae(d)})(t0)}
+function cae(d){m.style.transition="opacity .3s,transform .3s";m.style.opacity="0";try{chapuzon()}catch(x){}vib([40,40,80]);
+for(var i=0;i<3;i++)(function(i){setTimeout(function(){var o=document.createElement("i");o.className="onda";o.style.left=d.x+"px";o.style.top=d.y+"px";o.style.width=(150+i*40)*d.s+"px";o.style.height=(36+i*10)*d.s+"px";$("esc").appendChild(o);setTimeout(function(){o.remove()},2300)},i*350)})(i);
+for(var i=0;i<16;i++){var g=document.createElement("i");g.className="gota";g.style.left=d.x+"px";g.style.top=d.y+"px";g.style.setProperty("--dx",(Math.random()*120-60)+"px");g.style.setProperty("--up",(-40-Math.random()*70)+"px");$("esc").appendChild(g);setTimeout(function(x){x.remove()}.bind(null,g),950)}
+st.u=1;guarda();setTimeout(function(){lanzada(false,d)},900)}
+function lanzada(ya,d){m.style.display="none";$("pista").style.display="none";var l=$("luz");if(d){l.style.left=d.x+"px";l.style.bottom="auto";l.style.top=(d.y-window.innerHeight*.7)+"px"}l.classList.add("on");
+if(!ya){try{magia()}catch(x){}var cx=d?d.x:window.innerWidth/2,cy=d?d.y:window.innerHeight*.7;for(var i=0;i<40;i++)(function(i){setTimeout(function(){var c=document.createElement("i");c.className="chispa";c.style.left=(cx+Math.random()*60-30)+"px";c.style.top=cy+"px";c.style.setProperty("--dx",(Math.random()*160-80)+"px");$("esc").appendChild(c);setTimeout(function(){c.remove()},2700)},i*45)})(i)}
+$("tit").innerHTML="Tu deseo <i>se cumplió</i> ✨";$("sub").textContent=nom?nom+", la fuente te regaló esto:":"La fuente te regaló esto:";
+setTimeout(premio,ya?0:1500)}
+function premio(){ev("fuente_premio_visto");var P=PR[1].map(function(o,k){return[PR[0]+": "+o[0],o[1],D10(o[1]),k==0&&PR[1].length>1]});
+var h='<h2>10% de descuento</h2><div class="cifra" id="cifra">$0</div><p class="txt">Ahorras '+(PR[1].length>1?"hasta ":"")+'<b>'+MM(TOPE)+'</b> en tu '+PR[0].toLowerCase()+'. Elige y te tomamos el pedido por WhatsApp 👇</p>';
+h+=P.map(function(x,k){var t="Hola, pedí mi deseo en la fuente de La Bodeguita y gané 10% de descuento. Código BODEGUITA10. Quiero "+x[0]+" a "+MM(x[2])+".";return'<a class="prod'+(k==0?" top1":"")+'" href="https://wa.me/'+W+'?text='+encodeURIComponent(t)+'"><span class="n">'+x[0]+'</span><span class="d"><span><s>'+MM(x[1])+'</s></span><b>'+MM(x[2])+'</b></span><span class="a">Ahorras '+MM(x[1]-x[2])+(x[3]?" · El que más ahorra":"")+'</span></a>'}).join("");
+h+='<p class="pie">Pagas al recibir en tu casa · Vence hoy a medianoche</p>';
+var p=$("premio");p.innerHTML=h;p.style.display="block";p.querySelectorAll("a").forEach(function(a,k){a.addEventListener("click",function(){ev("fuente_reclama_"+PK+"_"+(k+1))})});
+var el=$("cifra"),t0=performance.now();(function c(t){var r=Math.min(1,(t-t0)/2200),v=Math.round(TOPE*(1-Math.pow(1-r,3))/100)*100;el.textContent=MM(v);if(r<1)requestAnimationFrame(c);else el.textContent=MM(TOPE)})(t0);setTimeout(function(){el.textContent=MM(TOPE)},2600);
+setTimeout(function(){p.scrollIntoView({behavior:"smooth",block:"center"})},300)}
+})();
+</script>
+
+</body></html>
