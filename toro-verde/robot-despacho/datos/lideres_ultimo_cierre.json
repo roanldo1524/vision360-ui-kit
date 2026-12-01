@@ -42,10 +42,10 @@
  "Líder de Tecnología": {
   "area": "Tecnología e innovación",
   "voz": "glassy",
-  "nuevo": "Alarma «Lucid no pasa a Dropi»: cada vuelta compara el último pedido que llegó a Dropi con los que Lucid ya da por subidos. Si se frenan 6 o más por 45 minutos, avisa.",
-  "mejoro": "Semana 7 de 3. Repaso de 2 semanas con datos reales: habría sonado solo los 2 días en que sí se frenó (28-11 y 29-11). Hoy habría avisado a las 9:20 a. m. con 42 pedidos frenados, no en la tarde con más de 130.",
-  "problema": "Se agotó el stock en Dropi y Lucid seguía marcando «Pedidos Subidos»: 173 pedidos de Black Friday quedaron represados y nadie lo vio a tiempo.",
-  "solucion": "La alarma deja el aviso para el equipo y para Ronald. Lo represado se migra el lunes 30-11 con migrar_represados.py apenas haya stock, con su precio de Black Friday."
+  "nuevo": "Candado de precio en Dropi: el editor lee las unidades del pedido y solo guarda si el total queda exacto al precio prometido; la confirmación no corre con pausa activa.",
+  "mejoro": "Semana nueva 1 de 3. Los 2 L que no se dejaban corregir (41 de 80) ahora se corrigen al primer intento a $149.900.",
+  "problema": "Los pedidos Black Friday represados subieron a Dropi con precio normal: 284 clientes iban a pagar de más en la puerta.",
+  "solucion": "Corrección de los 284 a precio BF (sin tocar Shopify) y revisión final chat vs Dropi antes de confirmar."
  },
  "Casino y remarketing": {
   "area": "Marketing y remarketing",
