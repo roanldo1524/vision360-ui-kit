@@ -298,3 +298,4 @@ Taloneras 9 % (11) · Paraguas 0 % (11) · Chaleco 0 % (7).
 - Foto para WhatsApp: casino/web/fuente/fuente-wa.jpg.
 - Falta: el visto bueno de Ronald; agregar «deseo/fuente» a la regla del bot; el modo `fuente` en casino_envio.py; y una prueba de 2–3 días con la mitad de las personas en el casino y la otra mitad en la fuente.
 - Espacio de trabajo: se permitieron media.canva.com y export-download.canva.com para bajar la foto.
+- 2026-12-01 tarde: pedido de Ronald. Ahora son **5 monedas**. Al entrar, la persona elige su deseo (salud, plata, paz en casa o trabajo). Cada moneda suma +2 % en la barra «Poder de tu deseo» (2, 4, 6, 8 y 10 %), con mensajes que crean suspenso y campanitas cada vez más agudas. La quinta moneda da el 10 % y los botones para canjearlo por WhatsApp. Todos llegan al 10 % (no es rifa) y nunca se pasa del 10 %. El progreso se guarda en el celular durante el día.
