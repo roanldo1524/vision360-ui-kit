@@ -62,6 +62,19 @@ def litros_chat(txt):
         tot += int(q) * next((v for k, v in LITROS.items() if k in p), 0)
     return tot
 
+import unicodedata as _ud
+def _clave(nombre, ciudad):
+    f = lambda t: re.sub(r'\s+', ' ', re.sub(r'[^A-Z ]', '', _ud.normalize('NFKD', (t or '').upper()).encode('ascii', 'ignore').decode())).strip()
+    p = f(nombre).split()
+    return (' '.join(p[:2]), f(ciudad)) if len(p) >= 2 and f(ciudad) else None
+VIVOS = {}
+for _f in ('/tmp/dropi/hoy4.json', '/tmp/dropi/hoy.json', '/tmp/dropi/hoy3.json'):
+    try:
+        for _o in json.load(open(_f)):
+            if _o.get('status') in ('CANCELADO', 'REEMPLAZADA', 'ENTREGADO', 'DEVOLUCION') or (_o.get('created') or '') < (_dt.datetime.utcnow() - _dt.timedelta(days=4)).strftime('%Y-%m-%d'): continue
+            _k = _clave(_o.get('name'), _o.get('city'))
+            if _k and all(x['id'] != _o['id'] for x in VIVOS.get(_k, [])): VIVOS.setdefault(_k, []).append(_o)
+    except Exception: pass
 acc = []
 RURAL = {}  # id → oficina para direcciones rurales (Ronald 26-11)
 for d in det:
@@ -112,6 +125,11 @@ for d in det:
     # Repetido en Dropi
     abiertos = [o for o in d.get('otros', []) if not re.search(r'CANCELADO|ENTREGADO|DEVOLUCION|DEVUELTO|ANULAD|RECHAZ|INDEMNIZ|REEMPLAZADA', o['status'] or '')]
     if abiertos: motivos.append('tiene otro pedido abierto en Dropi: ' + ', '.join(f"{o['id']} ({o['status']})" for o in abiertos))
+    # Ronald 1-12: «se están duplicando pedidos de los que escriben con dos números». Mismo nombre (2 primeras palabras) y misma ciudad
+    # con OTRO celular y un pedido vivo de los últimos 4 días → no se confirma: va a revisión (y se cancela el repetido si de verdad lo es).
+    _k = _clave(d.get('name'), d.get('city'))
+    _otros = [o for o in VIVOS.get(_k, []) if o['id'] != d['id'] and (o.get('phone') or '')[-10:] != (d.get('phone') or '')[-10:]]
+    if _k and _otros: motivos.append('posible pedido DOBLE con otro celular (mismo nombre y ciudad): ' + ', '.join(f"{o['id']} {o['status']} tel {(o.get('phone') or '')[-10:]}" for o in _otros[:3]))
     # 5) Producto y cantidad
     if f:
         lc = litros_chat(f.get('producto', '')); ld = sum((i['q'] or 0) * next((v for k, v in LITROS.items() if k in (i['pres'] or '').upper()), 0) for i in d['items'])

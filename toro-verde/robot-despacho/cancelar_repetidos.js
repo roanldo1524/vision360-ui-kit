@@ -12,7 +12,7 @@ const call=(m,u,body)=>p.evaluate(async([m,u,body,a])=>{const r=await fetch('htt
 let tag=44411;  // etiqueta de Dropi «CAN/PEDIDO REPETIDO» (ya existe en la cuenta)
 console.log('TAG',tag);let ok=0,mal=0;
 for(const x of L){const d=await call('GET','/orders/myorders/'+x.cancelar);const o=(d.j&&d.j.objects)||{};
-  if(o.status!=='PENDIENTE CONFIRMACION'){console.log('SALTA',x.cancelar,o.status);continue}
+  if(!['PENDIENTE CONFIRMACION',...(process.env.TAMBIEN_PENDIENTE?['PENDIENTE']:[])].includes(o.status)){console.log('SALTA',x.cancelar,o.status);continue}
   if(PRUEBA){console.log('CANCELARIA',x.cancelar,'queda',x.queda);ok++;continue}
   if(tag)await call('POST','/tags/createorderstags',{order_id:x.cancelar,tag_id:tag});
   const r=await call('PUT','/orders/myorders/'+x.cancelar,{status:'CANCELADO',reasonComment:'PEDIDO REPETIDO: el mismo pedido quedó subido dos veces (represados Black Friday). Se deja el pedido '+x.queda+'.'});
