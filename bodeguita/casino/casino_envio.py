@@ -16,11 +16,14 @@ API = 'https://panel.lucidbot.co/api'
 ENVIAR = '--enviar' in sys.argv
 PRUEBA = sys.argv[sys.argv.index('--prueba') + 1] if '--prueba' in sys.argv else ''
 MAX = int(sys.argv[sys.argv.index('--max') + 1]) if '--max' in sys.argv else 400
-MODO = sys.argv[sys.argv.index('--modo') + 1] if '--modo' in sys.argv else 'casino'  # casino | bono
+MODO = sys.argv[sys.argv.index('--modo') + 1] if '--modo' in sys.argv else 'casino'  # casino | bono | fuente
 REG = 'enviados.json'  # {contacto: fecha ISO del último envío}  (no se sube al repo)
 reg = json.load(open(REG)) if os.path.exists(REG) else {}
 PAGINA = 'https://casino-labodeguita.vercel.app/'
 IMAGEN = 'https://raw.githubusercontent.com/roanldo1524/vision360-ui-kit/88206144584444f3bef84988300b8813a6eb6956/bodeguita/casino/web/casino-wa.jpg'
+# Fuente de los deseos (1-dic): misma mecánica (10 % sobre el último producto), otro tema
+PAGINA_F = 'https://fuente-labodeguita.vercel.app/'
+IMAGEN_F = 'https://raw.githubusercontent.com/roanldo1524/vision360-ui-kit/4f50408/bodeguita/casino/web/fuente/fuente-wa.jpg'
 
 def pide(req):
     for t in range(6):  # Lucid responde 429 si se va muy rápido
@@ -156,7 +159,7 @@ def ultimo_producto(c, por_defecto):
     except Exception:
         return por_defecto
     for bloque in reversed(re.split(r'\n\n(?=(?:Usuario|Yo) \()', m)):
-        if 'Casino La Bodeguita' in bloque or 'casino-labodeguita' in bloque:
+        if 'Casino La Bodeguita' in bloque or 'casino-labodeguita' in bloque or 'fuente-labodeguita' in bloque or 'Fuente de los Deseos' in bloque:
             continue
         h = productos_en(bloque)
         if len(h) == 1:
@@ -252,6 +255,11 @@ if not (ENVIAR or PRUEBA):
 MENSAJES = [  # v2 (24-nov): explica en una línea y da 2 caminos; anoche 2 preguntaron «¿cómo se juega?»
     "{s} 🎁 *Te ganaste 3 tiros GRATIS* en el Casino La Bodeguita: puedes llevarte *10% de descuento* en tu {prod} 💰\n\n🎰 Juega aquí (toca el enlace): {u}\n\n💬 ¿Sin tiempo para jugar? Responde *QUIERO MI PREMIO* y te lo aplico de una.\n\n⏰ Vence hoy a medianoche · Pagas al recibir",
 ]
+MENSAJE_F = ("{s} 🪙 *Tienes 4 monedas de la suerte* en la Fuente de los Deseos de La Bodeguita.\n\n"
+             "Lánzalas, pide tu deseo y gana *10% de descuento* en tu {prod} ✨\n\n"
+             "🌿 Entra aquí (toca el enlace): {u}\n\n"
+             "💬 ¿Sin tiempo? Responde *QUIERO MI PREMIO* y te lo aplico de una.\n\n"
+             "⏰ Vence hoy a medianoche · Pagas al recibir")
 ok = fail = 0
 for i, (c, nom, p) in enumerate(lista[:MAX]):
     n = re.sub(r'[^A-Za-zÁÉÍÓÚáéíóúÑñ ]', '', nom).strip().split(' ')[0].capitalize() if nom else ''
@@ -271,6 +279,10 @@ for i, (c, nom, p) in enumerate(lista[:MAX]):
     if MODO == 'bono':
         img, _ = foto_bono(p)
         txt = texto_bono(s, p)
+    elif MODO == 'fuente':
+        img = IMAGEN_F
+        u = PAGINA_F + '?' + urllib.parse.urlencode({'n': n, 't': nb, 'o': o, 'utm_source': 'whatsapp', 'utm_campaign': 'fuente_bodeguita'})
+        txt = MENSAJE_F.format(s=s, u=u, prod=nb.lower())
     else:
         img = IMAGEN
         txt = random.choice(MENSAJES).format(s=s, u=u, prod=nb.lower())
