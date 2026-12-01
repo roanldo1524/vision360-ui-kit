@@ -102,6 +102,9 @@ for d in det:
     # del municipio y se le avisa al cliente (revision_auto.py manda el mensaje por Lucid). Si no hay oficina conocida, revisión humana.
     rural_ofi = None
     con_numero = bool(re.search(r'#\s*\d+|\bn[oº°]\.?\s*\d+|\d+\s*[a-z]?\s*-\s*\d+|\b(mz[a]?|manzana)\.?\s*\w+\s*(cs|casa|lt|lote)\.?\s*\d+', dirx))
+    # Ronald 1-12: «si pidió para dirección y la dirección es correcta, NO la puedes cambiar a oficina». Dropi guarda la nomenclatura
+    # sin «#» ni guion («CL 20 13 69», «KR 6 4 45»): eso SÍ es una dirección completa y no se pasa a oficina.
+    con_numero = con_numero or bool(re.search(r'\b(calle|cl|cll|carrera|cra|cr|kr|kra|avenida|av|ak|ac|diagonal|dg|transversal|tv)\.?\s*\d+\s*[a-z]?(\s*bis)?\s*[a-z]?\s+\d+\s*[a-z]?\s+\d+', dirx))
     # vereda, corregimiento, km, «vía a…»: siempre oficina. Finca/sector/parcela: oficina salvo que traiga nomenclatura completa (calle # número).
     rural = bool(re.search(r'\b(vereda|vda|corregimiento|km|kil[oó]metro)\b|v[ií]a a ', dirx)) or (bool(re.search(r'\b(finca|fca|sector|parcela|hacienda)\b', dirx)) and not con_numero)
     if not oficina and (rural or not con_numero or not tiene_via):
