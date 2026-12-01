@@ -173,7 +173,7 @@ addEventListener('error',function(e){var m=(e&&e.message)||'';if(/java object is
 /* 1 · Barra superior */
 .ct-page .bar{background:var(--ink);color:#EDE6DC;text-align:center;font:600 13px/1 var(--text);padding:11px 16px;letter-spacing:.01em}
 .ct-page .bar b{color:var(--amber-2);font-weight:700}
-/* 2 · Banner (antes Black Friday) */
+/* 2 · Banner de Navidad */
 .ct-page .promo{background:#1B1815;border-bottom:1px solid rgba(255,255,255,.05);color:#EDE6DC}
 .ct-page .promo .pt{flex:1;min-width:0}
 .ct-page .promo .pl{font:700 10.5px/1.2 var(--text)!important;letter-spacing:.14em!important;text-transform:uppercase;color:var(--amber-2)!important;margin:0 0 6px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -669,16 +669,15 @@ addEventListener('error',function(e){var m=(e&&e.message)||'';if(/java object is
 .ct-page .pasos-img{margin:0;border-radius:24px;overflow:hidden;aspect-ratio:1/1;background:#FBF6EF;max-width:620px;margin-inline:auto}.ct-page .pasos-img img{width:100%;height:100%;object-fit:cover;display:block}
 .ct-page .xmas{position:relative;overflow:hidden;background:#12301F;color:#F4EBDD;border-bottom:1px solid rgba(255,255,255,.06)}
 .ct-page .xmas .sky{position:absolute;left:0;right:0;top:0;height:60px;pointer-events:none}
-.ct-page .xmas .sleigh{position:absolute;top:0;left:-170px;width:150px;height:auto;animation:reno 17s linear infinite}
-.ct-page .xmas .line{position:absolute;left:0;right:0;top:58px;height:1px;background:repeating-linear-gradient(90deg,rgba(244,235,221,.0) 0 6px,rgba(244,235,221,.18) 6px 10px)}
-@keyframes reno{0%{left:-170px;transform:translateY(0)}25%{transform:translateY(-3px)}50%{transform:translateY(1px)}75%{transform:translateY(-3px)}100%{left:100%;transform:translateY(0)}}
-.ct-page .xmas .w{position:relative;display:flex;align-items:center;gap:12px;padding-top:62px;padding-bottom:10px}
+.ct-page .snow .sleigh{position:absolute;top:14px;left:-190px;width:150px;height:auto;filter:drop-shadow(0 6px 8px rgba(0,0,0,.28));animation:reno 18s linear infinite}
+@keyframes reno{0%{left:-190px;transform:translateY(0)}12%{transform:translateY(-4px)}30%{transform:translateY(3px)}48%{transform:translateY(-5px)}66%{transform:translateY(2px)}78%{left:calc(100% + 40px);transform:translateY(0)}100%{left:calc(100% + 40px)}}
+.ct-page .xmas .w{position:relative;display:flex;align-items:center;gap:12px;padding-top:12px;padding-bottom:12px}
 .ct-page .xmas .xt{flex:1;min-width:0}.ct-page .xmas .xt b{display:block;font:800 15px/1.15 var(--display);letter-spacing:-.02em;color:#fff}.ct-page .xmas .xt span{display:block;margin-top:2px;font:500 12.5px/1.3 var(--text);color:#CFE0D3}
 .ct-page .xmas .pbtn{flex:none}
 .ct-page .snow{position:fixed;inset:0;pointer-events:none;z-index:15;overflow:hidden}
 .ct-page .snow i{position:absolute;top:-12px;width:var(--s);height:var(--s);border-radius:50%;background:#fff;opacity:var(--o);box-shadow:0 0 6px rgba(255,255,255,.7);animation:snow var(--d) linear var(--l) infinite}
 @keyframes snow{to{transform:translate3d(var(--x),105vh,0)}}
-@media (prefers-reduced-motion:reduce){.ct-page .snow{display:none}.ct-page .xmas .sleigh{animation:none;left:8px}}
+@media (prefers-reduced-motion:reduce){.ct-page .snow{display:none}.ct-page .snow .sleigh{display:none}}
 </style>
 <div class="ct-page" id="ct-root">
 
@@ -687,7 +686,7 @@ addEventListener('error',function(e){var m=(e&&e.message)||'';if(/java object is
 
   <!-- 2 · Banner de Navidad con renos -->
   <div class="xmas" id="promo" aria-label="Navidad AURA">
-    <div class="sky" aria-hidden="true"><img class="sleigh" src="{{ 'au-trineo.webp' | file_url }}&width=300" alt="" width="150" height="91" loading="eager" decoding="async"><i class="line"></i></div>
+    
     <div class="w"><div class="xt"><b>Navidad AURA</b><span>Llena tu casa de mandalas de colores · Envío gratis</span></div><button class="pbtn js-order" type="button">Pedir</button></div>
   </div>
 
@@ -1138,7 +1137,7 @@ $('#tgLamp').addEventListener('click',function(){vib(10);const on=this.getAttrib
   const hrs=['6:00','6:20','6:40','7:00','7:30','8:00','9:00','10:00'];let i=0;setInterval(()=>{i=(i+1)%hrs.length;clk.firstChild.nodeValue=hrs[i]+' '},1400);
 })();
 /* Nieve que cae mientras bajas */
-(function(){if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;const n=innerWidth<500?48:72,w=document.createElement('div');w.className='snow';w.setAttribute('aria-hidden','true');let h='';for(let i=0;i<n;i++){const sz=2+Math.random()*5.5;h+='<i style="left:'+(Math.random()*100).toFixed(1)+'%;--s:'+sz.toFixed(1)+'px;--o:'+(.45+Math.random()*.5).toFixed(2)+';--d:'+(9+Math.random()*9).toFixed(1)+'s;--l:-'+(Math.random()*14).toFixed(1)+'s;--x:'+((Math.random()-.5)*90).toFixed(0)+'px"></i>'}w.innerHTML=h;($('.ct-page')||root).appendChild(w)})();
+(function(){if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;const n=innerWidth<500?48:72,w=document.createElement('div');w.className='snow';w.setAttribute('aria-hidden','true');let h='';for(let i=0;i<n;i++){const sz=2+Math.random()*5.5;h+='<i style="left:'+(Math.random()*100).toFixed(1)+'%;--s:'+sz.toFixed(1)+'px;--o:'+(.45+Math.random()*.5).toFixed(2)+';--d:'+(9+Math.random()*9).toFixed(1)+'s;--l:-'+(Math.random()*14).toFixed(1)+'s;--x:'+((Math.random()-.5)*90).toFixed(0)+'px"></i>'}w.innerHTML=h+'<img class="sleigh" src="{{ 'au-trineo.png' | file_url }}&width=300" alt="" width="150" height="91" decoding="async">';($('.ct-page')||root).appendChild(w)})();
 /* Cortinas: fotos grandes que se destapan de abajo hacia arriba */
 if(!matchMedia('(prefers-reduced-motion: reduce)').matches&&'IntersectionObserver' in window){const cio=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.querySelectorAll('.cur').forEach(c=>c.classList.remove('hide'));cio.unobserve(e.target)}}),{threshold:.15});$$('.cur').forEach(el=>{if(el.getBoundingClientRect().top>innerHeight){el.classList.add('hide');cio.observe(el.parentElement)}})}
 /* Video grande: carga y reproduce solo cuando está a la vista */
