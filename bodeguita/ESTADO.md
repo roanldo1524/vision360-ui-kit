@@ -247,6 +247,10 @@ Taloneras 9 % (11) · Paraguas 0 % (11) · Chaleco 0 % (7).
   casino_envio.py pone «CASINO ENVIADO» a cada envío exitoso; casino_medir.py pone «CASINO BODEGUITA10» a quien compra con
   el premio (lo detecta en el chat, porque el título del pedido NO trae la nota). Agustín (…9623) ya etiquetado.
   Se etiquetan con «CASINO ENVIADO» los ~3.776 que ya lo recibieron. Tabla de precios: bodeguita/casino/precios-casino.md.
+- 30-nov 7:34 p. m.: nueva etiqueta «CASINO COMPRO» (id 877488) a todo el que compra después de recibir el casino;
+  «CASINO BODEGUITA10» solo a quien compra CON el premio (detectado solo en mensajes del CLIENTE; nuestro texto también dice
+  «QUIERO MI PREMIO»). Con el formato nuevo (foto + texto): enlace visible en 192 de 193 chats; 4 volvieron con «gané».
+  **3 ventas con el premio hoy**: …9623 tensor gris $68.400, …9416 2 tensores gris $90.000, …5145 afilador $116.100 = $274.500.
 - Ronald (24-nov): en este chat SOLO datos de La Bodeguita; no compararla ni mencionar Toro Verde.
 - Pendiente técnico: la foto de la máquina y los sonidos del casino todavía se cargan desde el almacenamiento de
   Shopify de otra tienda (no se ve marca). Pasarlos a un alojamiento propio de La Bodeguita.

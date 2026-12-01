@@ -43,12 +43,16 @@ for x in ops:
         if not casino:  # el título del pedido no trae la nota: se mira el chat
             try:
                 chat = get(f'/contacts/{c}/messages?limit=40'); chat = chat.get('data', chat)
-                casino = bool(re.search(r'(?i)quiero mi premio|BODEGUITA10|gan[eé] en el casino|felicitaciones, ganaste', str(chat)))
+                # solo lo que escribió el CLIENTE (nuestro mensaje también dice «QUIERO MI PREMIO»)
+                del_cliente = ' '.join(bl for bl in re.split(r'\n\n(?=(?:Usuario|Yo) \()', str(chat)) if bl.startswith('Usuario'))
+                casino = bool(re.search(r'(?i)quiero mi premio|BODEGUITA10|gan[eé] en el casino', del_cliente))
             except Exception:
                 pass
-        if casino:  # etiqueta en Lucid «CASINO BODEGUITA10» (id 507846) para que el equipo lo vea
+        # Etiquetas en Lucid: «CASINO COMPRO» (877488) a todo el que compró después de recibir el casino,
+        # y además «CASINO BODEGUITA10» (507846) si compró CON el premio.
+        for tag in ([877488, 507846] if casino else [877488]):
             try:
-                urllib.request.urlopen(urllib.request.Request(f'https://panel.lucidbot.co/api/contacts/{c}/tags/507846', data=b'', method='POST',
+                urllib.request.urlopen(urllib.request.Request(f'https://panel.lucidbot.co/api/contacts/{c}/tags/{tag}', data=b'', method='POST',
                     headers={'X-ACCESS-TOKEN': 'proxy-injected', 'Content-Type': 'application/x-www-form-urlencoded'}), timeout=40)
             except Exception:
                 pass
