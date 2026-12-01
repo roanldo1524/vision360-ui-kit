@@ -668,11 +668,11 @@ addEventListener('error',function(e){var m=(e&&e.message)||'';if(/java object is
 @media (min-width:900px){.ct-page .p4{grid-template-columns:repeat(4,1fr)}.ct-page .p4 li{grid-template-columns:1fr}.ct-page .lug-stage{max-width:760px}}
 .ct-page .pasos-img{margin:0;border-radius:24px;overflow:hidden;aspect-ratio:1/1;background:#FBF6EF;max-width:620px;margin-inline:auto}.ct-page .pasos-img img{width:100%;height:100%;object-fit:cover;display:block}
 .ct-page .xmas{position:relative;overflow:hidden;background:#12301F;color:#F4EBDD;border-bottom:1px solid rgba(255,255,255,.06)}
-.ct-page .xmas .sky{position:absolute;left:0;right:0;top:0;height:50px;pointer-events:none}
-.ct-page .xmas .sleigh{position:absolute;top:0;left:-210px;opacity:.96;animation:reno 17s linear infinite;filter:drop-shadow(0 4px 6px rgba(0,0,0,.25))}
-.ct-page .xmas .line{position:absolute;left:0;right:0;top:46px;height:1px;background:repeating-linear-gradient(90deg,rgba(244,235,221,.0) 0 6px,rgba(244,235,221,.18) 6px 10px)}
-@keyframes reno{0%{left:-210px;transform:translateY(0)}25%{transform:translateY(-3px)}50%{transform:translateY(1px)}75%{transform:translateY(-3px)}100%{left:100%;transform:translateY(0)}}
-.ct-page .xmas .w{position:relative;display:flex;align-items:center;gap:12px;padding-top:52px;padding-bottom:10px}
+.ct-page .xmas .sky{position:absolute;left:0;right:0;top:0;height:60px;pointer-events:none}
+.ct-page .xmas .sleigh{position:absolute;top:0;left:-170px;width:150px;height:auto;animation:reno 17s linear infinite}
+.ct-page .xmas .line{position:absolute;left:0;right:0;top:58px;height:1px;background:repeating-linear-gradient(90deg,rgba(244,235,221,.0) 0 6px,rgba(244,235,221,.18) 6px 10px)}
+@keyframes reno{0%{left:-170px;transform:translateY(0)}25%{transform:translateY(-3px)}50%{transform:translateY(1px)}75%{transform:translateY(-3px)}100%{left:100%;transform:translateY(0)}}
+.ct-page .xmas .w{position:relative;display:flex;align-items:center;gap:12px;padding-top:62px;padding-bottom:10px}
 .ct-page .xmas .xt{flex:1;min-width:0}.ct-page .xmas .xt b{display:block;font:800 15px/1.15 var(--display);letter-spacing:-.02em;color:#fff}.ct-page .xmas .xt span{display:block;margin-top:2px;font:500 12.5px/1.3 var(--text);color:#CFE0D3}
 .ct-page .xmas .pbtn{flex:none}
 .ct-page .snow{position:fixed;inset:0;pointer-events:none;z-index:15;overflow:hidden}
@@ -687,13 +687,7 @@ addEventListener('error',function(e){var m=(e&&e.message)||'';if(/java object is
 
   <!-- 2 · Banner de Navidad con renos -->
   <div class="xmas" id="promo" aria-label="Navidad AURA">
-    <div class="sky" aria-hidden="true"><svg class="sleigh" viewBox="0 0 250 78" width="190" height="59"><defs><g id="rd"><ellipse cx="0" cy="0" rx="14" ry="6"/><path d="M9 -3l8-10 4 3-8 11z"/><ellipse cx="23" cy="-13" rx="6.2" ry="3.4" transform="rotate(18 23 -13)"/><circle cx="28.5" cy="-11" r="1.7" fill="#E8362E" stroke="none"/><path d="M21 -17l-2-9m0 3l-5-3m5 6l5-5M25 -17l2-8m0 3l4-3m-4 5l5-2" fill="none" stroke-width="1.5" stroke-linecap="round"/><path d="M9 3l12 7 4-2M-9 3l-12 7-4-1" fill="none" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M-13 -3l-5-3 1 5z"/></g></defs><g fill="#F4EBDD" stroke="#F4EBDD" stroke-linejoin="round">
-<path d="M10 62q42 7 86 0M10 62q-6-3-3-9" fill="none" stroke-width="2.6" stroke-linecap="round"/><path d="M26 58l4-6M70 58l4-6" fill="none" stroke-width="2.2"/>
-<path d="M6 34q0 15 15 19h50q13-2 15-17l-7-2q-4 9-15 9H31q-8-3-10-11z" fill="#D9362E" stroke="#D9362E"/>
-<circle cx="24" cy="29" r="9" fill="#1F7A44" stroke="none"/><rect x="12" y="25" width="8" height="8" rx="1" fill="#E8962E" stroke="none"/>
-<rect x="38" y="30" width="20" height="21" rx="7" fill="#D9362E" stroke="none"/><circle cx="48" cy="24" r="5.4" fill="#F2C9A0" stroke="none"/><path d="M42 24q6-14 14-5l-8 2z" fill="#D9362E" stroke="none"/><circle cx="56.5" cy="19" r="2.6" stroke="none"/><path d="M43 27q5 6 10 0" fill="#fff" stroke="none"/>
-<path d="M58 34l44 4" fill="none" stroke-width="1" opacity=".7"/>
-<use href="#rd" x="112" y="38"/><use href="#rd" x="152" y="35"/><use href="#rd" x="192" y="38"/></g></svg><i class="line"></i></div>
+    <div class="sky" aria-hidden="true"><img class="sleigh" src="{{ 'au-trineo.webp' | file_url }}&width=300" alt="" width="150" height="91" loading="eager" decoding="async"><i class="line"></i></div>
     <div class="w"><div class="xt"><b>Navidad AURA</b><span>Llena tu casa de mandalas de colores · Envío gratis</span></div><button class="pbtn js-order" type="button">Pedir</button></div>
   </div>
 
