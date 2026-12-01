@@ -303,3 +303,8 @@ Taloneras 9 % (11) · Paraguas 0 % (11) · Chaleco 0 % (7).
 - 2026-12-01 tarde (3): **publicado para prueba**. Enlace: https://fuente-labodeguita.vercel.app/?n=Nombre&p=producto. Foto de WhatsApp nueva («Tienes 4 monedas de la suerte»). Regla 0 del bot (campo 456432): ahora también reconoce la fuente (mismo premio BODEGUITA10, felicitación «¡Tu deseo se cumplió!» y nota «FUENTE BODEGUITA10»). Respaldo de la regla en scratchpad/botf/456432_antes_fuente.json. Todavía no se ha enviado a clientes.
 - 2026-12-01 tarde (4): casino_envio.py tiene el modo `--modo fuente` (foto fuente-wa.jpg y enlace a fuente-labodeguita). Prueba enviada a Ronald: Lucid respondió que salió. Si su ventana de 24 h está cerrada, puede que no le llegue.
 - 2026-12-01 1:50 p. m.: Ronald dio el visto bueno («ya quedó full funcionando, esto mide»). Desde las 4:07 p. m. la tarea programada usa `--modo mitad`: uno recibe la fuente y el siguiente el casino. La versión de cada persona queda en variantes.json (no se sube) y casino_medir.py muestra la tabla «PRUEBA A/B». Meta de Ronald: 100 millones al mes.
+
+### 2026-12-01 4:10 p. m. (Bogotá) — primer envío de la prueba A/B
+- Enviados 121 (casino 60, fuente 61), fallos 0. Solo 342 tibios y 55 ya habían comprado; los demás ya lo habían recibido en los últimos 3 días.
+- Envío de las 10 a. m.: 1 pedido con premio (…2147, $90.000).
+- Prueba A/B: todavía 0 pedidos en las dos versiones (acaba de salir).
