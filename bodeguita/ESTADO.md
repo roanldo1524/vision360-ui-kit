@@ -290,3 +290,11 @@ Taloneras 9 % (11) · Paraguas 0 % (11) · Chaleco 0 % (7).
 - Enviados 312, fallos 0 (401 tibios, 73 ya habían comprado y se sacaron). Total histórico: 4.081 personas.
 - Envío del 30-nov: 8 pedidos (≈ $818.710), 4 con premio (…9623 $68.400, …9416 $90.000, …5145 $116.100, …4177 $77.310 = $351.810).
 - Envío del 1-dic: aún 0 pedidos (se acaba de mandar).
+
+### 2026-12-01 mediodía — «La fuente de los deseos» (borrador, NO enviado a clientes)
+- Idea de Ronald: fuente en un bosque que devuelva a la niñez (público de más de 30 años), hiperrealista.
+- Página: https://fuente-labodeguita.vercel.app (proyecto Vercel fuente-labodeguita). Vercel solo carga la página desde `casino/web/fuente/index.html` del repositorio, así que basta con hacer push para cambiarla.
+- Foto hiperrealista creada en Canva (fuente con barquitos de papel, canicas, pompas de jabón, ardillas y conejos). Sonidos del bosque (arroyo, pájaros, campanitas) creados en la página. Todos ganan el 10 % (no es rifa) sobre el último producto que preguntó la persona.
+- Foto para WhatsApp: casino/web/fuente/fuente-wa.jpg.
+- Falta: el visto bueno de Ronald; agregar «deseo/fuente» a la regla del bot; el modo `fuente` en casino_envio.py; y una prueba de 2–3 días con la mitad de las personas en el casino y la otra mitad en la fuente.
+- Espacio de trabajo: se permitieron media.canva.com y export-download.canva.com para bajar la foto.
