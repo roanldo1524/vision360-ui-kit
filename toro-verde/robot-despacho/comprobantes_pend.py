@@ -53,14 +53,18 @@ for pid, p in ped.items():
     try: open(img, 'wb').write(urllib.request.urlopen(fotos[-1], timeout=40).read())
     except Exception: img = ''
     lect, lt = lector.revisar(img, pid) if img else ({}, '')
-    texto = (f"💰 Comprobante de pago POR VALIDAR\nCliente: {p['nombre']}\nCelular: {p['tel']}\nPedido Dropi: {pid}\n"
-             f"Valor del pedido: ${(p.get('total') or 0):,.0f}".replace(',', '.') + (f"\n\n{lt}" if lt else '') +
-             ("\n\n👉 Si la plata está en la cuenta, respondan CITANDO este mensaje solo «sí» y el robot descuenta lo leído y lo despacha. Si no llegó: «no ha llegado»."
+    # Ronald 1-12: al grupo, corto y directo, mencionando a Karen, Leidy y Ronald: «comprobante de pedido N» y el enlace del chat del cliente.
+    try: _u = open('/home/user/vision360-ui-kit/toro-verde/robot-despacho/datos/lucid_chat_url.txt').read().strip()
+    except Exception: _u = ''
+    link = _u.replace('{tel}', '57' + str(p['tel'])[-10:]) if _u else ''
+    texto = (f"🧾 Comprobante · Pedido Dropi: {pid}\nCliente: {p['nombre']} · Celular: {p['tel']}" + (f"\n💬 {link}" if link else '') +
+             (f"\n{lt}" if lt else '') +
+             ("\n👉 Si la plata está en la cuenta, respondan CITANDO «sí». Karen: revisar que quede subido en el sistema (abono = se descuenta del valor; pago completo = SIN RECAUDO)."
               if lector.aprobable(lect, p.get('total')) else
-              "\n\n👉 Respondan CITANDO este mensaje: «aprobado VALOR BANCO» (ej.: aprobado 50000 nequi) y el robot descuenta el abono y lo despacha. Si no llegó: «no ha llegado»."))
+              "\n👉 Respondan CITANDO «aprobado VALOR BANCO» (ej.: aprobado 50000 nequi). Abono = se descuenta del valor; pago completo = SIN RECAUDO."))
     if ENVIAR:
         os.makedirs(f'{W}/salida', exist_ok=True)
-        json.dump({'grupo': '', 'imagen': img, 'texto': texto, 'pedido': pid, 'cel': p['tel'], 'nombre': p['nombre'], 'total': p.get('total'), 'lectura': lect},
+        json.dump({'grupo': '', 'mencionar': ['573206357423', '573234209080', '573218940042'], 'imagen': img, 'texto': texto, 'pedido': pid, 'cel': p['tel'], 'nombre': p['nombre'], 'total': p.get('total'), 'lectura': lect},
                   open(f'{W}/salida/{int(time.time()*1000)}_{pid}.json', 'w'), ensure_ascii=False)
         est[pid] = time.time()
     enviados += 1

@@ -80,6 +80,10 @@ RURAL = {}  # id → oficina para direcciones rurales (Ronald 26-11)
 for d in det:
     if not d.get('id') or 'dir' not in d: continue   # pedido que Dropi no devolvió completo: se revisa en la próxima vuelta
     # 1-12: un pedido con la cantidad vacía (q=None) trababa todo el robot. Se manda a revisión y se sigue con los demás.
+    # Ronald 1-12: «los pedidos SIN RECAUDO de Shopify los debe confirmar un humano: Wompi cobra comisión y no se sabe el dinero real
+    # que entra (la orden menos las comisiones de Wompi)». El robot NUNCA los confirma.
+    if 'SIN' in str(d.get('rate') or '').upper():
+        acc.append({'id': d['id'], 'accion': 'REVISAR', 'motivo': 'pedido SIN RECAUDO (pagado por Wompi/anticipo): lo confirma una persona, revisar el dinero real que entró', 'nombre': d.get('name', '')}); continue
     if any(not isinstance(i.get('q'), (int, float)) for i in d.get('items') or []):
         acc.append({'id': d['id'], 'accion': 'REVISAR', 'motivo': 'Dropi no muestra la cantidad del producto: revisar el pedido', 'nombre': d.get('name', '')}); continue
     BLACK = BLACK_GLOBAL or (BF_SET if (d.get('phone') or '')[-10:] in REPRESADOS else set())

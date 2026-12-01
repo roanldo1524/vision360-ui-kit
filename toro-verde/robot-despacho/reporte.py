@@ -1,7 +1,7 @@
 # Ronald 24-11: «notificas mucho por WhatsApp; solo al abrir el día y a las 9 de la noche un reporte: cuántos confirmaste,
 # cuántos confirmó el humano, novedades resueltas, tickets puestos, y ya». Karen revisa por etiquetas en Dropi.
 # Uso: python3 -I reporte.py manana|noche   (mañana = cómo cerró ayer; noche = cómo va hoy hasta las 9 p. m.)
-import json, os, sys, time, datetime, subprocess, urllib.request, urllib.parse
+import subprocess, json, os, sys, time, datetime, subprocess, urllib.request, urllib.parse
 BOG = datetime.timezone(datetime.timedelta(hours=-5)); ahora = datetime.datetime.now(BOG)
 modo = sys.argv[1] if len(sys.argv) > 1 else 'noche'
 hoy0 = ahora.replace(hour=0, minute=0, second=0, microsecond=0)
@@ -79,7 +79,11 @@ if modo == 'noche' and os.path.exists('/tmp/wa/auth/creds.json'):
         ab_hoy = [x for x in ab if x.get('fecha') == ahora.strftime('%d/%m/%Y')]
         # Ronald 27-11: «el reporte siempre es DEL DÍA: las cosas que dices y lo de los agentes». Todo lo de abajo es de hoy:
         # ventas, confirmación, CAS, garantías, abonos, lo que necesita una persona y SOLO los agentes que hicieron algo nuevo hoy.
-        hoyj = json.load(open('/tmp/dropi/hoy.json')) if os.path.exists('/tmp/dropi/hoy.json') else []
+        # Ronald 1-12: el cierre se arma con una lectura FRESCA de Dropi (antes salía «Llegaron a Dropi: 0» por un archivo viejo)
+        try: subprocess.run('cd /tmp/dropi && DIAS=2 SALIDA=/tmp/dropi/hoy_reporte.json timeout 600 node hoy.js', shell=True, capture_output=True)
+        except Exception: pass
+        _f = '/tmp/dropi/hoy_reporte.json' if os.path.exists('/tmp/dropi/hoy_reporte.json') else '/tmp/dropi/hoy.json'
+        hoyj = json.load(open(_f)) if os.path.exists(_f) else []
         d0, d1 = ahora.strftime('%Y-%m-%d'), (ahora - datetime.timedelta(days=1)).strftime('%Y-%m-%d')
         ped = [o for o in hoyj if (o.get('created') or '')[:10] == d0]
         ayer = sum(1 for o in hoyj if (o.get('created') or '')[:10] == d1 and (o.get('created') or '')[11:16] <= ahora.strftime('%H:%M'))
@@ -90,12 +94,14 @@ if modo == 'noche' and os.path.exists('/tmp/wa/auth/creds.json'):
         pend = {str(o['id']): o for o in hoyj if o.get('status') == 'PENDIENTE CONFIRMACION'}
         persona = [(pend[i], m) for i, m in (reg('vetos.json') or {}).items() if i in pend]
         # Ronald 29-11: «que sea fácil, directo y simple»: ventas reales, lo que no llegó, confirmados de todos, y lo que necesita una persona.
+        # Ronald 1-12: «solo reportes al finalizar la noche, al grupo y a mí, a las 9 p. m.: ventas reales de ese día que entraron, cuántos
+        # confirmó usted y el humano, cuántos se cancelaron, porcentaje de cancelaciones, si están entrando novedades; corto y directo».
+        reales = len(ped) - canc; pc = round(100 * canc / len(ped)) if ped else 0
         g = [f"🌙 *Cierre del día {ahora.strftime('%d/%m')} · Toro Verde*", "",
-             f"🛒 *Ventas del día:* {v_ok} pedidos aceptados por los clientes en el chat · aprox. *{mill(v_val)}*",
-             f"📦 Llegaron a Dropi: {len(ped)} (ayer a esta hora {ayer})" + (f" · cancelados {canc}" if canc else '')
-             + (f"\n⏳ *Sin llegar a Dropi:* {rep['represados']} desde las {rep['ultimo_dropi_bogota'][6:]} (revisar stock)" if rep.get('alarma') else ''),
-             f"✅ Confirmados: {conf} (robot {r['conf_robot']} · equipo {r['conf_humano']}) · faltan {r['pendientes']}",
-             f"📨 Quejas a transportadoras: {len(q)} · 🔧 Novedades abiertas: {r['nov_abiertas']}"]
+             f"🛒 *Ventas reales del día:* {reales} pedidos · *{mill(valor)}* (entraron {len(ped)} a Dropi; ayer a esta hora {ayer})",
+             f"✅ *Confirmados:* {conf} → robot {r['conf_robot']} · equipo {r['conf_humano']} · faltan {r['pendientes']}",
+             f"❌ *Cancelados:* {canc} ({pc} % de lo que entró hoy)",
+             f"🔧 *Novedades:* resueltas hoy {r['nov_sol']} · abiertas ahora {r['nov_abiertas']}"]
         if persona:
             g += ["", "*Necesitan una persona:*"] + [f"• {o.get('name', '')} {o.get('phone', '')}: {str(m)[:120]}" for o, m in persona[:5]]
         # aviso puntual para el equipo (una sola noche): /tmp/dropi/aviso_cierre.txt

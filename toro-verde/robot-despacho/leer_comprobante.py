@@ -9,7 +9,7 @@ PROMPT = ("Eres un lector de comprobantes de pago colombianos (Nequi, Bancolombi
           "Lee la imagen y responde SOLO un JSON con estas claves: es_comprobante (true/false), banco (de qué app o banco salió: NEQUI, BANCOLOMBIA, "
           "DAVIPLATA, DAVIVIENDA, CORRESPONSAL u OTRO), cuenta_destino (solo dígitos de la cuenta o celular a donde se envió; '' si no se ve), "
           "titular_destino (nombre a quien se envió; '' si no se ve), monto (número entero en pesos, sin puntos), fecha (como aparece), "
-          "referencia (número de comprobante o referencia; '' si no hay), estado (EXITOSO, PENDIENTE, RECHAZADO o NO_SE_VE), "
+          "referencia (número de comprobante o referencia; '' si no hay), fecha_iso (la fecha del pago como AAAA-MM-DD; '' si no se ve), estado (EXITOSO, PENDIENTE, RECHAZADO o NO_SE_VE), "
           "dudas (texto corto si algo se ve editado, borroso, recortado o raro; '' si nada). No inventes: si un dato no se ve, déjalo vacío.")
 def leer(ruta):
     img = base64.b64encode(open(ruta, 'rb').read()).decode()
@@ -44,6 +44,13 @@ def revisar(img, pedido):
     refs = json.load(open(REFS)) if os.path.exists(REFS) else {}
     r = re.sub(r'\W', '', str(d.get('referencia') or '')).upper()
     t = linea(d)
+    # Ronald 1-12: «los comprobantes deben ser de días recientes, no pueden ser de días atrás; detectar comprobantes falsos».
+    try:
+        import datetime as _d
+        f = _d.date.fromisoformat(str(d.get('fecha_iso') or '')[:10]); hoy = (_d.datetime.utcnow() - _d.timedelta(hours=5)).date()
+        if (hoy - f).days > 3: d['viejo'] = str(f); t += f"\n🚨 COMPROBANTE VIEJO: es del {f.strftime('%d/%m/%Y')} ({(hoy - f).days} días). No aprobar sin revisar."
+        elif f > hoy: d['viejo'] = str(f); t += f"\n🚨 La fecha del comprobante ({f.strftime('%d/%m/%Y')}) es FUTURA: posible comprobante falso."
+    except Exception: pass
     if r and refs.get(r) and str(refs[r]) != str(pedido):
         d['repetido'] = str(refs[r]); t += f"\n🚨 ESTE COMPROBANTE YA SE USÓ en el pedido {refs[r]} (misma referencia {r}). No aprobar sin revisar."
     elif r: refs[r] = str(pedido); json.dump(refs, open(REFS, 'w'))
@@ -51,6 +58,6 @@ def revisar(img, pedido):
 def aprobable(d, total=None):
     """True si la lectura sirve para aprobar con un «sí» sin escribir valor: cuenta nuestra, exitoso, sin dudas ni repetido."""
     return bool(d and d.get('es_comprobante') and d.get('cuenta_nuestra') and d.get('monto') and d.get('estado') in ('EXITOSO', '', None)
-                and not d.get('dudas') and not d.get('repetido') and (not total or d['monto'] <= float(total) * 1.05))
+                and not d.get('dudas') and not d.get('repetido') and not d.get('viejo') and (not total or d['monto'] <= float(total) * 1.05))
 if __name__ == '__main__':
     d = leer(sys.argv[1]); print(json.dumps(d, ensure_ascii=False)); print(linea(d))
