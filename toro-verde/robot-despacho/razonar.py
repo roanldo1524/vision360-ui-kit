@@ -107,13 +107,16 @@ for d in det:
     con_numero = con_numero or bool(re.search(r'\b(calle|cl|cll|carrera|cra|cr|kr|kra|avenida|av|ak|ac|diagonal|dg|transversal|tv)\.?\s*\d+\s*[a-z]?(\s*bis)?\s*[a-z]?\s+\d+\s*[a-z]?\s+\d+', dirx))
     # vereda, corregimiento, km, «vía a…»: siempre oficina. Finca/sector/parcela: oficina salvo que traiga nomenclatura completa (calle # número).
     rural = bool(re.search(r'\b(vereda|vda|corregimiento|km|kil[oó]metro)\b|v[ií]a a ', dirx)) or (bool(re.search(r'\b(finca|fca|sector|parcela|hacienda)\b', dirx)) and not con_numero)
-    # Ronald 2-12 («si pidió a dirección no la puedes cambiar a oficina»; «dio direcciones malas genéricas»). Auditoría de 236
-    # devoluciones (auditar_devoluciones.py): 13 volvieron porque el robot pasó a oficina una vereda que el cliente pidió en casa,
-    # y otras por direcciones genéricas confirmadas. Ahora: vereda/finca CON nombre se respeta tal cual (la transportadora la lleva
-    # o la deja en su oficina); dirección GENÉRICA (sin calle/número y sin vereda/finca) NO se confirma: se pide la completa.
-    nombre_rural = bool(re.search(r'\b(vereda|vda|corregimiento|finca|fca|hacienda|parcela)\.?\s+(\d+\s+)?(vereda\s+)?[a-záéíóúñ]{2,}', dirx))
-    if not oficina and not nombre_rural and (not con_numero or not tiene_via):
-        motivos.append(f'dirección genérica (sin calle y número ni vereda): pedir la dirección completa con referencia o si reclama en oficina: «{(d["dir"] or "").strip()[:70]}»')
+    # Ronald 2-12: «OJO: VEREDA NI FINCAS NUNCA VAMOS» → vereda, finca, corregimiento, km o «vía a…» SIEMPRE va a la oficina de
+    # Interrapidísimo del municipio y se le avisa al cliente (revision_auto.py manda el mensaje). Si no se conoce la oficina → revisión.
+    # Ronald 2-12: «dio direcciones malas genéricas» → en el casco urbano, sin calle y número (ej. «barrio Centro», «Edificio X apto 1»)
+    # NO se confirma: se le pide la dirección completa con referencia. (Auditoría 236 devoluciones: auditar_devoluciones.py.)
+    rural = rural or bool(re.search(r'\b(finca|fca|parcela|hacienda)\b', dirx))
+    if not oficina and rural:
+        rural_ofi = _ofi.dir_oficina(d.get('state'), d.get('city'), '')
+        if not rural_ofi: motivos.append(f'dirección rural (vereda/finca: no se entrega) y no encuentro la oficina de Interrapidísimo del municipio: «{(d["dir"] or "").strip()[:70]}»')
+    elif not oficina and (not con_numero or not tiene_via):
+        motivos.append(f'dirección genérica (sin calle y número): pedir la dirección completa con referencia o si reclama en oficina: «{(d["dir"] or "").strip()[:70]}»')
     nom = ((d.get('name') or '') + ' ' + (d.get('surname') or '')).lower()
     pal = re.findall(r'[a-záéíóúñ]+', nom)
     # 27-11: un apellido repetido es normal («López López») o viene de Lucid pegado al nombre; ya no frena el pedido
