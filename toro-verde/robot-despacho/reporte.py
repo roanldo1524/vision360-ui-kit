@@ -102,6 +102,16 @@ if modo == 'noche' and os.path.exists('/tmp/wa/auth/creds.json'):
              f"✅ *Confirmados:* {conf} → robot {r['conf_robot']} · equipo {r['conf_humano']} · faltan {r['pendientes']}",
              f"❌ *Cancelados:* {canc} ({pc} % de lo que entró hoy)",
              f"🔧 *Novedades:* resueltas hoy {r['nov_sol']} · abiertas ahora {r['nov_abiertas']}"]
+        # Ronald 2-12: «mejorar las tasas de entrega, que las devoluciones sean casi cero». El 40 % de las devoluciones es un paquete
+        # que nadie reclamó en la oficina: el reporte muestra cuántos esperan y cuántos llevan 6+ días (a punto de devolverse).
+        try:
+            import datetime as _dt
+            _od = json.load(open('/tmp/dropi/oficina_desde.json')) if os.path.exists('/tmp/dropi/oficina_desde.json') else {}
+            _h5 = json.load(open('/tmp/dropi/hoy35.json')) if os.path.exists('/tmp/dropi/hoy35.json') else []
+            _of = [x for x in _h5 if x.get('status') == 'RECLAME EN OFICINA']
+            _d6 = sum(1 for x in _of if _od.get(str(x['id'])) and (ahora.replace(tzinfo=None) - _dt.datetime.strptime(_od[str(x['id'])][:16], '%Y-%m-%d %H:%M')).days >= 6)
+            if _of: g.append(f"📦 *En oficina sin reclamar:* {len(_of)} · con 6+ días {_d6} (llamar para que no se devuelvan)")
+        except Exception: pass
         if persona:
             g += ["", "*Necesitan una persona:*"] + [f"• {o.get('name', '')} {o.get('phone', '')}: {str(m)[:120]}" for o, m in persona[:5]]
         # aviso puntual para el equipo (una sola noche): /tmp/dropi/aviso_cierre.txt
