@@ -11,10 +11,10 @@
  "Confirmador de pedidos": {
   "area": "Robot de confirmación",
   "voz": "glassy",
-  "nuevo": "Domingo 29-11 sin confirmaciones: se agotó el stock en Dropi a las 8:35 a. m. y no entraron pedidos nuevos. La alarma «Lucid no pasa a Dropi» lo vigila sola.",
-  "mejoro": "Entrega semana 48: robot 97 % (92 entregados, 2 devueltos) vs persona 96 %. 248 pedidos de Black Friday esperan stock para migrarse el lunes.",
-  "problema": "Sin stock en Dropi los pedidos de Lucid no llegan y no hay nada que confirmar; los clientes esperan.",
-  "solucion": "Lunes 30-11: cuando Ronald cargue stock, migrar_represados.py los sube del más viejo al más nuevo y el robot los confirma con su precio Black Friday."
+  "nuevo": "Hoy 1-12: salieron 55 pedidos; el robot confirmó 20 (36 %) y el resto lo confirmó una persona o quedó en duda. Se arregló el robot para que no pase a oficina una dirección de casa completa.",
+  "mejoro": "Motivo que más frenó y luego aprobó una persona (30 días): «recibe poco» 51 de 102 y «flete sobre el tope» 29 de 51.",
+  "problema": "Dropi guarda direcciones sin «#» («CL 20 13 69») y el robot las tomaba como incompletas y las pasaba a oficina. Además el servidor se apaga y el robot deja de confirmar.",
+  "solucion": "Ahora reconoce esa nomenclatura y respeta la dirección del cliente. Para confirmar 24/7 hace falta un servidor propio (VPS)."
  },
  "Gestor de tickets y CAS": {
   "area": "Logística y CAS",
