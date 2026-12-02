@@ -322,3 +322,6 @@ Taloneras 9 % (11) · Paraguas 0 % (11) · Chaleco 0 % (7).
   - 6 ventas perdidas con tono y datos dados y sin cerrar (…3913, …8353, …5886, …6823, …2646, …9921).
   - Aplicado en Lucid: 10 preguntas frecuentes nuevas, sin la de cobrizo «se nos agotó», y la regla_6 de cierre en la ficha. Script: bodeguita/bot/sh_cubre_canas_2dic.py. Respaldo: scratchpad/botf/2dic/312704_antes_sh.json.
   - Falta en el guion de Lucid (Sandra): mensaje inicial nuevo con el precio en texto, sin «asesora», sin «los shampoo químicos causan daño a la salud», sin «tenemos testimonios reales» y sin «¿1 combo o 2 combos para regalo?».
+- 2026-12-02 tarde: Ronald dijo «cámbialo tú todo al máximo». Se anularon en 456432 las reglas 24 (ofrecer $5.000 al cliente tibio) y 96 (5 % al día siguiente a quien dijo que está caro), porque contradecían «el bot nunca ofrece descuento por su cuenta». Respaldo: scratchpad/botf/2dic/456432_antes_24_96.json.
+- Guiones (flujos) de Lucid: la API solo da el nombre y el id de los 374 flujos, no deja leerlos ni editarlos. El mensaje inicial del shampoo es el flujo «Mensaje inicial -Shampoo Cubre Canas Secreto de Ángeles» (1741104604459). Hay que cambiarlo en el panel.
+- Ojo: el campo 677316 (Reglas_adicionales_LucidSales) está cortado en 10.000 caracteres y no es JSON válido. Revisar si el bot lo usa.
