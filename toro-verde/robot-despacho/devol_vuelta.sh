@@ -18,6 +18,8 @@ DIAS=35 SALIDA=/tmp/dropi/hoy35.json timeout 900 node hoy.js 2>&1 | grep "^N "
 ENTRADA=/tmp/dropi/hoy35.json timeout 1500 node devol_detalle.js 2>&1 | tail -1
 cd /tmp/robot && timeout 900 python3 -I robot/devol_chats.py | tail -1
 python3 -I robot/devol_analizar.py
+# Ronald 2-12: auditoría de cada devolución contra el chat (¿error nuestro al confirmar o del cliente?)
+cp "$D"/auditar_devoluciones.py /tmp/robot/robot/ && (cd /tmp/dropi && timeout 900 python3 -I /tmp/robot/robot/auditar_devoluciones.py | head -2)
 N=$(python3 -c "import json;print(len(json.load(open('/tmp/dropi/devol_reclamos.json'))))")
 if [ "$N" -gt 0 ]; then
   python3 -I robot/devol_excel.py
