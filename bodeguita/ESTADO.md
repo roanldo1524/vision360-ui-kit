@@ -308,3 +308,10 @@ Taloneras 9 % (11) · Paraguas 0 % (11) · Chaleco 0 % (7).
 - Enviados 121 (casino 60, fuente 61), fallos 0. Solo 342 tibios y 55 ya habían comprado; los demás ya lo habían recibido en los últimos 3 días.
 - Envío de las 10 a. m.: 1 pedido con premio (…2147, $90.000).
 - Prueba A/B: todavía 0 pedidos en las dos versiones (acaba de salir).
+
+### 2026-12-02 mañana — arreglos al bot (pedido de Ronald: «optimízalo para aumentar las ventas»)
+- Respaldo de los campos antes del cambio: scratchpad/botf/2dic/ (312704, 456432, 330538, 677316, 892889).
+- Reglas (456432): nuevo bloque **0B «Reglas de cierre de ventas»**, arriba de todo. Precio en texto primero; no reiniciar el guion; una sola respuesta por mensaje; 1 unidad por defecto; revisar cobertura antes de pedir datos; datos en un solo mensaje (sin pedir el teléfono ni la forma de pago); cerrar el pedido apenas estén los datos; nunca prometer «una asesora te contacta»; nunca «lo revisas antes de pagar»; sin testimonios inventados; nunca descuentos por iniciativa propia; sin consejos médicos.
+- Catálogo (312704): 42 preguntas frecuentes nuevas en 12 productos, solo con datos que están en la ficha. Se corrigieron los precios de las reglas: detector $119.000 → $109.000, mandala $109.000 → $109.900, y en mandala se quitó «1 unidad» (se vende desde 3). Script: bodeguita/bot/arreglos_2dic.py.
+- No se puede desde aquí, hay que hacerlo en los guiones de Lucid (Sandra): quitar «una asesora te contactará» de la bienvenida y «beneficio adicional / descuento adicional»; poner el precio en el guion de mandala, tensor y Yunabi; corregir el guion del ventilador (no trae control ni USB); revisar los disparadores que abren el guion equivocado (chaleco, localizador, ventilador).
+- Pendiente de Ronald: precio del IMÁN 1 unidad (el catálogo dice $0; 2 unidades $129.900).
