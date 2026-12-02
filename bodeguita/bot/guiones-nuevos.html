@@ -1,0 +1,133 @@
+<title>Guiones La Bodeguita</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@700&family=Red+Hat+Text:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE work: hoja de trabajo para Sandra en Lucid
+   IDEA un tablero de cambios: cada guion es una tarjeta con lo que se borra y el mensaje nuevo listo para copiar
+   PICTURE el mensaje nuevo dibujado como burbuja de WhatsApp, con su botón Copiar
+   COLOUR fondo blanco, tinta azul oxford, verde WhatsApp para lo nuevo, rojo para lo que se borra
+   TYPE Red Hat Display + Red Hat Text
+   LAYOUT título y resumen arriba; tarjetas a dos columnas (borrar | nuevo) en laptop, una sola en celular */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0b1220);--ink:light-dark(#0b1f4b,#e8edf8);--mute:light-dark(#55607a,#9aa6bf);--line:light-dark(#dfe4ee,#243049);--card:light-dark(#f6f8fc,#111a2e);--wa:light-dark(#dcf8c6,#103b22);--waink:light-dark(#0c2b14,#d9f5de);--ok:light-dark(#128c4a,#4ad685);--del:light-dark(#c0263b,#ff7a8a);--delbg:light-dark(#fff0f2,#2a1118)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 "Red Hat Text",system-ui,sans-serif;margin:0;overflow-x:clip}
+.band{padding-block:clamp(24px,4vw,48px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px));max-width:1240px;margin:0 auto}
+h1{font:700 clamp(32px,6vw,46px)/1.05 "Red Hat Display",sans-serif;letter-spacing:-.02em;margin:0 0 10px}
+.lead{font-size:17px;max-width:68ch;margin:0}
+.pasos{display:grid;grid-template-columns:repeat(auto-fit,minmax(14em,1fr));gap:10px;margin-top:20px}
+.pasos div{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px;font-size:15px}
+.pasos b{display:block;font-size:22px;font-family:"Red Hat Display";color:var(--ok)}
+.g{border-top:1px solid var(--line);padding-top:26px;margin-top:26px}
+.g h2{font:700 24px/1.15 "Red Hat Display";margin:0 0 4px}
+.flujo{font-size:14px;color:var(--mute);margin:0 0 14px;overflow-wrap:anywhere}
+.cols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:18px;align-items:start}
+.borrar{background:var(--delbg);border-radius:12px;padding:12px 14px}
+.borrar h3,.nuevo h3{font-size:14px;margin:0 0 6px;font-weight:700}
+.borrar h3{color:var(--del)}
+.borrar li{margin:4px 0;font-size:15px}
+.borrar ul{margin:0;padding-left:18px}
+.nuevo h3{color:var(--ok);display:flex;justify-content:space-between;align-items:center;gap:8px}
+.burbuja{background:var(--wa);color:var(--waink);border-radius:4px 14px 14px 14px;padding:12px 14px;white-space:pre-wrap;font-size:15.5px;box-shadow:0 1px 0 rgba(0,0,0,.08)}
+button{font:700 14px "Red Hat Text";min-height:40px;padding:0 16px;border-radius:20px;border:0;background:var(--ok);color:#fff;cursor:pointer}
+button:active{transform:scale(.97)}
+.falta{margin-top:10px;font-size:14px;color:var(--del);font-weight:500}
+.pie{font-size:14px;color:var(--mute)}
+@media(max-width:760px){.cols{grid-template-columns:minmax(0,1fr)}}
+</style>
+<div class="band">
+<h1>Guiones nuevos para Lucid</h1>
+<p class="lead">El bot ya tiene sus reglas de cierre. Falta cambiar estos mensajes iniciales en Lucid: hoy mandan el precio solo en imagen, prometen una asesora que no llega y hacen preguntas que frenan la venta. En cada producto, borra lo que está en rojo y pega el mensaje verde.</p>
+<div class="pasos"><div><b>1</b>Abre en Lucid el flujo con el nombre que aparece debajo de cada producto.</div><div><b>2</b>Borra los mensajes de la lista roja.</div><div><b>3</b>Toca «Copiar» y pega el mensaje en un bloque de texto, después de la primera foto.</div><div><b>4</b>Guarda y mándate una prueba desde tu WhatsApp.</div></div>
+<div id="lista"></div>
+<p class="pie" style="margin-top:28px">Todos los precios salen del catálogo del bot del 2-dic-2026. Si cambias un precio en el catálogo, cámbialo también aquí.</p>
+</div>
+<script>
+{
+const G=[
+{p:'Shampoo cubre canas',f:'Mensaje inicial -Shampoo Cubre Canas Secreto de Ángeles',b:['«En unos minutos te pondré en contacto con una de nuestras asesoras…»','«Los shampoo químicos causan más daño para nuestra salud…»','«Tenemos testimonios reales que lo comprueban.»','«¿Te gustaría 1 combo o 2 combos para regalo? 🌸»'],t:`👋 ¡Hola! Te saluda La Bodeguita 💛
+¿Y si cubrir las canas fuera tan fácil como lavarte el cabello?
+
+🧴 Shampoo cubre canas Secreto de Ángeles (250 ml): sin amoníaco ni parabenos, aroma a uvas negras y colágeno capilar de obsequio.
+
+💰 1 por $69.900
+💰 2 por $99.900
+💰 3 por $129.900
+🚚 Envío gratis y pagas al recibir.
+
+🎨 Tonos: Negro, Castaño oscuro, Castaño claro y Rubio.
+¿Cuál es tu tono? 😊`},
+{p:'Tensor de cadena',f:'Busca el flujo de bienvenida del tensor (el que muestra la moto 🏍️)',b:['El renglón del precio que sale vacío','«Y si quieres pagar menos tenemos un beneficio adicional 👀»','Cualquier mención del color rojo'],t:`🏍️ ¡Hola! Te saluda La Bodeguita.
+Tensor de cadena para motos de 125cc a 250cc: acero reforzado y rodillo de nailon. Se instala en el brazo oscilante y no necesita electricidad.
+
+💰 1 por $75.900
+💰 2 por $99.900
+🚚 Envío gratis y pagas al recibir.
+
+¿Para qué ciudad te lo enviamos? 😊`},
+{p:'Afilador de cadena',f:'Busca el flujo de bienvenida del afilador de cadena',b:['«Kit completo $129.900» (el precio es $129.000)','«Si quieres pagar todavía menos, tenemos un beneficio adicional»','La oferta de testimonios'],t:`🪚 ¡Hola! Te saluda La Bodeguita.
+Afilador de precisión para motosierra: se pone sobre la espada sin desmontar la cadena y te da los ángulos. Es manual, no necesita electricidad.
+
+📦 Trae la estructura, 3 limas de diamante y la guía de ángulos.
+💰 $129.000
+🚚 Envío gratis y pagas al recibir.
+
+¿Para qué ciudad te lo enviamos? 😊`},
+{p:'Detector de metales',f:'Busca el flujo de bienvenida del detector (no el DISCO)',b:['Cualquier precio distinto de $109.000 ($109.900 o $119.000)','La oferta de testimonios','«Así lo revisas antes de pagar»'],t:`🔎 ¡Hola! Te saluda La Bodeguita.
+Detector de metales: encuentra oro, plata, monedas, joyas y otros metales, y te avisa con una señal.
+
+💰 $109.000
+🚚 Envío gratis y pagas al recibir. Garantía por defectos de fábrica.
+
+¿Para qué ciudad te lo enviamos? 😊`},
+{p:'Luces mandala solar',f:'Busca el flujo de bienvenida de las luces mandala',b:['«¿Cuál pack…?» sin precios','Cualquier precio de $109.000, $129.900, $232.500 o $295.700','Ofertas de 1 o 2 lámparas sueltas'],t:`✨ ¡Hola! Te saluda La Bodeguita.
+Luces mandala solar: proyectan figuras de luz para decorar tu casa o tu jardín.
+
+💰 3 lámparas por $109.900
+💰 6 lámparas por $199.900
+💰 9 lámparas por $259.900
+🚚 Envío gratis y pagas al recibir.
+
+¿Cuál pack te dejo? 😊`},
+{p:'Duo pelador raspador',f:'Busca el flujo de bienvenida del duo pelador',b:['«Mango tipo madera» y «función destapador» (no están en la ficha)','Presentación repetida cuando el cliente vuelve a escribir'],t:`🥕 ¡Hola! Te saluda La Bodeguita.
+Combo pelador y raspador de verduras: pela y raspa rápido sin desperdiciar.
+
+💰 Combo $85.900
+🚚 Envío gratis y pagas al recibir.
+
+¿A qué ciudad te lo enviamos? 😊`},
+{p:'Yunabi',f:'Busca el flujo de bienvenida de Yunabi',b:['«Descuento por pago anticipado» sin precio','Beneficios que no están en la ficha («mejora la digestión», «pelaje más brillante»)'],t:`🐶🐱 ¡Hola! Te saluda La Bodeguita.
+Yunabi: bocaditos para perros y gatos que complementan su rutina.
+
+💰 Frasco $89.900
+🚚 Envío gratis y pagas al recibir.
+
+¿Es para perro o gato? 😊`},
+{p:'Afilador de brocas',f:'Busca el flujo de bienvenida del afilador de brocas',b:['«En unos minutos te pondré en contacto con una de nuestras asesoras»'],t:`🔩 ¡Hola! Te saluda La Bodeguita.
+Afilador de brocas: se acopla a tu taladro y afila brocas de 2 a 16 mm en menos de 30 segundos. También tiene ranuras para cuchillos y tijeras.
+
+💰 $79.900
+🚚 Envío gratis y pagas al recibir.
+
+¿Para qué ciudad te lo enviamos? 😊`},
+{p:'Ventilador solar',f:'Busca el flujo de bienvenida del ventilador solar',b:['«🎛️ Control» (no trae control)','«2 velocidades», «luz LED», «puerto USB», «6 pulgadas» (no están en la ficha)'],t:`☀️ ¡Hola! Te saluda La Bodeguita.
+Ventilador solar: trae ventilador, panel solar y cable de carga. Se carga con el sol y se maneja con sus botones.
+
+💰 1 por $129.900
+💰 2 por $219.900
+🚚 Envío gratis y pagas al recibir.
+
+¿Para qué ciudad te lo enviamos? 😊`},
+{p:'Imán de neodimio',f:'Busca el flujo de bienvenida del imán',b:['«5% de descuento por pago anticipado» para todos','«247 KG» (la ficha dice 180 kg)'],t:`🧲 ¡Hola! Te saluda La Bodeguita.
+Imán de neodimio de 180 kg de fuerza, con argolla y cuerda. Atrae hierro y acero.
+
+💰 2 por $129.900
+🚚 Envío gratis y pagas al recibir.
+
+¿Para qué ciudad te lo enviamos? 😊`,x:'Falta el precio de 1 imán: en el catálogo está en $0. Ronald debe confirmarlo antes de publicar este mensaje.'},
+];
+const esc=s=>s.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+document.getElementById('lista').innerHTML=G.map((g,i)=>`<section class="g"><h2>${esc(g.p)}</h2><p class="flujo">Flujo: ${esc(g.f)}</p><div class="cols"><div class="borrar"><h3>Borrar</h3><ul>${g.b.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div><div class="nuevo"><h3>Mensaje nuevo <button type="button" data-i="${i}">Copiar</button></h3><div class="burbuja">${esc(g.t)}</div>${g.x?`<p class="falta">${esc(g.x)}</p>`:''}</div></div></section>`).join('');
+document.querySelectorAll('button[data-i]').forEach(b=>b.addEventListener('click',async()=>{const t=G[+b.dataset.i].t;try{await navigator.clipboard.writeText(t);b.textContent='Copiado ✓'}catch(e){const r=document.createRange();r.selectNodeContents(b.closest('.nuevo').querySelector('.burbuja'));const s=getSelection();s.removeAllRanges();s.addRange(r);b.textContent='Seleccionado: copia'}setTimeout(()=>b.textContent='Copiar',2200)}));
+}
+</script>
