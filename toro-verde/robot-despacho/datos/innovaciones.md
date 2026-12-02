@@ -44,3 +44,10 @@
 | Pedidos que Lucid no sube a Dropi | nadie lo veía | alarma activa; 173 represados listos para migrar el 30-11 |
 | Recompra a 45 días | 8,1 % | 8,1 % (recompra.py en prueba: falta el sí de Ronald a RC S4) |
 | Servidor apagado | se duerme cada hora | igual (falta VPS: decisión de Ronald) |
+
+## Innovación 2-12 (Santiago): auditoría de devoluciones y casa primero
+
+1. Dónde se pierde más: 236 devoluciones en 35 días. El 40 % (95) eligió oficina y no la reclamó (unos 10 días en oficina). Hoy hay 225 paquetes en oficina ($43,7 M); 54 con 6+ días.
+2. Causa de raíz: el bot de ventas ofrece la oficina a clientes con dirección urbana, y con chat cerrado nadie les recuerda reclamar. Error nuestro de confirmación: 7 % (13 veredas a oficina sin aviso, 2 direcciones genéricas, 1 copiada mal).
+3. Cambio: auditar_devoluciones.py (corre cada noche y separa error nuestro del cliente); razonar.py (veredas/fincas siempre a oficina con aviso; dirección urbana genérica a revisión); reporte de las 9 p. m. con «en oficina sin reclamar»; regla 80 de Lucid «casa primero» (lucid-sales/regla-80-casa-primero.md, falta pegarla). Prueba con datos reales: 236 devoluciones clasificadas.
+4. Valor: si la regla 80 y el recordatorio de oficina bajan a la mitad las 95 devoluciones de oficina, se recuperan unas 47 ventas al mes (≈ $6,6 M a $140.000 promedio) más los fletes de ida y vuelta.
