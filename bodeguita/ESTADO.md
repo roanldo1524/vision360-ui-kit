@@ -316,3 +316,9 @@ Taloneras 9 % (11) · Paraguas 0 % (11) · Chaleco 0 % (7).
 - No se puede desde aquí, hay que hacerlo en los guiones de Lucid (Sandra): quitar «una asesora te contactará» de la bienvenida y «beneficio adicional / descuento adicional»; poner el precio en el guion de mandala, tensor y Yunabi; corregir el guion del ventilador (no trae control ni USB); revisar los disparadores que abren el guion equivocado (chaleco, localizador, ventilador).
 - Pendiente de Ronald: precio del IMÁN 1 unidad (el catálogo dice $0; 2 unidades $129.900).
 - 2026-12-02 10:07 a. m.: envío A/B de 400 (casino 200 y fuente 200), 0 fallos. Prueba acumulada: casino 260 recibieron, 0 pedidos; fuente 261 recibieron, 2 pedidos (1 con premio, $161.100).
+- 2026-12-02 mediodía — **SH Cubre Canas** (pedido de Ronald). Se leyeron 140 chats desde el 25-nov: 116 sin pedido, y de esos 43 nunca respondieron.
+  - De 53 personas que pidieron el precio, solo 24 lo recibieron en texto. El guion contesta con la presentación, «una asesora te contactará» o «¿1 combo o 2 combos para regalo?».
+  - Objeciones: desconfianza porque otro shampoo no les funcionó (unas 8), cada cuánto se usa y cuánto dura (5), tonos rojo, borgoña o cobrizo (3), «caro» o «sin plata» (6), cuánto trae (3), Invima (1).
+  - 6 ventas perdidas con tono y datos dados y sin cerrar (…3913, …8353, …5886, …6823, …2646, …9921).
+  - Aplicado en Lucid: 10 preguntas frecuentes nuevas, sin la de cobrizo «se nos agotó», y la regla_6 de cierre en la ficha. Script: bodeguita/bot/sh_cubre_canas_2dic.py. Respaldo: scratchpad/botf/2dic/312704_antes_sh.json.
+  - Falta en el guion de Lucid (Sandra): mensaje inicial nuevo con el precio en texto, sin «asesora», sin «los shampoo químicos causan daño a la salud», sin «tenemos testimonios reales» y sin «¿1 combo o 2 combos para regalo?».
