@@ -4,7 +4,7 @@
 # Vale la respuesta de Ronald, Karen o Leidy (Ronald 26-11: «yo confirmo o alguien del equipo»). Sin IA:
 #   POSITIVA con valor («aprobado 50000», «sí llegó 269.000 nequi») → en Dropi: total = total − abono (si queda algo por cobrar),
 #       estado PENDIENTE (confirmado) + etiqueta CONFIRMADO AGENTE; avisa en el grupo y deja el abono listo para el registro.
-#   POSITIVA sin valor → pregunta en el grupo «¿de cuánto fue el abono?» (no adivina plata).
+#   POSITIVA sin valor («sí», «confirmado», «ok», 👍) → usa el monto leído de la foto (Ronald 3-12); solo pregunta si no se leyó ningún monto.
 #   Abono igual o mayor al total (pagó todo) → no lo toca: pide en el grupo que Karen lo marque SIN RECAUDO (cambio de forma de pago).
 #   NEGATIVA («no ha llegado», «no está») → no despacha; lo anota y avisa en el grupo.
 # El registro (fila en REGISTRO DE ABONOS 2026, hoja EL TORO, y la foto en la carpeta del mes) lo hace la vuelta de los :19
