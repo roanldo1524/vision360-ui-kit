@@ -1,41 +1,175 @@
 [
- {"area": "Marca y mensajes", "reglas": [
-  {"texto": "Nunca decir orgánico, ecológico, natural, sin veneno ni no tóxico; nunca mencionar el ICA ni precios en anuncios.", "desde": "siempre"},
-  {"texto": "Todo mensaje de uso dice «mínimo 130 ml por bomba de 20 litros» y «agite el envase».", "desde": "siempre"},
-  {"texto": "Mensajes a clientes solo de 5 a. m. a 8 p. m.", "desde": "26-11"},
-  {"texto": "Descuentos solo a quien nunca ha comprado; a clientes que ya compraron, precio normal.", "desde": "siempre"}]},
- {"area": "Precios", "reglas": [
-  {"texto": "Precio normal: 1 L $99.000 · 2 L $169.000 · galón $269.000 · poma $995.000.", "desde": "30-11"},
-  {"texto": "El precio de Dropi tiene que ser igual al que el cliente aceptó en el chat (si no, devolución).", "desde": "30-11"},
-  {"texto": "Black Friday solo para pedidos de Lucid del sábado 28-11 4 p. m. al domingo 29-11; Shopify paga precio normal.", "desde": "30-11"}]},
- {"area": "Confirmación", "reglas": [
-  {"texto": "Se confirma con el último resumen que el cliente aceptó: producto, cantidad, precio, ciudad y dirección iguales en Dropi.", "desde": "25-11"},
-  {"texto": "Si el cliente da dos teléfonos, en Dropi va el que dio en el chat.", "desde": "26-11"},
-  {"texto": "Abono solo si el cliente devuelve MÁS del 50 % de sus pedidos.", "desde": "26-11"},
-  {"texto": "Pedidos sin recaudo de Shopify (Wompi) los confirma una persona.", "desde": "1-12"},
-  {"texto": "Pagos anticipados: el comprobante va al grupo; con el «sí» del equipo se despacha (abono = se descuenta; pago completo = sin recaudo).", "desde": "1-12"},
-  {"texto": "Lo que el robot no puede confirmar lo confirma Karen (etiqueta REVISAR HUMANO con el motivo).", "desde": "30-11"},
-  {"texto": "Por la mañana, antes de las 2 p. m., confirmación intensa; después, por bloques.", "desde": "30-11"}]},
- {"area": "Direcciones y oficinas", "reglas": [
-  {"texto": "A veredas y fincas NUNCA se entrega: van a la oficina de Interrapidísimo del municipio, con aviso al cliente.", "desde": "2-12"},
-  {"texto": "Si el cliente pidió a su casa y la dirección es correcta, no se cambia a oficina.", "desde": "1-12"},
-  {"texto": "Dirección de ciudad sin calle y número no se confirma: el bot de Lucid pide la dirección completa (regla 81).", "desde": "3-12"},
-  {"texto": "Oficina = «dirección del punto, RECLAMA EN OFICINA INTERRAPIDÍSIMO».", "desde": "25-11"}]},
- {"area": "Fletes", "reglas": [
-  {"texto": "Topes: 1 L $28.750 · 2 L $33.350 · galón $37.000 · poma $70.000 · lo demás $34.500.", "desde": "3-12"},
-  {"texto": "Si el flete pasa el tope: el bot pide al cliente un abono de $10.000 para el envío y nosotros asumimos el resto. Ese abono es ADICIONAL: en Dropi el pedido queda por el valor completo del producto (ej. galón $269.000, contra entrega).", "desde": "3-12"}]},
- {"area": "Cancelaciones y repetidos", "reglas": [
-  {"texto": "Nunca se cancela un pedido, salvo los repetidos.", "desde": "30-11"},
-  {"texto": "Repetido (mismo celular, en curso, 5 días): mismo valor → queda el más viejo; valor distinto → queda el del último resumen aceptado. Etiqueta CAN/PEDIDO REPETIDO. Nunca se toca uno con guía.", "desde": "3-12"},
-  {"texto": "Cliente con una compra ya entregada que vuelve a comprar no es repetido: no se cancela.", "desde": "30-11"},
-  {"texto": "Sin stock, el robot no sube ni migra pedidos: los sube Ronald a mano.", "desde": "30-11"}]},
- {"area": "Comprobantes", "reglas": [
-  {"texto": "Solo va al grupo una foto que es comprobante de verdad (banco, monto o referencia); fotos de la casa o de la maleza no.", "desde": "3-12"},
-  {"texto": "El comprobante tiene que ser reciente, a nuestra cuenta y con referencia no usada antes; si parece falso, se avisa.", "desde": "1-12"}]},
- {"area": "Posventa", "reglas": [
-  {"texto": "Quejas a transportadoras (CAS) a las 5 a. m.; garantías 2 veces al día; devoluciones injustificadas 1 vez al día.", "desde": "30-11"},
-  {"texto": "Garantías: pedir evidencias y fotos; el robot nunca promete reenvío ni devolución: lo decide Ronald.", "desde": "26-11"}]},
- {"area": "Reportes y WhatsApp", "reglas": [
-  {"texto": "Un solo reporte al día, a las 9 p. m., al grupo y a Ronald: ventas reales sin repetidos, confirmados robot/equipo, cancelados y %, novedades, CAS y garantías.", "desde": "3-12"},
-  {"texto": "Por WhatsApp solo se escribe en ESTRATEGICO, Toro Verde, Comprobantes y a Ronald.", "desde": "26-11"}]}
+ {
+  "area": "Marca y mensajes",
+  "reglas": [
+   {
+    "texto": "Nunca decir orgánico, ecológico, natural, sin veneno ni no tóxico; nunca mencionar el ICA ni precios en anuncios.",
+    "desde": "siempre"
+   },
+   {
+    "texto": "Todo mensaje de uso dice «mínimo 130 ml por bomba de 20 litros» y «agite el envase».",
+    "desde": "siempre"
+   },
+   {
+    "texto": "Mensajes a clientes solo de 5 a. m. a 8 p. m.",
+    "desde": "26-11"
+   },
+   {
+    "texto": "Descuentos solo a quien nunca ha comprado; a clientes que ya compraron, precio normal.",
+    "desde": "siempre"
+   }
+  ]
+ },
+ {
+  "area": "Precios",
+  "reglas": [
+   {
+    "texto": "Precio normal: 1 L $99.000 · 2 L $169.000 · galón $269.000 · poma $995.000.",
+    "desde": "30-11"
+   },
+   {
+    "texto": "El precio de Dropi tiene que ser igual al que el cliente aceptó en el chat (si no, devolución).",
+    "desde": "30-11"
+   },
+   {
+    "texto": "Black Friday solo para pedidos de Lucid del sábado 28-11 4 p. m. al domingo 29-11; Shopify paga precio normal.",
+    "desde": "30-11"
+   }
+  ]
+ },
+ {
+  "area": "Confirmación",
+  "reglas": [
+   {
+    "texto": "Se confirma con el último resumen que el cliente aceptó: producto, cantidad, precio, ciudad y dirección iguales en Dropi.",
+    "desde": "25-11"
+   },
+   {
+    "texto": "Si el cliente da dos teléfonos, en Dropi va el que dio en el chat.",
+    "desde": "26-11"
+   },
+   {
+    "texto": "Abono solo si el cliente devuelve MÁS del 50 % de sus pedidos.",
+    "desde": "26-11"
+   },
+   {
+    "texto": "Pedidos sin recaudo de Shopify (Wompi) los confirma una persona.",
+    "desde": "1-12"
+   },
+   {
+    "texto": "Pagos anticipados: el comprobante va al grupo; con el «sí» del equipo se despacha (abono = se descuenta; pago completo = sin recaudo).",
+    "desde": "1-12"
+   },
+   {
+    "texto": "Lo que el robot no puede confirmar lo confirma Karen (etiqueta REVISAR HUMANO con el motivo).",
+    "desde": "30-11"
+   },
+   {
+    "texto": "Por la mañana, antes de las 2 p. m., confirmación intensa; después, por bloques.",
+    "desde": "30-11"
+   },
+   {
+    "texto": "Transportadora: cliente sin compras ni envíos con ninguna transportadora → Interrapidísimo.",
+    "desde": "3-12"
+   },
+   {
+    "texto": "Transportadora: cliente con igual número de entregas y devoluciones → la transportadora de su historial con menos devoluciones.",
+    "desde": "3-12"
+   }
+  ]
+ },
+ {
+  "area": "Direcciones y oficinas",
+  "reglas": [
+   {
+    "texto": "A veredas y fincas NUNCA se entrega: van a la oficina de Interrapidísimo del municipio, con aviso al cliente.",
+    "desde": "2-12"
+   },
+   {
+    "texto": "Si el cliente pidió a su casa y la dirección es correcta, no se cambia a oficina.",
+    "desde": "1-12"
+   },
+   {
+    "texto": "Dirección de ciudad sin calle y número no se confirma: el bot de Lucid pide la dirección completa (regla 81).",
+    "desde": "3-12"
+   },
+   {
+    "texto": "Oficina = «dirección del punto, RECLAMA EN OFICINA INTERRAPIDÍSIMO».",
+    "desde": "25-11"
+   }
+  ]
+ },
+ {
+  "area": "Fletes",
+  "reglas": [
+   {
+    "texto": "Topes: 1 L $28.750 · 2 L $33.350 · galón $37.000 · poma $70.000 · lo demás $34.500.",
+    "desde": "3-12"
+   },
+   {
+    "texto": "Si el flete pasa el tope: el bot pide al cliente un abono de $10.000 para el envío y nosotros asumimos el resto. Ese abono es ADICIONAL: en Dropi el pedido queda por el valor completo del producto (ej. galón $269.000, contra entrega).",
+    "desde": "3-12"
+   }
+  ]
+ },
+ {
+  "area": "Cancelaciones y repetidos",
+  "reglas": [
+   {
+    "texto": "Nunca se cancela un pedido, salvo los repetidos.",
+    "desde": "30-11"
+   },
+   {
+    "texto": "Repetido (mismo celular, en curso, 5 días): mismo valor → queda el más viejo; valor distinto → queda el del último resumen aceptado. Etiqueta CAN/PEDIDO REPETIDO. Nunca se toca uno con guía.",
+    "desde": "3-12"
+   },
+   {
+    "texto": "Cliente con una compra ya entregada que vuelve a comprar no es repetido: no se cancela.",
+    "desde": "30-11"
+   },
+   {
+    "texto": "Sin stock, el robot no sube ni migra pedidos: los sube Ronald a mano.",
+    "desde": "30-11"
+   }
+  ]
+ },
+ {
+  "area": "Comprobantes",
+  "reglas": [
+   {
+    "texto": "Solo va al grupo una foto que es comprobante de verdad (banco, monto o referencia); fotos de la casa o de la maleza no.",
+    "desde": "3-12"
+   },
+   {
+    "texto": "El comprobante tiene que ser reciente, a nuestra cuenta y con referencia no usada antes; si parece falso, se avisa.",
+    "desde": "1-12"
+   }
+  ]
+ },
+ {
+  "area": "Posventa",
+  "reglas": [
+   {
+    "texto": "Quejas a transportadoras (CAS) a las 5 a. m.; garantías 2 veces al día; devoluciones injustificadas 1 vez al día.",
+    "desde": "30-11"
+   },
+   {
+    "texto": "Garantías: pedir evidencias y fotos; el robot nunca promete reenvío ni devolución: lo decide Ronald.",
+    "desde": "26-11"
+   }
+  ]
+ },
+ {
+  "area": "Reportes y WhatsApp",
+  "reglas": [
+   {
+    "texto": "Un solo reporte al día, a las 9 p. m., al grupo y a Ronald: ventas reales sin repetidos, confirmados robot/equipo, cancelados y %, novedades, CAS y garantías.",
+    "desde": "3-12"
+   },
+   {
+    "texto": "Por WhatsApp solo se escribe en ESTRATEGICO, Toro Verde, Comprobantes y a Ronald.",
+    "desde": "26-11"
+   }
+  ]
+ }
 ]

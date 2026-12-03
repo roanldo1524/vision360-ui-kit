@@ -75,7 +75,7 @@ for pid in ofi:
 env = cerr = 0; tocar = []
 for pid, o in ofi.items():
     e = est[pid]; horas = (ahora - e['desde']) / 3600
-    if (e['intentos'] == 0 and horas >= 48) or (e['intentos'] == 1 and horas >= 96): tocar.append((pid, o))
+    if (e['intentos'] == 0 and horas >= 24) or (e['intentos'] == 1 and horas >= 72): tocar.append((pid, o))  # Ronald 3-12: más devoluciones → se insiste desde el día 1
 if 7 <= hoy.hour < 20:
     for pid, o in tocar[:MAX]:
         e = est[pid]; tel = o['phone'][-10:]
@@ -86,9 +86,9 @@ if 7 <= hoy.hour < 20:
             humano = bool(i.get('live_chat'))
         except Exception: continue
         if humano: continue
-        t = texto(o, e['intentos'] + 1)
+        t = texto(o, e['intentos'] + 1); salio = False
         if abierto:
-            if ENVIAR and 'true' in json.dumps(lucid(f'/contacts/57{tel}/send_content', {'messages': [{'message': {'text': t}}]})): env += 1
+            if ENVIAR and 'true' in json.dumps(lucid(f'/contacts/57{tel}/send_content', {'messages': [{'message': {'text': t}}]})): env += 1; salio = True
         elif PLANTILLA_LISTA and FLUJO_RASTREO and all(CAMPOS.values()) and 'INTER' in (o.get('dc') or '').upper() and dir_oficina(o) and o.get('guia'):
             # «Valor a pagar: ${{5}}»: si ya pagó por anticipo (Ronald 27-11), sale «$0 (ya está pagado, no pagas nada)»
             val = {'ciudad': (o.get('city') or '').title(), 'direccion': dir_oficina(o), 'guia': str(o['guia']),
@@ -96,11 +96,12 @@ if 7 <= hoy.hour < 20:
             if ENVIAR:
                 try:
                     for k, cid in CAMPOS.items(): lucid(f'/contacts/57{tel}/custom_fields/{cid}', form={'value': val[k]})
-                    if 'true' in json.dumps(lucid(f'/contacts/57{tel}/send/{FLUJO_RASTREO}', {})): env += 1
+                    if 'true' in json.dumps(lucid(f'/contacts/57{tel}/send/{FLUJO_RASTREO}', {})): env += 1; salio = True
                 except Exception: continue
         else:
             cerr += 1; cola[tel] = {'pedido': o['id'], 'nombre': o.get('name'), 'texto': t, 'cuando': ahora}
-        if ENVIAR: e['intentos'] += 1; e['ultimo'] = ahora
+        # 3-12: antes se contaba como «avisado» aunque el chat estuviera cerrado y no saliera nada; ahora solo cuenta si de verdad salió
+        if ENVIAR and salio: e['intentos'] += 1; e['ultimo'] = ahora
 if ENVIAR: json.dump(est, open(EST, 'w')); json.dump(cola, open(COLA, 'w'), ensure_ascii=False)
 print('RASTREO', hoy.strftime('%d-%m %H:%M'), '| en oficina', len(ofi), '| para insistir', len(tocar), '| enviados', env,
       '| chat cerrado sin plantilla aún', cerr, '|', 'ENVIADO' if ENVIAR else 'PRUEBA')

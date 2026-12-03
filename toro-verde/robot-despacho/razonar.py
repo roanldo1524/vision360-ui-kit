@@ -241,14 +241,20 @@ for d in det:
         elif idc != d['dc'] and not motivos: editar['transportadora'] = UI[TR[idc]]
     elif oficina:
         if sum(act) and tasa(act) <= 0.5: motivos.append(f'es para oficina de Interrapidísimo y con Interrapidísimo recibe solo {act[0]} de {sum(act)}')
+    # Ronald 3-12: mismas entregas que devoluciones → va por la transportadora (de su historial) con MENOS devoluciones;
+    # si empatan, la que más le ha entregado.
+    elif ent and ent == dev and [i for i in hc if TR.get(i) in UI]:
+        _m = min((z[1], -z[0], i) for i, z in hc.items() if TR.get(i) in UI)
+        if not motivos and _m[2] != d['dc']: editar['transportadora'] = UI[TR[_m[2]]]
     # Ronald 21-11: si recibe muy bien con las dos (Envía e Interrapidísimo: 2+ entregas y 80 %+ con cada una), va por la más barata.
     elif all(hc.get(i, [0, 0])[0] >= 2 and tasa(hc[i]) >= 0.8 for i in (2, 3)):
         if not motivos: editar['transportadora'] = 'BARATA'
     elif mejor and mejor[2] != d['dc'] and mejor[0] > act[0]:
         if not motivos: editar['transportadora'] = UI[TR[mejor[2]]]
     elif not hc and not motivos:
-        # Sin historial de entregas y a domicilio: la más barata entre Envía e Interrapidísimo (Ronald 21-11)
-        editar['transportadora'] = 'BARATA'
+        # Ronald 3-12: sin compras ni envíos con ninguna transportadora → se confirma y despacha por Interrapidísimo
+        # (antes, 21-11: la más barata entre Envía e Interrapidísimo).
+        if d['dc'] != 3: editar['transportadora'] = UI['INTERRAPIDISIMO']
     elif sum(act) and tasa(act) <= 0.5: motivos.append(f'con {TR.get(d["dc"])} devuelve y no hay otra transportadora con buen historial')
     # 6) Flete
     # Ronald 3-12: «sube el tope; pero si el flete es demasiado alto, pedirle al cliente un abono de $10.000: el envío a tu ciudad es muy
