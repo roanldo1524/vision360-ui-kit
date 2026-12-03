@@ -253,8 +253,10 @@ for d in det:
     # 6) Flete
     # Ronald 3-12: «sube el tope; pero si el flete es demasiado alto, pedirle al cliente un abono de $10.000: el envío a tu ciudad es muy
     # alto, nos abonas 10.000 y pagas el producto al recibir; nosotros asumimos el resto». Tope ahora +30 % (antes +15 %):
-    # 1 L $32.500 · 2 L $37.700 · galón $45.500 · resto $39.000. Por encima → abono de $10.000 (flete_abono.py le escribe al cliente).
-    tope = round(tope_flete(d) * 1.30)
+    # Ronald 3-12 (corrección): «1 litro ese valor es muy alto; 2 litros también; galón máximo $37.000». Topes finales:
+    # 1 L $28.750 · 2 L $33.350 · galón $37.000 · lo demás $34.500. Por encima → abono de $10.000 (flete_abono.py le escribe al cliente).
+    _base = tope_flete(d)
+    tope = 37000 if _base == FLETE_MAX_GALON else round(_base * 1.15)
     if d['flete'] > tope and 'transportadora' not in editar: motivos.append(f'flete ${d["flete"]:,.0f} mayor a ${tope:,.0f}: pedir abono de $10.000'.replace(',', '.'))
     # 27-11 (Rosa, Libardo): «RECLAMA EN OFICINA INTERRAPIDÍSIMO» pero la guía va por otra transportadora → se cambia a Interrapidísimo
     # (antes quedaba frenado sin aviso en confirmar.js). Dropi crea un ID nuevo y en la próxima vuelta se confirma.
