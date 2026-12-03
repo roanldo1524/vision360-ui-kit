@@ -59,7 +59,8 @@ for pid, p in ped.items():
         try: open(ruta, 'wb').write(urllib.request.urlopen(u, timeout=40).read())
         except Exception: continue
         l2, t2 = lector.revisar(ruta, pid)
-        if not l2 or l2.get('es_comprobante'): img, lect, lt = ruta, l2, t2; break
+        # además de «es comprobante», tiene que verse un pago: monto o referencia y un banco/app (una foto de la casa o de la dirección no)
+        if not l2 or (l2.get('es_comprobante') and (l2.get('monto') or l2.get('referencia')) and l2.get('banco') not in ('', None)): img, lect, lt = ruta, l2, t2; break
     if not img:
         est[f'{pid}_fotos'] = len(fotos)
         print('NO_ES_COMPROBANTE', pid, p['nombre'], p['tel'], f'({len(fotos)} foto(s) revisadas: no son comprobantes de pago)')
