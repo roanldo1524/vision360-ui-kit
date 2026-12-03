@@ -134,7 +134,7 @@ for d in det:
     # Ronald 27-11 (EXCEPCIÓN): si tiene UNA sola devolución más que entregas (p. ej. 0 y 1, o 2 y 3), se le pidió anticipo y no respondió,
     # pedir_anticipo.py le manda el audio «te damos la oportunidad sin anticipo» y anota el pedido en excepcion_audio.json → aquí ya no frena.
     # Ronald 3-12: excepción REACTIVADA («le damos una oportunidad»): una devolución más que entregas, no respondió al anticipo y ya recibió el audio
-    _exc = d['id'] in EXCEPCION and dev - ent == 1
+    _exc = False   # Ronald 3-12 (después): más del 50 % de devoluciones = anticipo completo, sin excepción. Antes: d['id'] in EXCEPCION and dev - ent == 1
     if ent + dev > 0 and dev / (ent + dev) > 0.5 and not _exc: motivos.append(f'recibe solo el {round(100*ent/(ent+dev))} % ({ent} entregados, {dev} devueltos)')
     if re.search(r'riesgosa|cr[ií]tica', gp.get('risk_label') or '', re.I): motivos.append(f'Dropi lo marca {gp.get("risk_label")}')
     # Repetido en Dropi

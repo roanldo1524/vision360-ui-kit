@@ -68,7 +68,7 @@ if 7 <= h < 21:
 # razonar.py ya no lo frena por devoluciones (el resto de reglas sigue igual). Si devuelve 2 o más que lo que recibe, sigue el anticipo.
 # Ronald 30-11 (chat de pauta): «cuando se le manda el flujo para clientes con muchas devoluciones, esos clientes no se les puede contraentrega».
 # La excepción del 27-11 (audio «oportunidad sin anticipo») queda EN PAUSA hasta que Ronald confirme.
-EXCEPCION_ACTIVA = True   # Ronald 3-12: «creamos el flujo para esos clientes, le damos una oportunidad» → reactivada
+EXCEPCION_ACTIVA = False  # Ronald 3-12 (después): «si son los que tienen más del 50 % de devoluciones, sí full anticipo» → todo el que devuelve más del 50 % paga anticipo; la oportunidad queda apagada
 AUDIO = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'audios', 'anticipo_sin_respuesta.ogg')
 EXC = '/tmp/dropi/excepcion_audio.json'; exc = json.load(open(EXC)) if os.path.exists(EXC) else {}
 def url_audio():
