@@ -68,6 +68,10 @@ for f in sorted(glob.glob(f'{W}/respuestas/*.json')):
     try: o = json.loads(ver.strip().splitlines()[-1])
     except Exception: hechos[clave] = 'no se pudo leer el pedido en Dropi'; continue
     total = int(float(o.get('total') or 0))
+    # Ronald 3-12: «si compró un galón, claro es el total; debes saberlo». La foto no dejó leer el monto pero el equipo dijo «sí»:
+    # se toma como PAGO TOTAL del pedido (no se le pregunta a nadie). Si fue un abono, el equipo lo dice con «aprobado VALOR BANCO».
+    if v is None and total:
+        v = total
     if v is None:
         al_grupo(f"Ronald, ¿de cuánto fue el abono de {nombre} (pedido {pedido}, total ${total:,.0f})? Respóndeme citando el comprobante, por ejemplo: «aprobado 50000 nequi».".replace(',', '.'))
         hechos[clave] = 'falta valor'; n += 1; continue
