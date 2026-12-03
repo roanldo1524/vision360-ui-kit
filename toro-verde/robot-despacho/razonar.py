@@ -155,6 +155,8 @@ for d in det:
             solo_litro = len(d['items']) == 1 and re.fullmatch(r'\s*LITRO\s*', (d['items'][0]['pres'] or '').upper().replace('PRESENTACION :', '').replace('PRESENTACION:', ''))
             cuadra = {1: (99000, 89100), 2: (169000, 152100)}.get(lc, ())  # el valor del chat tiene que ser el de esa cantidad
             if solo_litro and vcc in cuadra: editar.update(cantidad=lc, precio=int(vcc))
+            # 3-12: el chat dice «1 x Presentación 2 Litros» ($169.000) y Dropi tiene 2 L a $169.000: es lo mismo, no se frena.
+            elif solo_litro and vcc and vcc in {1: (99000, 89100), 2: (169000, 152100)}.get(ld, ()) and abs(float(d.get('total') or 0) - vcc) < 1: pass
             elif solo_litro and vcc: motivos.append(f'producto distinto: en el chat {lc} L pero el valor del chat es ${vcc:,.0f}, en Dropi {ld} L: aclarar con el cliente'.replace(',', '.'))
             else: motivos.append(f'producto distinto: en el chat {lc} L, en Dropi {ld} L')
     # Ronald 26-11: más de 4 litros solo si el cliente recibe: entregados ÷ total de pedidos × 100 ≥ 70 %.
