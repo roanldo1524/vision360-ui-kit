@@ -251,8 +251,11 @@ for d in det:
         editar['transportadora'] = 'BARATA'
     elif sum(act) and tasa(act) <= 0.5: motivos.append(f'con {TR.get(d["dc"])} devuelve y no hay otra transportadora con buen historial')
     # 6) Flete
-    tope = round(tope_flete(d) * 1.15)  # Ronald 26-11: «se acepta un 15 % sobre el tope» (1 L $28.750 · 2 L $33.350 · galón $40.250 · resto $34.500)
-    if d['flete'] > tope and 'transportadora' not in editar: motivos.append(f'flete ${d["flete"]:,.0f} mayor a ${tope:,.0f}'.replace(',', '.'))
+    # Ronald 3-12: «sube el tope; pero si el flete es demasiado alto, pedirle al cliente un abono de $10.000: el envío a tu ciudad es muy
+    # alto, nos abonas 10.000 y pagas el producto al recibir; nosotros asumimos el resto». Tope ahora +30 % (antes +15 %):
+    # 1 L $32.500 · 2 L $37.700 · galón $45.500 · resto $39.000. Por encima → abono de $10.000 (flete_abono.py le escribe al cliente).
+    tope = round(tope_flete(d) * 1.30)
+    if d['flete'] > tope and 'transportadora' not in editar: motivos.append(f'flete ${d["flete"]:,.0f} mayor a ${tope:,.0f}: pedir abono de $10.000'.replace(',', '.'))
     # 27-11 (Rosa, Libardo): «RECLAMA EN OFICINA INTERRAPIDÍSIMO» pero la guía va por otra transportadora → se cambia a Interrapidísimo
     # (antes quedaba frenado sin aviso en confirmar.js). Dropi crea un ID nuevo y en la próxima vuelta se confirma.
     if oficina and d['dc'] != 3 and not motivos and 'transportadora' not in editar: editar['transportadora'] = UI['INTERRAPIDISIMO']
