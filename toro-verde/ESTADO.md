@@ -1242,3 +1242,4 @@ Carpeta Flujos / Recompra, 20 flujos, todos con Estado y Bandeja de Entrada ence
 - 2026-12-02 8:15 p. m. · Casino: recordatorio de urgencia a 114 (de 303). Casino hoy: 12 pedidos $2.162.100.
 - 2026-12-03 10:15 a. m. · Casino: 117 enviados (tanda cortada por tiempo, la de la 1 p. m. sigue).
 - 2026-12-03 1:15 p. m. · Casino: 252 enviados hoy (tanda cortada por tiempo).
+- 2026-12-03 4:15 p. m. · Casino: 96 enviados (382 tibios, 76 que ya compraron excluidos), 0 fallos; hoy 348.
