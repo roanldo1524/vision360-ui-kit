@@ -49,10 +49,21 @@ for pid, p in ped.items():
     if pidio < 0: continue
     fotos = [re.search(r'https?://\S+', l).group(0) for l in L[pidio + 1:] if l.startswith('Usuario') and '[Image]' in l and re.search(r'https?://\S+', l)]
     if not fotos: continue
-    img = f'{W}/comp_{pid}.jpg'
-    try: open(img, 'wb').write(urllib.request.urlopen(fotos[-1], timeout=40).read())
-    except Exception: img = ''
-    lect, lt = lector.revisar(img, pid) if img else ({}, '')
+    # Ronald 3-12: «debes reconocer comprobantes de pago; nada de que cualquier imagen que envían ya la reconoces como comprobante».
+    # Se leen las 3 fotos más recientes (de la última hacia atrás) y solo pasa al grupo la que la lectura dice que ES un comprobante.
+    # Fotos de la maleza, del terreno o del producto no se publican. Si la foto no se pudo leer, sí va al grupo para revisarla a ojo.
+    if est.get(f'{pid}_fotos') == len(fotos): continue          # ya se revisaron estas mismas fotos y ninguna era comprobante
+    img, lect, lt = '', {}, ''
+    for k, u in enumerate(reversed(fotos[-3:])):
+        ruta = f'{W}/comp_{pid}_{k}.jpg'
+        try: open(ruta, 'wb').write(urllib.request.urlopen(u, timeout=40).read())
+        except Exception: continue
+        l2, t2 = lector.revisar(ruta, pid)
+        if not l2 or l2.get('es_comprobante'): img, lect, lt = ruta, l2, t2; break
+    if not img:
+        est[f'{pid}_fotos'] = len(fotos)
+        print('NO_ES_COMPROBANTE', pid, p['nombre'], p['tel'], f'({len(fotos)} foto(s) revisadas: no son comprobantes de pago)')
+        continue
     # Ronald 1-12: al grupo, corto y directo, mencionando a Karen, Leidy y Ronald: «comprobante de pedido N» y el enlace del chat del cliente.
     try: _u = open('/home/user/vision360-ui-kit/toro-verde/robot-despacho/datos/lucid_chat_url.txt').read().strip()
     except Exception: _u = ''

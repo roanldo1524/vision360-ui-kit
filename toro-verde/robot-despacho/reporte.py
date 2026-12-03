@@ -135,6 +135,15 @@ if modo == 'noche' and os.path.exists('/tmp/wa/auth/creds.json'):
             _d6 = sum(1 for x in _of if _od.get(str(x['id'])) and (ahora.replace(tzinfo=None) - _dt.datetime.strptime(_od[str(x['id'])][:16], '%Y-%m-%d %H:%M')).days >= 6)
             if _of: g.append(f"📦 *En oficina sin reclamar:* {len(_of)} · con 6+ días {_d6} (llamar para que no se devuelvan)")
         except Exception: pass
+        # Ronald 3-12: «lo de los casos de CAS es importante: si colocas tickets, que el equipo lo tenga en cuenta; si entraron quejas
+        # por garantía, también».
+        try:
+            g.append(f"📨 *Quejas a transportadoras (CAS) hoy:* {len(q)} tickets" + (f" · {len(dv)} reclamos de flete" if dv else ''))
+            _gh = [x for x in (reg('garantias_filas.json') or []) if x.get('fecha') == d0]
+            _gp = sum(1 for x in (reg('garantias_filas.json') or []) if x.get('categoria') == 'PLATA')
+            _gl = sum(1 for x in (reg('garantias_filas.json') or []) if x.get('categoria') == 'LLAMAR')
+            g.append(f"🛡️ *Garantías:* {len(_gh)} quejas nuevas hoy · esperan decisión de plata {_gp} · para llamar {_gl}")
+        except Exception: pass
         if persona:
             g += ["", "*Necesitan una persona:*"] + [f"• {o.get('name', '')} {o.get('phone', '')}: {str(m)[:120]}" for o, m in persona[:5]]
         # aviso puntual para el equipo (una sola noche): /tmp/dropi/aviso_cierre.txt
