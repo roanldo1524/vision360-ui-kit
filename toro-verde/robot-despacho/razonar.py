@@ -133,7 +133,8 @@ for d in det:
     # Ronald 26-11: «clientes que tienen más del 50 % de devolución deben solicitar abono» (pedir_anticipo.py les pide el abono); 50 % o menos se confirma.
     # Ronald 27-11 (EXCEPCIÓN): si tiene UNA sola devolución más que entregas (p. ej. 0 y 1, o 2 y 3), se le pidió anticipo y no respondió,
     # pedir_anticipo.py le manda el audio «te damos la oportunidad sin anticipo» y anota el pedido en excepcion_audio.json → aquí ya no frena.
-    _exc = False   # Ronald 30-11: excepción sin anticipo EN PAUSA (clientes con muchas devoluciones no van contra entrega). Antes: d['id'] in EXCEPCION and dev - ent == 1
+    # Ronald 3-12: excepción REACTIVADA («le damos una oportunidad»): una devolución más que entregas, no respondió al anticipo y ya recibió el audio
+    _exc = d['id'] in EXCEPCION and dev - ent == 1
     if ent + dev > 0 and dev / (ent + dev) > 0.5 and not _exc: motivos.append(f'recibe solo el {round(100*ent/(ent+dev))} % ({ent} entregados, {dev} devueltos)')
     if re.search(r'riesgosa|cr[ií]tica', gp.get('risk_label') or '', re.I): motivos.append(f'Dropi lo marca {gp.get("risk_label")}')
     # Repetido en Dropi
@@ -240,9 +241,14 @@ for d in det:
         elif sum(zc) and tasa(zc) <= 0.5: motivos.append(f'el cliente pidió {tc} pero con esa recibe solo {zc[0]} de {sum(zc)}')
         elif idc != d['dc'] and not motivos: editar['transportadora'] = UI[TR[idc]]
     elif oficina:
-        if sum(act) and tasa(act) <= 0.5: motivos.append(f'es para oficina de Interrapidísimo y con Interrapidísimo recibe solo {act[0]} de {sum(act)}')
+        if sum(act) and tasa(act) <= 0.5 and not _exc: motivos.append(f'es para oficina de Interrapidísimo y con Interrapidísimo recibe solo {act[0]} de {sum(act)}')
     # Ronald 3-12: mismas entregas que devoluciones → va por la transportadora (de su historial) con MENOS devoluciones;
     # si empatan, la que más le ha entregado.
+    elif _exc:
+        # cliente de la oportunidad: va por la transportadora con menos devoluciones (si empatan, Interrapidísimo)
+        _c = {i: hc.get(i, [0, 0]) for i in set(hc) | {2, 3} if TR.get(i) in UI}
+        _m = min((z[1], -z[0], i != 3, i) for i, z in _c.items())
+        if not motivos and _m[3] != d['dc']: editar['transportadora'] = UI[TR[_m[3]]]
     elif ent and ent == dev and [i for i in hc if TR.get(i) in UI]:
         _m = min((z[1], -z[0], i) for i, z in hc.items() if TR.get(i) in UI)
         if not motivos and _m[2] != d['dc']: editar['transportadora'] = UI[TR[_m[2]]]

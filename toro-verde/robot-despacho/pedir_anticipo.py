@@ -68,7 +68,7 @@ if 7 <= h < 21:
 # razonar.py ya no lo frena por devoluciones (el resto de reglas sigue igual). Si devuelve 2 o más que lo que recibe, sigue el anticipo.
 # Ronald 30-11 (chat de pauta): «cuando se le manda el flujo para clientes con muchas devoluciones, esos clientes no se les puede contraentrega».
 # La excepción del 27-11 (audio «oportunidad sin anticipo») queda EN PAUSA hasta que Ronald confirme.
-EXCEPCION_ACTIVA = False
+EXCEPCION_ACTIVA = True   # Ronald 3-12: «creamos el flujo para esos clientes, le damos una oportunidad» → reactivada
 AUDIO = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'audios', 'anticipo_sin_respuesta.ogg')
 EXC = '/tmp/dropi/excepcion_audio.json'; exc = json.load(open(EXC)) if os.path.exists(EXC) else {}
 def url_audio():
@@ -90,7 +90,7 @@ def respondio(c, desde):
         if datetime.datetime.strptime(f, '%Y-%m-%d %I:%M%p').timestamp() + 5 * 3600 > desde: return True
     return False
 excepciones = 0
-if 7 <= h < 21 and os.path.exists(AUDIO):
+if 7 <= h < 20 and os.path.exists(AUDIO):   # mensajes a clientes solo hasta las 8 p. m.
     for c, r in reg.items():
         if r.get('comprobante') or r.get('excepcion') or str(r['pedido']) in exc: continue
         if not (3 * 3600 <= time.time() - r['enviado'] <= 3 * 86400): continue

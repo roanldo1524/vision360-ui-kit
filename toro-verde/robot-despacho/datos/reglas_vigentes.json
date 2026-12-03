@@ -75,6 +75,10 @@
    {
     "texto": "Transportadora: cliente con igual número de entregas y devoluciones → la transportadora de su historial con menos devoluciones.",
     "desde": "3-12"
+   },
+   {
+    "texto": "Oportunidad sin anticipo: cliente con UNA devolución más que entregas (0-1, 2-3…) al que se le pidió anticipo y no respondió en 3 h → recibe el audio «te damos la oportunidad» y se confirma contra entrega por la transportadora con menos devoluciones. Si devuelve 2 o más que lo que recibe, sigue el anticipo.",
+    "desde": "3-12"
    }
   ]
  },
