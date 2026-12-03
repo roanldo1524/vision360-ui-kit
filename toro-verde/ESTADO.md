@@ -1255,3 +1255,4 @@ Carpeta Flujos / Recompra, 20 flujos, todos con Estado y Bandeja de Entrada ence
 - 2026-12-03 5:20 p. m. · Casino pasa a Lucid: Ronald armó con Claude en Chrome el flujo «CASINO RULETA» (id 1796334948435; etiqueta CASINO ENVIADO 461263) con las mismas reglas y textos del script. Tarea automática del casino (trig_01QeN6wWYF3BwxCqQSHJd1yd) APAGADA para no mandar doble; ya no gasta tokens.
 
 - 3-12 noche: abono de flete alto ($10.000) ahora es ADICIONAL: en Dropi el pedido queda por el valor completo del producto (ej. $269.000 contra entrega). Cambiado en el mensaje al cliente, el aviso del grupo Comprobantes («ABONO DE FLETE … el pedido queda en $X») y la confirmación con el «sí» (abonos.py ya no descuenta). Regla actualizada en la oficina.
+- 3-12 noche: vuelta CAS (Camilo): 88 casos revisados, 4 quejas enviadas/reabiertas, 3 para escalar, 1 paquete en oficina con chat cerrado (98462129). Coordinadora dice que 98141918 está en reparto sin novedad: se espera.
