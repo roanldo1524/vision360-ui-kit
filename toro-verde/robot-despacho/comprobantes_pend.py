@@ -38,10 +38,15 @@ for f in glob.glob(f'{W}/enviados/*.json') + glob.glob(f'{W}/salida/*.json'):
         for x in (j.get('pedido'), m and m.group(1)):
             if x: est.setdefault(str(x), time.time())
     except Exception: pass
-def _que_es(lect, total):
+def _que_es(lect, total, pid=None):
     """Ronald 3-12: el robot dice si es ABONO o PAGO TOTAL; nadie tiene que preguntarlo."""
     try: m, t = int(lect.get('monto') or 0), int(float(total or 0))
     except Exception: m, t = 0, 0
+    # abono de flete alto ($10.000): es ADICIONAL, el pedido queda por el valor completo del producto (Ronald 3-12)
+    try: _fa = json.load(open('/tmp/dropi/flete_abono.json'))
+    except Exception: _fa = {}
+    if pid and str(pid) in _fa:
+        return f"\n💰 ABONO DE FLETE ${m:,.0f} (adicional) → el pedido queda en ${t:,.0f} y el cliente lo paga completo al recibir.".replace(',', '.')
     if not m or not t: return "\n💰 No se leyó el monto: escriban «aprobado VALOR BANCO» (ej.: aprobado 50000 nequi)."
     if m >= t: return f"\n💰 PAGO TOTAL (${m:,.0f} de ${t:,.0f}) → se despacha SIN RECAUDO.".replace(',', '.')
     return f"\n💰 ABONO de ${m:,.0f} → se descuenta y el cliente paga ${t - m:,.0f} al recibir.".replace(',', '.')
@@ -78,7 +83,7 @@ for pid, p in ped.items():
     link = _u.replace('{tel}', '57' + str(p['tel'])[-10:]) if _u else ''
     texto = (f"🧾 Comprobante · Pedido Dropi: {pid}\nCliente: {p['nombre']} · Celular: {p['tel']}" + (f"\n💬 {link}" if link else '') +
              (f"\n{lt}" if lt else '') +
-             _que_es(lect, p.get('total')) +
+             _que_es(lect, p.get('total'), pid) +
              "\n👉 Si la plata está en la cuenta, respondan CITANDO «sí». El robot hace el resto."
              + ("" if lector.aprobable(lect, p.get('total')) else "\n⚠️ Revisen bien la foto antes del «sí» (la lectura tiene dudas)."))
     if ENVIAR:

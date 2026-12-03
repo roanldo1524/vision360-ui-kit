@@ -2,7 +2,8 @@
 # pagas el producto al recibir; nosotros asumimos el resto del costo del envío».
 # Toma los pedidos que razonar.py frenó por «flete … pedir abono de $10.000» y le escribe UNA vez al cliente por Lucid (chat abierto,
 # sin modo humano, de 5 a. m. a 8 p. m.). Cuando el cliente manda el comprobante, comprobantes_pend.py lo lleva al grupo y, con el «sí»
-# del equipo, abonos.py descuenta los $10.000 del valor en Dropi. El robot nunca confirma un pago solo.
+# del equipo, abonos.py confirma el pedido SIN descontar: los $10.000 son adicionales
+# (son del envío) y en Dropi queda el valor completo del producto (Ronald 3-12: «si el producto es 269.000, ese es el valor en Dropi»). El robot nunca confirma un pago solo.
 # Uso: python3 -I flete_abono.py [--enviar]
 import json, os, re, sys, time, datetime, urllib.request
 ENVIAR = '--enviar' in sys.argv
@@ -12,7 +13,7 @@ REG = '/tmp/dropi/flete_abono.json'; reg = json.load(open(REG)) if os.path.exist
 hora = (datetime.datetime.utcnow() - datetime.timedelta(hours=5)).hour
 det = {str(d['id']): d for d in json.load(open('/tmp/dropi/detalle.json'))}
 TXT = ("Hola {n} 👋 Para enviar tu pedido a {c} la transportadora nos cobra un envío muy alto. Para poder despacharlo nos abonas *$10.000* "
-       "y el resto del producto lo pagas al recibir: nosotros asumimos el resto del costo del envío 🙌\n\n"
+       "para el envío y el producto lo pagas al recibir: nosotros asumimos el resto del costo del envío 🙌\n\n"
        "Puedes consignar a:\n• Bancolombia Ahorros 26100009202 (Comercializadora Del Rey)\n• Nequi 3218940042\n\n"
        "Cuando lo hagas, envíame la foto del comprobante por aquí y despachamos tu pedido 📦")
 n_env = 0

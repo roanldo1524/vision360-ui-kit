@@ -71,7 +71,16 @@ for f in sorted(glob.glob(f'{W}/respuestas/*.json')):
     if v is None:
         al_grupo(f"Ronald, ¿de cuánto fue el abono de {nombre} (pedido {pedido}, total ${total:,.0f})? Respóndeme citando el comprobante, por ejemplo: «aprobado 50000 nequi».".replace(',', '.'))
         hechos[clave] = 'falta valor'; n += 1; continue
-    if v >= total:
+    # Ronald 3-12: «si es un abono adicional porque el flete es muy alto, ese abono es ADICIONAL al total: si le pide 10.000 y el producto es
+    # 269.000, ese será el valor en Dropi». Pedido que está en flete_abono.json → no se descuenta nada: se confirma con el total igual.
+    _fa = json.load(open(f'{D}/flete_abono.json')) if os.path.exists(f'{D}/flete_abono.json') else {}
+    if str(pedido) in _fa:
+        if ENVIAR:
+            out = node('editar.js', str(pedido), json.dumps({'status': 'PENDIENTE'}))
+            open(f'{D}/uno_ids.txt', 'w').write(str(pedido)); node('etiq_lote.js', f'{D}/uno_ids.txt', '93483')
+            al_grupo(f"✅ {aprobo} aprobó el abono de flete de {nombre} (pedido {pedido}, ${v:,.0f}). Pedido CONFIRMADO por ${total:,.0f}: el cliente paga el producto completo al recibir.".replace(',', '.'))
+        estado = f'abono de flete (adicional): pedido confirmado por {total}'
+    elif v >= total:
         al_grupo(f"✅ {aprobo} aprobó el pago COMPLETO de {nombre} (pedido {pedido}, ${v:,.0f}). Karen: márcalo SIN RECAUDO en Dropi y despáchalo (el robot no cambia la forma de pago).".replace(',', '.'), karen=True)
         estado = 'pago completo: Karen marca SIN RECAUDO'
     else:

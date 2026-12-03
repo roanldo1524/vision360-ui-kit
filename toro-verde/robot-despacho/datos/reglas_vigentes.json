@@ -23,7 +23,7 @@
   {"texto": "Oficina = «dirección del punto, RECLAMA EN OFICINA INTERRAPIDÍSIMO».", "desde": "25-11"}]},
  {"area": "Fletes", "reglas": [
   {"texto": "Topes: 1 L $28.750 · 2 L $33.350 · galón $37.000 · poma $70.000 · lo demás $34.500.", "desde": "3-12"},
-  {"texto": "Si el flete pasa el tope: el bot pide al cliente un abono de $10.000 y nosotros asumimos el resto del envío.", "desde": "3-12"}]},
+  {"texto": "Si el flete pasa el tope: el bot pide al cliente un abono de $10.000 para el envío y nosotros asumimos el resto. Ese abono es ADICIONAL: en Dropi el pedido queda por el valor completo del producto (ej. galón $269.000, contra entrega).", "desde": "3-12"}]},
  {"area": "Cancelaciones y repetidos", "reglas": [
   {"texto": "Nunca se cancela un pedido, salvo los repetidos.", "desde": "30-11"},
   {"texto": "Repetido (mismo celular, en curso, 5 días): mismo valor → queda el más viejo; valor distinto → queda el del último resumen aceptado. Etiqueta CAN/PEDIDO REPETIDO. Nunca se toca uno con guía.", "desde": "3-12"},
