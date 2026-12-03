@@ -57,7 +57,10 @@ for f in sorted(glob.glob(f'{W}/respuestas/*.json')):
     v = monto(texto); banco = (BANCO.search(texto).group(0).upper() if BANCO.search(texto) else '')
     # Ronald 28-11: el robot ya leyó la foto (banco, cuenta destino, monto). Si la lectura es limpia y el equipo dice solo «sí», vale lo leído.
     lect = ref.get('lectura') or {}
-    if v is None and lect.get('monto') and lect.get('cuenta_nuestra') and not lect.get('dudas') and not lect.get('repetido'):
+    # Ronald 3-12: «debes entender cuándo es un abono y cuándo es pago total, y no preguntarme». Si el equipo dice «sí» (ya vio la foto y
+    # la lectura en el grupo), vale el monto que leyó el robot: monto ≥ total → pago total (SIN RECAUDO); menor → abono que se descuenta.
+    # Solo se pregunta cuando la foto no dejó leer ningún monto.
+    if v is None and lect.get('monto') and not lect.get('repetido'):
         v = int(lect['monto']); banco = banco or (lect.get('banco') or '')
     if lect.get('repetido') and not re.search(r'aprob', texto, re.I):
         hechos[clave] = 'comprobante repetido sin aprobación explícita'; al_grupo(f"🚨 El comprobante de {nombre} (pedido {pedido}) ya se usó en el pedido {lect['repetido']}. Para despacharlo escriban «aprobado VALOR BANCO»."); n += 1; continue
