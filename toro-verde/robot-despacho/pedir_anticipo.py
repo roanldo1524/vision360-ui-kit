@@ -86,7 +86,7 @@ def url_audio():
 def respondio(c, desde):
     try: t = get(f'/contacts/{c}/messages?limit=20'); t = t if isinstance(t, str) else json.dumps(t, ensure_ascii=False)
     except Exception: return True
-    for f in re.findall(r'Usuario \((\d{4}-\d{2}-\d{2} \d{1,2}:\d{2}[ap]m)\)', t):
+    for f in re.findall(r'Usuario \((\d{4}-\d{1,2}-\d{1,2} \d{1,2}:\d{2}[ap]m)\)', t):
         if datetime.datetime.strptime(f, '%Y-%m-%d %I:%M%p').timestamp() + 5 * 3600 > desde: return True
     return False
 excepciones = 0

@@ -50,7 +50,7 @@ def texto(o, intento):
 def ultimo_del_cliente(tel):
     try:
         t = lucid(f'/contacts/57{tel}/messages?limit=20'); t = t if isinstance(t, str) else json.dumps(t, ensure_ascii=False)
-        f = re.findall(r'Usuario \((\d{4}-\d{2}-\d{2} \d{1,2}:\d{2}[ap]m)\)', t)
+        f = re.findall(r'Usuario \((\d{4}-\d{1,2}-\d{1,2} \d{1,2}:\d{2}[ap]m)\)', t)
         return datetime.datetime.strptime(f[-1], '%Y-%m-%d %I:%M%p').timestamp() + 5 * 3600 if f else 0
     except Exception: return 0
 

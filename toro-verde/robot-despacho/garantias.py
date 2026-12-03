@@ -23,7 +23,7 @@ def get(p): r = json.loads(urllib.request.urlopen(urllib.request.Request(API + p
 def post(p, b): return urllib.request.urlopen(urllib.request.Request(API + p, data=json.dumps(b).encode(), headers={'X-ACCESS-TOKEN': K, 'Content-Type': 'application/json'}, method='POST'), timeout=40).read().decode()
 def chat(c):
     t = get(f'/contacts/{c}/messages?limit=60'); t = t if isinstance(t, str) else json.dumps(t, ensure_ascii=False)
-    return [(m.group(1), m.group(2), m.group(3).strip()) for m in re.finditer(r'(?:^|\n)(Yo|Usuario) \((\d{4}-\d{2}-\d{2} \d{1,2}:\d{2}[ap]m)\): (.*?)(?=\n(?:Yo|Usuario) \(\d{4}-|\Z)', t, re.S)]
+    return [(m.group(1), m.group(2), m.group(3).strip()) for m in re.finditer(r'(?:^|\n)(Yo|Usuario) \((\d{4}-\d{1,2}-\d{1,2} \d{1,2}:\d{2}[ap]m)\): (.*?)(?=\n(?:Yo|Usuario) \(\d{4}-|\Z)', t, re.S)]
 
 PLATA = re.compile(r'comprobante|reembols|devu[eé]lv\w* (la|mi) plata|me (cobraron|descontaron)|pagu[eé]|cancelad|lleg[oó] (roto|da[ñn]ado|derramado|vac[ií]o|incompleto|abierto)|se (derram|reg[oó])|fuga|tapa (rota|abierta)', re.I)
 BRAVO = re.compile(r'estafa|robo|enga[ñn]|no sirve|no sirvi[oó]|perd[ií] (mi )?(tiempo|plata)|devolver|denunci|mentir|decepcion|muy mal|p[eé]simo|demanda', re.I)

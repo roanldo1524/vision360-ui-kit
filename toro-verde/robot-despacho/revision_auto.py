@@ -21,7 +21,7 @@ def chat(c):
     t = json.loads(urllib.request.urlopen(r, timeout=40).read()); t = t.get('data', t)
     t = t if isinstance(t, str) else json.dumps(t, ensure_ascii=False)
     out = []
-    for m in re.finditer(r'(?:^|\n)(Yo|Usuario) \((\d{4}-\d{2}-\d{2} \d{1,2}:\d{2}[ap]m)\): (.*?)(?=\n(?:Yo|Usuario) \(\d{4}-|\Z)', t, re.S):
+    for m in re.finditer(r'(?:^|\n)(Yo|Usuario) \((\d{4}-\d{1,2}-\d{1,2} \d{1,2}:\d{2}[ap]m)\): (.*?)(?=\n(?:Yo|Usuario) \(\d{4}-|\Z)', t, re.S):
         try: f = datetime.datetime.strptime(m.group(2), '%Y-%m-%d %I:%M%p')
         except Exception: f = None
         out.append((m.group(1), f, m.group(3).strip()))
