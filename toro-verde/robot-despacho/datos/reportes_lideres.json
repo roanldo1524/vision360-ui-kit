@@ -11,10 +11,10 @@
  "Confirmador de pedidos": {
   "area": "Robot de confirmación",
   "voz": "glassy",
-  "nuevo": "Hoy 1-12: salieron 55 pedidos; el robot confirmó 20 (36 %) y el resto lo confirmó una persona o quedó en duda. Se arregló el robot para que no pase a oficina una dirección de casa completa.",
-  "mejoro": "Motivo que más frenó y luego aprobó una persona (30 días): «recibe poco» 51 de 102 y «flete sobre el tope» 29 de 51.",
-  "problema": "Dropi guarda direcciones sin «#» («CL 20 13 69») y el robot las tomaba como incompletas y las pasaba a oficina. Además el servidor se apaga y el robot deja de confirmar.",
-  "solucion": "Ahora reconoce esa nomenclatura y respeta la dirección del cliente. Para confirmar 24/7 hace falta un servidor propio (VPS)."
+  "nuevo": "Hoy 2-12: salieron 52; el robot confirmó 15 (28 %) por una falla de lectura de fechas que venía desde el 1-12; corregida a las 7:20 p. m. y ese mismo rato confirmó 37 dudas de una vez.",
+  "mejoro": "Entrega de lo que confirma el robot: 97 % (semana 47) y 98 % (semana 48) contra 94 % y 96 % de lo que confirma una persona.",
+  "problema": "Lucid escribe el día con un dígito («2026-12-2») y el robot esperaba dos: veía los chats vacíos.",
+  "solucion": "Patrón corregido en confirmador, garantías, rastreo y anticipos. Además: veredas a oficina con aviso y direcciones genéricas a revisión."
  },
  "Gestor de tickets y CAS": {
   "area": "Logística y CAS",
