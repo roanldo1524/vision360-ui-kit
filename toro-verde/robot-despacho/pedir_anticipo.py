@@ -143,4 +143,42 @@ if nuevos:
         x = av.setdefault(t, {'pendiente': [], 'plantilla': 0}); x['pendiente'] = (x['pendiente'] + nuevos)[-8:]
     json.dump(av, open(AV, 'w'), ensure_ascii=False)
 json.dump(reg, open(REG, 'w'), ensure_ascii=False)
+# Ronald 3-12: «otro audio de clientes devolución-oportunidad: los que tienen menos del 50 % de devoluciones y más del 30 %… por favor bla bla y listo».
+# Estos clientes SÍ se confirman contra entrega; el audio (audios/oportunidad_30_50.ogg, voz de Karen) solo les pide estar pendientes para recibir.
+# Una vez por cliente, pedido pendiente de confirmar, chat abierto, sin modo humano, 7 a. m.–8 p. m. Registro: /tmp/dropi/audio_oportunidad.json
+OPORTUNIDAD_ACTIVA = False   # se pone True cuando Ronald apruebe el audio
+AUDIO_OP = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'audios', 'oportunidad_30_50.ogg')
+REG_OP = '/tmp/dropi/audio_oportunidad.json'; reg_op = json.load(open(REG_OP)) if os.path.exists(REG_OP) else {}
+def url_audio_op():
+    cache = '/tmp/dropi/audio_oportunidad_url.json'
+    try:
+        x = json.load(open(cache))
+        if time.time() - x['t'] < 86400: return x['url']
+    except Exception: pass
+    b64 = 'data:audio/ogg;base64,' + base64.b64encode(open(AUDIO_OP, 'rb').read()).decode()
+    r = json.loads(urllib.request.urlopen(urllib.request.Request('https://kieai.redpandaai.co/api/file-base64-upload', data=json.dumps({'base64Data': b64, 'uploadPath': 'tv-a', 'fileName': uuid.uuid4().hex + '.ogg'}).encode(), headers={'Content-Type': 'application/json'}, method='POST'), timeout=60).read())
+    u = (r.get('data') or {}).get('downloadUrl')
+    if u: json.dump({'t': time.time(), 'url': u}, open(cache, 'w'))
+    return u
+oportunidad = 0
+if OPORTUNIDAD_ACTIVA and 7 <= h < 20 and os.path.exists(AUDIO_OP):
+    for pid, dd in det.items():
+        if dd.get('status') not in (None, 'PENDIENTE CONFIRMACION'): continue
+        lt = (((dd.get('huella') or {}).get('global_profile') or {}).get('lifetime_totals') or {})
+        ent, dev = int(lt.get('delivered') or 0), int(lt.get('returned') or 0)
+        if not (ent + dev) or not (0.30 < dev / (ent + dev) <= 0.50): continue
+        c = dd.get('chat') or '57' + str(dd.get('phone') or '')[-10:]
+        if c in reg_op: continue
+        try:
+            info = get(f'/contacts/{c}')
+            if info.get('live_chat') or (time.time() - float(info.get('last_interaction') or 0) / 1000) > 23 * 3600: continue
+            u = url_audio_op()
+            if not u: continue
+            res = post_json(f'/contacts/{c}/send_content', {'messages': [{'message': {'attachment': {'type': 'audio', 'payload': {'url': u}}}}]})
+        except Exception as e: print('OPORTUNIDAD_ERROR', str(e)[:80]); continue
+        if 'true' in res:
+            reg_op[c] = {'pedido': pid, 'ent': ent, 'dev': dev, 'cuando': time.time()}; oportunidad += 1
+            print('OPORTUNIDAD audio', pid, dd.get('name'), f'{ent} entregados {dev} devueltos')
+    json.dump(reg_op, open(REG_OP, 'w'))
+print('OPORTUNIDAD 30-50 % audios', oportunidad, '| activo' if OPORTUNIDAD_ACTIVA else '| apagado (falta el sí de Ronald)')
 print('ANTICIPO audios enviados', enviados, 'excepciones sin anticipo', excepciones, 'comprobantes nuevos', len(nuevos), 'esperando', len([r for r in reg.values() if not r.get('comprobante')]))
