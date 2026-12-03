@@ -10,18 +10,18 @@
  "Confirmador de pedidos": {
   "area": "Robot de confirmación",
   "voz": "glassy",
-  "nuevo": "Hoy 1-12: salieron 55 pedidos; el robot confirmó 20 (36 %) y el resto lo confirmó una persona o quedó en duda. Se arregló el robot para que no pase a oficina una dirección de casa completa.",
-  "mejoro": "Motivo que más frenó y luego aprobó una persona (30 días): «recibe poco» 51 de 102 y «flete sobre el tope» 29 de 51.",
-  "problema": "Dropi guarda direcciones sin «#» («CL 20 13 69») y el robot las tomaba como incompletas y las pasaba a oficina. Además el servidor se apaga y el robot deja de confirmar.",
-  "solucion": "Ahora reconoce esa nomenclatura y respeta la dirección del cliente. Para confirmar 24/7 hace falta un servidor propio (VPS)."
+  "nuevo": "Hoy 2-12: salieron 52; el robot confirmó 15 (28 %) por una falla de lectura de fechas que venía desde el 1-12; corregida a las 7:20 p. m. y ese mismo rato confirmó 37 dudas de una vez.",
+  "mejoro": "Entrega de lo que confirma el robot: 97 % (semana 47) y 98 % (semana 48) contra 94 % y 96 % de lo que confirma una persona.",
+  "problema": "Lucid escribe el día con un dígito («2026-12-2») y el robot esperaba dos: veía los chats vacíos.",
+  "solucion": "Patrón corregido en confirmador, garantías, rastreo y anticipos. Además: veredas a oficina con aviso y direcciones genéricas a revisión."
  },
  "Gestor de tickets y CAS": {
   "area": "Logística y CAS",
   "voz": "rounded",
-  "nuevo": "Hoy 1-12 (5 p. m.): 81 casos revisados; 8 mensajes al CAS (26 en espera, 5 escalados, 4 de oficina, 2 devoluciones). 40 ya cerrados.",
-  "mejoro": "Solo 2 de 81 casos necesitaron IA (2 %); ahora tienen regla y la próxima vez los resuelve el código.",
-  "problema": "Respuestas de espera o de cierre («se validará con la agencia», «presentamos disculpas») caían en OTRO y pedían IA.",
-  "solucion": "Regla nueva en cas_auto.py: se clasifican como ESPERA y el robot vuelve a revisar en la siguiente vuelta."
+  "nuevo": "Hoy 2-12 (5 p. m.): 86 casos revisados; 9 mensajes al CAS (27 en espera, 2 escalados, 2 de oficina). 53 ya cerrados.",
+  "mejoro": "0 de 86 casos necesitaron IA (antes 2): las reglas nuevas de «espera» ya cubren esas respuestas.",
+  "problema": "2 paquetes en oficina con el chat del cliente cerrado: no se le puede avisar sin plantilla.",
+  "solucion": "Activar la plantilla de recordatorio de oficina cuando Ronald la confirme."
  },
  "Rastreador de oficinas": {
   "area": "Rastreo al cliente",
@@ -42,10 +42,10 @@
  "Líder de Tecnología": {
   "area": "Tecnología e innovación",
   "voz": "glassy",
-  "nuevo": "Candado de precio en Dropi: el editor lee las unidades del pedido y solo guarda si el total queda exacto al precio prometido; la confirmación no corre con pausa activa.",
-  "mejoro": "Semana nueva 1 de 3. Los 2 L que no se dejaban corregir (41 de 80) ahora se corrigen al primer intento a $149.900.",
-  "problema": "Los pedidos Black Friday represados subieron a Dropi con precio normal: 284 clientes iban a pagar de más en la puerta.",
-  "solucion": "Corrección de los 284 a precio BF (sin tocar Shopify) y revisión final chat vs Dropi antes de confirmar."
+  "nuevo": "Auditoría automática de devoluciones: cada noche dice si el error fue nuestro (confirmación) o del cliente. 236 casos: 40 % oficina sin reclamar, 7 % error nuestro.",
+  "mejoro": "El confirmador ya no deja pasar direcciones urbanas genéricas y las veredas van a oficina con aviso. El reporte nocturno muestra los paquetes en oficina sin reclamar (225 hoy).",
+  "problema": "El bot de ventas ofrece la oficina a clientes con dirección completa, y sin plantilla no se les recuerda reclamar cuando el chat está cerrado.",
+  "solucion": "Regla 80 «casa primero» lista para pegar en Lucid, y plantilla de recordatorio de oficina esperando el sí de Ronald."
  },
  "Casino y remarketing": {
   "area": "Marketing y remarketing",
