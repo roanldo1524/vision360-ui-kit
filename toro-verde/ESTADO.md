@@ -1228,3 +1228,4 @@ Carpeta Flujos / Recompra, 20 flujos, todos con Estado y Bandeja de Entrada ence
 - 2026-12-01 8:15 p. m. · Casino: recordatorio de urgencia a 101 personas (de 386 que lo recibieron hoy). Casino hoy: 7 pedidos $973.000.
 - 2026-12-02 1:15 p. m. · Casino: tandas de 10 a. m. y 1 p. m. (se cortan por tiempo), 232 enviados hoy. Pauta: quedaron en borrador SIN publicar 6 cambios (bajar TV85 30k→15k, TV74V 15k→7,5k, FRK002 85k→42,5k, EDITADOS 25k→12,5k, TV54 25k→12,5k; subir TV64V 13.750→17.875): la publicación pidió aprobación y no se contestó.
 - 2026-12-02 4:15 p. m. · Casino: 76 enviados (301 tibios, 42 que ya compraron excluidos), 0 fallos; hoy 308.
+- 2026-12-02 8:15 p. m. · Casino: recordatorio de urgencia a 114 (de 303). Casino hoy: 12 pedidos $2.162.100.
