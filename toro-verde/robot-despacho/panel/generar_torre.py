@@ -196,7 +196,7 @@ def _envivo():
            'Rastreador de oficinas': (f"{kpi.get('oficina', 0)} paquetes en oficina", f'{len(ras)} clientes avisados'),
            'Abogado de devoluciones': (f"{kpi.get('devolucion', '—')} % de devolución", 'meta 3 %'),
            'Líder de Tecnología': (f'{inn} de 3 innovaciones', 'esta semana'),
-           'Casino y remarketing': ('$17 M en ventas', 'desde el 18-11'),
+           'Casino y remarketing': ('ventas a clientes nuevos', 'se mide en el reporte semanal'),
            'Recompra y fidelización': (f"{len(_j('/tmp/dropi/recompra_hoy.json', []) or [])} clientes listos", 'recompra a 45 días: 8,1 % (meta 15 %)'),
            'Sofía · Garantías': (f'{len(gar)} casos abiertos', f"{sum(1 for g in gar if g.get('categoria') == 'SIN_COMPRA')} sin compra comprobada")}
     out = []
@@ -209,7 +209,10 @@ def _envivo():
     return out
 try: _vivo = _envivo()
 except Exception as _e: _vivo = []; print('OJO envivo', _e)
-datos = dict(eventos=_ev, reunion=_reu, iso=_iso, envivo=_vivo,
+# Ronald 3-12: «ajusta la oficina, que quede super bien y organizado» → pestaña «Reglas» con las reglas vigentes por área.
+try: _reglas = json.load(open(os.path.join(os.path.dirname(AQUI), 'datos', 'reglas_vigentes.json')))
+except Exception: _reglas = []
+datos = dict(eventos=_ev, reunion=_reu, iso=_iso, envivo=_vivo, reglas=_reglas,
     actualizado=ahora.strftime('%d %b, %I:%M %p').replace('AM', 'a. m.').replace('PM', 'p. m.'),
     vendido=vendido, pedidos=len(validos), conf_robot=conf_robot, revisar=revisar, guias=guias,
     quejas_hoy=quejas_hoy, cas_activos=cas_activos, fletes=fletes, kpi=kpi, salud=salud, pisos=pisos,

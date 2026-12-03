@@ -31,7 +31,7 @@ button:focus-visible,.accion:focus-visible{outline:2px solid var(--oro)}
 .pisos button span{font-size:12px;color:var(--suave)}
 .pisos h2,#contexto h2,#actividad h2{margin:0 0 4px;font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--suave);font-weight:600}
 #contexto{top:calc(70px + env(safe-area-inset-top,0px));right:max(12px,env(safe-area-inset-right,0px));width:340px;max-height:calc(100% - 290px);overflow:auto;padding:12px}
-.tabs{display:flex;gap:4px;margin-bottom:10px}
+.tabs{display:flex;flex-wrap:wrap;gap:4px;margin-bottom:10px}
 #contexto h3{margin:2px 0;font-family:var(--display);font-size:20px}
 #contexto p{font-size:13px;line-height:1.45;margin:4px 0 8px}
 .cargo{font-size:13px;color:var(--suave)}
@@ -89,6 +89,7 @@ button:focus-visible,.accion:focus-visible{outline:2px solid var(--oro)}
     <button data-tab="agente" aria-pressed="true">Agente</button>
     <button data-tab="reunion" aria-pressed="false">Reunión</button>
     <button data-tab="calidad" aria-pressed="false">Calidad ISO 9001</button>
+    <button data-tab="reglas" aria-pressed="false">Reglas</button>
   </div>
   <div id="cuerpo"></div>
 </aside>
@@ -622,6 +623,10 @@ function pintar(){
     const vl = $('v_log'); if (vl && vLog.length){ const h = document.createElement('div'); h.className = 'sec'; h.textContent = 'Conversación en vivo'; vl.append(h);
       vLog.slice(-14).forEach(x => { const d = document.createElement('div'); d.className = 'item'; const b = document.createElement('b'); b.textContent = (x.quien === 'Ronald' || x.quien === 'Tarea' || x.quien === 'Sala' ? x.quien : ((vQ(x.quien) || {}).persona || x.quien)) + ': ';
         d.append(b, document.createTextNode(x.texto)); vl.append(d); }); }
+  } else if (tab === 'reglas'){
+    const R = DATOS.reglas || [];
+    cu.innerHTML = `<h3>Reglas vigentes de Ronald</h3><div class="cargo">Lo que el robot y el equipo cumplen siempre · ${R.reduce((a, g) => a + g.reglas.length, 0)} reglas</div>`
+      + R.map(g => `<div class="sec">${esc(g.area)}</div>` + g.reglas.map(r => `<div class="item">${esc(r.texto)}${r.desde ? ` <span class="mono">· ${esc(r.desde)}</span>` : ''}</div>`).join('')).join('');
   } else {
     const I = DATOS.iso || {}, P = I.phva || {};
     cu.innerHTML = `<h3>Sistema de Gestión de Calidad</h3><div class="cargo">ISO 9001 · gestión por procesos y ciclo PHVA</div>
