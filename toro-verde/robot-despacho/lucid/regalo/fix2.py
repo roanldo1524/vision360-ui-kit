@@ -1,6 +1,8 @@
 import json,sys,re
 c=sys.argv[1]; v=json.load(open(f'regalo/{c}.json'))['value']; n=v
 open(f'regalo/{c}_respaldo.txt','w').write(v)
+# 0) 4-12: emoji suelto «) 🌽)» después del producto hace creer a Lucid Sales que hay un 2.º producto
+n=re.sub(r'\)\s*[🌽🎁]+\s*\)', ')', n)
 # 1) quitar la semilla (obsequio) como producto
 n=re.sub(r'[;,]\s*\(\s*\d+\s*x\s*Obsequio[^)]*(\([^)]*\))?[^)]*\)','',n)
 # 2) poner la presentación (LITRO / GALON / POMA) si falta
