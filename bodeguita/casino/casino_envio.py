@@ -253,13 +253,25 @@ if not (ENVIAR or PRUEBA):
 
 
 MENSAJES = [  # v2 (24-nov): explica en una línea y da 2 caminos; anoche 2 preguntaron «¿cómo se juega?»
-    "{s} 🎁 *Te ganaste 3 tiros GRATIS* en el Casino La Bodeguita: puedes llevarte *10% de descuento* en tu {prod} 💰\n\n🎰 Juega aquí (toca el enlace): {u}\n\n💬 ¿Sin tiempo para jugar? Responde *QUIERO MI PREMIO* y te lo aplico de una.\n\n⏰ Vence hoy a medianoche · Pagas al recibir",
+    "{s} 🎁 *Te ganaste 3 tiros GRATIS* en el Casino La Bodeguita: puedes llevarte *10% de descuento* en tu {prod} 💰\n\n{precio}\n\n🎰 Juega aquí (toca el enlace): {u}\n\n💬 ¿Sin tiempo para jugar? Responde *QUIERO MI PREMIO* y te lo aplico de una.\n\n⏰ Vence hoy a medianoche · Pagas al recibir",
 ]
 MENSAJE_F = ("{s} 🪙 *Tienes 4 monedas de la suerte* en la Fuente de los Deseos de La Bodeguita.\n\n"
              "Lánzalas, pide tu deseo y gana *10% de descuento* en tu {prod} ✨\n\n"
+             "{precio}\n\n"
              "🌿 Entra aquí (toca el enlace): {u}\n\n"
              "💬 ¿Sin tiempo? Responde *QUIERO MI PREMIO* y te lo aplico de una.\n\n"
              "⏰ Vence hoy a medianoche · Pagas al recibir")
+
+
+def linea_precio(prod):
+    # 4-dic: el precio con premio en pesos, para que el cliente no tenga que hacer la cuenta
+    op = sorted(PROD[prod], key=lambda x: x[1])
+    l, pr = op[0]
+    if len(op) == 1:
+        return f"💰 Con tu premio te queda en *{MM(D10(pr))}* en vez de ~{MM(pr)}~"
+    return f"💰 Con tu premio, desde *{MM(D10(pr))}* ({l}) en vez de ~{MM(pr)}~"
+
+
 VAR = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'variantes.json')  # qué recibió cada uno (no se sube: datos de clientes)
 var = json.load(open(VAR)) if os.path.exists(VAR) else {}
 ok = fail = 0
@@ -285,10 +297,10 @@ for i, (c, nom, p) in enumerate(lista[:MAX]):
     elif modo == 'fuente':
         img = IMAGEN_F
         u = PAGINA_F + '?' + urllib.parse.urlencode({'n': n, 't': nb, 'o': o, 'utm_source': 'whatsapp', 'utm_campaign': 'fuente_bodeguita'})
-        txt = MENSAJE_F.format(s=s, u=u, prod=nb.lower())
+        txt = MENSAJE_F.format(s=s, u=u, prod=nb.lower(), precio=linea_precio(p))
     else:
         img = IMAGEN
-        txt = random.choice(MENSAJES).format(s=s, u=u, prod=nb.lower())
+        txt = random.choice(MENSAJES).format(s=s, u=u, prod=nb.lower(), precio=linea_precio(p))
     try:
         # Un solo mensaje: la foto con el texto debajo (pie de foto). Ronald lo aprobó el 24-nov.
         r = post(f'/contacts/{c}/send_content', {'messages': [
