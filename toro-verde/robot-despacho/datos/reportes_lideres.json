@@ -11,10 +11,10 @@
  "Confirmador de pedidos": {
   "area": "Robot de confirmación",
   "voz": "glassy",
-  "nuevo": "Hoy 2-12: salieron 52; el robot confirmó 15 (28 %) por una falla de lectura de fechas que venía desde el 1-12; corregida a las 7:20 p. m. y ese mismo rato confirmó 37 dudas de una vez.",
-  "mejoro": "Entrega de lo que confirma el robot: 97 % (semana 47) y 98 % (semana 48) contra 94 % y 96 % de lo que confirma una persona.",
-  "problema": "Lucid escribe el día con un dígito («2026-12-2») y el robot esperaba dos: veía los chats vacíos.",
-  "solucion": "Patrón corregido en confirmador, garantías, rastreo y anticipos. Además: veredas a oficina con aviso y direcciones genéricas a revisión."
+  "nuevo": "3-12: transportadora sin historial → Interrapidísimo; empate entregas/devoluciones → la de menos devoluciones; repetidos se cancelan solos; flete alto pide abono de $10.000 (adicional).",
+  "mejoro": "Confirmado por el robot 3-12: 57 % (65 de 113), 2-12: 56 %. Entrega semana 48: robot 97 % vs persona 96 %.",
+  "problema": "Lo que más frena: «otro» (234), «recibe poco» (122) y flete sobre el tope (63; 37 los aprobó una persona).",
+  "solucion": "Flete alto ahora pide el abono de $10.000 solo, sin persona; comprobante sin monto legible + «sí» = pago total."
  },
  "Gestor de tickets y CAS": {
   "area": "Logística y CAS",
