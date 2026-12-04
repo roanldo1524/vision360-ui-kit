@@ -20,7 +20,16 @@ for c in $(grep -vxFf no_subir.txt errs.txt); do
   case "$v" in *'"ok":true'*) continue;; esac
   # 4-12: si ya se reenvió pero Lucid volvió a fallar (ok:false, el pedido NO entró), se reintenta hasta 3 veces: así no se duplica nada
   # y no quedan pedidos trabados por el regalo («Producto 2»). Después de 3 intentos queda para Ronald.
-  n_int=$(grep -cx "$c" ya_subidos.txt); if [ "$n_int" -ge 3 ]; then echo "OJO_YA_SUBIDO $c (3 intentos y sigue fallando: revisarlo a mano)"; continue; fi
+  # 4-12 (corrección): a veces Lucid dice «Producto 2» pero el pedido SÍ entró a Dropi. Antes de reintentar se mira Dropi:
+  # si ese celular ya tiene un pedido de los últimos 3 días, NO se reintenta (así no se duplica).
+  n_int=$(grep -cx "$c" ya_subidos.txt)
+  if python3 -I -W ignore -c "
+import json,sys,datetime as d
+t=sys.argv[1][-10:]; h=(d.datetime.utcnow()-d.timedelta(days=3)).strftime('%Y-%m-%d')
+try: o=json.load(open('/tmp/dropi/hoy.json'))
+except Exception: sys.exit(0)
+sys.exit(0 if any((x.get('phone') or '')[-10:]==t and (x.get('created') or '')>=h and 'CANCEL' not in (x.get('status') or '') for x in o) else 1)" "$c"; then echo "YA_EN_DROPI $c (no se reintenta)"; continue; fi
+  if [ "$n_int" -ge 3 ]; then echo "OJO_YA_SUBIDO $c (3 intentos y sigue fallando: revisarlo a mano)"; continue; fi
   q=$(curl -s -H "X-ACCESS-TOKEN: $K" "https://panel.lucidbot.co/api/contacts/$c/messages" | python3 -I -W ignore cancela.py)
   case "$q" in CANCELA*) echo "CANCELA $c $q"; continue;; esac
   curl -s -H "X-ACCESS-TOKEN: $K" "https://panel.lucidbot.co/api/contacts/$c/custom_fields/880500" | python3 -c "import json,sys;d=json.load(sys.stdin);d=d.get('data',d);json.dump(d,open('regalo/$c.json','w'))"
