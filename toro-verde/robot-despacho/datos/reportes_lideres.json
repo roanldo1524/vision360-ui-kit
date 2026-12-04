@@ -19,10 +19,10 @@
  "Gestor de tickets y CAS": {
   "area": "Logística y CAS",
   "voz": "rounded",
-  "nuevo": "Hoy 2-12 (5 p. m.): 86 casos revisados; 9 mensajes al CAS (27 en espera, 2 escalados, 2 de oficina). 53 ya cerrados.",
-  "mejoro": "0 de 86 casos necesitaron IA (antes 2): las reglas nuevas de «espera» ya cubren esas respuestas.",
-  "problema": "2 paquetes en oficina con el chat del cliente cerrado: no se le puede avisar sin plantilla.",
-  "solucion": "Activar la plantilla de recordatorio de oficina cuando Ronald la confirme."
+  "nuevo": "4-12: 56 casos revisados, 9 quejas enviadas o reabiertas, 2 para escalar.",
+  "mejoro": "De 139 guías con queja, 115 ya se movieron (83 %).",
+  "problema": "Coordinadora responde «en proceso de distribución, sin novedad» y el robot lo pasaba a IA cada vuelta.",
+  "solucion": "Regla nueva en cas_auto.py: esa respuesta se toma como ESPERA, sin IA."
  },
  "Rastreador de oficinas": {
   "area": "Rastreo al cliente",
