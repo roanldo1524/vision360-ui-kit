@@ -19,7 +19,14 @@
       "mcp__Google_Sheets__append_values",
       "mcp__Google_Sheets__update_values",
       "mcp__MCP_MAQUINA_CREATIVA__listar_briefs",
-      "mcp__MCP_MAQUINA_CREATIVA__ver_informe_semana"
+      "mcp__MCP_MAQUINA_CREATIVA__ver_informe_semana",
+      "mcp__Google_Drive",
+      "mcp__Google_Sheets",
+      "mcp__claude-code-remote",
+      "ArtifactComments",
+      "ReadNotifications",
+      "ToolSearch",
+      "WebSearch"
     ]
   }
 }
