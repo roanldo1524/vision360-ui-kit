@@ -1,0 +1,14 @@
+[
+ {"voz":"¿Fumigó, y la maleza siguió verde? Vea, puede ser uno de estos tres errores.",
+  "sub":"¿Fumigó, y la maleza siguió *verde?* Vea, puede ser uno de estos *tres* *errores.*"},
+ {"voz":"Error número tres: fumigar cuando ya viene el aguacero. La lluvia lava la hoja y se lleva la mezcla.",
+  "sub":"Error número *tres:* fumigar cuando ya viene el *aguacero.* La lluvia *lava* la hoja y se lleva la mezcla."},
+ {"voz":"Error número dos: preparar con agua sucia de caño. El barro le quita fuerza a la mezcla. Use agua limpia.",
+  "sub":"Error número *dos:* preparar con agua *sucia* de caño. El barro le quita *fuerza* a la mezcla. Use agua *limpia.*"},
+ {"voz":"Y el error número uno: echarle al ojo. Agite el envase, mida con vaso, y use la dosis de la etiqueta.",
+  "sub":"Y el error número *uno:* echarle *al* *ojo.* Agite el envase, *mida* con vaso, y use la dosis de la *etiqueta.*"},
+ {"voz":"Porque con menos de la cuenta, la maleza se aguanta, y a los días se vuelve a parar.",
+  "sub":"Porque con menos de la cuenta, la maleza se *aguanta,* y a los días se vuelve a *parar.*"},
+ {"voz":"¿Cuál de los tres le ha pasado a usted? Escriba el número aquí abajo.",
+  "sub":"¿Cuál de los tres le ha pasado a usted? Escriba el *número* aquí abajo."}
+]
