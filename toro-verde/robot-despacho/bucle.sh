@@ -11,8 +11,8 @@ while true; do
   # Innovación 7 (29-11): alarma si los pedidos de Lucid dejan de llegar a Dropi (stock agotado o integración caída)
   if [ "$H" -ge 6 ] && [ "$H" -lt 21 ]; then timeout 120 python3 -I $R/alarma_subida.py >> /tmp/robot/alarma_subida.log 2>&1; fi
   # Ronald 30-11 (aprendizaje): 50 pedidos se quedaron 7 h en Lucid por «Producto 2 no existe» y nadie corrió el revisor. Ahora, si la alarma
-  # suena, el bucle corre revisar.sh solo (arregla y reenvía; los errores de STOCK NO los toca: esos los sube Ronald a mano). Máx. 1 vez por hora.
-  if [ "$H" -ge 6 ] && [ "$H" -lt 21 ] && grep -q '"alarma": true' /tmp/dropi/alarma_subida.json 2>/dev/null && [ "$(cat /tmp/dropi/revisar.hora 2>/dev/null)" != "$(date +%F)-$H" ]; then
+  # suena (4-12: ahora SIEMPRE, cada hora de 6 a. m. a 9 p. m., para que ningún pedido quede trabado por el regalo), el bucle corre revisar.sh solo (arregla y reenvía; los errores de STOCK NO los toca: esos los sube Ronald a mano). Máx. 1 vez por hora.
+  if [ "$H" -ge 6 ] && [ "$H" -lt 21 ] && [ "$(cat /tmp/dropi/revisar.hora 2>/dev/null)" != "$(date +%F)-$H" ]; then
     echo "$(date +%F)-$H" > /tmp/dropi/revisar.hora; timeout 1500 bash "$S/revisar.sh" >> /tmp/robot/revisar_auto.log 2>&1
   fi
   # Ronald 26-11: «el CAS es prioridad, automático, sin consumo agresivo de tokens»: agente del CAS en código cada 2 h de 8 a. m. a 6 p. m.

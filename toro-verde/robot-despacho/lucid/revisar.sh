@@ -16,9 +16,11 @@ for x in o.values():
 FIX=""
 touch ya_subidos.txt
 for c in $(grep -vxFf no_subir.txt errs.txt); do
-  if grep -qx "$c" ya_subidos.txt; then echo "OJO_YA_SUBIDO $c (ya se subió una vez: no se resube para no duplicar)"; continue; fi
   v=$(curl -s -H "X-ACCESS-TOKEN: $K" "https://panel.lucidbot.co/api/contacts/$c/custom_fields/386920" | python3 -c 'import json,sys;d=json.load(sys.stdin);d=d.get("data",d);print(d.get("value",""))')
   case "$v" in *'"ok":true'*) continue;; esac
+  # 4-12: si ya se reenvió pero Lucid volvió a fallar (ok:false, el pedido NO entró), se reintenta hasta 3 veces: así no se duplica nada
+  # y no quedan pedidos trabados por el regalo («Producto 2»). Después de 3 intentos queda para Ronald.
+  n_int=$(grep -cx "$c" ya_subidos.txt); if [ "$n_int" -ge 3 ]; then echo "OJO_YA_SUBIDO $c (3 intentos y sigue fallando: revisarlo a mano)"; continue; fi
   q=$(curl -s -H "X-ACCESS-TOKEN: $K" "https://panel.lucidbot.co/api/contacts/$c/messages" | python3 -I -W ignore cancela.py)
   case "$q" in CANCELA*) echo "CANCELA $c $q"; continue;; esac
   curl -s -H "X-ACCESS-TOKEN: $K" "https://panel.lucidbot.co/api/contacts/$c/custom_fields/880500" | python3 -c "import json,sys;d=json.load(sys.stdin);d=d.get('data',d);json.dump(d,open('regalo/$c.json','w'))"
