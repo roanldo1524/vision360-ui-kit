@@ -59,7 +59,8 @@ def litros_chat(txt):
     tot = 0
     for q, pres in re.findall(r'\((\d+)\s*x[^)]*?(?:Presentacion|Presentación)\s*:?\s*([A-ZÁÉÍÓÚ0-9 ]+)', txt or '', re.I):
         p = pres.strip().upper().replace('Ó', 'O')
-        tot += int(q) * next((v for k, v in LITROS.items() if k in p), 0)
+        # 5-12: «2 LITROS» contiene «LITRO»: se mira primero la clave más larga (antes contaba 1 litro y dejaba pasar 1 x LITRO a $169.000)
+        tot += int(q) * next((LITROS[k] for k in sorted(LITROS, key=len, reverse=True) if k in p), 0)
     return tot
 
 import unicodedata as _ud
