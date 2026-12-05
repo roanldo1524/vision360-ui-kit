@@ -1,13 +1,9 @@
-# Oficinas de Interrapidísimo (copiadas de Dropi el 5-12-2026) — para Lucid Bot
+# Oficinas de Interrapidísimo (portal oficial de cobertura de Interrapidísimo, bajado el 5-12-2026) — para Lucid Bot
 
-Formato de cada línea: DEPARTAMENTO | MUNICIPIO | DIRECCIÓN PARA EL PEDIDO.
-La dirección del pedido se escribe EXACTA, así: «<dirección>, RECLAMA EN OFICINA INTERRAPIDÍSIMO».
-Si un municipio tiene varias oficinas, se pregunta al cliente cuál le queda más cerca.
-Total: 1334 oficinas en 1334 municipios.
+Formato: DEPARTAMENTO | MUNICIPIO | DIRECCIÓN PARA EL PEDIDO (se copia EXACTA).
+En Bogotá, Medellín, Cali y otras ciudades grandes hay muchas oficinas; aquí sale la principal. Si el cliente da la dirección de otra oficina de su ciudad, se usa la que él dio.
+Total: 1331 oficinas en 31 departamentos (todos los municipios con oficina).
 
-1	2 | 1 | 2, RECLAMA EN OFICINA INTERRAPIDÍSIMO
-1	2	3 | 1 | 2, RECLAMA EN OFICINA INTERRAPIDÍSIMO
-1	2	3	4 | 1 | 2, RECLAMA EN OFICINA INTERRAPIDÍSIMO
 AMAZONAS | LETICIA | CALLE 7 # 9 - 65, RECLAMA EN OFICINA INTERRAPIDÍSIMO
 AMAZONAS | PUERTO NARINO | COMUNIDAD INDIGENA TICOYA, RECLAMA EN OFICINA INTERRAPIDÍSIMO
 ANTIOQUIA | ABEJORRAL | CL 51 49 48, RECLAMA EN OFICINA INTERRAPIDÍSIMO
