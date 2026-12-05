@@ -35,7 +35,7 @@ Mira `proyectos/<nombre>/salida/hoja.jpg`. Corrige: texto encima de otro texto, 
 ## Voz
 
 - Lo mejor: una persona real (el agrónomo, alguien de la finca). Que grabe cada línea de `guion.json` en el celular y deje los audios en `proyectos/<nombre>/voz/l0.wav, l1.wav…`. `prep.py` usa esas grabaciones y el agrónomo animado mueve la boca con esa voz.
-- Si no hay grabación: Kokoro, gratis y sin internet (voz `em_alex`, acento neutro, **no paisa**). Díselo así a la persona.
+- Si no hay grabación: Kokoro, gratis y sin internet (voz `ef_dora` por defecto; `em_alex` NO le gustó a Ronald). Acento neutro, **no paisa**. Los videos SIEMPRE llevan voz.
 - En `voz`, los números van en letras («ciento treinta»); en `sub`, en cifras («130»).
 
 ## Archivos
