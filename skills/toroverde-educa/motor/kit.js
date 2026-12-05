@@ -146,3 +146,38 @@ function render(t){
   document.getElementById('cv').innerHTML=s;
 }
 
+
+// ---------- 6. Piezas reutilizables de formatos virales ----------
+// sello que cae de golpe (✗ / MENTIRA / ¡TOC!)
+function stamp(txt,x,y,t0,t,{col=C.red,rot=-8,size=64}={}){
+  const p=P(t,t0,t0+.22); if(p<=0)return '';
+  const sc=lerp(1.9,1,out(p)), w=txt.length*size*.62+70;
+  return g(`<rect x="${-w/2}" y="${-size*.85}" width="${w}" height="${size*1.6}" rx="14" fill="${C.paper}" fill-opacity=".92" stroke="${col}" stroke-width="9"/>
+    <text y="${size*.36}" font-family="Fugaz" font-size="${size}" fill="${col}" text-anchor="middle">${txt}</text>`,
+    `translate(${x},${y}) rotate(${rot}) scale(${sc})`,out(p));
+}
+function okMark(x,y,t0,t,s=1){const p=back(P(t,t0,t0+.35));if(p<=0)return '';
+  return g(`<circle r="62" fill="${C.roble}"/><path d="M-28,2 l20,22 l38,-44" stroke="${C.acc}" stroke-width="14" fill="none" stroke-linecap="round" stroke-linejoin="round"/>`,`translate(${x},${y}) scale(${p*s})`)}
+function xMark(x,y,t0,t,s=1){const p=back(P(t,t0,t0+.35));if(p<=0)return '';
+  return g(`<circle r="62" fill="${C.red}"/><path d="M-24,-24 L24,24 M24,-24 L-24,24" stroke="${C.paper}" stroke-width="14" stroke-linecap="round"/>`,`translate(${x},${y}) scale(${p*s})`)}
+function cloud(x,y,s,dark=0){return g(`<g fill="${mix('#C9C3B6','#6F7470',dark)}"><circle cx="-120" cy="20" r="80"/><circle cx="-20" cy="-30" r="110"/><circle cx="110" cy="10" r="90"/><rect x="-200" y="20" width="400" height="80" rx="40"/></g>`,`translate(${x},${y}) scale(${s})`)}
+function rain(t,amt,{y0=700,y1=1600,n=70,seed=9}={}){if(amt<=0)return '';srand(seed);let s='';for(let k=0;k<n;k++){const x=rnd()*1080,v=(rnd()+t*1.8)%1;s+=`<path d="M${x},${lerp(y0,y1,v)} l-10,40" stroke="#7FA3B8" stroke-width="5" stroke-linecap="round" opacity="${amt*.8}"/>`}return s}
+// píldora oscura con texto (etiquetas)
+function pill(txt,x,y,t0,t,{bg=C.ink,fg=C.paper,size=32,op=1}={}){const p=back(P(t,t0,t0+.35));if(p<=0)return '';const w=txt.length*size*.58+60;
+  return g(`<rect x="${-w/2}" y="${-size*1.1}" width="${w}" height="${size*2.2}" rx="${size*1.1}" fill="${bg}"/><text y="${size*.36}" font-family="Inter" font-weight="800" font-size="${size}" fill="${fg}" text-anchor="middle">${txt}</text>`,`translate(${x},${y}) scale(${p})`,op)}
+// llama animada
+function flame(x,y,s,t,seed=1){const f=Math.sin(t*14+seed*3)*.08+1;return g(`<path d="M0,0 C-50,-20 -40,-90 0,-160 C10,-110 50,-90 40,-40 C38,-15 25,0 0,0Z" fill="#D9783F"/><path d="M0,0 C-25,-10 -20,-55 0,-95 C8,-65 25,-50 20,-25 C18,-8 12,0 0,0Z" fill="#F0C978"/>`,`translate(${x},${y}) scale(${s},${s*f})`)}
+// pregunta a la comunidad con fichas de respuesta
+function askCard(t,t0,l1,l2,chips){let s='';const q=back(P(t,t0+.2,t0+.6));
+  s+=g(`<path d="M-330,-120 h660 a40,40 0 0 1 40,40 v160 a40,40 0 0 1 -40,40 h-470 l-70,70 l10,-70 h-130 a40,40 0 0 1 -40,-40 v-160 a40,40 0 0 1 40,-40Z" fill="${C.paper}" stroke="${C.ink}" stroke-width="6"/>
+   <text y="-10" font-family="Fugaz" font-size="58" fill="${C.ink}" text-anchor="middle">${l1}</text><text y="62" font-family="Fugaz" font-size="58" fill="${C.roble}" text-anchor="middle">${l2}</text>`,`translate(540,460) scale(${q})`);
+  chips.forEach((c,i)=>{const n=chips.length,x=n==2?[300,780][i]:640,y=n==2?760:700+i*115;s+=g(pill(c,0,0,t0+1+i*.35,t,{size:40}),`translate(${x},${y+Math.sin(t*4+i)*6})`)});
+  return s}
+// firma final (sin venta)
+function endCard(t,msg){if(t<=END)return '';let s='';const a=P(t,END,END+.45);s+=`<rect width="1080" height="1920" fill="${C.paper}" opacity="${a}"/>`;
+  const r=out(P(t,END+.2,END+.7));
+  s+=g(`<image href="${ASSET}logo_dark.png" x="-280" y="-173" width="560"/>`,`translate(540,${800+(1-r)*30}) scale(${.92+.08*r})`,r);
+  s+=textBlock([`EDUCA`],540,1080,64,END+.5,t,{color:C.roble});
+  s+=textBlock([msg],540,1260,40,END+.9,t);return s}
+// etiqueta POV arriba a la izquierda
+function povTag(t){return g(`<rect x="0" y="-40" width="150" height="80" rx="18" fill="${C.ink}"/><text x="75" y="18" font-family="Fugaz" font-size="50" fill="${C.acc}" text-anchor="middle">POV</text>`,`translate(60,120)`,P(t,.05,.3))}
