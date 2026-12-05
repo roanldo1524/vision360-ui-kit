@@ -33,11 +33,15 @@ for i, ln in enumerate(guion):
     rec = os.path.join(P, 'voz', f'l{i}.wav')
     if os.path.exists(rec):
         v, sr = sf.read(rec); v = to_sr(v, sr); fuente = 'grabada'
+    elif cfg.get('voz') == 'ninguna':
+        # video sin voz: cada línea dura lo que toma leerla (palabras por segundo en config, 2.8 por defecto)
+        n = len(ln['sub'].split()); d = max(1.6, n / cfg.get('palabras_por_segundo', 2.8) + .25)
+        v = np.zeros(int(d * SR)); v[len(v)//2] = .02; fuente = 'sin voz'
     else:
         k = k or kokoro()
         v, sr = k.create(ln['voz'], voice=cfg.get('voz', 'em_alex'), speed=cfg.get('velocidad', 1.15), lang='es')
         v = to_sr(np.asarray(v), sr); fuente = 'kokoro'
-    v = trim(v); sf.write(os.path.join(OUT, f'l{i}.wav'), v, SR); durs.append(round(len(v) / SR, 3))
+    v = v if cfg.get('voz') == 'ninguna' and not os.path.exists(rec) else trim(v); sf.write(os.path.join(OUT, f'l{i}.wav'), v, SR); durs.append(round(len(v) / SR, 3))
     print(f'línea {i}: {durs[-1]:.2f} s ({fuente})')
 
 GAP = .35; ST = []; s = .4

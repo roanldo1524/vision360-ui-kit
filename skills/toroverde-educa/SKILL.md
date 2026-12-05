@@ -60,3 +60,9 @@ Mira `proyectos/<nombre>/salida/hoja.jpg`. Corrige: texto encima de otro texto, 
 5. Entregar los 3 mp4 con texto de publicación (gancho, 3–5 líneas educativas, pregunta, 5–8 hashtags).
 6. Anotar los temas en `proyectos/HECHOS.md`, commit y push a la rama de trabajo (sin la carpeta salida).
 7. NUNCA publicar sin un "sí" explícito del usuario. NUNCA usar servicios de pago.
+
+## Estilo CIENCIA (oscuro, microscopio) y videos sin voz
+- En escenas.js: `window.ESTILO='ciencia'` → cortes secos con destello, viñeta, subtítulo de UNA palabra (Oswald blanco con borde, clave en lima) y barra lima.
+- config.json: `{"voz":"ninguna","palabras_por_segundo":3.2,"musica":"ciencia"}` → sin voz (el texto manda) y música de pulso moderno.
+- Ejemplo completo: proyectos/micro-01 (microorganismos del suelo). Copiar sus funciones soil(), root(), rodB(), vibrio(), sci(), label().
+- Ronald (05-12): la voz robot de Kokoro NO le gusta. Usar "voz":"ninguna" o una voz grabada por una persona en voz/l<i>.wav.

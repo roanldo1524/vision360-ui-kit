@@ -114,7 +114,13 @@ const hl=w=>`<tspan fill="${C.roble}">${w}</tspan>`;
 function underline(x,y,w,t0,t){const p=io(P(t,t0,t0+.5));return `<path d="M${x},${y} q${w/2},14 ${w},0" stroke="${C.acc}" stroke-width="12" fill="none" stroke-linecap="round" stroke-dasharray="${w*1.1}" stroke-dashoffset="${w*1.1*(1-p)}"/>`}
 
 // ---------- Subtítulos dopamínicos: 2-3 palabras grandes, cada palabra "salta" al decirse ----------
+function subWord(t){ // estilo ciencia: una palabra a la vez, blanca con borde oscuro, la clave en lima
+  let cur=null;for(const c of (window.CHUNKS||[]))for(const w of c.words)if(t>=w.t-.02&&t<c.t1+.15)cur=w;
+  if(!cur)return '';const p=back(P(t,cur.t-.02,cur.t+.12));
+  return g(`<text font-family="Oswald" font-size="${cur.k?96:84}" fill="${cur.k?'#C8F520':'#FFFFFF'}" stroke="#0B0907" stroke-width="12" paint-order="stroke" stroke-linejoin="round" text-anchor="middle">${cur.w}</text>`,`translate(540,1540) scale(${.8+.2*p})`);
+}
 function subtitles(t){
+  if(window.ESTILO==='ciencia')return subWord(t);
   const ch=(window.CHUNKS||[]).find(c=>t>=c.t0-.04&&t<c.t1+.12); if(!ch) return '';
   const pop=back(P(t,ch.t0-.04,ch.t0+.16)); let x=0; const size=76, parts=[];
   ch.words.forEach(w=>{const on=t>=w.t-.02, k=w.k, ws=k?1.12:1; parts.push({w,on,k,ws})});
@@ -126,7 +132,7 @@ function subtitles(t){
 }
 // Golpe de cámara: un pequeño zoom en cada bloque de subtítulo (ritmo visual pegado a la voz)
 function kick(t){let k=0;for(const c of (window.CHUNKS||[])){const d=t-c.t0;if(d>=0&&d<.5)k=Math.max(k,Math.exp(-d*9))}return k}
-function progress(t){return `<rect x="0" y="0" width="1080" height="10" fill="${C.paper2}"/><rect x="0" y="0" width="${1080*clamp(t/END)}" height="10" fill="${C.roble}"/>`}
+function progress(t){if(window.ESTILO==='ciencia')return `<rect x="0" y="0" width="${1080*clamp(t/END)}" height="8" fill="#C8F520" opacity=".85"/>`;return `<rect x="0" y="0" width="1080" height="10" fill="${C.paper2}"/><rect x="0" y="0" width="${1080*clamp(t/END)}" height="10" fill="${C.roble}"/>`}
 // ---------- Transiciones y render ----------
 function render(t){
   let s='';
@@ -135,11 +141,13 @@ function render(t){
   scenes.forEach((sc,i)=>{
     if(t<sc.a||t>sc.b)return;
     const prev=scenes[i-1];let clip='';
+    if(window.ESTILO==='ciencia'){const nx=scenes[i+1];if(nx&&t>=nx.a)return;s+=sc.draw(t);const f=P(t,sc.a,sc.a+.18);if(i>0&&f<1)s+=`<rect width="1080" height="1920" fill="#FFF" opacity="${.35*(1-f)}"/>`;return}
     if(prev&&t<prev.b){const r=io(P(t,sc.a,prev.b))*1250;clip=`<clipPath id="iris${i}"><circle cx="540" cy="${i===1?1300:960}" r="${r}"/></clipPath>`;
       s+=clip+`<g clip-path="url(#iris${i})">${sc.draw(t)}</g>`;}
     else s+=sc.draw(t);
   });
   // grano de papel sutil
+  if(window.ESTILO==='ciencia')s+=`<radialGradient id="vig" cx=".5" cy=".5" r=".75"><stop offset=".55" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".65"/></radialGradient><rect width="1080" height="1920" fill="url(#vig)"/>`;
   s+=`<filter id="paper"><feTurbulence type="fractalNoise" baseFrequency=".75" numOctaves="2" seed="${Math.floor(t*12)%8}"/><feColorMatrix values="0 0 0 0 .4 0 0 0 0 .35 0 0 0 0 .3 0 0 0 .08 0"/></filter><rect width="1080" height="1920" filter="url(#paper)"/>`;
   s+='</g>';
   if(t<END){s+=subtitles(t);s+=progress(t);}

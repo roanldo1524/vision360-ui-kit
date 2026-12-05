@@ -4,3 +4,4 @@
 - 2026-12-05-1: ¿quemar el lote lo deja limpio? (capa vegetal, erosión, semillas que rebrotan) · formato VERDAD O MENTIRA
 - 2026-12-05-2: la prueba de la varilla (suelo compactado, raíces dobladas, charcos) · formato PRUEBA EN 5 SEGUNDOS
 - 2026-12-05-3: ¿ganó o perdió con la cosecha? cuaderno de cuentas de la finca · formato POV (fuera del nicho)
+- 2026-12-05 micro-01: microorganismos del suelo (no son abono, son detonante) · estilo CIENCIA oscuro, sin voz, imitando reel de referencia
