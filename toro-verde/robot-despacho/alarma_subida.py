@@ -2,7 +2,7 @@
 # Dropi. Nadie se enteró por horas (136 pedidos de Black Friday represados, ~$20 millones) y al principio se pensó que «los clientes no
 # confirman». Causa de raíz: nadie compara lo que Lucid da por subido con lo que de verdad llegó a Dropi.
 # Este programa (solo lee, no toca pedidos) mira cada vuelta:
-#   - la hora del último pedido creado en Dropi (/tmp/dropi/hoy1.json, que baja hoy.js),
+#   - la hora del último pedido creado en Dropi (/tmp/dropi/hoy.json, que baja el bucle cada vuelta),
 #   - cuántas oportunidades de Lucid (embudo 705299) en «Pedidos Subidos», «Error al subir» o «Corregido - Por Subir» se crearon DESPUÉS.
 # Si hay 6 o más y Dropi lleva 45 min o más sin pedidos nuevos → ALARMA: escribe /tmp/dropi/alarma_subida.json, deja el aviso para el
 # reporte del equipo (una sola vez por día) y lo imprime. Causas típicas: stock agotado, producto desactivado, integración caída.
@@ -43,7 +43,8 @@ def total(o):
 
 def ultimo_dropi():
     """Hora (UTC) del pedido más nuevo creado en Dropi. Dropi da la hora de Bogotá."""
-    o = json.load(open('/tmp/dropi/hoy1.json'))
+    # 4-12: antes leía hoy1.json, que ya no se actualiza (quedó del 1-12) → falsa alarma «171 sin llegar a Dropi». hoy.json lo baja el bucle cada vuelta.
+    o = json.load(open('/tmp/dropi/hoy.json'))
     return max(dt.datetime.fromisoformat(x['created'][:19]) for x in o if x.get('created')) + dt.timedelta(hours=5)
 
 ops = [o for o in oportunidades() if (o.get('stage') or {}).get('name') in ETAPAS]
