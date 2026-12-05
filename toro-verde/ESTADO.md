@@ -1298,3 +1298,5 @@ Carpeta Flujos / Recompra, 20 flujos, todos con Estado y Bandeja de Entrada ence
 - 5-12 8 a. m.: lista de oficinas Interrapidísimo REVISADA municipio por municipio contra los 1.122 municipios del DANE: 1.381 oficinas (incluye corregimientos), 1.101 municipios con oficina, 21 sin oficina (Amazonas 9, Guainía 7, Vaupés 3, Chocó 2: Carmen del Darién y El Litoral del San Juan). Nombres oficiales agregados donde cambian (Santiago de Cali, San José de Cúcuta, Mompox, etc.). 8 oficinas con dirección corta marcadas para confirmar.
 - 5-12: Ronald decidió dejarlo como está: la lista de oficinas NO se sube a Lucid (ahorra tokens); el robot pone la dirección exacta de la oficina con código (0 tokens) antes de confirmar. Regla 83 y lista quedan guardadas por si se necesitan.
 - 5-12 12 m: vueltas 8 a. m., 10 a. m. y 12 m sin dudas; 14 pedidos trabados subidos a Lucid en total. Garantías mañana: 4 casos nuevos (GRT-R323 a R326) pendientes de pasar al Excel.
+
+- 2026-12-05 1 p. m.: casino enviado a 45 (0 fallos), 25 saltados por estar en proceso de compra; etiquetados. Casino hoy: 9 pedidos, $2.268.000.
