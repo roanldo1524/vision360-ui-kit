@@ -1285,3 +1285,5 @@ Carpeta Flujos / Recompra, 20 flujos, todos con Estado y Bandeja de Entrada ence
 - 4-12 5:30 p. m.: CAS (Camilo): 56 casos (16 espera, 36 ya cerrados, 2 escalar, 1 oficina con chat cerrado), 9 mensajes al CAS, 0 clientes avisados. Regla nueva: «en proceso de distribución / sin novedad» = ESPERA (ya no va a IA).
 - 4-12 6 p. m.: vuelta sin dudas. 1 pedido trabado subió (3137091410). Abono Eider $10.000 registrado como ABN 10 NEQUI con nota: pedido cancelado, decide Ronald. Garantías: 12 casos nuevos (GRT-R311 a R322) listos para el Excel.
 - 2026-12-04 8:20 p. m. · Diagnóstico (Claude en Chrome): flujo CASINO RULETA publicado pero sin disparador: «AD - LucidSales» es protegido y no se puede editar; la API de Lucid tampoco dispara flujos. Casino mandado desde aquí a pedido de Ronald (tanda de la noche, 147 enviados hasta ahora). La tarea automática diaria sigue apagada: falta que Ronald diga «prende el casino de mañana».
+
+- 2026-12-05 10 a. m.: casino enviado a 150 (0 fallos), 26 saltados por estar en proceso de compra, 124 excluidos por ya haber comprado; etiquetados CASINO ENVIADO. Casino hoy: 5 pedidos, $1.433.000.
