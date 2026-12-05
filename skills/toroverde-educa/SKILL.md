@@ -65,4 +65,5 @@ Mira `proyectos/<nombre>/salida/hoja.jpg`. Corrige: texto encima de otro texto, 
 - En escenas.js: `window.ESTILO='ciencia'` → cortes secos con destello, viñeta, subtítulo de UNA palabra (Oswald blanco con borde, clave en lima) y barra lima.
 - config.json: `{"voz":"ninguna","palabras_por_segundo":3.2,"musica":"ciencia"}` → sin voz (el texto manda) y música de pulso moderno.
 - Ejemplo completo: proyectos/micro-01 (microorganismos del suelo). Copiar sus funciones soil(), root(), rodB(), vibrio(), sci(), label().
-- Ronald (05-12): la voz robot de Kokoro NO le gusta. Usar "voz":"ninguna" o una voz grabada por una persona en voz/l<i>.wav.
+- Ronald (05-12): «SIEMPRE deben ir con voz los videos animados». La voz em_alex NO le gustó. Voz por defecto: Kokoro "ef_dora" (velocidad 1.1), o la que Ronald elija de muestras-voces; si hay voz grabada en voz/l<i>.wav, esa manda. "voz":"ninguna" solo si Ronald lo pide.
+- Nombres científicos en "voz" escritos como suenan (Bradirizobium, Azospirilum, Tricoderma, Basilus, Seudomonas); en "sub" bien escritos.

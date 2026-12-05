@@ -1,14 +1,50 @@
 [
- {"voz":"","sub":"Microbios al suelo *así* *no* *más*: no sirve."},
- {"voz":"","sub":"*Bradyrhizobium:* fija *nitrógeno* en nódulos de la raíz."},
- {"voz":"","sub":"*Azospirillum:* multiplica los *pelos* de la raíz."},
- {"voz":"","sub":"*Micorrizas:* traen *fósforo* y pegan la tierra con *glomalina.*"},
- {"voz":"","sub":"*Trichoderma:* disuelve la pared de los *hongos* que enferman."},
- {"voz":"","sub":"*Bacillus:* *despierta* las defensas de la planta."},
- {"voz":"","sub":"*Pseudomonas:* le quita el *hierro* a los patógenos."},
- {"voz":"","sub":"Pero sin *raíces* *vivas* ni rastrojo, mueren en pocos días."},
- {"voz":"","sub":"Y con *exceso* de abono químico, dejan de trabajar."},
- {"voz":"","sub":"No son abono: son un *detonante.*"},
- {"voz":"","sub":"Primero la *casa:* raíz viva y cobertura. Luego, inocule."},
- {"voz":"","sub":"¿Ya los usó? *Cuéntenos.*"}
+ {
+  "voz": "Mire pues: echar microbios al suelo así no más, no sirve.",
+  "sub": "Mire pues: echar microbios al suelo *así* *no* *más,* no sirve."
+ },
+ {
+  "voz": "Bradirizobium: fija nitrógeno en los nódulos de la raíz.",
+  "sub": "*Bradyrhizobium:* fija *nitrógeno* en nódulos de la raíz."
+ },
+ {
+  "voz": "Azospirilum: multiplica los pelitos de la raíz.",
+  "sub": "*Azospirillum:* multiplica los *pelitos* de la raíz."
+ },
+ {
+  "voz": "Micorrizas: traen fósforo, y pegan la tierra con glomalina.",
+  "sub": "*Micorrizas:* traen *fósforo* y pegan la tierra con *glomalina.*"
+ },
+ {
+  "voz": "Tricoderma: disuelve la pared de los hongos que enferman.",
+  "sub": "*Trichoderma:* disuelve la pared de los *hongos* que enferman."
+ },
+ {
+  "voz": "Basilus: despierta las defensas de la planta.",
+  "sub": "*Bacillus:* *despierta* las defensas de la planta."
+ },
+ {
+  "voz": "Seudomonas: le quita el hierro a los patógenos.",
+  "sub": "*Pseudomonas:* le quita el *hierro* a los patógenos."
+ },
+ {
+  "voz": "Pero sin raíces vivas ni rastrojo, se mueren en pocos días.",
+  "sub": "Pero sin *raíces* *vivas* ni rastrojo, mueren en pocos días."
+ },
+ {
+  "voz": "Y con exceso de abono químico, dejan de trabajar.",
+  "sub": "Y con *exceso* de abono químico, dejan de trabajar."
+ },
+ {
+  "voz": "Vea: no son abono, son un detonante.",
+  "sub": "Vea: no son abono, son un *detonante.*"
+ },
+ {
+  "voz": "Primero la casa: raíz viva y cobertura. Luego sí, inocule.",
+  "sub": "Primero la *casa:* raíz viva y cobertura. Luego sí, inocule."
+ },
+ {
+  "voz": "¿Usted ya los usó? Cuéntenos.",
+  "sub": "¿Usted ya los usó? *Cuéntenos.*"
+ }
 ]
