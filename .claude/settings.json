@@ -1,0 +1,32 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash",
+      "Read",
+      "Edit",
+      "Write",
+      "Glob",
+      "Grep",
+      "Artifact",
+      "ArtifactData",
+      "SendUserFile",
+      "mcp__Google_Drive__search_files",
+      "mcp__Google_Drive__read_file_content",
+      "mcp__Google_Drive__get_file_metadata",
+      "mcp__Google_Drive__create_file",
+      "mcp__Google_Sheets__get_values",
+      "mcp__Google_Sheets__get_spreadsheet",
+      "mcp__Google_Sheets__append_values",
+      "mcp__Google_Sheets__update_values",
+      "mcp__MCP_MAQUINA_CREATIVA__listar_briefs",
+      "mcp__MCP_MAQUINA_CREATIVA__ver_informe_semana",
+      "mcp__Google_Drive",
+      "mcp__Google_Sheets",
+      "mcp__claude-code-remote",
+      "ArtifactComments",
+      "ReadNotifications",
+      "ToolSearch",
+      "WebSearch"
+    ]
+  }
+}
