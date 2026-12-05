@@ -20,4 +20,4 @@ for(const d of deps){try{
     if(!sig)break;await sig.click();await p.waitForLoadState('networkidle');await p.waitForTimeout(1500);if(pag>200)break}
   console.log(d,n,'pags',pag-1);
 }catch(e){console.log('ERR',d,String(e).slice(0,80))}}
-fs.writeFileSync('/tmp/dropi/oficinas_inter.json',JSON.stringify(out));console.log('TOTAL',out.length);await b.close()})();
+/* 5-12: si un departamento no cargó en esta vuelta (pasó con CESAR), se conservan sus oficinas de la lista anterior */const limpio=out.filter(x=>/^[A-ZÑ ,]+$/.test((x.dep||'').trim()));try{const prev=JSON.parse(fs.readFileSync('/tmp/dropi/oficinas_inter.json','utf8'));const ds=new Set(limpio.map(x=>x.dep));for(const x of prev)if(!ds.has(x.dep)&&/^[A-ZÑ ,]+$/.test((x.dep||'').trim()))limpio.push(x)}catch(e){}out.length=0;out.push(...limpio);fs.writeFileSync('/tmp/dropi/oficinas_inter.json',JSON.stringify(out));console.log('TOTAL',out.length);await b.close()})();
