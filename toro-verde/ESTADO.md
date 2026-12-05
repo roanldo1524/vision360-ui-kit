@@ -1301,3 +1301,5 @@ Carpeta Flujos / Recompra, 20 flujos, todos con Estado y Bandeja de Entrada ence
 
 - 2026-12-05 1 p. m.: casino enviado a 45 (0 fallos), 25 saltados por estar en proceso de compra; etiquetados. Casino hoy: 9 pedidos, $2.268.000.
 - 5-12 5:30 p. m.: CAS (Camilo): 62 casos (17 espera, 37 ya cerrados, 7 escalar, 1 oficina con chat cerrado), 7 mensajes al CAS, 0 clientes avisados. Sin casos para IA (la regla de «en distribución» funcionó).
+
+- 2026-12-05 4 p. m.: casino enviado a 54 (0 fallos), 23 saltados por estar en proceso de compra; etiquetados. Casino hoy: 12 pedidos, $2.268.000 con valor registrado.
