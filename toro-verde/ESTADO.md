@@ -1300,3 +1300,5 @@ Carpeta Flujos / Recompra, 20 flujos, todos con Estado y Bandeja de Entrada ence
 - 5-12 12 m: vueltas 8 a. m., 10 a. m. y 12 m sin dudas; 14 pedidos trabados subidos a Lucid en total. Garantías mañana: 4 casos nuevos (GRT-R323 a R326) pendientes de pasar al Excel.
 
 - 2026-12-05 1 p. m.: casino enviado a 45 (0 fallos), 25 saltados por estar en proceso de compra; etiquetados. Casino hoy: 9 pedidos, $2.268.000.
+
+- 2026-12-05 4 p. m.: casino enviado a 54 (0 fallos), 23 saltados por estar en proceso de compra; etiquetados. Casino hoy: 12 pedidos, $2.268.000 con valor registrado.
