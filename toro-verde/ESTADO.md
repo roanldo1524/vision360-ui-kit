@@ -1327,3 +1327,4 @@ Carpeta Flujos / Recompra, 20 flujos, todos con Estado y Bandeja de Entrada ence
   - Propuesta de calendario: lun 7 Ronald crea la plantilla en Lucid (la API no deja) → jue 10 dic 7:30 a. m. calientes, 11 a. m. tibios, vie 11 fríos, sáb 12 empujón, cierre dom 13 8 p. m. Pendiente: precios de la oferta y unidades de stock.
   - La base grande de BF (~29.800) la tiene el agente de recompra: coordinar para no repetir envíos.
 - 6-12 10 a. m.: regla de números de dirección ahora entiende romanos («ET II» = 2); Dario (Bogotá, 99779522) frenado por eso, confirmado.
+- 6-12 12:19 p. m.: vuelta completa; servidor se reinició ~12:05 (bucle arrancado de nuevo); reglas confirmaron solas; 0 dudas. OJO_CANTIDAD (2 litros) 573138402822 y 573233336442.
