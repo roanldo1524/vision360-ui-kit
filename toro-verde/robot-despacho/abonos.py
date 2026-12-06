@@ -1,0 +1,124 @@
+# Ronald 26-11: «si yo respondo por WhatsApp "confirmado", o "sí está el dinero", o "aprobado", o algo positivo, tú puedes
+# despacharlo y registrarlo en el Excel de comprobantes» + «subir el comprobante según el mes» (Drive: Ingresos › Abonos de dinero › MES).
+# Lee /tmp/wa/respuestas/*.json (respuestas en el grupo «Comprobantes de Pago CDR» que CITAN un comprobante del robot; whatsapp/wa_grupo.js).
+# Vale la respuesta de Ronald, Karen o Leidy (Ronald 26-11: «yo confirmo o alguien del equipo»). Sin IA:
+#   POSITIVA con valor («aprobado 50000», «sí llegó 269.000 nequi») → en Dropi: total = total − abono (si queda algo por cobrar),
+#       estado PENDIENTE (confirmado) + etiqueta CONFIRMADO AGENTE; avisa en el grupo y deja el abono listo para el registro.
+#   POSITIVA sin valor («sí», «confirmado», «ok», 👍) → usa el monto leído de la foto (Ronald 3-12); solo pregunta si no se leyó ningún monto.
+#   Abono igual o mayor al total (pagó todo) → no lo toca: pide en el grupo que Karen lo marque SIN RECAUDO (cambio de forma de pago).
+#   NEGATIVA («no ha llegado», «no está») → no despacha; lo anota y avisa en el grupo.
+# El registro (fila en REGISTRO DE ABONOS 2026, hoja EL TORO, y la foto en la carpeta del mes) lo hace la vuelta de los :19
+# con los conectores de Google, leyendo /tmp/wa/abonos_registro.json. Uso: python3 -I abonos.py [--enviar]
+import json, os, re, sys, glob, time, datetime, subprocess
+ENVIAR = '--enviar' in sys.argv
+EQUIPO = {'3218940042': 'Ronald', '94502349988013': 'Ronald', '3234209080': 'Leidy', '3206357423': 'Karen'}  # Ronald 26-11: «yo confirmo o alguien del equipo»
+W = '/tmp/wa'; D = '/tmp/dropi'; REG = f'{W}/abonos_registro.json'; HECHOS = f'{W}/abonos_hechos.json'
+reg = json.load(open(REG)) if os.path.exists(REG) else []
+hechos = json.load(open(HECHOS)) if os.path.exists(HECHOS) else {}
+POS = re.compile(r'confirm|aprob|\bs[ií]+\b|\bok\b|listo|lleg[oó]|est[aá] (el |la )?(dinero|plata|pago)|recibid|correcto|despach|✅|👍|💯', re.I)
+NEG = re.compile(r'\bno\b|falta|no ha llegado|no est[aá]|rechaz|nada', re.I)
+BANCO = re.compile(r'nequi|bancolombia|daviplata|davivienda|efectivo|addi', re.I)
+def monto(t):
+    t2 = re.sub(r'(\d)[.,](\d{3})', r'\1\2', t)
+    m = re.search(r'(\d+)\s*(mil|k)\b', t2, re.I)
+    if m: return int(m.group(1)) * 1000
+    ns = [int(x) for x in re.findall(r'\d{4,7}', t2)]
+    ns = [n for n in ns if 1000 <= n < 3000000]
+    return ns[0] if ns else None
+def es_equipo(r):
+    q = (r.get('quien_pn') or '') + ' ' + (r.get('quien') or '')
+    for n, nom in EQUIPO.items():
+        if n in q: return nom
+    m = re.search(r'ronald|karen|leidy', r.get('nombre') or '', re.I)
+    return m.group(0).title() if m else None
+def al_grupo(texto, karen=False):
+    if not ENVIAR: return
+    os.makedirs(f'{W}/salida', exist_ok=True)
+    json.dump({'texto': texto, 'mencionar': ['573206357423'] if karen else []}, open(f'{W}/salida/{int(time.time()*1000)}_abono.json', 'w'), ensure_ascii=False)
+def node(*a, t=150):
+    try: return subprocess.run(['node', *a], cwd=D, capture_output=True, text=True, timeout=t).stdout
+    except Exception as e: return 'ERROR ' + str(e)[:60]
+
+def descontar(pedido, cel, nuevo):
+    # Ronald 6-12: «si son abonos, descuenta el dinero en Dropi de manera real, sin falla» + etiqueta ABONO DE DINERO (44420).
+    # 1) Pedido aún sin confirmar: Dropi deja cambiar el total directo. 2) Ya confirmado: Dropi ignora el total → se edita el
+    # precio en la pantalla (ui_editar3.js); Dropi crea un pedido NUEVO, que se busca por teléfono, se confirma y se etiqueta.
+    out = node('editar.js', str(pedido), json.dumps({'total_order': nuevo, 'status': 'PENDIENTE'}))
+    ok = 'AHORA PENDIENTE' in out and str(nuevo) in out.replace('.00', '')
+    if not ok:
+        node('ui_editar3.js', str(pedido), str(nuevo), '', 'guardar', t=400)
+        try:
+            subprocess.run(['node', 'hoy.js'], cwd=D, env={**os.environ, 'DIAS': '2', 'SALIDA': f'{D}/_abono_hoy.json'}, capture_output=True, timeout=400)
+            cands = [o for o in json.load(open(f'{D}/_abono_hoy.json')) if str(o.get('phone')) == str(cel) and 'REEMPLAZ' not in str(o.get('status')) and 'CANCEL' not in str(o.get('status')) and int(o['id']) > int(pedido)]
+        except Exception: cands = []
+        if cands:
+            pedido = max(int(o['id']) for o in cands)
+            out = node('editar.js', str(pedido), json.dumps({'status': 'PENDIENTE'}))
+            ok = 'AHORA PENDIENTE' in out and str(nuevo) in out.replace('.00', '')
+    open(f'{D}/uno_ids.txt', 'w').write(str(pedido))
+    node('etiq_lote.js', f'{D}/uno_ids.txt', '93483'); node('etiq_lote.js', f'{D}/uno_ids.txt', '44420')
+    return pedido, ok
+
+n = 0
+for f in sorted(glob.glob(f'{W}/respuestas/*.json')):
+    r = json.load(open(f)); ref = r.get('ref') or {}; texto = (r.get('texto') or '').strip()
+    pedido = ref.get('pedido') or (re.search(r'Pedido Dropi:\s*(\d+)', ref.get('texto') or '') or [None, None])[1]
+    cel = ref.get('cel') or (re.search(r'Celular:\s*(\d{10})', ref.get('texto') or '') or [None, None])[1]
+    nombre = ref.get('nombre') or (re.search(r'Cliente:\s*([^\n]+)', ref.get('texto') or '') or [None, ''])[1]
+    clave = os.path.basename(f)
+    if clave in hechos: continue
+    aprobo = es_equipo(r)
+    if not pedido or not aprobo:
+        hechos[clave] = 'ignorada (no es del equipo o sin pedido)'; continue
+    if NEG.search(texto) and not re.search(r'no hay problema', texto, re.I):
+        hechos[clave] = 'negativa'; al_grupo(f"❌ Anotado: el abono de {nombre} (pedido {pedido}) NO está. El pedido sigue frenado; no se despacha."); n += 1; continue
+    if not POS.search(texto):
+        hechos[clave] = 'no entendida'; continue
+    v = monto(texto); banco = (BANCO.search(texto).group(0).upper() if BANCO.search(texto) else '')
+    # Ronald 28-11: el robot ya leyó la foto (banco, cuenta destino, monto). Si la lectura es limpia y el equipo dice solo «sí», vale lo leído.
+    lect = ref.get('lectura') or {}
+    # Ronald 3-12: «debes entender cuándo es un abono y cuándo es pago total, y no preguntarme». Si el equipo dice «sí» (ya vio la foto y
+    # la lectura en el grupo), vale el monto que leyó el robot: monto ≥ total → pago total (SIN RECAUDO); menor → abono que se descuenta.
+    # Solo se pregunta cuando la foto no dejó leer ningún monto.
+    if v is None and lect.get('monto') and not lect.get('repetido'):
+        v = int(lect['monto']); banco = banco or (lect.get('banco') or '')
+    if lect.get('repetido') and not re.search(r'aprob', texto, re.I):
+        hechos[clave] = 'comprobante repetido sin aprobación explícita'; al_grupo(f"🚨 El comprobante de {nombre} (pedido {pedido}) ya se usó en el pedido {lect['repetido']}. Para despacharlo escriban «aprobado VALOR BANCO»."); n += 1; continue
+    ver = node('reemplazo.js', 'ver', str(pedido))
+    try: o = json.loads(ver.strip().splitlines()[-1])
+    except Exception: hechos[clave] = 'no se pudo leer el pedido en Dropi'; continue
+    total = int(float(o.get('total') or 0))
+    # Ronald 3-12: «si compró un galón, claro es el total; debes saberlo». La foto no dejó leer el monto pero el equipo dijo «sí»:
+    # se toma como PAGO TOTAL del pedido (no se le pregunta a nadie). Si fue un abono, el equipo lo dice con «aprobado VALOR BANCO».
+    if v is None and total:
+        v = total
+    if v is None:
+        al_grupo(f"Ronald, ¿de cuánto fue el abono de {nombre} (pedido {pedido}, total ${total:,.0f})? Respóndeme citando el comprobante, por ejemplo: «aprobado 50000 nequi».".replace(',', '.'))
+        hechos[clave] = 'falta valor'; n += 1; continue
+    # Ronald 3-12: «si es un abono adicional porque el flete es muy alto, ese abono es ADICIONAL al total: si le pide 10.000 y el producto es
+    # 269.000, ese será el valor en Dropi». Pedido que está en flete_abono.json → no se descuenta nada: se confirma con el total igual.
+    _fa = json.load(open(f'{D}/flete_abono.json')) if os.path.exists(f'{D}/flete_abono.json') else {}
+    if str(pedido) in _fa:
+        if ENVIAR:
+            out = node('editar.js', str(pedido), json.dumps({'status': 'PENDIENTE'}))
+            open(f'{D}/uno_ids.txt', 'w').write(str(pedido)); node('etiq_lote.js', f'{D}/uno_ids.txt', '93483'); node('etiq_lote.js', f'{D}/uno_ids.txt', '44420')
+            al_grupo(f"✅ {aprobo} aprobó el abono de flete de {nombre} (pedido {pedido}, ${v:,.0f}). Pedido CONFIRMADO por ${total:,.0f}: el cliente paga el producto completo al recibir.".replace(',', '.'))
+        estado = f'abono de flete (adicional): pedido confirmado por {total}'
+    elif v >= total:
+        al_grupo(f"✅ {aprobo} aprobó el pago COMPLETO de {nombre} (pedido {pedido}, ${v:,.0f}). Karen: márcalo SIN RECAUDO en Dropi y despáchalo (el robot no cambia la forma de pago).".replace(',', '.'), karen=True)
+        estado = 'pago completo: Karen marca SIN RECAUDO'
+    else:
+        nuevo = total - v
+        if ENVIAR:
+            pedido, ok = descontar(pedido, cel, nuevo)
+        else: ok = True
+        estado = 'despachado' if ok else 'ERROR al editar en Dropi'
+        al_grupo((f"✅ Despachado: {nombre} (pedido {pedido}). Abono ${v:,.0f} descontado: el cliente paga ${nuevo:,.0f} al recibir." if ok else
+                  f"⚠️ No pude actualizar el pedido {pedido} en Dropi. Karen, revísalo: descontar ${v:,.0f} del total y confirmar.").replace(',', '.'), karen=not ok)
+    hoy = (datetime.datetime.now(datetime.timezone.utc) - datetime.timedelta(hours=5))
+    reg.append({'fecha': hoy.strftime('%d/%m/%Y'), 'mes': hoy.month, 'cliente': nombre, 'telefono': cel, 'pedido': pedido, 'producto': '',
+                'abono': v, 'banco': banco, 'motivo': 'A/ VOLUNTARIO', 'imagen': ref.get('imagen', ''), 'referencia': lect.get('referencia', ''), 'cuenta_destino': lect.get('cuenta_destino', ''), 'estado': estado, 'aprobo': aprobo, 'registrado': False})
+    hechos[clave] = estado; n += 1
+if ENVIAR:
+    json.dump(reg, open(REG, 'w'), ensure_ascii=False); json.dump(hechos, open(HECHOS, 'w'), ensure_ascii=False)
+print('ABONOS procesadas', n, '| pendientes de registrar en Drive', sum(1 for x in reg if not x.get('registrado')), '|', 'ENVIADO' if ENVIAR else 'PRUEBA')
