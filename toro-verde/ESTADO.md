@@ -1320,3 +1320,9 @@ Carpeta Flujos / Recompra, 20 flujos, todos con Estado y Bandeja de Entrada ence
 - 6-12 6 a. m.: arreglado error en revision_auto (of_dro quedó dentro de un comentario el 5-12 y tumbaba las reglas). Confirmados Alfredo Losada (oficina Inter Planadas) y Clara Patiño (corregido a 2 x LITRO, nuevo 99779870).
 
 - 2026-12-06 7 a. m. (primera tanda nueva): casino a 150 (0 fallos), 22 saltados por estar en proceso; etiquetados. Cierre 5-12: 16 pedidos, $2.862.000. Hoy aún 0.
+
+- 2026-12-06 — «ÚLTIMOS LITROS DEL AÑO» (Ronald: «lo hacemos esta semana, confirmé stock»; solo para quien nunca compró, ni siquiera con el remarketing de Black Friday).
+  - Base limpia: 7.553 personas (de 7.748 contactadas por casino/BF; fuera los 99 que compraron, quien dijo NO, garantías, devoluciones/cancelaciones y pedidos pendientes de Dropi). Archivo casino/ultimos_litros_base.json.
+  - Perfilado en curso (perfilar_ultimos.py → casino/ultimos_litros_perfil.json): puntaje por preguntó precio, habló de su tierra, dijo que lo quería, reclamó premio, cuántos mensajes y qué tan reciente. Calientes ≥9, tibios 5-8, fríos <5.
+  - Propuesta de calendario: lun 7 Ronald crea la plantilla en Lucid (la API no deja) → jue 10 dic 7:30 a. m. calientes, 11 a. m. tibios, vie 11 fríos, sáb 12 empujón, cierre dom 13 8 p. m. Pendiente: precios de la oferta y unidades de stock.
+  - La base grande de BF (~29.800) la tiene el agente de recompra: coordinar para no repetir envíos.
