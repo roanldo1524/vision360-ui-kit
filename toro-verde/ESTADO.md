@@ -1317,3 +1317,4 @@ Carpeta Flujos / Recompra, 20 flujos, todos con Estado y Bandeja de Entrada ence
   - Aprende solo: casino_aprende.py corre a las 8 p. m., mide ventas por mensaje y por hora (casino/variantes.json) y sube el peso del mensaje que más vende (casino/pesos.json).
   - Pendiente: con Meta reconectado, actualizar la lista de anuncios (casino/ads.txt) para que el casino también le llegue a los chats de anuncios nuevos.
 - 6-12 5 a. m.: quejas CAS: 54 (50 nuevas + 4 seguimientos): Envía 46, Interrapidísimo 7, Coordinadora 1. 3 sin hacer falta. De 201 guías con queja, 123 se movieron (61 %).
+- 6-12 6 a. m.: arreglado error en revision_auto (of_dro quedó dentro de un comentario el 5-12 y tumbaba las reglas). Confirmados Alfredo Losada (oficina Inter Planadas) y Clara Patiño (corregido a 2 x LITRO, nuevo 99779870).
