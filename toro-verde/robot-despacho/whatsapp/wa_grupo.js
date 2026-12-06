@@ -16,7 +16,11 @@ let sock = null, grupos = {};
 
 var iniciar = async function() {
   const { state, saveCreds } = await useMultiFileAuthState(path.join(BASE, 'auth'));
-  const { version } = await fetchLatestBaileysVersion().catch(() => ({ version: undefined }));
+  // 6-12: el archivo de versión de Baileys en GitHub dio 404 → se conectaba con versión vieja y WhatsApp respondía 405.
+  // Ahora se pide la versión real de WhatsApp Web primero; si falla, la de Baileys.
+  const _b = require('@whiskeysockets/baileys');
+  let version; try { const r = await _b.fetchLatestWaWebVersion({}); if (r && r.isLatest) version = r.version; } catch (e) {}
+  if (!version) { const r = await fetchLatestBaileysVersion().catch(() => ({})); if (r.isLatest) version = r.version; }
   const agent = process.env.HTTPS_PROXY ? new HttpsProxyAgent(process.env.HTTPS_PROXY) : undefined;
   sock = makeWASocket({ auth: state, version, agent, fetchAgent: agent, logger: pino({ level: 'silent' }), browser: Browsers.ubuntu('Chrome'), markOnlineOnConnect: false, syncFullHistory: false, keepAliveIntervalMs: 10000, connectTimeoutMs: 60000 });
   sock.ev.on('creds.update', saveCreds);
