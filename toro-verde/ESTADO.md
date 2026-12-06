@@ -1308,3 +1308,11 @@ Carpeta Flujos / Recompra, 20 flujos, todos con Estado y Bandeja de Entrada ence
 - 5-12 9 p. m.: cierre enviado por WhatsApp (81 ventas, 78 confirmados, robot 72 %, 4 cancelados). Arreglado el WhatsApp del equipo: llevaba horas con error 405 porque usaba una versión vieja; ahora toma la versión real de WhatsApp Web.
 - 6-12 (noche): ABONOS ahora se descuentan de verdad en Dropi (si el pedido ya está confirmado, se cambia el precio y se confirma el pedido nuevo) + etiqueta ABONO DE DINERO (44420). Francy Nathaly: pedido 99763988 por $259.000, ABN 11 NEQUI registrado con foto. Causa del 28 % que confirmó el equipo el 5-12: el robot estuvo apagado ~8 h (08:49-10:22, 10:45-12:23, 13:54-18:26, 18:26-21:03) porque el servidor se duerme; nueva tarea «Robot despierto» lo enciende cada hora de 6 a. m. a 8 p. m.
 - 6-12 (vuelta 9:43 p. m. del 5-12): devoluciones injustificadas: 1 (guía 240066840045, Tibú, flete $34.145); el chat de soporte de Dropi no abrió para el robot: la pone Karen a mano antes del 7-12. Auditoría: 232 devoluciones, 14 errores nuestros (6 %).
+
+- 2026-12-05 noche — Casino optimizado (Ronald: «optimiza full… mínimo 100 millones al mes… aprende del día»):
+  - Diagnóstico 5-12: 249 enviados, solo 19 contestaron (8 %), 15 ventas. Meta: $3,5 M/día.
+  - Nueva tanda 7:14 a. m. (pico de pedidos a las 8). Horario: 7, 10, 13, 16 y recordatorio 20.
+  - Cada mensaje termina con una pregunta para contestar en el chat («¿Es para potrero, cultivo o lote? Respóndeme aquí»), sin descuento extra.
+  - Repetición: 3 días a quien nunca contestó; 7 días a quien contestó. Nunca a quien compró, está comprando, garantías o dijo NO.
+  - Aprende solo: casino_aprende.py corre a las 8 p. m., mide ventas por mensaje y por hora (casino/variantes.json) y sube el peso del mensaje que más vende (casino/pesos.json).
+  - Pendiente: con Meta reconectado, actualizar la lista de anuncios (casino/ads.txt) para que el casino también le llegue a los chats de anuncios nuevos.
