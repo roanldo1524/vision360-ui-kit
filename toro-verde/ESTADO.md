@@ -1316,3 +1316,4 @@ Carpeta Flujos / Recompra, 20 flujos, todos con Estado y Bandeja de Entrada ence
   - Repetición: 3 días a quien nunca contestó; 7 días a quien contestó. Nunca a quien compró, está comprando, garantías o dijo NO.
   - Aprende solo: casino_aprende.py corre a las 8 p. m., mide ventas por mensaje y por hora (casino/variantes.json) y sube el peso del mensaje que más vende (casino/pesos.json).
   - Pendiente: con Meta reconectado, actualizar la lista de anuncios (casino/ads.txt) para que el casino también le llegue a los chats de anuncios nuevos.
+- 6-12 5 a. m.: quejas CAS: 54 (50 nuevas + 4 seguimientos): Envía 46, Interrapidísimo 7, Coordinadora 1. 3 sin hacer falta. De 201 guías con queja, 123 se movieron (61 %).
