@@ -33,11 +33,24 @@ HOY_MIN = 48  # horas: la aceptación tiene que ser reciente (nada de «CONFIRMA
 
 def revisar(d):
     """devuelve (SEGURO|DUDA, motivo)"""
+    # 6-12: «chat vacío» salía en 40 pedidos porque el pedido no estaba en detalle.json (llegó después) y se buscaba el chat «57»
+    # sin número. Ahora, si falta, se toman teléfono, ciudad, dirección y valor de hoy.json (Dropi) antes de leer el chat.
+    if not d.get('phone') and d.get('id'):
+        try:
+            h = next((o for o in json.load(open('/tmp/dropi/hoy.json')) if str(o.get('id')) == str(d['id'])), None)
+            if h: d = {**h, **{k: v for k, v in d.items() if v}, 'id': d['id'], 'total': float(h.get('total') or 0)}
+        except Exception: pass
     c = d.get('chat') or '57' + (d.get('phone') or '')
     try: msgs = chat(c)
     except Exception as e: return 'DUDA', f'no pude leer el chat ({str(e)[:40]})'
     if not msgs: return 'DUDA', 'chat vacío'
     ahora = datetime.datetime.utcnow() - datetime.timedelta(hours=5)
+    # 6-12: «vieja» se mide contra la hora en que NACIÓ el pedido en Dropi, no contra la hora actual: si el servidor estuvo
+    # dormido, un pedido de anoche no se vuelve dudoso por esperar. Igual se exige que la aceptación sea de máximo 48 h antes del pedido.
+    try:
+        _cr = d.get('created') or next((o.get('created') for o in json.load(open('/tmp/dropi/hoy.json')) if str(o.get('id')) == str(d.get('id'))), None)
+        if _cr: ahora = min(ahora, datetime.datetime.fromisoformat(str(_cr)[:19]) + datetime.timedelta(hours=2))
+    except Exception: pass
     # último resumen enviado por el bot, o «CONFIRMAR PEDIDO» del cliente (flujo de la página)
     ir = max([i for i, (q, f, t) in enumerate(msgs) if q == 'Yo' and 'Resumen de tu pedido' in t] or [-1])
     ic = max([i for i, (q, f, t) in enumerate(msgs) if q == 'Usuario' and re.fullmatch(r'\W*CONFIRMAR PEDIDO\W*', t, re.I)] or [-1])
@@ -103,14 +116,14 @@ if __name__ == '__main__':
     modo = sys.argv[1] if len(sys.argv) > 1 else 'partir'
     det = {d['id']: d for d in json.load(open('/tmp/dropi/detalle.json')) if d.get('id')}
     if modo == 'probar':
-        for i in sys.argv[2:]: print(i, *revisar(det.get(int(i)) or {}))
+        for i in sys.argv[2:]: print(i, *revisar(det.get(int(i)) or {'id': int(i)}))
         sys.exit()
     plan = json.load(open(P))
     if modo == 'partir':
         desde = json.load(open(DESDE)) if os.path.exists(DESDE) else {}
         seguros, dudas = [], []
         for x in plan.get('confirmar', []):
-            v, m = revisar(det.get(x['id']) or {})
+            v, m = revisar(det.get(x['id']) or {'id': x['id']})
             print('AUTO', v, x['id'], x.get('n', ''), '·', m)
             if v == 'SEGURO': seguros.append(x); continue
             t0 = desde.setdefault(str(x['id']), time.time())
