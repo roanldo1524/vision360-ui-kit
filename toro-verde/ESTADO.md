@@ -1326,3 +1326,4 @@ Carpeta Flujos / Recompra, 20 flujos, todos con Estado y Bandeja de Entrada ence
   - Perfilado en curso (perfilar_ultimos.py → casino/ultimos_litros_perfil.json): puntaje por preguntó precio, habló de su tierra, dijo que lo quería, reclamó premio, cuántos mensajes y qué tan reciente. Calientes ≥9, tibios 5-8, fríos <5.
   - Propuesta de calendario: lun 7 Ronald crea la plantilla en Lucid (la API no deja) → jue 10 dic 7:30 a. m. calientes, 11 a. m. tibios, vie 11 fríos, sáb 12 empujón, cierre dom 13 8 p. m. Pendiente: precios de la oferta y unidades de stock.
   - La base grande de BF (~29.800) la tiene el agente de recompra: coordinar para no repetir envíos.
+- 6-12 10 a. m.: regla de números de dirección ahora entiende romanos («ET II» = 2); Dario (Bogotá, 99779522) frenado por eso, confirmado.

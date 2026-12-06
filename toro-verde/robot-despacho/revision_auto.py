@@ -79,6 +79,9 @@ def revisar(d):
     if direc and of_res != of_dro and not d.get('_rural'): return 'DUDA', 'casa/oficina distinto entre el resumen y Dropi'
     if direc and not of_res and not d.get('_rural'):
         nr = set(re.findall(r'\d+', direc)); nd = set(re.findall(r'\d+', d.get('dir') or ''))
+        # 6-12: Dropi escribe la etapa/sector en romanos («ET II») y el cliente en número («etapa 2»): se cuentan como iguales.
+        _rom = {'I': '1', 'II': '2', 'III': '3', 'IV': '4', 'V': '5', 'VI': '6', 'VII': '7', 'VIII': '8', 'IX': '9', 'X': '10'}
+        nd |= {_rom[r] for r in re.findall(r'\b([IVX]{1,4})\b', (d.get('dir') or '').upper()) if r in _rom}
         if not nr: return 'DUDA', 'el resumen no trae números de dirección'
         if not nr <= nd: return 'DUDA', f'números de la dirección del resumen ({" ".join(sorted(nr))}) no están en Dropi'
     if not ciudad or not direc: return 'DUDA', 'resumen incompleto en el chat'
