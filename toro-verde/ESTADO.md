@@ -1328,3 +1328,4 @@ Carpeta Flujos / Recompra, 20 flujos, todos con Estado y Bandeja de Entrada ence
   - La base grande de BF (~29.800) la tiene el agente de recompra: coordinar para no repetir envíos.
 - 6-12 10 a. m.: regla de números de dirección ahora entiende romanos («ET II» = 2); Dario (Bogotá, 99779522) frenado por eso, confirmado.
 - 6-12 12:19 p. m.: vuelta completa; servidor se reinició ~12:05 (bucle arrancado de nuevo); reglas confirmaron solas; 0 dudas. OJO_CANTIDAD (2 litros) 573138402822 y 573233336442.
+- 6-12 tarde: el servidor se reinicia a mitad de cada vuelta del robot (última vuelta completa 4:08 p. m.); solución real: servidor propio (pendiente sí de Ronald). Lucio Ordóñez (Útica) confirmado a la oficina Inter CL 7 # 4-17.
