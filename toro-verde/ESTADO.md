@@ -1318,3 +1318,5 @@ Carpeta Flujos / Recompra, 20 flujos, todos con Estado y Bandeja de Entrada ence
   - Pendiente: con Meta reconectado, actualizar la lista de anuncios (casino/ads.txt) para que el casino también le llegue a los chats de anuncios nuevos.
 - 6-12 5 a. m.: quejas CAS: 54 (50 nuevas + 4 seguimientos): Envía 46, Interrapidísimo 7, Coordinadora 1. 3 sin hacer falta. De 201 guías con queja, 123 se movieron (61 %).
 - 6-12 6 a. m.: arreglado error en revision_auto (of_dro quedó dentro de un comentario el 5-12 y tumbaba las reglas). Confirmados Alfredo Losada (oficina Inter Planadas) y Clara Patiño (corregido a 2 x LITRO, nuevo 99779870).
+
+- 2026-12-06 7 a. m. (primera tanda nueva): casino a 150 (0 fallos), 22 saltados por estar en proceso; etiquetados. Cierre 5-12: 16 pedidos, $2.862.000. Hoy aún 0.
