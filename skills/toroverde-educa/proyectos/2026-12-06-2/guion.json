@@ -1,0 +1,30 @@
+[
+ {
+  "voz": "¿Su planta se está poniendo amarilla? Vea dónde empieza: eso le dice qué le falta.",
+  "sub": "¿Su planta se está poniendo *amarilla?* Vea dónde empieza: eso le dice qué le falta."
+ },
+ {
+  "voz": "Si se amarillan primero las hojas viejas, las de abajo, puede ser falta de nitrógeno.",
+  "sub": "Si se amarillan primero las hojas *viejas,* las de abajo, puede ser falta de *nitrógeno.*"
+ },
+ {
+  "voz": "La planta lo saca de las hojas viejas para dárselo a las nuevas.",
+  "sub": "La planta lo *saca* de las hojas viejas para dárselo a las *nuevas.*"
+ },
+ {
+  "voz": "Si son las hojas nuevas, amarillas pero con las venas verdes, puede ser falta de hierro.",
+  "sub": "Si son las hojas *nuevas,* amarillas pero con las *venas* *verdes,* puede ser falta de *hierro.*"
+ },
+ {
+  "voz": "Y si el suelo está encharcado, la raíz se ahoga sin aire y toda la planta se pone pálida.",
+  "sub": "Y si el suelo está *encharcado,* la raíz se ahoga sin aire y toda la planta se pone *pálida.*"
+ },
+ {
+  "voz": "Antes de echar abono, haga un análisis de suelo y mire bien la hoja.",
+  "sub": "Antes de echar abono, haga un *análisis* *de* *suelo* y mire bien la hoja."
+ },
+ {
+  "voz": "¿Su cultivo ha tenido hojas amarillas? Cuéntenos.",
+  "sub": "¿Su cultivo ha tenido hojas amarillas? *Cuéntenos.*"
+ }
+]
