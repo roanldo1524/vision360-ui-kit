@@ -39,6 +39,26 @@ def node(*a, t=150):
     try: return subprocess.run(['node', *a], cwd=D, capture_output=True, text=True, timeout=t).stdout
     except Exception as e: return 'ERROR ' + str(e)[:60]
 
+def descontar(pedido, cel, nuevo):
+    # Ronald 6-12: «si son abonos, descuenta el dinero en Dropi de manera real, sin falla» + etiqueta ABONO DE DINERO (44420).
+    # 1) Pedido aún sin confirmar: Dropi deja cambiar el total directo. 2) Ya confirmado: Dropi ignora el total → se edita el
+    # precio en la pantalla (ui_editar3.js); Dropi crea un pedido NUEVO, que se busca por teléfono, se confirma y se etiqueta.
+    out = node('editar.js', str(pedido), json.dumps({'total_order': nuevo, 'status': 'PENDIENTE'}))
+    ok = 'AHORA PENDIENTE' in out and str(nuevo) in out.replace('.00', '')
+    if not ok:
+        node('ui_editar3.js', str(pedido), str(nuevo), '', 'guardar', t=400)
+        try:
+            subprocess.run(['node', 'hoy.js'], cwd=D, env={**os.environ, 'DIAS': '2', 'SALIDA': f'{D}/_abono_hoy.json'}, capture_output=True, timeout=400)
+            cands = [o for o in json.load(open(f'{D}/_abono_hoy.json')) if str(o.get('phone')) == str(cel) and 'REEMPLAZ' not in str(o.get('status')) and 'CANCEL' not in str(o.get('status')) and int(o['id']) > int(pedido)]
+        except Exception: cands = []
+        if cands:
+            pedido = max(int(o['id']) for o in cands)
+            out = node('editar.js', str(pedido), json.dumps({'status': 'PENDIENTE'}))
+            ok = 'AHORA PENDIENTE' in out and str(nuevo) in out.replace('.00', '')
+    open(f'{D}/uno_ids.txt', 'w').write(str(pedido))
+    node('etiq_lote.js', f'{D}/uno_ids.txt', '93483'); node('etiq_lote.js', f'{D}/uno_ids.txt', '44420')
+    return pedido, ok
+
 n = 0
 for f in sorted(glob.glob(f'{W}/respuestas/*.json')):
     r = json.load(open(f)); ref = r.get('ref') or {}; texto = (r.get('texto') or '').strip()
@@ -81,7 +101,7 @@ for f in sorted(glob.glob(f'{W}/respuestas/*.json')):
     if str(pedido) in _fa:
         if ENVIAR:
             out = node('editar.js', str(pedido), json.dumps({'status': 'PENDIENTE'}))
-            open(f'{D}/uno_ids.txt', 'w').write(str(pedido)); node('etiq_lote.js', f'{D}/uno_ids.txt', '93483')
+            open(f'{D}/uno_ids.txt', 'w').write(str(pedido)); node('etiq_lote.js', f'{D}/uno_ids.txt', '93483'); node('etiq_lote.js', f'{D}/uno_ids.txt', '44420')
             al_grupo(f"✅ {aprobo} aprobó el abono de flete de {nombre} (pedido {pedido}, ${v:,.0f}). Pedido CONFIRMADO por ${total:,.0f}: el cliente paga el producto completo al recibir.".replace(',', '.'))
         estado = f'abono de flete (adicional): pedido confirmado por {total}'
     elif v >= total:
@@ -90,9 +110,7 @@ for f in sorted(glob.glob(f'{W}/respuestas/*.json')):
     else:
         nuevo = total - v
         if ENVIAR:
-            out = node('editar.js', str(pedido), json.dumps({'total_order': nuevo, 'status': 'PENDIENTE'}))
-            ok = 'AHORA PENDIENTE' in out and str(nuevo) in out.replace('.00', '')
-            open(f'{D}/uno_ids.txt', 'w').write(str(pedido)); node('etiq_lote.js', f'{D}/uno_ids.txt', '93483')
+            pedido, ok = descontar(pedido, cel, nuevo)
         else: ok = True
         estado = 'despachado' if ok else 'ERROR al editar en Dropi'
         al_grupo((f"✅ Despachado: {nombre} (pedido {pedido}). Abono ${v:,.0f} descontado: el cliente paga ${nuevo:,.0f} al recibir." if ok else
