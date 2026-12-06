@@ -74,7 +74,8 @@ def revisar(d):
     RU = json.load(open('/tmp/dropi/rural.json')) if os.path.exists('/tmp/dropi/rural.json') else {}
     # Ronald 26-11: dirección rural → va a oficina y se le avisa al cliente; no se comparan casa/oficina ni números de la dirección
     if str(d.get('id')) in RU: d['_rural'] = RU[str(d['id'])]
-    of_res = bool(re.search(r'oficina|reclam|sede|punto de inter|inter ?rap+id', direc, re.I))  # 5-12: «Sede de Interrapidísimo de Piendamó» también es oficina; of_dro = bool(re.search(r'oficina|reclam', d.get('dir') or '', re.I))
+    of_res = bool(re.search(r'oficina|reclam|sede|punto de inter|inter ?rap+id', direc, re.I))  # 5-12: «Sede de Interrapidísimo de Piendamó» también es oficina
+    of_dro = bool(re.search(r'oficina|reclam|sede|punto de inter|inter ?rap+id', d.get('dir') or '', re.I))
     if direc and of_res != of_dro and not d.get('_rural'): return 'DUDA', 'casa/oficina distinto entre el resumen y Dropi'
     if direc and not of_res and not d.get('_rural'):
         nr = set(re.findall(r'\d+', direc)); nd = set(re.findall(r'\d+', d.get('dir') or ''))
