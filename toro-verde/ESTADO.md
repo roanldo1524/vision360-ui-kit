@@ -1305,3 +1305,4 @@ Carpeta Flujos / Recompra, 20 flujos, todos con Estado y Bandeja de Entrada ence
 - 2026-12-05 4 p. m.: casino enviado a 54 (0 fallos), 23 saltados por estar en proceso de compra; etiquetados. Casino hoy: 12 pedidos, $2.268.000 con valor registrado.
 
 - 2026-12-05 8 p. m.: recordatorio de urgencia a 128 (de 245 que recibieron casino hoy y no pidieron). Casino 5-12: 15 pedidos, $2.763.000 (249 enviados en el día).
+- 5-12 9 p. m.: cierre enviado por WhatsApp (81 ventas, 78 confirmados, robot 72 %, 4 cancelados). Arreglado el WhatsApp del equipo: llevaba horas con error 405 porque usaba una versión vieja; ahora toma la versión real de WhatsApp Web.
