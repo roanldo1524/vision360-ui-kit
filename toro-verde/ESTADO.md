@@ -1333,3 +1333,4 @@ Carpeta Flujos / Recompra, 20 flujos, todos con Estado y Bandeja de Entrada ence
 - 6-12 5:23 p. m.: CAS_AUTO 82 casos (espera 17, escalar 30, oficina 1, ya cerrados 34); 22 mensajes al CAS; 0 PARA_IA; 1 cliente con oficina sin aviso (chat cerrado).
 - 2026-12-06 4 p. m. (corrió 5:14 p. m., el aviso llegó tarde): casino enviado a 81 (0 fallos), 17 saltados por estar en proceso de compra; etiquetados. 1 p. m.: 68 enviados, 13 saltados. Casino hoy: 3 pedidos, $607.000. Inventario de las 3:41 p. m. sin revisar: DROPI_MCP_TORO pide volver a iniciar sesión.
 - 6-12 5:41 p. m.: garantías: 13 casos nuevos al Excel (GRT-R327 a R339, verificar compra); 3 mensajes de encuesta enviados.
+- 6-12 6 p. m.: confirmados Luz Marina García (Cómbita) y Luis Ernesto Illanes (Girón). Reglas: «Reviso contigo» cuenta como resumen; ciudad iguala j/g, b/v, s/z/c, ll/y (Jirón = Girón).

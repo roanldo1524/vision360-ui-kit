@@ -52,7 +52,7 @@ def revisar(d):
         if _cr: ahora = min(ahora, datetime.datetime.fromisoformat(str(_cr)[:19]) + datetime.timedelta(hours=2))
     except Exception: pass
     # último resumen enviado por el bot, o «CONFIRMAR PEDIDO» del cliente (flujo de la página)
-    ir = max([i for i, (q, f, t) in enumerate(msgs) if q == 'Yo' and 'Resumen de tu pedido' in t] or [-1])
+    ir = max([i for i, (q, f, t) in enumerate(msgs) if q == 'Yo' and ('Resumen de tu pedido' in t or re.search(r'Reviso contigo|Revisa que tus datos', t))] or [-1])  # 6-12: el bot a veces resume con «Reviso contigo: …»
     ic = max([i for i, (q, f, t) in enumerate(msgs) if q == 'Usuario' and re.fullmatch(r'\W*CONFIRMAR PEDIDO\W*', t, re.I)] or [-1])
     # Ronald 26-11: pedidos de Shopify: si el cliente responde que sí al mensaje «Tu pedido ya está en proceso…», cuenta como confirmación
     ish = max([i for i, (q, f, t) in enumerate(msgs) if q == 'Yo' and ('Tu pedido ya está en proceso para ser despachado' in t or 'Solo falta tu confirmación para despacharlo' in t or 'Tu pedido ya está empacado y sale hoy mismo' in t)] or [-1])
@@ -81,6 +81,9 @@ def revisar(d):
     ciudad, direc, total = campo('Ciudad'), campo('Direcci[oó]n'), campo('Total pedido')
     if ciudad:
         cr, cd = compacto(re.sub(r'\(.*', '', ciudad)), compacto(re.sub(r'\(.*', '', (d.get('city') or '').replace('_', ' ')))
+        # 6-12: «Jirón» = «GIRON», «Cómbita» = «COMBITA»: se comparan igualando j/g, v/b, y/ll, s/z/c
+        _f = lambda x: re.sub(r'LL', 'Y', x).translate(str.maketrans('JVZC', 'GBSS'))
+        cr, cd = _f(cr), _f(cd)
         if '(' in ciudad or not (cr == cd or cr in cd or cd in cr): return 'DUDA', f'ciudad del resumen «{ciudad}» ≠ Dropi «{d.get("city")}»'
     vt = re.sub(r'\D', '', total)
     if vt and int(vt) != round(d.get('total') or 0): return 'DUDA', f'valor del resumen {vt} ≠ Dropi {d.get("total")}'
