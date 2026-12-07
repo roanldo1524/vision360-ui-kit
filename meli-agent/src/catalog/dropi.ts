@@ -172,11 +172,124 @@ function parseCsv(text: string): Raw[] {
 export function importDropiFile(file: string, opts: { imageBase?: string; supplierFilter?: string } = {}): DropiImportResult {
   const text = fs.readFileSync(file, "utf8");
   let items: Raw[];
-  if (file.toLowerCase().endsWith(".json")) {
+  if (/^\s*items\[\d+\]:/.test(text) || /"text":\s*"items\[/.test(text)) {
+    items = parseDropiMcpText(text);
+  } else if (file.toLowerCase().endsWith(".json")) {
     const data = JSON.parse(text);
     items = Array.isArray(data) ? data : data.objects ?? data.data ?? data.products ?? data.results ?? [];
   } else {
     items = parseCsv(text);
   }
   return mapDropiProducts(items, opts);
+}
+
+/**
+ * Lector del formato de texto compacto que devuelve el conector MCP de Dropi (list_products):
+ *   items[N]:
+ *     - id: 1
+ *       name: ...
+ *       categories[1]: Vehículos
+ *       gallery[1]{urlS3}:
+ *         "https://..."
+ *       variations[2]:
+ *         - id: 9
+ *           attributes[1]{name,value}:
+ *             Color,Rojo
+ */
+export function parseDropiMcpText(text: string): Raw[] {
+  // El conector a veces entrega JSON [{type:"text", text:"..."}]
+  try {
+    const j = JSON.parse(text);
+    if (Array.isArray(j) && j[0]?.text) text = j.map((x: Raw) => x.text).join("\n");
+  } catch {
+    /* texto plano */
+  }
+  const unq = (v: string) => {
+    const t = v.trim();
+    if (t === "null" || t === "") return null;
+    if (/^".*"$/.test(t)) return t.slice(1, -1).replace(/\\"/g, '"');
+    if (/^-?\d+(\.\d+)?$/.test(t)) return Number(t);
+    return t;
+  };
+  const splitCsv = (line: string) => {
+    const out: string[] = [];
+    let cur = "";
+    let q = false;
+    for (const ch of line) {
+      if (ch === '"') q = !q;
+      else if (ch === "," && !q) { out.push(cur); cur = ""; }
+      else cur += ch;
+    }
+    out.push(cur);
+    return out.map((s) => s.trim());
+  };
+
+  const items: Raw[] = [];
+  let item: Raw | null = null;
+  let variation: Raw | null = null;
+  let block: { kind: "gallery" | "attributes"; fields: string[]; indent: number } | null = null;
+
+  for (const raw of text.split(/\r?\n/)) {
+    if (!raw.trim()) continue;
+    const indent = raw.length - raw.trimStart().length;
+    const line = raw.trim();
+
+    if (block && indent > block.indent && !/^- /.test(line) && !/^[\w.]+(\[\d+\])?(\{[^}]*\})?:/.test(line)) {
+      if (block.kind === "gallery") {
+        const target = item!;
+        (target.gallery ??= []).push({ urlS3: unq(line) });
+      } else {
+        const vals = splitCsv(line).map((v) => unq(v));
+        const obj = Object.fromEntries(block.fields.map((f, i) => [f, vals[i]]));
+        (variation ?? item!).attribute_values ??= [];
+        (variation ?? item!).attribute_values.push({ value: obj.value, name: obj.name });
+      }
+      continue;
+    }
+    block = null;
+
+    let m: RegExpMatchArray | null;
+    if (indent === 2 && (m = line.match(/^- (\w+): ?(.*)$/))) {
+      item = { [m[1]!]: unq(m[2]!) };
+      variation = null;
+      items.push(item);
+      continue;
+    }
+    if (!item) continue;
+    if (indent >= 6 && (m = line.match(/^- (\w+): ?(.*)$/))) {
+      variation = { [m[1]!]: unq(m[2]!) };
+      (item.variations ??= []).push(variation);
+      continue;
+    }
+    if ((m = line.match(/^(\w+)\[\d+\]\{([^}]*)\}:$/))) {
+      const kind = m[1] === "gallery" ? "gallery" : "attributes";
+      block = { kind, fields: m[2]!.split(","), indent };
+      continue;
+    }
+    if ((m = line.match(/^(\w+)\[\d+\]: ?(.*)$/))) {
+      const key = m[1]!;
+      if (key === "variations") { variation = null; item.variations ??= []; continue; }
+      const target = indent >= 8 && variation ? variation : item;
+      target[key] = m[2] ? splitCsv(m[2]).map((v) => unq(v)) : [];
+      if (key === "categories") target.categories = (target[key] as unknown[]).map((name) => ({ name }));
+      continue;
+    }
+    if ((m = line.match(/^(\w+): ?(.*)$/))) {
+      const target = indent >= 8 && variation ? variation : item;
+      target[m[1]!] = unq(m[2]!);
+    }
+  }
+  return items;
+}
+
+/** Importa varias páginas/archivos y elimina duplicados por id de Dropi. */
+export function importDropiFiles(files: string[], opts: { imageBase?: string; supplierFilter?: string } = {}): DropiImportResult {
+  const seen = new Set<string>();
+  const out: DropiImportResult = { products: [], skipped: [] };
+  for (const f of files) {
+    const r = importDropiFile(f, opts);
+    for (const p of r.products) if (!seen.has(p.sku)) { seen.add(p.sku); out.products.push(p); }
+    for (const s of r.skipped) if (!seen.has(s.id)) { seen.add(s.id); out.skipped.push(s); }
+  }
+  return out;
 }

@@ -12,7 +12,7 @@ import { runDaily } from "./pipeline/daily.ts";
 import { runOptimize, monthlyOrders } from "./pipeline/optimize.ts";
 import { SalesAgent, type AgentRole } from "./agent/agent.ts";
 import { measureRisk } from "./research/risk.ts";
-import { importDropiFile } from "./catalog/dropi.ts";
+import { importDropiFiles } from "./catalog/dropi.ts";
 import { screenCatalog } from "./pipeline/screen.ts";
 import fs from "node:fs";
 
@@ -21,7 +21,7 @@ const HELP = `meli-agent — máquina de ventas para MercadoLibre
 Uso: npm run cli -- <comando> [opciones]
 
   auth [CODE]                 Sin CODE muestra la URL de autorización; con CODE guarda el token.
-  import-dropi <archivo>      Convierte el catálogo del proveedor de Dropi (JSON o CSV) al formato del agente.
+  import-dropi <archivo...>   Convierte el catálogo del proveedor de Dropi (JSON o CSV) al formato del agente.
                               --out data/catalogo.json  --supplier "<nombre>" (filtra un proveedor)
   screen                      Evalúa TODO el catálogo (sin publicar): utilidad, competitividad y
                               costo máximo negociable con el proveedor. El Publicador usa este ranking.
@@ -89,7 +89,7 @@ async function main() {
     }
     case "import-dropi": {
       if (!arg) throw new Error("Uso: import-dropi <archivo.json|csv> [--out data/catalogo.json] [--supplier nombre]");
-      const r = importDropiFile(arg, { supplierFilter: values.supplier });
+      const r = importDropiFiles(positionals.slice(1), { supplierFilter: values.supplier });
       fs.mkdirSync("data", { recursive: true });
       fs.writeFileSync(values.out!, JSON.stringify(r.products, null, 2));
       console.log(`✔ ${r.products.length} productos listos en ${values.out} · ${r.skipped.length} omitidos`);

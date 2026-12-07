@@ -110,6 +110,13 @@ export const config = {
     maxAboveMedian: num("MAX_ABOVE_MEDIAN", 0.1),
     /** Costo extra por unidad que cobra el proveedor/Dropi (alistamiento, empaque, despacho a MercadoLibre). */
     supplierHandlingFee: num("SUPPLIER_HANDLING_FEE", 0),
+    /**
+     * Marcas de terceros que NO se publican (réplicas = suspensión de la cuenta).
+     * Agrega las que no puedas demostrar que son originales con factura.
+     */
+    brandBlocklist: (process.env.BRAND_BLOCKLIST ??
+      "akrapovic,rizoma,yoshimura,ironman,marvel,disney,nike,adidas,apple,samsung,sony,philips,osram,bosch,honda,yamaha,suzuki,kawasaki,ktm,bmw,harley,ducati,alpinestars,shoei,agv,ls2,fox,monster,red bull,oakley")
+      .split(",").map((b) => b.trim().toLowerCase()).filter(Boolean),
     /** Meta diaria de publicaciones nuevas */
     dailyTarget: num("DAILY_TARGET", 20),
   },

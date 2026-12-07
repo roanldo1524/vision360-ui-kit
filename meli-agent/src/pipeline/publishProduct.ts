@@ -28,6 +28,12 @@ export function maxCostFor(quote: Quote, price: number): number {
   return Math.max(0, maxLanded - config.business.supplierHandlingFee);
 }
 
+/** Detecta marcas de terceros en nombre/notas (palabra completa, sin importar mayúsculas). */
+export function thirdPartyBrand(product: Product): string | null {
+  const text = `${product.name} ${product.brand ?? ""}`.toLowerCase();
+  return config.business.brandBlocklist.find((b) => new RegExp(`(^|[^a-z0-9])${b.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}([^a-z0-9]|$)`).test(text)) ?? null;
+}
+
 export interface ProductRun {
   sku: string;
   startedAt: string;
@@ -63,6 +69,11 @@ export async function publishProduct(
       return run;
     }
 
+    const brandHit = thirdPartyBrand(product);
+    if (brandHit) {
+      run.result = { sku: product.sku, status: "invalid", causes: [{ message: `Menciona la marca de terceros "${brandHit}": no se publica (riesgo de suspensión por réplica). Si es original con factura, quítala de BRAND_BLOCKLIST.` }] };
+      return run;
+    }
     const pics = await sourcePictures(meli, product);
     run.pictures = { pictures: pics.pictures, source: pics.source, catalogProductId: pics.catalogProductId, warnings: pics.warnings };
     if (pics.pictures.length === 0) {

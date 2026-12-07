@@ -48,3 +48,52 @@ test("importa CSV en español con separador ;", () => {
   assert.equal(r.products[0]!.weightGrams, 900);
   assert.equal(r.products[0]!.pictures.length, 2);
 });
+
+test("lee el formato de texto del conector MCP de Dropi (variantes y fotos)", async () => {
+  const { parseDropiMcpText } = await import("../src/catalog/dropi.ts");
+  const text = `items[1]:
+  - id: 619383
+    sku: par c6
+    name: par BOMBILLOS C6 con ventilador
+    sale_price: 40000
+    suggested_price: 90000
+    stock: 0
+    supplier_id: 115640
+    categories[1]: Vehículos
+    gallery[1]{urlS3}:
+      "https://d39ru7awumhhs2.cloudfront.net/colombia/products/619383/C6.jpeg"
+    variations[2]:
+      - id: 400607
+        sku: par c6 -H11
+        stock: 2
+        sale_price: 40000
+        suggested_price: 90000
+        attributes[1]{name,value}:
+          socket,H11
+      - id: 400608
+        sku: par c6 -880
+        stock: 24
+        sale_price: 41000
+        suggested_price: 90000
+        attributes[1]{name,value}:
+          socket,"880"
+count: 1
+currency: COP`;
+  const items = parseDropiMcpText(text);
+  assert.equal(items.length, 1);
+  assert.equal(items[0]!.variations.length, 2);
+  const r = mapDropiProducts(items);
+  assert.deepEqual(r.products.map((p) => [p.sku, p.name, p.unitCost, p.stock]), [
+    ["DROPI-619383-400607", "par BOMBILLOS C6 con ventilador H11", 40000, 2],
+    ["DROPI-619383-400608", "par BOMBILLOS C6 con ventilador 880", 41000, 24],
+  ]);
+  assert.equal(r.products[0]!.pictures[0], "https://d39ru7awumhhs2.cloudfront.net/colombia/products/619383/C6.jpeg");
+});
+
+test("bloquea marcas de terceros", async () => {
+  const { thirdPartyBrand } = await import("../src/pipeline/publishProduct.ts");
+  const base = { sku: "x", unitCost: 1, stock: 1, condition: "new" as const, pictures: [] };
+  assert.equal(thirdPartyBrand({ ...base, name: "Ep04 exosto moto pipeta akrapovic" }), "akrapovic");
+  assert.equal(thirdPartyBrand({ ...base, name: "HANDLE GRIP TIPO RIZOMA" }), "rizoma");
+  assert.equal(thirdPartyBrand({ ...base, name: "Exploradoras LED 6 módulos" }), null);
+});
