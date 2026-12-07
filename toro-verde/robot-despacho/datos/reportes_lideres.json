@@ -43,10 +43,13 @@
  "Líder de Tecnología": {
   "area": "Tecnología e innovación",
   "voz": "glassy",
-  "nuevo": "Auditoría automática de devoluciones: cada noche dice si el error fue nuestro (confirmación) o del cliente. 236 casos: 40 % oficina sin reclamar, 7 % error nuestro.",
+  "nuevo": "Lista diaria LLAMAR OFICINA para Karen: 54 paquetes con 6+ días en oficina ($9,98 M), con dirección y teléfono de la oficina.",
   "mejoro": "El confirmador ya no deja pasar direcciones urbanas genéricas y las veredas van a oficina con aviso. El reporte nocturno muestra los paquetes en oficina sin reclamar (225 hoy).",
-  "problema": "El bot de ventas ofrece la oficina a clientes con dirección completa, y sin plantilla no se les recuerda reclamar cuando el chat está cerrado.",
-  "solucion": "Regla 80 «casa primero» lista para pegar en Lucid, y plantilla de recordatorio de oficina esperando el sí de Ronald."
+  "problema": "225 paquetes en oficina sin reclamar ($43,7 M); el recordatorio automático sigue sin el sí de Ronald.",
+  "solucion": "Regla 80 «casa primero» lista para pegar en Lucid, y plantilla de recordatorio de oficina esperando el sí de Ronald.",
+  "fecha": "2026-12-07",
+  "mejoró": "Antes nadie sabía a quién llamar primero; ahora 54 clientes ordenados por urgencia (45 con dirección exacta).",
+  "solución": "Karen llama con la hoja de Drive y anota el resultado; falta el sí de Ronald a la plantilla de recordatorio."
  },
  "Casino y remarketing": {
   "area": "Marketing y remarketing",

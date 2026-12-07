@@ -51,3 +51,10 @@
 2. Causa de raíz: el bot de ventas ofrece la oficina a clientes con dirección urbana, y con chat cerrado nadie les recuerda reclamar. Error nuestro de confirmación: 7 % (13 veredas a oficina sin aviso, 2 direcciones genéricas, 1 copiada mal).
 3. Cambio: auditar_devoluciones.py (corre cada noche y separa error nuestro del cliente); razonar.py (veredas/fincas siempre a oficina con aviso; dirección urbana genérica a revisión); reporte de las 9 p. m. con «en oficina sin reclamar»; regla 80 de Lucid «casa primero» (lucid-sales/regla-80-casa-primero.md, falta pegarla). Prueba con datos reales: 236 devoluciones clasificadas.
 4. Valor: si la regla 80 y el recordatorio de oficina bajan a la mitad las 95 devoluciones de oficina, se recuperan unas 47 ventas al mes (≈ $6,6 M a $140.000 promedio) más los fletes de ida y vuelta.
+
+## Innovación 7-12 (Santiago): lista diaria «LLAMAR OFICINA»
+
+1. Dónde se pierde más: 225 paquetes esperando en oficina ($43,7 M). 54 llevan 6 o más días ($9,98 M por cobrar); el más viejo, 20 días. El 40 % de las devoluciones es de oficina sin reclamar.
+2. Causa de raíz: el cliente no va y nadie lo llama; la plantilla de recordatorio para chats cerrados sigue esperando el «sí» de Ronald.
+3. Cambio: llamar_oficina.py arma cada día la lista para Karen ordenada por urgencia (días y valor), con celular, guía y la dirección exacta y teléfono de la oficina Interrapidísimo (45 de 54 con dirección). Sale en datos/llamar_oficina.csv y en Drive como hoja «LLAMAR OFICINA 7-12» con columna «Resultado de la llamada».
+4. Valor: si las llamadas salvan la mitad de los 54, son unos 27 pedidos y ≈ $5 M cobrados en vez de devueltos, más los fletes de ida y vuelta.
