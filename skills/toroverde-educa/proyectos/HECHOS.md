@@ -11,3 +11,4 @@
 - 2026-12-07-1: lombrices, las obreras del suelo (túneles, grumitos, mezcla; prueba de la palada) · CIENCIA con voz
 - 2026-12-07-2: cada hoja es una fábrica (aire + agua + luz → azúcar; alimenta a los microbios) · CIENCIA con voz
 - 2026-12-07-3: cuide la espalda al alzar bultos (rodillas, carga pegada, no girar, pedir ayuda) · fuera del nicho, con voz
+- 2026-12-08-1: el maíz pide auxilio (olor que llama avispitas; cuidar las aliadas) · REMOTION 4K con voz

@@ -67,3 +67,15 @@ Mira `proyectos/<nombre>/salida/hoja.jpg`. Corrige: texto encima de otro texto, 
 - Ejemplo completo: proyectos/micro-01 (microorganismos del suelo). Copiar sus funciones soil(), root(), rodB(), vibrio(), sci(), label().
 - Ronald (05-12): «SIEMPRE deben ir con voz los videos animados». La voz em_alex NO le gustó. Voz por defecto: Kokoro "ef_dora" (velocidad 1.1), o la que Ronald elija de muestras-voces; si hay voz grabada en voz/l<i>.wav, esa manda. "voz":"ninguna" solo si Ronald lo pide.
 - Nombres científicos en "voz" escritos como suenan (Bradirizobium, Azospirilum, Tricoderma, Basilus, Seudomonas); en "sub" bien escritos.
+
+## Motor REMOTION 4K (nuevo estándar desde 08-12, pedido de Ronald)
+Referencia: video de los bultos UREA/DAP/Triple 17 (fondo azul oscuro, mucho color, frase arriba que aparece palabra por palabra con la clave en recuadro).
+- Proyecto en `remotion/` (Remotion 4, React). Cada video = un archivo único en `remotion/src/videos/<Nombre>.tsx`, registrado en `src/Root.tsx` con el id = nombre del proyecto.
+- `src/kit.tsx`: Fondo (oscuro con color y partículas), **Subtitulos** (lo ÚNICO con colores de marca: blanco + clave en recuadro lima #B9D63F), Camara (golpe de zoom en cada palabra clave y en cada corte, temblor), Escenas (cortes con barrido + desenfoque + destello), Chip, Pregunta, Firma (logo blanco), Progreso.
+- Fuera de los subtítulos y la firma los colores son libres y vivos (cian, magenta, violeta, ámbar, verde). Cada animación debe ser propia del tema: no reciclar escenas.
+- Música: `"musica":"pop"` (canción alegre 112 bpm hecha en código) o un archivo propio: `"musica":"musica/cancion.mp3"` dentro del proyecto. Volumen con `"musica_db"` (‑15 por defecto).
+- Hacer: `sh motor/crear_remotion.sh proyectos/<nombre> fotos` (revisar) y `sh motor/crear_remotion.sh proyectos/<nombre>` (4K 2160x3840, ~4 min).
+- En esta nube Remotion no puede bajar su navegador: el script usa el Chromium ya instalado (REMOTION_CHROME).
+- Temas: buscar datos INCREÍBLES pero reales (ej.: el maíz mordido suelta un olor que llama avispitas). Nada inventado.
+- Skills oficiales de Remotion instaladas en `.claude/skills/remotion-*` (leer `remotion-markup` antes de animar).
+- Licencia: Remotion es gratis para personas y empresas de hasta 3 personas; si Toro Verde tiene más, necesita licencia.

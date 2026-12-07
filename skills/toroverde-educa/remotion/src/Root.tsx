@@ -1,0 +1,25 @@
+/* Cada video educativo es una composición. El id = nombre del proyecto en ../proyectos/.
+   Los tiempos de voz y subtítulos salen de public/<id>/timeline.json (motor/remotion_prep.py). */
+import React from "react";
+import {CalculateMetadataFunction, Composition, staticFile} from "remotion";
+import type {Timeline} from "./kit";
+import {MaizAuxilio} from "./videos/MaizAuxilio";
+
+type Props = {tl: Timeline | null};
+const meta = (id: string): CalculateMetadataFunction<Props> => async () => {
+  const tl: Timeline = await (await fetch(staticFile(`${id}/timeline.json`))).json();
+  return {durationInFrames: Math.ceil(tl.dur * 30), props: {tl}};
+};
+
+const VIDEOS: {id: string; C: React.FC<{tl: Timeline}>}[] = [
+  {id: "2026-12-08-1", C: MaizAuxilio},
+];
+
+export const RemotionRoot: React.FC = () => (
+  <>
+    {VIDEOS.map(({id, C}) => (
+      <Composition key={id} id={id} component={({tl}: Props) => (tl ? <C tl={tl} /> : null)} durationInFrames={900} fps={30} width={1080} height={1920}
+        defaultProps={{tl: null}} calculateMetadata={meta(id)} />
+    ))}
+  </>
+);
