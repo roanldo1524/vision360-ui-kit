@@ -123,3 +123,18 @@ test("flujo completo: valida, se autocorrige y publica con margen neto", async (
   });
   assert.equal(again.result.status, "duplicate");
 });
+
+test("no publica si para no perder dinero habría que vender muy por encima del mercado", async () => {
+  const { MeliClient } = await import("../src/meli/client.ts");
+  const { publishProduct } = await import("../src/pipeline/publishProduct.ts");
+  const meli = new MeliClient(path.join(tmp, "data/meli-token.json"));
+  const before = calls.filter((c) => c === "POST /items").length;
+  const run = await publishProduct(meli, {
+    sku: "CARO-01", name: "Audífonos inalámbricos bluetooth 5.3", unitCost: 95_000, stock: 10, condition: "new",
+    pictures: ["https://example.com/a.png"], weightGrams: 180, dimensionsCm: "12x8x5",
+  });
+  assert.equal(run.result.status, "skipped_not_competitive", JSON.stringify(run.result));
+  assert.match(run.result.causes![0]!.message!, /Negocia un costo de proveedor ≤ \d+/);
+  assert.equal(calls.filter((c) => c === "POST /items").length, before, "no se creó ninguna publicación");
+  assert.equal(run.draft, undefined, "ni siquiera gasta IA en redactar");
+});

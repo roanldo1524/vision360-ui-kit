@@ -343,3 +343,19 @@ export function planGoal(params: {
     daysToReachAtCurrentPace: dailyNewListings > 0 ? Math.ceil(missing / dailyNewListings) : Infinity,
   };
 }
+
+/**
+ * Costo unitario MÁXIMO que permite vender a `price` dejando `margin` neto.
+ * Sirve para negociar con el proveedor: "a este precio de compra sí soy competitivo".
+ */
+export function maxUnitCostFor(price: number, margin: number, c: CostInputs): number {
+  let lo = 0;
+  let hi = price;
+  if (breakdown(price, { ...c, unitCost: 0 }).margin < margin) return 0;
+  for (let i = 0; i < 60; i++) {
+    const mid = (lo + hi) / 2;
+    if (breakdown(price, { ...c, unitCost: mid }).margin >= margin) lo = mid;
+    else hi = mid;
+  }
+  return lo;
+}

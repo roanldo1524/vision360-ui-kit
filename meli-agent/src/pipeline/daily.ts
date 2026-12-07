@@ -6,6 +6,7 @@ import type { Product } from "../catalog/products.ts";
 import { publishProduct, type ProductRun } from "./publishProduct.ts";
 import type { Strategy } from "../pricing/engine.ts";
 import { loadRecord } from "../store.ts";
+import { rankByScreening } from "./screen.ts";
 
 export interface DailySummary {
   date: string;
@@ -15,6 +16,7 @@ export interface DailySummary {
   validatedDryRun: number;
   invalid: number;
   duplicates: number;
+  skippedNotCompetitive: number;
   errors: number;
   runs: ProductRun[];
   reportFile: string;
@@ -32,7 +34,7 @@ export async function runDaily(
   const target = opts.target ?? config.business.dailyTarget;
   const dryRun = opts.dryRun ?? config.dryRun;
   const log = opts.log ?? console.log;
-  const queue = catalog.filter((p) => !loadRecord("published", p.sku) && p.stock > 0);
+  const queue = rankByScreening(catalog).filter((p) => !loadRecord("published", p.sku) && p.stock > 0);
   log(`Cola: ${queue.length} productos sin publicar · meta: ${target} · ${dryRun ? "SIMULACIÓN (DRY_RUN)" : "PUBLICACIÓN REAL"}`);
 
   const runs: ProductRun[] = [];
@@ -58,6 +60,7 @@ export async function runDaily(
     date, target, dryRun,
     published: count("published"), validatedDryRun: count("validated_dry_run"),
     invalid: count("invalid"), duplicates: count("duplicate"), errors: count("error"),
+    skippedNotCompetitive: count("skipped_not_competitive"),
     runs, reportFile: path.join(config.dataDir, "reports", `daily-${date}.md`),
   };
   fs.mkdirSync(path.dirname(summary.reportFile), { recursive: true });
@@ -70,7 +73,7 @@ function renderDailyReport(s: DailySummary): string {
   const lines = [
     `# Jornada ${s.date} — ${s.dryRun ? "simulación" : "publicación real"}`,
     "",
-    `Meta: **${s.target}** · Publicados: **${s.published}** · Validados (simulación): ${s.validatedDryRun} · Rechazados: ${s.invalid} · Duplicados: ${s.duplicates} · Errores: ${s.errors}`,
+    `Meta: **${s.target}** · Publicados: **${s.published}** · Validados (simulación): ${s.validatedDryRun} · Rechazados: ${s.invalid} · Duplicados: ${s.duplicates} · No competitivos (descartados): ${s.skippedNotCompetitive} · Errores: ${s.errors}`,
     "",
     "| SKU | Estado | Precio | Utilidad neta/u | Margen | Riesgo posventa/u | Impuestos/u | Mediana mercado | Veredicto | Título | Item |",
     "|---|---|---:|---:|---:|---:|---:|---:|---|---|---|",

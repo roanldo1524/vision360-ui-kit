@@ -19,6 +19,10 @@ export interface Quote extends Recommendation {
   freeShippingThreshold: number;
   feeSource: "api" | "fallback";
   risk: import("./engine.ts").RiskInputs;
+  /** Entradas de costo usadas (para cálculos posteriores, p. ej. costo máximo negociable). */
+  costs: CostInputs;
+  /** Costo por unidad = precio proveedor + SUPPLIER_HANDLING_FEE. */
+  landedUnitCost: number;
 }
 
 /**
@@ -81,6 +85,8 @@ export class PriceQuoter {
     }
 
     const risk = riskFor(product, shipping);
+    const landed = product.unitCost + b.supplierHandlingFee;
+    let costs!: CostInputs;
     let rec: Recommendation | null = null;
     let rate = 0.15;
     let fixedLow = 0;
@@ -102,8 +108,8 @@ export class PriceQuoter {
       } catch {
         feeSource = "fallback";
       }
-      const costs: CostInputs = {
-        unitCost: product.unitCost,
+      costs = {
+        unitCost: landed,
         commissionRate: rate,
         fixedFee: (p) => (p < threshold ? fixedLow : 0),
         shippingCost: (p) => (p >= threshold ? shipping : 0),
@@ -124,6 +130,6 @@ export class PriceQuoter {
 
     if (risk.returnShippingCost === 0)
       rec!.notes.push("Costo de guía de devolución = 0 (sin cotización de envío): define RETURN_SHIPPING_COST o peso/dimensiones.");
-    return { ...rec!, risk, listingType, logisticType, commissionRate: rate, shippingCostAboveThreshold: shipping, freeShippingThreshold: threshold, feeSource };
+    return { ...rec!, risk, costs, landedUnitCost: landed, listingType, logisticType, commissionRate: rate, shippingCostAboveThreshold: shipping, freeShippingThreshold: threshold, feeSource };
   }
 }

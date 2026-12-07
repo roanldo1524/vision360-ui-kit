@@ -41,6 +41,27 @@ precio − costo − comisión ML (listing_prices) − cargo fijo − envío gra
 * Las retenciones que hace MercadoLibre (ReteFuente, ReteIVA, ReteICA) son **anticipos** de impuestos: afectan tu caja pero no se cuentan dos veces como costo.
 * **Valida las tasas con tu contador.** Los valores por defecto son para Colombia: IVA 19 %, ICA y otros 1,5 %, renta 35 %.
 
+## Flujo con un proveedor de Dropi
+
+El **precio del proveedor es tu costo**. Sobre ese costo el sistema suma comisión, envío, empaque, `SUPPLIER_HANDLING_FEE`, publicidad, impuestos, devoluciones, reclamos y daños. Después decide si el producto se puede vender de forma competitiva **sin perder dinero**.
+
+```bash
+# 1. Convertir el catálogo del proveedor (exportación JSON o CSV de Dropi)
+npm run cli -- import-dropi exportacion-dropi.csv --out data/catalogo.json [--supplier "Nombre proveedor"]
+
+# 2. Evaluar TODO el catálogo sin publicar: utilidad, competitividad, costo máximo negociable
+npm run cli -- screen --catalog data/catalogo.json
+#    → data/reports/screening-AAAA-MM-DD.md (ranking de mejor a peor)
+
+# 3. Publicar empezando por los mejores del ranking
+npm run cli -- daily --catalog data/catalogo.json
+```
+
+* **Productos variables:** cada variante (color, talla) se convierte en su propia publicación, como pide MercadoLibre.
+* **Se omiten:** productos sin stock o sin fotos. Si las fotos vienen como ruta relativa, define `DROPI_IMAGE_BASE`.
+* **Regla de competitividad:** si para dejar tu margen mínimo hay que vender más de `MAX_ABOVE_MEDIAN` (10 %) por encima de la mediana del mercado, el producto **no se publica**. Queda como `skipped_not_competitive`, sin gastar IA ni stock.
+* **Costo máximo para competir:** el reporte de evaluación muestra para cada producto el precio de compra con el que sí podrías vender en la mediana. Es tu argumento para negociar el convenio con el proveedor.
+
 ## Fotos (sin fallas y sin sanciones)
 
 1. Usa las URLs de tu catálogo (columna `pictures`, separadas por `|`). Pueden ser tus fotos o las de tu proveedor.
@@ -105,6 +126,8 @@ Los reportes quedan en `data/reports/` (`daily-AAAA-MM-DD.md`, `optimize-AAAA-MM
 | `brand`, `model`, `gtin` | recomendado | mejoran la ficha técnica y la exposición |
 | `weightGrams`, `dimensionsCm` | recomendado | necesarios para calcular el costo real del envío gratis (`12x8x5`) |
 | `categoryId` | opcional | si se omite, se predice con el predictor oficial |
+| `supplier` | opcional | nombre del proveedor (lo llena el importador de Dropi) |
+| `returnRate`, `claimRate`, `damageRate`, `packagingCost` | opcional | riesgos propios del SKU |
 | `notes` | opcional | datos técnicos para la descripción: el agente no inventa lo que no está aquí |
 
 ## Automatizarlo todos los días

@@ -14,7 +14,7 @@ export interface ValidationCause {
 
 export interface PublishResult {
   sku: string;
-  status: "published" | "validated_dry_run" | "invalid" | "duplicate" | "error";
+  status: "published" | "validated_dry_run" | "invalid" | "duplicate" | "skipped_not_competitive" | "error";
   itemId?: string;
   permalink?: string;
   causes?: ValidationCause[];

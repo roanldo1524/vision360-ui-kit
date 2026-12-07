@@ -103,6 +103,13 @@ export const config = {
     /** Garantía por defecto para sale_terms */
     warrantyType: process.env.WARRANTY_TYPE ?? "Garantía del vendedor",
     warrantyTime: process.env.WARRANTY_TIME ?? "90 días",
+    /**
+     * Competitividad: no se publica si el precio que deja el margen mínimo queda más de este
+     * porcentaje por ENCIMA de la mediana del mercado (no vendería). 0.10 = hasta 10 % sobre la mediana.
+     */
+    maxAboveMedian: num("MAX_ABOVE_MEDIAN", 0.1),
+    /** Costo extra por unidad que cobra el proveedor/Dropi (alistamiento, empaque, despacho a MercadoLibre). */
+    supplierHandlingFee: num("SUPPLIER_HANDLING_FEE", 0),
     /** Meta diaria de publicaciones nuevas */
     dailyTarget: num("DAILY_TARGET", 20),
   },

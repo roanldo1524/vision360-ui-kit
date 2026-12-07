@@ -5,9 +5,28 @@ import { MarketResearch, type MarketReport } from "../research/market.ts";
 import { PriceQuoter, type Quote } from "../pricing/quote.ts";
 import { generateListing, repairListing, type ListingDraft } from "../listings/generator.ts";
 import { Publisher, buildItemBody, isUserProductSeller, type PublishResult } from "../listings/publisher.ts";
-import type { Strategy } from "../pricing/engine.ts";
+import { maxUnitCostFor, type Strategy } from "../pricing/engine.ts";
 import { saveRecord } from "../store.ts";
 import { sourcePictures, type PictureSourcing } from "../listings/pictures.ts";
+
+/**
+ * Regla de "no perder dinero y ser competitivo": si el precio necesario para el margen mínimo
+ * queda muy por encima del mercado, no se publica (no vendería y solo gasta stock y reputación).
+ */
+export function competitivenessGate(quote: Quote, stats: MarketReport["stats"]): string | null {
+  if (!stats || stats.count < 3) return null; // sin competencia comparable: se permite y se reporta
+  const limit = stats.median * (1 + config.business.maxAboveMedian);
+  if (quote.recommendedPrice > limit) {
+    return `No competitivo: para dejar el margen mínimo hay que vender a ${Math.round(quote.recommendedPrice)} y la mediana del mercado es ${Math.round(stats.median)} (límite ${Math.round(limit)}). Negocia un costo de proveedor ≤ ${Math.round(maxCostFor(quote, limit))} o arma un kit.`;
+  }
+  return null;
+}
+
+/** Precio de compra máximo al proveedor para vender en `price` con el margen mínimo. */
+export function maxCostFor(quote: Quote, price: number): number {
+  const maxLanded = maxUnitCostFor(price, config.business.minMargin, quote.costs);
+  return Math.max(0, maxLanded - config.business.supplierHandlingFee);
+}
 
 export interface ProductRun {
   sku: string;
@@ -66,6 +85,11 @@ export async function publishProduct(
     run.quote = quote;
     if (quote.verdict === "impossible" || !Number.isFinite(quote.recommendedPrice)) {
       run.result = { sku: product.sku, status: "invalid", causes: [{ message: `Precio imposible: ${quote.notes.join(" ")}` }] };
+      return run;
+    }
+    const gate = competitivenessGate(quote, market.stats);
+    if (gate) {
+      run.result = { sku: product.sku, status: "skipped_not_competitive", causes: [{ message: gate }] };
       return run;
     }
 

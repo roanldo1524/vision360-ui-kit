@@ -12,12 +12,19 @@ import { runDaily } from "./pipeline/daily.ts";
 import { runOptimize, monthlyOrders } from "./pipeline/optimize.ts";
 import { SalesAgent, type AgentRole } from "./agent/agent.ts";
 import { measureRisk } from "./research/risk.ts";
+import { importDropiFile } from "./catalog/dropi.ts";
+import { screenCatalog } from "./pipeline/screen.ts";
+import fs from "node:fs";
 
 const HELP = `meli-agent — máquina de ventas para MercadoLibre
 
 Uso: npm run cli -- <comando> [opciones]
 
   auth [CODE]                 Sin CODE muestra la URL de autorización; con CODE guarda el token.
+  import-dropi <archivo>      Convierte el catálogo del proveedor de Dropi (JSON o CSV) al formato del agente.
+                              --out data/catalogo.json  --supplier "<nombre>" (filtra un proveedor)
+  screen                      Evalúa TODO el catálogo (sin publicar): utilidad, competitividad y
+                              costo máximo negociable con el proveedor. El Publicador usa este ranking.
   research "<búsqueda>"       Investigación de mercado (categoría, más vendidos, precios, tendencias).
   quote <SKU>                 Precio recomendado con costos e impuestos reales.
   daily                       Jornada del PUBLICADOR: publica hasta la meta diaria (--target).
@@ -44,6 +51,8 @@ async function main() {
     allowPositionals: true,
     options: {
       catalog: { type: "string", default: "examples/productos.csv" },
+      out: { type: "string", default: "data/catalogo.json" },
+      supplier: { type: "string" },
       strategy: { type: "string", default: "competitive" },
       target: { type: "string" },
       category: { type: "string" },
@@ -76,6 +85,22 @@ async function main() {
       }
       const t = await meli.exchangeCode(arg);
       console.log(`✔ Autorizado. user_id=${t.user_id}. Token guardado en ${config.meli.tokenFile}`);
+      return;
+    }
+    case "import-dropi": {
+      if (!arg) throw new Error("Uso: import-dropi <archivo.json|csv> [--out data/catalogo.json] [--supplier nombre]");
+      const r = importDropiFile(arg, { supplierFilter: values.supplier });
+      fs.mkdirSync("data", { recursive: true });
+      fs.writeFileSync(values.out!, JSON.stringify(r.products, null, 2));
+      console.log(`✔ ${r.products.length} productos listos en ${values.out} · ${r.skipped.length} omitidos`);
+      for (const s of r.skipped.slice(0, 30)) console.log(`  · ${s.id} ${s.name ?? ""}: ${s.reason}`);
+      console.log(`Siguiente: npm run cli -- screen --catalog ${values.out}`);
+      return;
+    }
+    case "screen": {
+      requireAuth();
+      const { rows, reportFile } = await screenCatalog(meli, catalog(), { strategy });
+      console.log(`\n${rows.filter((r) => r.publishable).length}/${rows.length} publicables. Reporte: ${reportFile}`);
       return;
     }
     case "research": {
