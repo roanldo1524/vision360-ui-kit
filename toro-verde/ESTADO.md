@@ -1347,3 +1347,4 @@ Carpeta Flujos / Recompra, 20 flujos, todos con Estado y Bandeja de Entrada ence
 - 2026-12-07 10 a. m.: casino enviado a 1 (base de 6-23 h ya recibió a las 7 a. m.), 24 saltados en proceso de compra; etiquetado. Casino hoy: 3 pedidos, $297.000.
 - 7-12 12:49 p. m.: confirmado José Alaban Taborda (Pereira; pedido re-creado por edición, ya había confirmado el 3-12). Videos: voces ef_dora y em_alex prohibidas por Ronald; em_santa por defecto (rama claude/stoic-hopper-2zs195).
 - 7-12 2:13 p. m.: Tecnología: lista diaria LLAMAR OFICINA (llamar_oficina.py): 54 paquetes con 6+ días en oficina, $9,98 M; hoja en Drive para Karen.
+- 2026-12-07 1 p. m.: casino enviado a 28 (0 fallos), 22 saltados en proceso de compra; etiquetados. Casino hoy: 5 pedidos, $396.000.
