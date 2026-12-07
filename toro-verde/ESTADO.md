@@ -1339,3 +1339,4 @@ Carpeta Flujos / Recompra, 20 flujos, todos con Estado y Bandeja de Entrada ence
 - 2026-12-06 8 p. m.: recordatorio con urgencia a 175 (de 295 que recibieron casino hoy y no pidieron). Casino 6-12: 7 pedidos, $1.243.000 (299 enviados en el día). Aprendizaje: el mensaje 2 fue el único con venta (peso 2,77 para mañana); la tanda de 7 a. m. (150) y la de 1 p. m. (68) no vendieron, la de 4-5 p. m. sí (1 de 81).
 - 6-12 9:43 p. m.: devoluciones injustificadas: 1 (guía 240066840045, Tibú, $34.145); el chat de soporte de Dropi sigue sin abrir para el robot; Karen lo pone a mano HOY 7-12 (último día). Auditoría: 235 devoluciones, 14 errores nuestros (6 %).
 - 6-12 9:49 p. m.: confirmados Aníbal Barreto (Acacías; «Sñ» = sí) y Jaime Uriel Aranguren (Bogotá; Av 86 = Av Ciudad de Cali).
+- 7-12 5 a. m.: quejas CAS 78 (74 nuevas + 4 seguimientos): Envía 60, Interrapidísimo 17, Coordinadora 1; 8 fallas. De 275 guías con queja, 128 se movieron (47 %).
