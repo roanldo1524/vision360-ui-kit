@@ -35,7 +35,7 @@ Mira `proyectos/<nombre>/salida/hoja.jpg`. Corrige: texto encima de otro texto, 
 ## Voz
 
 - Lo mejor: una persona real (el agrónomo, alguien de la finca). Que grabe cada línea de `guion.json` en el celular y deje los audios en `proyectos/<nombre>/voz/l0.wav, l1.wav…`. `prep.py` usa esas grabaciones y el agrónomo animado mueve la boca con esa voz.
-- Si no hay grabación: Kokoro, gratis y sin internet (voz `ef_dora` por defecto; `em_alex` NO le gustó a Ronald). Acento neutro, **no paisa**. Los videos SIEMPRE llevan voz.
+- Si no hay grabación: Kokoro, gratis y sin internet. **Ronald (07-12): «no quiero esos videos con esa voz de esta mujer; trata de ser muy paisa pero se ve feo».** PROHIBIDAS `ef_dora` y `em_alex`. Usa `em_santa` (velocidad ≈1.05, tono neutro y cálido) hasta que Ronald elija otra; el primer video con la voz nueva lleva aparte una muestra de 10 s de 2 voces para que él escoja. Acento neutro, **no paisa**, ni en la voz ni forzado en el texto hablado. Los videos SIEMPRE llevan voz.
 - En `voz`, los números van en letras («ciento treinta»); en `sub`, en cifras («130»).
 
 ## Archivos
@@ -65,7 +65,7 @@ Mira `proyectos/<nombre>/salida/hoja.jpg`. Corrige: texto encima de otro texto, 
 - En escenas.js: `window.ESTILO='ciencia'` → cortes secos con destello, viñeta, subtítulo de UNA palabra (Oswald blanco con borde, clave en lima) y barra lima.
 - config.json: `{"voz":"ninguna","palabras_por_segundo":3.2,"musica":"ciencia"}` → sin voz (el texto manda) y música de pulso moderno.
 - Ejemplo completo: proyectos/micro-01 (microorganismos del suelo). Copiar sus funciones soil(), root(), rodB(), vibrio(), sci(), label().
-- Ronald (05-12): «SIEMPRE deben ir con voz los videos animados». La voz em_alex NO le gustó. Voz por defecto: Kokoro "ef_dora" (velocidad 1.1), o la que Ronald elija de muestras-voces; si hay voz grabada en voz/l<i>.wav, esa manda. "voz":"ninguna" solo si Ronald lo pide.
+- Ronald (05-12): «SIEMPRE deben ir con voz los videos animados». La voz em_alex NO le gustó. Ronald (07-12): ef_dora TAMPOCO («se ve feo»). Voz por defecto: Kokoro "em_santa" (velocidad 1.05), o la que Ronald elija de muestras-voces; si hay voz grabada en voz/l<i>.wav, esa manda. "voz":"ninguna" solo si Ronald lo pide.
 - Nombres científicos en "voz" escritos como suenan (Bradirizobium, Azospirilum, Tricoderma, Basilus, Seudomonas); en "sub" bien escritos.
 
 ## Motor REMOTION 4K (nuevo estándar desde 08-12, pedido de Ronald)
