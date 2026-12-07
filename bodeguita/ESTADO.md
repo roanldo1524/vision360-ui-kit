@@ -340,3 +340,4 @@ Taloneras 9 % (11) · Paraguas 0 % (11) · Chaleco 0 % (7).
 - 2026-12-06 10:07 a. m.: envío A/B de 400 (casino 200, fuente 200), 0 fallos. Acumulado, sin duplicados: casino 15 pedidos ($1.521.620), fuente 13 ($1.526.310). Empate.
 - 2026-12-06 4:07 p. m.: envío A/B de 176 (casino 87, fuente 89), 1 fallo. Hoy: casino 3 pedidos ($514.810), fuente 3 ($298.800). Acumulado sin duplicados: casino 18 ($2.036.430), fuente 16 ($1.845.210); total 34 pedidos y $3.881.640.
 - 2026-12-07 10:07 a. m.: envío A/B de 399 (casino 199, fuente 200), 0 fallos. Ayer (6-dic): casino 4 pedidos ($644.710), fuente 5 ($504.810). Acumulado sin duplicados: fuente 19 ($2.167.320), casino 19 ($2.166.330); total 38 pedidos y $4.333.650. Empate exacto.
+- 2026-12-07 4:07 p. m.: envío A/B de 308 (casino 154, fuente 154), 0 fallos. Hoy: fuente 2 pedidos ($245.100), casino 1 ($75.900). Acumulado sin duplicados: fuente 20 ($2.296.320), casino 19 ($2.113.230); total 39 pedidos y $4.409.550.
