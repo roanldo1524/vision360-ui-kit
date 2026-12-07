@@ -5,6 +5,7 @@ import {CalculateMetadataFunction, Composition, staticFile} from "remotion";
 import type {Timeline} from "./kit";
 import {MaizAuxilio} from "./videos/MaizAuxilio";
 import {Arrieras} from "./videos/Arrieras";
+import {Rayos} from "./videos/Rayos";
 
 type Props = {tl: Timeline | null};
 const meta = (id: string): CalculateMetadataFunction<Props> => async () => {
@@ -15,6 +16,7 @@ const meta = (id: string): CalculateMetadataFunction<Props> => async () => {
 const VIDEOS: {id: string; C: React.FC<{tl: Timeline}>}[] = [
   {id: "2026-12-08-1", C: MaizAuxilio},
   {id: "2026-12-08-2", C: Arrieras},
+  {id: "2026-12-08-3", C: Rayos},
 ];
 
 export const RemotionRoot: React.FC = () => (

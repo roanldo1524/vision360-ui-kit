@@ -85,6 +85,7 @@ export const Subtitulos: React.FC<{tl: Timeline; y?: number}> = ({tl, y = 250}) 
   if (!fr || t > tl.end) return null;
   return (
     <AbsoluteFill style={{pointerEvents: "none"}}>
+      <div style={{position: "absolute", left: 0, right: 0, top: 0, height: y + 330, background: "linear-gradient(180deg, rgba(5,8,22,.7) 0%, rgba(5,8,22,.45) 60%, rgba(5,8,22,0) 100%)"}} />
       <div style={{position: "absolute", top: y, left: 70, right: 70, display: "flex", flexWrap: "wrap", justifyContent: "center", alignItems: "center", gap: "6px 22px",
         fontFamily: FONT, fontWeight: 800, fontSize: 70, lineHeight: 1.18, textAlign: "center", letterSpacing: -.5}}>
         {fr.words.map((w, i) => {
