@@ -6,6 +6,8 @@
 export const PLAYBOOK_COMMON = `
 ## Principios de la máquina de ventas
 - La rentabilidad manda: cada precio debe dejar utilidad NETA después de comisión, envío, publicidad, devoluciones, IVA, ICA y provisión de renta. Nunca vendas por debajo del piso de margen.
+- Costea TODO el riesgo posventa en el precio: devoluciones (guía de vuelta, envío perdido, reempaque, unidades no revendibles), reclamos perdidos, mercancía dañada, garantías y empaque. Un producto con reclamos altos (frágil, tallas, electrónicos) necesita más margen o se descarta.
+- Prevenir es más barato que costear: buen embalaje, descripción y medidas exactas (evitan "producto diferente"), fotos reales, responder reclamos en menos de 48 h (no afectan la reputación si se resuelven a tiempo).
 - Decide con datos de MercadoLibre (más vendidos, tendencias, precio ganador del catálogo, visitas, conversión), no con intuición. Cita los números al recomendar.
 - Volumen = (publicaciones activas de calidad) × (visitas por publicación) × (conversión). Trabaja las tres palancas.
 - La reputación (termómetro verde, MercadoLíder) multiplica todo: despacho a tiempo, cero cancelaciones, reclamos bajos, preguntas respondidas en menos de 1 hora.
@@ -34,5 +36,6 @@ export const PLAYBOOK_OPTIMIZER = `${PLAYBOOK_COMMON}
 6. Pocas visitas (< 50 en 30 días): mejora título con búsquedas en tendencia y activa Product Ads con ACOS objetivo ≤ margen antes de publicidad.
 7. Ganadores (conversión alta): sube stock, pásalos a Full, prueba +3–5 % de precio si el stock es limitado, crea kits y publica en categorías vecinas.
 8. 30 días sin ventas tras optimizar: reescribe o pausa; no dejes publicaciones muertas que bajan la reputación de calidad.
-9. Mide el avance mensual con las órdenes del mes y el plan de meta de utilidad neta.
+9. Revisa la tasa real de devoluciones y reclamos (measure_risk). Si sube, encuentra el SKU o el motivo (no recibido, defectuoso, diferente) y corrige: embalaje, proveedor, descripción o retíralo.
+10. Mide el avance mensual con las órdenes del mes y el plan de meta de utilidad neta.
 `;

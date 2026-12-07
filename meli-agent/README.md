@@ -13,12 +13,28 @@ Para cada precio se calcula la utilidad **neta libre**:
 
 ```
 precio − costo − comisión ML (listing_prices) − cargo fijo − envío gratis (shipping_options)
-       − publicidad (ADS_RATE) − devoluciones − ICA/otros (TAX_RATE)
+       − publicidad (ADS_RATE) − empaque − ICA/otros (TAX_RATE)
+       − devoluciones − reclamos perdidos − mercancía dañada − garantías   (valor esperado)
        − IVA neto (generado − descontable, VAT_RATE)
        − provisión de renta (INCOME_TAX_RATE sobre la utilidad)
 = UTILIDAD NETA
 ```
 
+* **Riesgos posventa incluidos en cada precio** (valor esperado por unidad vendida):
+  * **Devoluciones** (`RETURN_RATE`): se pierden la guía de ida y la de vuelta, la pauta, el empaque y la gestión, más la fracción que vuelve dañada (`UNSELLABLE_SHARE`).
+  * **Reclamos perdidos** (`CLAIM_RATE`): se reembolsa al comprador y el producto no vuelve (no llegó, llegó dañado, mediación perdida).
+  * **Mercancía dañada o perdida** en bodega o tránsito (`DAMAGE_RATE`), **garantías** (`WARRANTY_RATE`) y **empaque** (`PACKAGING_COST`).
+  * Cada SKU puede tener sus propias tasas (columnas `returnRate`, `claimRate`, `damageRate`, `packagingCost`). Úsalas para lo frágil, las tallas o los electrónicos.
+  * `npm run cli -- risk` mide tus **tasas reales** con las órdenes y los reclamos de MercadoLibre (`/post-purchase/v1/claims/search`) y las combina con los valores base. Con pocas ventas manda el valor base y con miles de ventas manda tu realidad. `machine` lo actualiza cada día.
+* Ejemplo con costo $38.000 y meta de 8 % neto:
+
+  | | Sin costear riesgos | Con riesgos |
+  |---|---:|---:|
+  | Precio | $80.900 | $93.900 |
+  | Riesgos posventa por unidad | $0 | $5.511 |
+  | Utilidad neta libre por unidad | $6.681 | $7.679 |
+
+  Sin costearlos, esos $5.511 por unidad salen de tu utilidad.
 * El **piso** es el precio mínimo que deja `MIN_MARGIN` neto; el agente nunca publica ni rebaja por debajo de él.
 * Estrategias: `penetration` (p25 del mercado −1 %), `competitive` (mediana) o `premium` (p75).
 * Si el mercado está por debajo de tu piso, el veredicto es `not_competitive` y el reporte propone opciones: mejor costo, kit o combo, u otra categoría.
@@ -64,6 +80,7 @@ npm run cli -- optimize --catalog mi-catalogo.csv       # Optimizador: recomenda
 npm run cli -- optimize --catalog mi-catalogo.csv --apply   # aplica precios seguros
 npm run cli -- machine --catalog mi-catalogo.csv        # las dos jornadas seguidas
 npm run cli -- orders                                   # órdenes del mes
+npm run cli -- risk 90                                  # tasas reales de devoluciones y reclamos
 
 # Conversación con cada agente
 npm run cli -- agent publicador  --catalog mi-catalogo.csv

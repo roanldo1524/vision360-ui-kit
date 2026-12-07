@@ -16,6 +16,12 @@ export const ProductSchema = z.object({
   notes: z.string().optional(),
   weightGrams: z.coerce.number().positive().optional(),
   dimensionsCm: z.string().optional(), // "largo x ancho x alto"
+  /** Riesgos propios del SKU (frágil, electrónico, talla…). Sobrescriben los generales. */
+  returnRate: z.coerce.number().min(0).max(1).optional(),
+  claimRate: z.coerce.number().min(0).max(1).optional(),
+  damageRate: z.coerce.number().min(0).max(1).optional(),
+  packagingCost: z.coerce.number().nonnegative().optional(),
+  supplier: z.string().optional(),
 });
 export type Product = z.infer<typeof ProductSchema>;
 

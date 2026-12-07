@@ -77,7 +77,23 @@ export const config = {
     /** Meta de utilidad neta mensual (después de impuestos). */
     monthlyNetGoal: num("MONTHLY_NET_GOAL", 10_000_000),
     adsRate: num("ADS_RATE", 0.08),
-    returnsRate: num("RETURNS_RATE", 0.02),
+    /** Provisión adicional libre (% del precio). Los riesgos posventa van en `risk`. */
+    returnsRate: num("OTHER_PROVISION_RATE", 0),
+    /**
+     * Riesgos posventa por defecto (prior). Se combinan con tus tasas reales medidas en
+     * MercadoLibre (`npm run cli -- risk`) a medida que acumulas ventas.
+     */
+    risk: {
+      returnRate: num("RETURN_RATE", 0.05),
+      claimRate: num("CLAIM_RATE", 0.02),
+      damageRate: num("DAMAGE_RATE", 0.01),
+      warrantyRate: num("WARRANTY_RATE", 0.01),
+      unsellableShare: num("UNSELLABLE_SHARE", 0.3),
+      /** Si está vacío se usa el mismo costo del envío de ida cotizado. */
+      returnShippingCost: process.env.RETURN_SHIPPING_COST ? num("RETURN_SHIPPING_COST", 0) : null as number | null,
+      incidentHandlingCost: num("INCIDENT_HANDLING_COST", 3000),
+      packagingCost: num("PACKAGING_COST", 1500),
+    },
     defaultListingType: process.env.DEFAULT_LISTING_TYPE ?? "gold_pro",
     /** logistic_type para cotizar comisiones/envío: drop_off | cross_docking | fulfillment | self_service */
     logisticType: process.env.LOGISTIC_TYPE ?? "drop_off",

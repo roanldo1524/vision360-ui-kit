@@ -7,8 +7,8 @@ import { PLAYBOOK_OPTIMIZER, PLAYBOOK_PUBLISHER } from "./playbook.ts";
 export type AgentRole = "publicador" | "optimizador";
 
 const ROLE_TOOLS: Record<AgentRole, string[]> = {
-  publicador: ["list_catalog", "research_market", "quote_price", "draft_listing", "publish_product", "run_daily_batch", "monthly_orders", "goal_plan"],
-  optimizador: ["list_catalog", "audit_listings", "research_market", "quote_price", "update_price", "monthly_orders", "goal_plan"],
+  publicador: ["list_catalog", "research_market", "quote_price", "draft_listing", "publish_product", "run_daily_batch", "monthly_orders", "measure_risk", "goal_plan"],
+  optimizador: ["list_catalog", "audit_listings", "research_market", "quote_price", "update_price", "monthly_orders", "measure_risk", "goal_plan"],
 };
 
 function systemPrompt(role: AgentRole): string {
@@ -21,7 +21,8 @@ function systemPrompt(role: AgentRole): string {
 
 Contexto del negocio:
 - Sitio: ${config.siteId}, moneda ${config.currency}.
-- Margen NETO mínimo ${(b.minMargin * 100).toFixed(0)} % y objetivo ${(b.targetMargin * 100).toFixed(0)} % (después de IVA ${(b.vatRate * 100).toFixed(0)} %, otros impuestos ${(b.taxRate * 100).toFixed(1)} %, renta ${(b.incomeTaxRate * 100).toFixed(0)} %, ads ${(b.adsRate * 100).toFixed(0)} %, devoluciones ${(b.returnsRate * 100).toFixed(0)} %).
+- Margen NETO mínimo ${(b.minMargin * 100).toFixed(0)} % y objetivo ${(b.targetMargin * 100).toFixed(0)} % (después de IVA ${(b.vatRate * 100).toFixed(0)} %, otros impuestos ${(b.taxRate * 100).toFixed(1)} %, renta ${(b.incomeTaxRate * 100).toFixed(0)} %, ads ${(b.adsRate * 100).toFixed(0)} %).
+- El precio además costea los riesgos posventa: devoluciones (${(b.risk.returnRate * 100).toFixed(0)} % base), reclamos perdidos (${(b.risk.claimRate * 100).toFixed(0)} %), mercancía dañada (${(b.risk.damageRate * 100).toFixed(0)} %), garantías y empaque; se ajustan con las tasas reales medidas (measure_risk).
 - Meta: ${b.dailyTarget} publicaciones nuevas al día y ${b.monthlyNetGoal.toLocaleString("es-CO")} ${config.currency} de utilidad neta al mes.
 - Modo ${config.dryRun ? "SIMULACIÓN (DRY_RUN=true): las publicaciones se validan con MercadoLibre pero no se crean" : "REAL: los cambios se aplican en MercadoLibre"}.
 

@@ -7,6 +7,35 @@
  * obligatorio sobre otro umbral), por eso se reciben como funciones y se itera.
  */
 
+/**
+ * Riesgos posventa. Todo se expresa como probabilidad por unidad vendida, y los costos en moneda.
+ * - Devolución: el producto vuelve; se pierde el envío de ida y vuelta, la pauta, el empaque,
+ *   la gestión, y la fracción que regresa dañada / no revendible.
+ * - Reclamo perdido: se reembolsa al comprador y el producto NO se recupera (no llegó, llegó
+ *   dañado, fraude, mediación perdida).
+ * - Daño/merma: mercancía que se daña o pierde en bodega o tránsito sin venta asociada.
+ * - Garantía: reposiciones o reparaciones después de la venta.
+ */
+export interface RiskInputs {
+  returnRate: number;
+  claimRate: number;
+  damageRate: number;
+  warrantyRate: number;
+  /** Fracción de las devoluciones que no se puede volver a vender. */
+  unsellableShare: number;
+  /** Costo de la guía de devolución que paga el vendedor. */
+  returnShippingCost: number;
+  /** Costo operativo por incidente (revisión, reempaque, tiempo de atención). */
+  incidentHandlingCost: number;
+  /** Empaque por unidad enviada. */
+  packagingCost: number;
+}
+
+export const NO_RISK: RiskInputs = {
+  returnRate: 0, claimRate: 0, damageRate: 0, warrantyRate: 0, unsellableShare: 0,
+  returnShippingCost: 0, incidentHandlingCost: 0, packagingCost: 0,
+};
+
 export interface CostInputs {
   /** Costo del producto puesto en bodega (compra + flete de entrada + empaque). */
   unitCost: number;
@@ -27,8 +56,10 @@ export interface CostInputs {
   incomeTaxRate?: number;
   /** Publicidad (ACOS) como fracción del precio. */
   adsRate: number;
-  /** Provisión de devoluciones como fracción del precio. */
+  /** Provisión adicional libre como fracción del precio (0 si no aplica). */
   returnsRate: number;
+  /** Devoluciones, reclamos, daños, garantías y empaque. */
+  risk?: RiskInputs;
 }
 
 export interface Breakdown {
@@ -40,6 +71,16 @@ export interface Breakdown {
   ads: number;
   returns: number;
   unitCost: number;
+  /** Empaque por unidad. */
+  packaging: number;
+  /** Costo esperado por devoluciones (por unidad vendida). */
+  returnsCost: number;
+  /** Costo esperado por reclamos perdidos (por unidad vendida). */
+  claimsCost: number;
+  /** Costo esperado por mercancía dañada/perdida (por unidad vendida). */
+  damageCost: number;
+  /** Costo esperado por garantías (por unidad vendida). */
+  warrantyCost: number;
   /** IVA neto a pagar (generado − descontable). */
   vat: number;
   /** Utilidad antes de impuesto de renta. */
@@ -57,16 +98,33 @@ export interface Breakdown {
 const round2 = (n: number) => Math.round(n * 100) / 100;
 
 export function breakdown(price: number, c: CostInputs): Breakdown {
+  const r = c.risk ?? NO_RISK;
   const commission = price * c.commissionRate;
   const fixedFee = c.fixedFee?.(price) ?? 0;
   const shipping = c.shippingCost?.(price) ?? 0;
   const taxes = price * c.taxRate;
   const ads = price * c.adsRate;
   const returns = price * c.returnsRate;
+  const packaging = r.packagingCost;
   const v = c.vatRate ?? 0;
-  // IVA generado sobre el precio menos IVA descontable de costo, comisión, envío y pauta.
-  const vat = Math.max(0, (price - c.unitCost - commission - fixedFee - shipping - ads) * (v / (1 + v)));
-  const profitBeforeIncomeTax = price - c.unitCost - commission - fixedFee - shipping - taxes - ads - returns - vat;
+
+  // 1) Economía de una venta que se QUEDA con el cliente.
+  const vat = Math.max(0, (price - c.unitCost - commission - fixedFee - shipping - ads - packaging) * (v / (1 + v)));
+  const keptPreTax = price - c.unitCost - commission - fixedFee - shipping - taxes - ads - returns - packaging - vat;
+
+  // 2) Pérdidas cuando la venta falla (en esos casos MercadoLibre reintegra la comisión y se revierte el IVA).
+  const lossPerReturn =
+    shipping + r.returnShippingCost + r.incidentHandlingCost + ads + packaging + r.unsellableShare * c.unitCost;
+  const lossPerClaim = c.unitCost + shipping + r.incidentHandlingCost + ads + packaging;
+  const kept = Math.max(0, 1 - r.returnRate - r.claimRate);
+
+  const returnsCost = r.returnRate * lossPerReturn;
+  const claimsCost = r.claimRate * lossPerClaim;
+  const damageCost = r.damageRate * c.unitCost;
+  const warrantyCost = r.warrantyRate * c.unitCost;
+
+  // 3) Valor esperado por unidad vendida, y renta sobre ese resultado.
+  const profitBeforeIncomeTax = kept * keptPreTax - returnsCost - claimsCost - damageCost - warrantyCost;
   const incomeTax = Math.max(0, profitBeforeIncomeTax) * (c.incomeTaxRate ?? 0);
   const netProfit = profitBeforeIncomeTax - incomeTax;
   return {
@@ -78,6 +136,11 @@ export function breakdown(price: number, c: CostInputs): Breakdown {
     ads: round2(ads),
     returns: round2(returns),
     unitCost: round2(c.unitCost),
+    packaging: round2(packaging),
+    returnsCost: round2(returnsCost),
+    claimsCost: round2(claimsCost),
+    damageCost: round2(damageCost),
+    warrantyCost: round2(warrantyCost),
     vat: round2(vat),
     profitBeforeIncomeTax: round2(profitBeforeIncomeTax),
     incomeTax: round2(incomeTax),

@@ -1,5 +1,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
+import { NO_RISK, type RiskInputs } from "../src/pricing/engine.ts";
+import { blendRate } from "../src/research/risk.ts";
 import { breakdown, priceForMargin, priceStats, recommendPrice, charmPrice, planGoal, type CostInputs } from "../src/pricing/engine.ts";
 
 const costs: CostInputs = {
@@ -74,4 +76,34 @@ test("recommendPrice competitivo con mercado holgado", () => {
   const r = recommendPrice({ costs, market, strategy: "competitive", minMargin: 0.12, targetMargin: 0.22, currency: "COP" });
   assert.equal(r.verdict, "ok");
   assert.ok(Math.abs(r.recommendedPrice - market.median) < 1_000);
+});
+
+const risk: RiskInputs = {
+  returnRate: 0.05, claimRate: 0.02, damageRate: 0.01, warrantyRate: 0.01, unsellableShare: 0.3,
+  returnShippingCost: 9_000, incidentHandlingCost: 3_000, packagingCost: 1_500,
+};
+
+test("riesgos posventa: devoluciones, reclamos, daños, garantía y empaque se costean", () => {
+  const base = breakdown(150_000, { ...costs, risk: NO_RISK });
+  const r = breakdown(150_000, { ...costs, risk });
+  const lossReturn = 9_000 + 9_000 + 3_000 + 12_000 + 1_500 + 0.3 * 40_000;
+  const lossClaim = 40_000 + 9_000 + 3_000 + 12_000 + 1_500;
+  assert.ok(Math.abs(r.returnsCost - 0.05 * lossReturn) < 0.01);
+  assert.ok(Math.abs(r.claimsCost - 0.02 * lossClaim) < 0.01);
+  assert.equal(r.damageCost, 400);
+  assert.equal(r.warrantyCost, 400);
+  assert.equal(r.packaging, 1_500);
+  assert.ok(r.netProfit < base.netProfit - 4_000, "el riesgo reduce la utilidad esperada");
+  // El precio mínimo sube para seguir dejando el mismo margen neto con riesgos.
+  const pNo = priceForMargin(0.1, { ...costs, risk: NO_RISK })!;
+  const pRisk = priceForMargin(0.1, { ...costs, risk })!;
+  assert.ok(pRisk > pNo);
+  assert.ok(breakdown(pRisk, { ...costs, risk }).margin >= 0.1 - 1e-9);
+});
+
+test("blendRate: con pocas órdenes manda el prior, con muchas manda lo medido (con piso prudente)", () => {
+  assert.equal(blendRate(0.05, 0.2, 0), 0.05);
+  assert.ok(Math.abs(blendRate(0.05, 0.2, 10) - (0.05 * 200 + 0.2 * 10) / 210) < 1e-12);
+  assert.ok(Math.abs(blendRate(0.05, 0.12, 20_000) - 0.12) < 0.001);
+  assert.equal(blendRate(0.05, 0.0, 50_000), 0.025);
 });

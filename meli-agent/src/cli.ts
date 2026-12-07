@@ -11,6 +11,7 @@ import type { Strategy } from "./pricing/engine.ts";
 import { runDaily } from "./pipeline/daily.ts";
 import { runOptimize, monthlyOrders } from "./pipeline/optimize.ts";
 import { SalesAgent, type AgentRole } from "./agent/agent.ts";
+import { measureRisk } from "./research/risk.ts";
 
 const HELP = `meli-agent — máquina de ventas para MercadoLibre
 
@@ -23,6 +24,8 @@ Uso: npm run cli -- <comando> [opciones]
   optimize                    Jornada del OPTIMIZADOR: audita publicaciones; --apply aplica precios.
   machine                     daily + optimize en secuencia (para programar una vez al día).
   orders                      Órdenes del mes actual.
+  risk [días]                 Mide tus tasas reales de devoluciones y reclamos (por defecto 90 días)
+                              y las usa desde ese momento para costear los precios.
   agent <publicador|optimizador>  Conversación con el agente (o -m "tarea" para una sola tarea).
 
 Opciones:
@@ -97,6 +100,7 @@ async function main() {
       console.log(`Precio recomendado: ${q.recommendedPrice} ${config.currency} (${q.verdict})`);
       console.log(`Piso (margen ${config.business.minMargin * 100} %): ${Math.round(q.floorPrice ?? NaN)} · objetivo: ${Math.round(q.targetPrice ?? NaN)} · mercado: ${Math.round(q.marketTarget ?? NaN)}`);
       console.table(q.breakdown);
+      console.log(`Riesgos usados: devolución ${(q.risk.returnRate * 100).toFixed(1)} % · reclamo ${(q.risk.claimRate * 100).toFixed(1)} % · daño ${(q.risk.damageRate * 100).toFixed(1)} % · garantía ${(q.risk.warrantyRate * 100).toFixed(1)} % · guía devolución ${q.risk.returnShippingCost} · empaque ${q.risk.packagingCost}`);
       for (const n of q.notes) console.log("•", n);
       return;
     }
@@ -117,8 +121,18 @@ async function main() {
       const s = await runDaily(meli, catalog(), { target: values.target ? Number(values.target) : undefined, strategy });
       const o = await runOptimize(meli, catalog(), { apply: values.apply });
       const m = await monthlyOrders(meli);
+      await measureRisk(meli).catch((e) => console.log("⚠ No se pudieron medir reclamos:", (e as Error).message));
       console.log(`\nPublicador: ${s.published + s.validatedDryRun}/${s.target} · Optimizador: ${o.audits.length} revisadas · Órdenes del mes: ${m.total}`);
       console.log(`Reportes: ${s.reportFile} · ${o.reportFile}`);
+      return;
+    }
+    case "risk": {
+      requireAuth();
+      const m = await measureRisk(meli, arg ? Number(arg) : 90);
+      console.log(`Últimos ${m.days} días: ${m.orders} órdenes`);
+      console.log(`Devoluciones: ${m.returns} (${(m.returnRate * 100).toFixed(2)} %) · Reclamos perdidos: ${m.claimsLost} (${(m.claimRate * 100).toFixed(2)} %) · Ganados/cubiertos: ${m.claimsWon}`);
+      console.log(`No recibidos (PNR): ${m.notReceived} · Defectuoso/diferente (PDD): ${m.defectiveOrDifferent}`);
+      console.log("Guardado en data/risk-rates.json: los próximos precios ya incluyen estas tasas.");
       return;
     }
     case "orders": {

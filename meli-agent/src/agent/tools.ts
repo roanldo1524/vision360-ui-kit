@@ -11,6 +11,7 @@ import { runDaily } from "../pipeline/daily.ts";
 import { auditItem, listMyItems, monthlyOrders } from "../pipeline/optimize.ts";
 import { loadRecord } from "../store.ts";
 import { planGoal } from "../pricing/engine.ts";
+import { measureRisk, loadMeasuredRisk } from "../research/risk.ts";
 
 export interface ToolContext {
   meli: MeliClient;
@@ -149,6 +150,12 @@ export const TOOLS = [
     description: "Cuenta las órdenes del mes actual (month_offset=0) o de meses anteriores, para medir el avance a la meta mensual.",
     schema: z.object({ month_offset: z.number().int().min(0).max(11).default(0) }),
     run: async ({ month_offset }, ctx) => monthlyOrders(ctx.meli, month_offset),
+  }),
+  tool({
+    name: "measure_risk",
+    description: "Mide las tasas reales de devoluciones y reclamos perdidos del vendedor (órdenes y reclamos de MercadoLibre de los últimos N días). Desde ese momento los precios las incluyen. Úsala si los riesgos parecen subestimados o al revisar rentabilidad.",
+    schema: z.object({ days: z.number().int().min(7).max(365).default(90), use_cached: z.boolean().default(false) }),
+    run: async ({ days, use_cached }, ctx) => (use_cached && loadMeasuredRisk()) || measureRisk(ctx.meli, days),
   }),
   tool({
     name: "goal_plan",

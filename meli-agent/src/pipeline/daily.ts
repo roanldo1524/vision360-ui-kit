@@ -72,13 +72,13 @@ function renderDailyReport(s: DailySummary): string {
     "",
     `Meta: **${s.target}** · Publicados: **${s.published}** · Validados (simulación): ${s.validatedDryRun} · Rechazados: ${s.invalid} · Duplicados: ${s.duplicates} · Errores: ${s.errors}`,
     "",
-    "| SKU | Estado | Precio | Margen | Mediana mercado | Veredicto | Título | Item |",
-    "|---|---|---:|---:|---:|---|---|---|",
+    "| SKU | Estado | Precio | Utilidad neta/u | Margen | Riesgo posventa/u | Impuestos/u | Mediana mercado | Veredicto | Título | Item |",
+    "|---|---|---:|---:|---:|---:|---:|---:|---|---|---|",
   ];
   for (const r of s.runs) {
     const q = r.quote;
     lines.push(
-      `| ${r.sku} | ${r.result.status} | ${q ? Math.round(q.recommendedPrice) : ""} | ${q ? (q.breakdown.margin * 100).toFixed(1) + " %" : ""} | ${r.market?.stats ? Math.round(r.market.stats.median) : ""} | ${q?.verdict ?? ""} | ${r.draft?.title ?? ""} | ${r.result.permalink ?? r.result.itemId ?? ""} |`,
+      `| ${r.sku} | ${r.result.status} | ${q ? Math.round(q.recommendedPrice) : ""} | ${q ? Math.round(q.breakdown.netProfit) : ""} | ${q ? (q.breakdown.margin * 100).toFixed(1) + " %" : ""} | ${q ? Math.round(q.breakdown.returnsCost + q.breakdown.claimsCost + q.breakdown.damageCost + q.breakdown.warrantyCost + q.breakdown.packaging) : ""} | ${q ? Math.round(q.breakdown.vat + q.breakdown.taxes + q.breakdown.incomeTax) : ""} | ${r.market?.stats ? Math.round(r.market.stats.median) : ""} | ${q?.verdict ?? ""} | ${r.draft?.title ?? ""} | ${r.result.permalink ?? r.result.itemId ?? ""} |`,
     );
   }
   const problems = s.runs.filter((r) => r.result.causes?.length || r.result.error || r.quote?.notes.length);

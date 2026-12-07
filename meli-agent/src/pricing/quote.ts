@@ -2,6 +2,7 @@ import { config } from "../config.ts";
 import { MeliClient } from "../meli/client.ts";
 import type { Product } from "../catalog/products.ts";
 import type { PriceStats } from "./engine.ts";
+import { riskFor } from "../research/risk.ts";
 import { recommendPrice, type CostInputs, type Recommendation, type Strategy } from "./engine.ts";
 
 interface ListingPrice {
@@ -17,6 +18,7 @@ export interface Quote extends Recommendation {
   shippingCostAboveThreshold: number;
   freeShippingThreshold: number;
   feeSource: "api" | "fallback";
+  risk: import("./engine.ts").RiskInputs;
 }
 
 /**
@@ -78,6 +80,7 @@ export class PriceQuoter {
       shipping = 0;
     }
 
+    const risk = riskFor(product, shipping);
     let rec: Recommendation | null = null;
     let rate = 0.15;
     let fixedLow = 0;
@@ -109,6 +112,7 @@ export class PriceQuoter {
         incomeTaxRate: b.incomeTaxRate,
         adsRate: b.adsRate,
         returnsRate: b.returnsRate,
+        risk,
       };
       rec = recommendPrice({ costs, market, strategy, minMargin: b.minMargin, targetMargin: b.targetMargin, currency: config.currency });
       if (!Number.isFinite(rec.recommendedPrice) || Math.abs(rec.recommendedPrice - estimate) / estimate < 0.02) break;
@@ -118,6 +122,8 @@ export class PriceQuoter {
     if (shipping === 0 && rec!.recommendedPrice >= threshold)
       rec!.notes.push("Falta peso/dimensiones: el costo de envío gratis no se incluyó. Agrega weightGrams y dimensionsCm.");
 
-    return { ...rec!, listingType, logisticType, commissionRate: rate, shippingCostAboveThreshold: shipping, freeShippingThreshold: threshold, feeSource };
+    if (risk.returnShippingCost === 0)
+      rec!.notes.push("Costo de guía de devolución = 0 (sin cotización de envío): define RETURN_SHIPPING_COST o peso/dimensiones.");
+    return { ...rec!, risk, listingType, logisticType, commissionRate: rate, shippingCostAboveThreshold: shipping, freeShippingThreshold: threshold, feeSource };
   }
 }
