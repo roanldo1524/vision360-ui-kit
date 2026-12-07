@@ -100,8 +100,9 @@ export function mapDropiProducts(items: Raw[], opts: { imageBase?: string; suppl
       dimensionsCm: [KEYS.length, KEYS.width, KEYS.height].map((k) => toNum(pick(it, k))).every((n) => n && n > 0)
         ? [KEYS.length, KEYS.width, KEYS.height].map((k) => Math.ceil(toNum(pick(it, k))!)).join("x")
         : undefined,
-      notes: [stripHtml(pick(it, KEYS.description))?.slice(0, 2500), pick(it, KEYS.suggested) ? `Precio sugerido del proveedor: ${toNum(pick(it, KEYS.suggested))}` : undefined]
-        .filter(Boolean).join("\n") || undefined,
+      // El precio sugerido del proveedor se ignora a propósito: el precio sale SIEMPRE del costo
+      // del proveedor + todos los costos de MercadoLibre + la competencia real.
+      notes: stripHtml(pick(it, KEYS.description))?.slice(0, 2500) || undefined,
       supplier,
       condition: "new" as const,
     };

@@ -66,16 +66,14 @@ button.ghost{background:transparent;color:var(--ink)}
 <div class="band">
   <span class="tab">Antes de publicar</span>
   <h1>¿A cuánto lo publico sin perder plata?</h1>
-  <p class="lede">Pones lo que te cuesta en Dropi y, si los tienes, los precios de la competencia en MercadoLibre. Sale el precio que cubre comisión, envío gratis, IVA, renta, publicidad, devoluciones, reclamos y daños, y deja tu margen.</p>
+  <p class="lede">Partes siempre del precio proveedor de Dropi (para un kit, el costo de todas las unidades) y, si los tienes, los precios de la competencia en MercadoLibre. Sale el precio que cubre comisión, envío gratis, IVA, renta, publicidad, devoluciones, reclamos y daños, y deja tu margen.</p>
 
   <div class="top">
     <form class="pan" id="f" autocomplete="off">
       <label for="preset">Producto</label>
       <select id="preset"></select>
       <label for="cost">Precio proveedor (lo que te cuesta)</label>
-      <input id="cost" inputmode="numeric" value="29800">
-      <label for="sug">Precio sugerido por el proveedor</label>
-      <input id="sug" inputmode="numeric" value="50000">
+      <input id="cost" inputmode="numeric" value="35000">
       <label for="mkt">Precios de la competencia en MercadoLibre</label>
       <textarea id="mkt" placeholder="Ej: 54900 59900 62000 49900 57500"></textarea>
       <div class="hint">Pega 3 o más precios de publicaciones iguales. Sin ellos se usa tu margen objetivo.</div>
@@ -120,12 +118,14 @@ button.ghost{background:transparent;color:var(--ink)}
     <div class="grid3" id="as"></div>
     <p class="small">Valores estimados para Colombia hasta conectar la cuenta de MercadoLibre, que da la comisión y el envío reales por producto. El IVA se calcula como generado menos descontable; la renta sobre la utilidad.</p>
   </details>
-  <p class="small">Productos de ejemplo: costos y sugeridos de Importadora Redslight tomados de Dropi; los precios de competencia hay que pegarlos desde MercadoLibre.</p>
+  <p class="small">Productos de ejemplo: precios proveedor de Importadora Redslight tomados de Dropi; los precios de competencia hay que pegarlos desde MercadoLibre.</p>
 </div>
 
 <script>
 {
 const PRESETS=[
+  ["Par Pepino tipo Sol 12/24 V (2 unidades)",35000,0],
+  ["Pepino tipo Sol 12/24 V (1 unidad)",17500,0],
   ["Bb2381 Kit exploradoras Slim con switch",29800,50000],
   ["U50 Kit exploradoras ojo de diablo",39900,80000],
   ["Exploradora Lineal Pro 4 lupas",50000,75000],
@@ -181,7 +181,7 @@ function stats(arr){
 
 let S=null;
 function calc(){
-  const u=num($("cost").value),sug=num($("sug").value);
+  const u=num($("cost").value);
   const mkt=$("mkt").value.split(/[\s;\n]+/).map(num).filter(x=>x>=1000);
   const st=stats(mkt),strat=$("strat").value,c=costsFor(u),minm=A.minm/100,tg=A.tgtm/100;
   const notes=[];let verdict="",bad=false;
@@ -199,8 +199,7 @@ function calc(){
   if(st&&P>st.med*(1+A.maxab/100)){bad=true;verdict=`No publicar todavía: necesitas ${cop(P)} y la competencia vende alrededor de ${cop(st.med)}. Negocia el costo a ${cop(maxCost(charm(st.med),minm,c))} o menos.`;}
   else if(st){verdict=b.m>=tg?`Publicar: compite (${pct(P/st.med-1)} frente a la mediana) y deja buen margen.`:`Publicar con cuidado: compite, pero el margen queda bajo el objetivo de ${A.tgtm} %.`;}
   else{verdict=`Precio seguro calculado. Antes de publicar, confirma que en MercadoLibre se vende cerca de ${cop(P)}.`;}
-  if(sug>0){const bs=bd(sug,c);if(bs.net<0)notes.push(`Al precio sugerido (${cop(sug)}) pierdes ${cop(-bs.net)} por venta.`);}
-  S={u,sug,c,be,fl,tp,P,b,st,verdict,bad,notes,minm};
+  S={u,c,be,fl,tp,P,b,st,verdict,bad,notes,minm};
   render(S);save();
 }
 function render(s){
@@ -210,9 +209,9 @@ function render(s){
   if(!s.b){draw();return;}
   $("rp").textContent=cop(s.P);$("rn").textContent=cop(s.b.net);$("rm").textContent="margen neto "+pct(s.b.m);
   $("ru").textContent=s.b.net>0?Math.ceil(A.goal/s.b.net).toLocaleString("es-CO"):"—";
-  const rows=[["Para no perder",s.be,1],[`Para ${A.minm} % neto`,s.fl,1],[`Para ${A.tgtm} % neto`,s.tp,1],["Sugerido proveedor",s.sug||null],["Mediana competencia",s.st?Math.round(s.st.med):null],["Recomendado",s.P]];
+  const rows=[["Para no perder",s.be,1],[`Para ${A.minm} % neto`,s.fl,1],[`Para ${A.tgtm} % neto`,s.tp,1],["Mediana competencia",s.st?Math.round(s.st.med):null],["Recomendado",s.P]];
   $("kp").innerHTML=rows.filter(r=>r[1]).map(([l,p,ch])=>{const P=ch?charm(p):p,b=bd(P,s.c);return `<tr><td>${l}</td><td class="n">${cop(P)}</td><td class="n">${cop(b.net)}</td><td class="n">${pct(b.m)}</td></tr>`}).join('');
-  const ref=s.st?charm(s.st.med):(s.sug||s.P);
+  const ref=s.st?charm(s.st.med):s.P;
   $("neg").textContent=`Para vender a ${cop(ref)} con ${A.minm} % neto, el costo máximo a negociar con el proveedor es ${cop(maxCost(ref,s.minm,s.c))} (hoy ${cop(s.u)}).`;
   const b=s.b;$("dh").textContent=`A dónde se van los ${cop(b.P)}`;
   const parts=[["Producto",b.u,"c"],["Comisión",b.com+b.fix],["Envío gratis",b.ship],["IVA neto",b.vat],["ICA y otros",b.tax],["Publicidad",b.ads],["Empaque",b.pack],["Devoluciones, reclamos, daños",b.risk],["Renta",b.it],["Te queda",b.net,"p"]];
@@ -224,7 +223,7 @@ const svg=$("ch");
 function draw(){
   const W=svg.clientWidth,H=svg.clientHeight;if(!W||!H)return;
   if(!S||!S.b){svg.innerHTML="";return;}
-  const L=W<520?52:70,R=16,T=22,B=34,x0=S.u*1.1,x1=Math.max(S.P*1.45,S.u*2.6,S.sug*1.15||0);
+  const L=W<520?52:70,R=16,T=22,B=34,x0=S.u*1.1,x1=Math.max(S.P*1.45,S.u*2.6);
   const pts=[];for(let i=0;i<=240;i++){const p=x0+(x1-x0)*i/240;pts.push([p,bd(p,S.c).net]);}
   let ymin=Math.min(0,...pts.map(p=>p[1])),ymax=Math.max(...pts.map(p=>p[1]),1);const pad=(ymax-ymin)*.08;ymin-=pad;ymax+=pad;
   const X=p=>L+(p-x0)/(x1-x0)*(W-L-R),Y=v=>T+(ymax-v)/(ymax-ymin)*(H-T-B);
@@ -238,14 +237,14 @@ function draw(){
   const thr=A.thr>x0&&A.thr<x1?`<rect x="${X(A.thr)}" y="${T}" width="${Math.max(0,X(Math.min(x1,A.thr*1.18))-X(A.thr))}" height="${H-T-B}" fill="var(--red)" opacity=".07"/>`:"";
   svg.innerHTML=`${loss}${thr}${g}<line x1="${L}" x2="${W-R}" y1="${Y(0)}" y2="${Y(0)}" stroke="var(--ink)"/>
   <path d="${path}" fill="none" stroke="var(--sl)" stroke-width="3"/><path d="${path}" fill="none" stroke="var(--red)" stroke-width="3" clip-path="url(#cl)"/>
-  ${mk(S.be,"no perder","var(--mut)",0)}${mk(S.sug,"sugerido","var(--mut)",1)}${mk(S.st&&S.st.med,"mediana","var(--mut)",2)}${mk(S.P,"recomendado","var(--red)",3)}
+  ${mk(S.be,"no perder","var(--mut)",0)}${mk(S.st&&S.st.med,"mediana","var(--mut)",2)}${mk(S.P,"recomendado","var(--red)",3)}
   <circle cx="${X(S.P)}" cy="${Y(S.b.net)}" r="5" fill="var(--red)"/><text x="${W-R}" y="${H-B-8}" text-anchor="end">Neto por venta según el precio</text>`;
 }
 const ro=new ResizeObserver(draw);ro.observe(svg);
 
 function save(){try{localStorage.setItem("calc-meli",JSON.stringify({A}));}catch(e){}}
-$("preset").addEventListener("change",e=>{const p=PRESETS[+e.target.value];if(p[1]){$("cost").value=p[1];$("sug").value=p[2]||"";}$("mkt").value="";calc();});
-["cost","sug","mkt","strat"].forEach(i=>$(i).addEventListener("input",calc));
+$("preset").addEventListener("change",e=>{const p=PRESETS[+e.target.value];if(p[1])$("cost").value=p[1];$("mkt").value="";calc();});
+["cost","mkt","strat"].forEach(i=>$(i).addEventListener("input",calc));
 $("as").addEventListener("input",e=>{const k=e.target.dataset.k;if(k){A[k]=num(e.target.value);calc();}});
 $("reset").addEventListener("click",()=>{A={...DEF};fillA();calc();});
 $("f").addEventListener("submit",e=>e.preventDefault());
