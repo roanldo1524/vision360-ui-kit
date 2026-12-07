@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Calculadora precio MercadoLibre</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Source+Serif+4:opsz,wght@8..60,600&display=swap" rel="stylesheet">
+<style>
+/* VOICE work: a money tool read like a newspaper graphics desk
+   IDEA the pricing sheet a seller fills in before listing: cost in, safe price out
+   PICTURE the live curve of net profit against selling price, with the free-shipping cliff and the chosen price marked
+   COLOUR white, ink #121212, red #e3120b for loss and the chosen price, slate #2e6f8e for profit, pale #e3ecf0 panels
+   TYPE Source Serif 4 600 for titles and the result + Inter for everything else
+   LAYOUT laptop: inputs left, result and curve right; below, key prices and where the money goes; phone: title, result, curve, inputs */
+:root{color-scheme:light dark;--bg:light-dark(#fff,#10191e);--ink:light-dark(#121212,#eef2f4);--mut:light-dark(#555c61,#9fb0b9);--red:light-dark(#e3120b,#ff5a4f);--sl:light-dark(#2e6f8e,#6fb4d6);--pan:light-dark(#e3ecf0,#18252c);--rule:light-dark(#cfd8dd,#2a3a43);--fld:light-dark(#fff,#0c1418)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(20px,3vw,40px) max(4vw,16px);max-width:1320px;margin:0 auto}
+.tab{display:inline-block;background:var(--red);color:#fff;font-weight:600;font-size:13px;padding:3px 10px;border-radius:2px}
+h1{font:600 clamp(30px,4vw,46px)/1.05 "Source Serif 4",Georgia,serif;letter-spacing:-.02em;margin:10px 0 6px;text-wrap:balance}
+h2{font:600 24px/1.15 "Source Serif 4",Georgia,serif;margin:0 0 12px}
+.lede{color:var(--mut);margin:0;max-width:70ch}
+.top{display:grid;grid-template-columns:minmax(0,340px) minmax(0,1fr);gap:28px;margin-top:22px}
+.pan{background:var(--pan);padding:18px;border-radius:4px}
+label{display:block;font-size:14px;font-weight:500;margin:12px 0 4px}
+label:first-child{margin-top:0}
+input,select,textarea{width:100%;font:16px Inter,system-ui,sans-serif;color:var(--ink);background:var(--fld);border:1px solid var(--rule);border-radius:3px;padding:10px;min-height:44px}
+textarea{min-height:80px;resize:vertical}
+input:focus,select:focus,textarea:focus,button:focus-visible{outline:2px solid var(--sl);outline-offset:1px}
+.hint{font-size:13px;color:var(--mut);margin-top:4px}
+.res{display:grid;grid-template-columns:repeat(auto-fit,minmax(10em,1fr));gap:4px 24px;border-top:3px solid var(--ink);padding-top:12px}
+.big{font:600 clamp(40px,6vw,64px)/1 "Source Serif 4",Georgia,serif;white-space:nowrap}
+.kl{font-size:13px;color:var(--mut)}
+.kv{font-size:26px;font-weight:600;white-space:nowrap}
+.verdict{margin:14px 0 0;padding:10px 14px;border-left:4px solid var(--sl);background:var(--pan);font-weight:500}
+.verdict.bad{border-color:var(--red)}
+.notes{margin:8px 0 0;padding-left:18px;color:var(--mut);font-size:14px}
+.fig{position:relative;min-height:320px;margin-top:16px}
+.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+svg text{font:13px Inter,system-ui,sans-serif;fill:var(--ink);paint-order:stroke;stroke:var(--bg);stroke-width:4px}
+.cols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px;border-top:1px solid var(--rule)}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{padding:8px 6px;border-bottom:1px solid var(--rule);text-align:left}
+th{font-size:13px;color:var(--mut);font-weight:500}
+td.n,th.n{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.row{display:grid;grid-template-columns:9.5em minmax(0,1fr) 6.5em;gap:10px;align-items:center;padding:5px 0;font-size:14px}
+.bar{height:14px;background:var(--sl);border-radius:1px}
+.bar.c{background:var(--mut)}.bar.p{background:var(--red)}
+.row .n{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+details{margin-top:10px}
+summary{cursor:pointer;font-weight:600;min-height:44px;display:flex;align-items:center}
+.grid3{display:grid;grid-template-columns:repeat(auto-fit,minmax(12em,1fr));gap:0 18px}
+button{font:600 15px Inter,system-ui,sans-serif;min-height:44px;padding:0 16px;border-radius:3px;border:1px solid var(--ink);background:var(--ink);color:var(--bg);cursor:pointer}
+button.ghost{background:transparent;color:var(--ink)}
+.btns{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.small{font-size:13px;color:var(--mut)}
+@media(max-width:860px){.top{grid-template-columns:minmax(0,1fr)}.out{order:-1}.cols{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){table{font-size:13px}th,td{padding:6px 4px}.row{grid-template-columns:7.5em minmax(0,1fr) 5.8em}}
+</style>
+</head>
+<body>
+<div class="band">
+  <span class="tab">Antes de publicar</span>
+  <h1>¿A cuánto lo publico sin perder plata?</h1>
+  <p class="lede">Pones lo que te cuesta en Dropi y, si los tienes, los precios de la competencia en MercadoLibre. Sale el precio que cubre comisión, envío gratis, IVA, renta, publicidad, devoluciones, reclamos y daños, y deja tu margen.</p>
+
+  <div class="top">
+    <form class="pan" id="f" autocomplete="off">
+      <label for="preset">Producto</label>
+      <select id="preset"></select>
+      <label for="cost">Precio proveedor (lo que te cuesta)</label>
+      <input id="cost" inputmode="numeric" value="29800">
+      <label for="sug">Precio sugerido por el proveedor</label>
+      <input id="sug" inputmode="numeric" value="50000">
+      <label for="mkt">Precios de la competencia en MercadoLibre</label>
+      <textarea id="mkt" placeholder="Ej: 54900 59900 62000 49900 57500"></textarea>
+      <div class="hint">Pega 3 o más precios de publicaciones iguales. Sin ellos se usa tu margen objetivo.</div>
+      <label for="strat">Estrategia</label>
+      <select id="strat">
+        <option value="penetration">Entrar barato (cuartil bajo)</option>
+        <option value="competitive" selected>Competir (mediana)</option>
+        <option value="premium">Premium (cuartil alto)</option>
+      </select>
+      <div class="btns"><button type="button" id="copy">Copiar resumen</button><button type="button" class="ghost" id="reset">Restablecer supuestos</button></div>
+      <div class="small" id="copied" aria-live="polite"></div>
+    </form>
+
+    <section class="out" aria-live="polite">
+      <div class="res">
+        <div><div class="kl">Precio recomendado</div><div class="big" id="rp"></div></div>
+        <div><div class="kl">Te queda libre por venta</div><div class="kv" id="rn"></div><div class="kl" id="rm"></div></div>
+        <div><div class="kl">Para ganar 10 millones al mes</div><div class="kv" id="ru"></div><div class="kl">ventas al mes con este producto</div></div>
+      </div>
+      <p class="verdict" id="vd"></p>
+      <ul class="notes" id="nt"></ul>
+      <div class="fig"><svg id="ch" role="img" aria-label="Utilidad neta según el precio de venta"></svg></div>
+    </section>
+  </div>
+</div>
+
+<div class="band cols">
+  <section>
+    <h2>Precios clave</h2>
+    <div class="scroll"><table><thead><tr><th>Precio</th><th class="n">Valor</th><th class="n">Neto</th><th class="n">Margen</th></tr></thead><tbody id="kp"></tbody></table></div>
+    <p class="small" id="neg"></p>
+  </section>
+  <section>
+    <h2 id="dh">A dónde se va cada venta</h2>
+    <div id="dz"></div>
+  </section>
+</div>
+
+<div class="band">
+  <details id="adv">
+    <summary>Supuestos (comisión, envío, impuestos, riesgos)</summary>
+    <div class="grid3" id="as"></div>
+    <p class="small">Valores estimados para Colombia hasta conectar la cuenta de MercadoLibre, que da la comisión y el envío reales por producto. El IVA se calcula como generado menos descontable; la renta sobre la utilidad.</p>
+  </details>
+  <p class="small">Productos de ejemplo: costos y sugeridos de Importadora Redslight tomados de Dropi; los precios de competencia hay que pegarlos desde MercadoLibre.</p>
+</div>
+
+<script>
+{
+const PRESETS=[
+  ["Bb2381 Kit exploradoras Slim con switch",29800,50000],
+  ["U50 Kit exploradoras ojo de diablo",39900,80000],
+  ["Exploradora Lineal Pro 4 lupas",50000,75000],
+  ["Bb17312 Par explo 2 lupas con capa",40000,65000],
+  ["Bb2393 Par exploradoras 4 proyectores",39000,75000],
+  ["Bombillo Nitro H4",35000,65000],
+  ["Bb26292 Explo Slim 2 lupas",42000,80000],
+  ["Explo Slim 4 lupas con regulador",50000,0],
+  ["Otro producto",0,0]];
+const DEF={com:18,fix:3000,ship:12000,thr:60000,iva:19,ica:1.5,renta:35,ads:8,pack:1500,ret:5,cla:2,dam:1,war:1,uns:30,inc:3000,minm:8,tgtm:15,maxab:10,goal:10000000};
+const LAB={com:"Comisión MercadoLibre %",fix:"Cargo fijo bajo el umbral $",ship:"Envío gratis que pagas $",thr:"Umbral de envío gratis $",iva:"IVA % (0 si no eres responsable)",ica:"ICA y otros % de la venta",renta:"Renta % de la utilidad",ads:"Publicidad % de la venta",pack:"Empaque por unidad $",ret:"Devoluciones %",cla:"Reclamos perdidos %",dam:"Mercancía dañada %",war:"Garantías %",uns:"De lo devuelto, no revendible %",inc:"Gestión por incidente $",minm:"Margen neto mínimo %",tgtm:"Margen neto objetivo %",maxab:"Máximo sobre la mediana %",goal:"Meta neta mensual $"};
+const $=id=>document.getElementById(id);
+const num=v=>{const n=parseFloat(String(v).replace(/[^\d.,-]/g,'').replace(/\.(?=\d{3}(\D|$))/g,'').replace(',','.'));return isFinite(n)?n:0};
+const cop=n=>isFinite(n)?(n<0?"−$":"$")+Math.round(Math.abs(n)).toLocaleString("es-CO"):"—";
+const pct=n=>isFinite(n)?(n*100).toFixed(1).replace('.',',')+" %":"—";
+let A={...DEF};
+try{const s=JSON.parse(localStorage.getItem("calc-meli")||"null");if(s&&s.A)A={...DEF,...s.A};}catch(e){}
+
+$("preset").innerHTML=PRESETS.map((p,i)=>`<option value="${i}">${p[0]}</option>`).join('');
+$("as").innerHTML=Object.keys(DEF).map(k=>`<div><label for="a_${k}">${LAB[k]}</label><input id="a_${k}" inputmode="decimal" data-k="${k}"></div>`).join('');
+const fillA=()=>{for(const k in DEF)$("a_"+k).value=A[k];};fillA();
+
+function costsFor(u){
+  return {u,cr:A.com/100,fix:p=>p<A.thr?A.fix:0,ship:p=>p>=A.thr?A.ship:0,tax:A.ica/100,v:A.iva/100,it:A.renta/100,ads:A.ads/100,
+    pack:A.pack,ret:A.ret/100,cla:A.cla/100,dam:A.dam/100,war:A.war/100,uns:A.uns/100,rsh:A.ship,inc:A.inc};
+}
+// Mismo modelo que src/pricing/engine.ts (breakdown)
+function bd(P,c){
+  const com=P*c.cr,fix=c.fix(P),ship=c.ship(P),tax=P*c.tax,ads=P*c.ads;
+  const vat=Math.max(0,(P-c.u-com-fix-ship-ads-c.pack)*(c.v/(1+c.v)));
+  const keptPre=P-c.u-com-fix-ship-tax-ads-c.pack-vat;
+  const lossR=ship+c.rsh+c.inc+ads+c.pack+c.uns*c.u, lossC=c.u+ship+c.inc+ads+c.pack;
+  const kept=Math.max(0,1-c.ret-c.cla);
+  const risk=c.ret*lossR+c.cla*lossC+(c.dam+c.war)*c.u;
+  const pbt=kept*keptPre-risk, it=Math.max(0,pbt)*c.it, net=pbt-it;
+  return {P,com,fix,ship,tax,ads,vat,pack:c.pack,risk,it,net,m:P>0?net/P:0,u:c.u};
+}
+function priceFor(m,c){
+  const ok=p=>bd(p,c).m>=m-1e-9;const lo=Math.max(c.u,1);let hi=lo*2,g=0;
+  while(!ok(hi)&&g++<12)hi*=2;if(!ok(hi))return null;
+  let prev=lo;for(let i=1;i<=800;i++){const p=lo+(hi-lo)*i/800;if(ok(p)){let a=prev,b=p;for(let k=0;k<50;k++){const x=(a+b)/2;ok(x)?b=x:a=x;}return b;}prev=p;}
+  return hi;
+}
+const charm=p=>p>=10000?Math.ceil((p+100)/1000)*1000-100:Math.ceil((p+10)/100)*100-10;
+function cheaper(P,c,minm){const ref=bd(P,c).net;for(let p=charm(P*.65);p<P;p+=1000){const b=bd(p,c);if(b.m>=minm-1e-9&&b.net>=ref-1e-6)return p;}return null;}
+function maxCost(P,m,c){if(bd(P,{...c,u:0}).m<m)return 0;let lo=0,hi=P;for(let i=0;i<50;i++){const x=(lo+hi)/2;bd(P,{...c,u:x}).m>=m?lo=x:hi=x;}return lo;}
+function q(s,t){const pos=(s.length-1)*t,lo=Math.floor(pos),hi=Math.ceil(pos);return s[lo]+(s[hi]-s[lo])*(pos-lo);}
+function stats(arr){
+  let s=arr.filter(x=>x>0).sort((a,b)=>a-b);if(s.length<3)return null;
+  if(s.length>=8){const q1=q(s,.25),q3=q(s,.75),r=q3-q1;s=s.filter(x=>x>=q1-1.5*r&&x<=q3+1.5*r);}
+  return {n:s.length,p25:q(s,.25),med:q(s,.5),p75:q(s,.75),min:s[0],max:s[s.length-1]};
+}
+
+let S=null;
+function calc(){
+  const u=num($("cost").value),sug=num($("sug").value);
+  const mkt=$("mkt").value.split(/[\s;\n]+/).map(num).filter(x=>x>=1000);
+  const st=stats(mkt),strat=$("strat").value,c=costsFor(u),minm=A.minm/100,tg=A.tgtm/100;
+  const notes=[];let verdict="",bad=false;
+  if(!(u>0)){S=null;render(null);return;}
+  const be=priceFor(0,c),fl=priceFor(minm,c),tp=priceFor(tg,c);
+  if(fl===null){S={u,c,impossible:true};render({u,verdict:"Imposible: los porcentajes suman 100 % o más. Revisa los supuestos.",bad:true,notes:[]});return;}
+  let target=st?(strat==="penetration"?st.p25*.99:strat==="premium"?st.p75:st.med):(tp??fl);
+  if(!st)notes.push("Sin precios de competencia: se usa el precio del margen objetivo. Pega precios para saber si compite.");
+  let P=target;
+  if(P<fl){P=fl;notes.push(`El mercado (${cop(target)}) no alcanza tu margen mínimo: se sube al piso.`);}
+  P=charm(P);if(bd(P,c).m<minm)P=charm(fl*1.001);
+  const lw=cheaper(P,c,minm);
+  if(lw!==null&&lw<P){notes.push(`Zona del envío gratis: a ${cop(lw)} ganas igual o más que a ${cop(P)}, y quedas más barato.`);P=lw;}
+  const b=bd(P,c);
+  if(st&&P>st.med*(1+A.maxab/100)){bad=true;verdict=`No publicar todavía: necesitas ${cop(P)} y la competencia vende alrededor de ${cop(st.med)}. Negocia el costo a ${cop(maxCost(charm(st.med),minm,c))} o menos.`;}
+  else if(st){verdict=b.m>=tg?`Publicar: compite (${pct(P/st.med-1)} frente a la mediana) y deja buen margen.`:`Publicar con cuidado: compite, pero el margen queda bajo el objetivo de ${A.tgtm} %.`;}
+  else{verdict=`Precio seguro calculado. Antes de publicar, confirma que en MercadoLibre se vende cerca de ${cop(P)}.`;}
+  if(sug>0){const bs=bd(sug,c);if(bs.net<0)notes.push(`Al precio sugerido (${cop(sug)}) pierdes ${cop(-bs.net)} por venta.`);}
+  S={u,sug,c,be,fl,tp,P,b,st,verdict,bad,notes,minm};
+  render(S);save();
+}
+function render(s){
+  if(!s){["rp","rn","rm","ru"].forEach(i=>$(i).textContent="—");$("vd").textContent="Escribe lo que te cuesta el producto.";$("nt").innerHTML="";$("kp").innerHTML="";$("dz").innerHTML="";draw();return;}
+  $("vd").textContent=s.verdict;$("vd").className="verdict"+(s.bad?" bad":"");
+  $("nt").innerHTML=s.notes.map(n=>`<li>${n}</li>`).join('');
+  if(!s.b){draw();return;}
+  $("rp").textContent=cop(s.P);$("rn").textContent=cop(s.b.net);$("rm").textContent="margen neto "+pct(s.b.m);
+  $("ru").textContent=s.b.net>0?Math.ceil(A.goal/s.b.net).toLocaleString("es-CO"):"—";
+  const rows=[["Para no perder",s.be,1],[`Para ${A.minm} % neto`,s.fl,1],[`Para ${A.tgtm} % neto`,s.tp,1],["Sugerido proveedor",s.sug||null],["Mediana competencia",s.st?Math.round(s.st.med):null],["Recomendado",s.P]];
+  $("kp").innerHTML=rows.filter(r=>r[1]).map(([l,p,ch])=>{const P=ch?charm(p):p,b=bd(P,s.c);return `<tr><td>${l}</td><td class="n">${cop(P)}</td><td class="n">${cop(b.net)}</td><td class="n">${pct(b.m)}</td></tr>`}).join('');
+  const ref=s.st?charm(s.st.med):(s.sug||s.P);
+  $("neg").textContent=`Para vender a ${cop(ref)} con ${A.minm} % neto, el costo máximo a negociar con el proveedor es ${cop(maxCost(ref,s.minm,s.c))} (hoy ${cop(s.u)}).`;
+  const b=s.b;$("dh").textContent=`A dónde se van los ${cop(b.P)}`;
+  const parts=[["Producto",b.u,"c"],["Comisión",b.com+b.fix],["Envío gratis",b.ship],["IVA neto",b.vat],["ICA y otros",b.tax],["Publicidad",b.ads],["Empaque",b.pack],["Devoluciones, reclamos, daños",b.risk],["Renta",b.it],["Te queda",b.net,"p"]];
+  const mx=Math.max(...parts.map(x=>x[1]));
+  $("dz").innerHTML=parts.map(([l,v,k])=>`<div class="row"><span>${l}</span><div><div class="bar ${k||''}" style="width:${Math.max(0,v/mx*100).toFixed(1)}%"></div></div><span class="n">${cop(v)}</span></div>`).join('');
+  draw();
+}
+const svg=$("ch");
+function draw(){
+  const W=svg.clientWidth,H=svg.clientHeight;if(!W||!H)return;
+  if(!S||!S.b){svg.innerHTML="";return;}
+  const L=W<520?52:70,R=16,T=22,B=34,x0=S.u*1.1,x1=Math.max(S.P*1.45,S.u*2.6,S.sug*1.15||0);
+  const pts=[];for(let i=0;i<=240;i++){const p=x0+(x1-x0)*i/240;pts.push([p,bd(p,S.c).net]);}
+  let ymin=Math.min(0,...pts.map(p=>p[1])),ymax=Math.max(...pts.map(p=>p[1]),1);const pad=(ymax-ymin)*.08;ymin-=pad;ymax+=pad;
+  const X=p=>L+(p-x0)/(x1-x0)*(W-L-R),Y=v=>T+(ymax-v)/(ymax-ymin)*(H-T-B);
+  const path=pts.map((p,i)=>(i?"L":"M")+X(p[0]).toFixed(1)+","+Y(p[1]).toFixed(1)).join("");
+  const step=(()=>{const r=(ymax-ymin)/4,m=10**Math.floor(Math.log10(r));return [1,2,5,10].map(k=>k*m).find(k=>r/k<=1.2)})();
+  let g="";for(let v=Math.ceil(ymin/step)*step;v<=ymax;v+=step)g+=`<line x1="${L}" x2="${W-R}" y1="${Y(v)}" y2="${Y(v)}" stroke="var(--rule)"/><text x="${L-6}" y="${Y(v)+4}" text-anchor="end">${W<520?Math.round(v/1000)+"k":cop(v)}</text>`;
+  const xs=(()=>{const r=(x1-x0)/(W<520?3:5),m=10**Math.floor(Math.log10(r));return [1,2,5,10].map(k=>k*m).find(k=>r/k<=1.2)})();
+  for(let p=Math.ceil(x0/xs)*xs;p<=x1;p+=xs)g+=`<text x="${X(p)}" y="${H-10}" text-anchor="middle">${Math.round(p/1000)}k</text>`;
+  const loss=`<clipPath id="cl"><rect x="0" y="${Y(0)}" width="${W}" height="${H}"/></clipPath>`;
+  const mk=(p,lab,col,row)=>p&&p>x0&&p<x1?`<line x1="${X(p)}" x2="${X(p)}" y1="${T}" y2="${H-B}" stroke="${col}" stroke-dasharray="${col==="var(--red)"?"":"4 4"}" stroke-width="${col==="var(--red)"?2:1}"/><text x="${X(p)+4}" y="${T+12+row*18}">${lab}</text>`:"";
+  const thr=A.thr>x0&&A.thr<x1?`<rect x="${X(A.thr)}" y="${T}" width="${Math.max(0,X(Math.min(x1,A.thr*1.18))-X(A.thr))}" height="${H-T-B}" fill="var(--red)" opacity=".07"/>`:"";
+  svg.innerHTML=`${loss}${thr}${g}<line x1="${L}" x2="${W-R}" y1="${Y(0)}" y2="${Y(0)}" stroke="var(--ink)"/>
+  <path d="${path}" fill="none" stroke="var(--sl)" stroke-width="3"/><path d="${path}" fill="none" stroke="var(--red)" stroke-width="3" clip-path="url(#cl)"/>
+  ${mk(S.be,"no perder","var(--mut)",0)}${mk(S.sug,"sugerido","var(--mut)",1)}${mk(S.st&&S.st.med,"mediana","var(--mut)",2)}${mk(S.P,"recomendado","var(--red)",3)}
+  <circle cx="${X(S.P)}" cy="${Y(S.b.net)}" r="5" fill="var(--red)"/><text x="${W-R}" y="${H-B-8}" text-anchor="end">Neto por venta según el precio</text>`;
+}
+const ro=new ResizeObserver(draw);ro.observe(svg);
+
+function save(){try{localStorage.setItem("calc-meli",JSON.stringify({A}));}catch(e){}}
+$("preset").addEventListener("change",e=>{const p=PRESETS[+e.target.value];if(p[1]){$("cost").value=p[1];$("sug").value=p[2]||"";}$("mkt").value="";calc();});
+["cost","sug","mkt","strat"].forEach(i=>$(i).addEventListener("input",calc));
+$("as").addEventListener("input",e=>{const k=e.target.dataset.k;if(k){A[k]=num(e.target.value);calc();}});
+$("reset").addEventListener("click",()=>{A={...DEF};fillA();calc();});
+$("f").addEventListener("submit",e=>e.preventDefault());
+$("copy").addEventListener("click",async()=>{
+  if(!S||!S.b)return;const t=`${$("preset").selectedOptions[0].text}\nCosto: ${cop(S.u)}\nPrecio recomendado: ${cop(S.P)}\nNeto por venta: ${cop(S.b.net)} (${pct(S.b.m)})\nPara no perder: ${cop(charm(S.be))} · Para ${A.minm} %: ${cop(charm(S.fl))}\n${S.verdict}`;
+  try{await navigator.clipboard.writeText(t);$("copied").textContent="Resumen copiado.";}catch(e){$("copied").textContent="No se pudo copiar en este visor.";}
+});
+calc();
+}
+</script>
+</body>
+</html>
