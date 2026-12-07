@@ -39,7 +39,9 @@ for i, ln in enumerate(guion):
         v = np.zeros(int(d * SR)); v[len(v)//2] = .02; fuente = 'sin voz'
     else:
         k = k or kokoro()
-        v, sr = k.create(ln['voz'], voice=cfg.get('voz', 'em_alex'), speed=cfg.get('velocidad', 1.15), lang='es')
+        _voz = cfg.get('voz') or 'em_santa'
+        if _voz in ('ef_dora', 'em_alex'): _voz = 'em_santa'  # Ronald 05-12 y 07-12: esas dos voces NO («se ve feo»)
+        v, sr = k.create(ln['voz'], voice=_voz, speed=cfg.get('velocidad', 1.05), lang='es')
         v = to_sr(np.asarray(v), sr); fuente = 'kokoro'
     v = v if cfg.get('voz') == 'ninguna' and not os.path.exists(rec) else trim(v); sf.write(os.path.join(OUT, f'l{i}.wav'), v, SR); durs.append(round(len(v) / SR, 3))
     print(f'línea {i}: {durs[-1]:.2f} s ({fuente})')
