@@ -110,7 +110,9 @@ export async function auditItem(meli: MeliClient, itemId: string, catalogBySku: 
   }
 
   if (visits30d !== null && visits30d < 50)
-    audit.actions.push({ type: "promote", reason: `Solo ${visits30d} visitas en 30 días: activa Product Ads, mejora título/foto principal.` });
+    audit.actions.push({ type: "promote", reason: config.business.adsRate > 0
+      ? `Solo ${visits30d} visitas en 30 días: activa Product Ads, mejora título/foto principal.`
+      : `Solo ${visits30d} visitas en 30 días (venta orgánica): reescribe el título con las búsquedas reales, cambia la foto principal a fondo blanco, completa TODOS los atributos de la ficha, responde preguntas rápido y revisa el precio frente a la competencia.` });
   if (visits30d !== null && visits30d > 300 && audit.soldQuantity === 0)
     audit.actions.push({ type: "improve_listing", reason: "Muchas visitas sin ventas: revisa precio, fotos, envío y preguntas." });
   if ((item.available_quantity ?? 0) < 5 && item.status === "active")

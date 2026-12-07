@@ -81,7 +81,7 @@ export const config = {
     incomeTaxRate: num("INCOME_TAX_RATE", 0.35),
     /** Meta de utilidad neta mensual (después de impuestos). */
     monthlyNetGoal: num("MONTHLY_NET_GOAL", 10_000_000),
-    adsRate: num("ADS_RATE", 0.08),
+    adsRate: num("ADS_RATE", 0),
     /** Provisión adicional libre (% del precio). Los riesgos posventa van en `risk`. */
     returnsRate: num("OTHER_PROVISION_RATE", 0),
     /**

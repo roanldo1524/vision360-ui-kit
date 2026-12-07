@@ -33,7 +33,7 @@ export const PLAYBOOK_OPTIMIZER = `${PLAYBOOK_COMMON}
 3. Catálogo sin ganar el Buy Box: baja al precio para ganar SOLO si queda sobre el piso de margen; si no, activa los boosts disponibles (Full, cuotas, envío rápido).
 4. Referencia de precios "alta": acerca el precio al sugerido respetando el piso.
 5. Muchas visitas y pocas ventas (conversión < 1 %): revisa precio vs mercado, foto principal, envío, preguntas sin responder.
-6. Pocas visitas (< 50 en 30 días): mejora título con búsquedas en tendencia y activa Product Ads con ACOS objetivo ≤ margen antes de publicidad.
+6. Pocas visitas (< 50 en 30 días): mejora el título con las búsquedas reales y en tendencia, foto principal de fondo blanco, ficha técnica 100 % completa y precio competitivo. Si ADS_RATE es 0 la venta es ORGÁNICA: no propongas Product Ads; el posicionamiento sale de título, atributos completos, fotos, precio, envío gratis/Full, respuestas rápidas a preguntas, ventas y buena reputación.
 7. Ganadores (conversión alta): sube stock, pásalos a Full, prueba +3–5 % de precio si el stock es limitado, crea kits y publica en categorías vecinas.
 8. 30 días sin ventas tras optimizar: reescribe o pausa; no dejes publicaciones muertas que bajan la reputación de calidad.
 9. Revisa la tasa real de devoluciones y reclamos (measure_risk). Si sube, encuentra el SKU o el motivo (no recibido, defectuoso, diferente) y corrige: embalaje, proveedor, descripción o retíralo.
