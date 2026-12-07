@@ -79,3 +79,5 @@ Referencia: video de los bultos UREA/DAP/Triple 17 (fondo azul oscuro, mucho col
 - Temas: buscar datos INCREÍBLES pero reales (ej.: el maíz mordido suelta un olor que llama avispitas). Nada inventado.
 - Skills oficiales de Remotion instaladas en `.claude/skills/remotion-*` (leer `remotion-markup` antes de animar).
 - Licencia: Remotion es gratis para personas y empresas de hasta 3 personas; si Toro Verde tiene más, necesita licencia.
+- **Música "dopamina"** (`"musica":"dopamina","semilla":N`): canción distinta por video (tempo, tono, acordes y gancho melódico cambian con la semilla; use una semilla nueva en cada video). El "drop" cae en la 2.ª frase, sube tensión antes de cada corte y golpe en el corte. Es composición por código: los modelos de música con IA (MusicGen, etc.) están bloqueados en esta nube y los de pago no se usan.
+- **SIEMPRE LA VERDAD (Ronald, 08-12):** cada dato del guion debe ser real y comprobable. Si un dato es casi cierto, se corrige (ej.: las arrieras adultas también toman savia → "el hongo es la comida de sus crías"). Si un dibujo no está a escala, se dice.

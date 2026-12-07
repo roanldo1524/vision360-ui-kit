@@ -70,6 +70,72 @@ def pop_beat():  # canción moderna y alegre (vi-IV-I-V, 112 bpm): bombo 4x4, pa
             for k in range(16): add(mus, hat(.05 if k % 2 else .025), pos + k * b / 4 + (.012 if k % 2 else 0))
         pos += bar; c += 1
     mus *= side
+def dopamina(seed):  # canción enérgica que cambia en cada video (semilla) y va sincronizada con los cortes
+    global mus
+    r = np.random.default_rng(seed)
+    bpm = float(r.choice([118, 120, 122, 124, 126])); b = 60 / bpm; bar = 4 * b
+    root = float(r.choice([110, 116.5, 123.5, 130.8, 138.6, 146.8]))  # La, Si♭, Si, Do, Do#, Re
+    progs = [[0, 5, 9, 7], [9, 5, 0, 7], [0, 7, 9, 5], [9, 7, 5, 0], [5, 7, 9, 9]]  # grados en semitonos sobre la tónica mayor
+    prog = progs[int(r.integers(len(progs)))]
+    tri = lambda g: [g, g + (3 if g in (9, 2, 4) else 4), g + 7]
+    hz = lambda st: root * 2 ** (st / 12)
+    penta = [0, 2, 4, 7, 9, 12, 14, 16]
+    motif = [int(r.choice(penta)) if r.random() > .25 else None for _ in range(8)]
+    ritmo = r.choice([[0, 1, 1.5, 2.5, 3, 4, 5, 6.5], [0, .5, 1.5, 2, 3, 4.5, 5, 6], [0, 1, 2, 2.5, 3.5, 4, 5, 6.5]])
+    def synth(f, dur, vol, bright=.3, dec=6):
+        L = int(dur * SR); tt = np.arange(L) / SR
+        x = sum(np.sin(2 * np.pi * f * d * tt) + bright * np.sign(np.sin(2 * np.pi * f * d * tt)) for d in (1, 1.007, .993))
+        return x * np.exp(-tt * dec) * env(.003, .06, L) * vol
+    def bell(f, dur, vol):
+        L = int(dur * SR); tt = np.arange(L) / SR
+        return (np.sin(2 * np.pi * f * tt) + .5 * np.sin(2 * np.pi * f * 2.76 * tt) * np.exp(-tt * 9) + .3 * np.sin(2 * np.pi * f * 4 * tt)) * np.exp(-tt * 4.5) * env(.002, .05, L) * vol
+    def kick(vol=.6):
+        L = int(.35 * SR); tt = np.arange(L) / SR
+        return np.tanh(2 * np.sin(2 * np.pi * (42 * tt + 140 / 30 * (1 - np.exp(-tt * 30))))) * np.exp(-tt * 7) * vol
+    def noise(L): x = rng.normal(0, 1, L); return x - np.convolve(x, np.ones(4) / 4, 'same')
+    def clap(vol=.2):
+        L = int(.22 * SR); tt = np.arange(L) / SR
+        return noise(L) * (np.exp(-tt * 20) + .7 * np.exp(-((tt - .01) * 400) ** 2) + .5 * np.exp(-((tt - .02) * 400) ** 2)) * vol
+    def hat(vol, dec=90):
+        L = int(.12 * SR); tt = np.arange(L) / SR; return noise(L) * np.exp(-tt * dec) * vol
+    def bass(f, dur, vol=.16):
+        L = int(dur * SR); tt = np.arange(L) / SR
+        return np.tanh(1.6 * (np.sin(2 * np.pi * f * tt) + .35 * np.sin(4 * np.pi * f * tt))) * env(.005, .08, L) * vol
+    def riser(at, dur, vol=.09):  # ruido que sube + tono que sube: tensión antes del corte
+        L = int(dur * SR); tt = np.arange(L) / SR; e = (tt / dur) ** 2.2
+        sw = np.sin(2 * np.pi * np.cumsum(300 + 1500 * e) / SR) * .35
+        add(mus, (noise(L) * .6 + sw) * e * vol, at - dur)
+    def impacto(at, vol=.5):
+        L = int(1.2 * SR); tt = np.arange(L) / SR
+        add(mus, np.sin(2 * np.pi * (35 * tt + 80 / 6 * (1 - np.exp(-tt * 6)))) * np.exp(-tt * 3) * vol, at)
+        add(mus, noise(L) * np.exp(-tt * 2.5) * vol * .25, at)
+    drop = ST[1] if len(ST) > 1 else 2.0
+    start = drop - bar * np.ceil(drop / bar)  # compás alineado: el "drop" cae justo en la segunda frase
+    ask = ST[-1] if len(ST) > 2 else D
+    side = np.ones(n); pos = start; c = 0
+    while pos < D:
+        ch = [hz(g) for g in tri(prog[c % 4])]; main = drop - .05 <= pos < END + .2; breakd = ask - .05 <= pos < ask + bar - .1
+        for k in range(8):  # acordes sincopados
+            if k in (0, 3, 6) or (k == 7 and c % 2): [add(mus, synth(f * 2, .4, .016 if main else .022, .25, 8), pos + k * b / 2) for f in ch]
+        if main and not breakd:
+            for k, st in enumerate(ritmo):  # gancho melódico (se repite: se pega)
+                m = motif[k]
+                if m is not None: add(mus, bell(hz(m) * 4, .5, .03), pos + st * b / 2)
+            for st in (0, .75, 1.5, 2, 2.75, 3.5): add(mus, bass(ch[0] / 2 if st % 1 == 0 else ch[0], .3), pos + st * b)
+            for k in range(4):
+                add(mus, kick(), pos + k * b); i = int((pos + k * b) * SR); L = int(.2 * SR)
+                if 0 <= i < n: seg = side[i:i + L]; side[i:i + L] = np.minimum(seg, np.linspace(.45, 1, L)[:len(seg)])
+            for k in (1, 3): add(mus, clap(), pos + k * b)
+            for k in range(16): add(mus, hat(.045 if k % 2 else .02), pos + k * b / 4 + (.01 if k % 2 else 0))
+            for k in range(4): add(mus, hat(.035, 18), pos + k * b + b / 2)
+        pos += bar; c += 1
+    # intro: redoble que acelera hasta el drop
+    for k in range(16):
+        tk = drop - 2 * b + 2 * b * (1 - (1 - k / 16) ** 1.4)
+        add(mus, clap(.05 + .1 * k / 16), tk)
+    riser(drop, 2 * b, .1); impacto(drop, .55)
+    for a in ST[2:]: riser(a, .7, .06); impacto(a, .3)
+    mus *= side
 def cancion(path):  # canción que pone Ronald en musica/ (se repite si es corta)
     global mus
     import subprocess, tempfile
@@ -82,6 +148,7 @@ while cfg.get('musica', 'guitarra') == 'guitarra' and pos < D:
     add(mus, note(ch[0] / 2, 3.4, .07, harm=(1, .3)), pos); pos += 4 * beat; ci += 1
 if cfg.get('musica') == 'ciencia': ciencia()
 if cfg.get('musica') == 'pop': pop_beat()
+if cfg.get('musica') == 'dopamina': dopamina(cfg.get('semilla', 7))
 if cfg.get('musica', '').endswith(('.mp3', '.wav', '.m4a')): cancion(os.path.join(P, cfg['musica']) if not os.path.isabs(cfg['musica']) else cfg['musica'])
 def whoosh(at, dur=.5, vol=.5):
     L = int(dur * SR); x = np.convolve(rng.normal(0, 1, L), np.ones(30) / 30, 'same'); add(sfx, x * np.sin(np.linspace(0, np.pi, L)) ** 2 * vol, at)
@@ -89,7 +156,7 @@ def pop(at, f=900, vol=.12):
     L = int(.12 * SR); tt = np.arange(L) / SR; add(sfx, np.sin(2 * np.pi * (f + 600 * np.exp(-tt * 40)) * tt) * np.exp(-tt * 35) * vol, at)
 def chime(at):
     for f, d in ((784, 0), (988, .2), (1175, .4)): add(sfx, note(f, 1.5, .08), at + d)
-for a in ST[1:]: whoosh(a - .15)
+for a in ST[1:]: whoosh(a - .15, .5, .25 if cfg.get('musica') == 'dopamina' else .5)
 cj = os.path.join(OUT, 'chunks.json')
 if os.path.exists(cj):
     for c in json.load(open(cj))[1:]: pop(c['t0'], 1400, .035)
@@ -107,7 +174,7 @@ voice = np.tanh(voice * 2.2) / np.tanh(2.2)
 rms = lambda x: np.sqrt(np.mean(x[np.abs(x) > 1e-4] ** 2)) if np.any(np.abs(x) > 1e-4) else 0
 if cfg.get('voz') == 'ninguna': voice[:] = 0
 REF = rms(voice) or .12  # sin voz: la música manda
-mus *= (REF / rms(mus)) * 10 ** ((cfg.get('musica_db', -15 if cfg.get('musica') == 'pop' else -17) if rms(voice) else 0) / 20)
+mus *= (REF / rms(mus)) * 10 ** ((cfg.get('musica_db', -14 if cfg.get('musica') in ('pop', 'dopamina') else -17) if rms(voice) else 0) / 20)
 ev = np.convolve(np.abs(voice), np.ones(int(.2 * SR)) / int(.2 * SR), 'same'); duck = 1 - .45 * np.clip(ev / (ev.max() + 1e-9) * 4, 0, 1) if rms(voice) else 1
 sfx *= REF / max(rms(sfx), 1e-9) * 10 ** (-14 / 20)
 out = voice + mus * duck + sfx; fo = int(1.2 * SR); out[-fo:] *= np.linspace(1, 0, fo); out = out / np.max(np.abs(out)) * .9
