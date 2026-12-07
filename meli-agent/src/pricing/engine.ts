@@ -1,0 +1,282 @@
+/**
+ * Motor de precios — funciones puras, sin red. Todo en la moneda del sitio.
+ *
+ * Utilidad neta por unidad a un precio P:
+ *   neto(P) = P − costo − envío(P) − comisión(P) − P·(impuestos + ads + devoluciones)
+ * La comisión y el envío dependen del precio (cargo fijo bajo un umbral, envío gratis
+ * obligatorio sobre otro umbral), por eso se reciben como funciones y se itera.
+ */
+
+export interface CostInputs {
+  /** Costo del producto puesto en bodega (compra + flete de entrada + empaque). */
+  unitCost: number;
+  /** Comisión variable de MercadoLibre como fracción (0.15 = 15 %). */
+  commissionRate: number;
+  /** Cargo fijo por venta según el precio (0 si no aplica). */
+  fixedFee?: (price: number) => number;
+  /** Costo de envío que paga el vendedor según el precio (0 si lo paga el comprador). */
+  shippingCost?: (price: number) => number;
+  /** Otros impuestos sobre la venta bruta (ej. ICA, GMF) como fracción del precio. */
+  taxRate: number;
+  /**
+   * IVA (0.19 en Colombia) si eres responsable de IVA. Se asume que el precio, el costo,
+   * la comisión y el envío incluyen IVA: se paga el IVA generado menos el descontable.
+   */
+  vatRate?: number;
+  /** Impuesto de renta sobre la utilidad (0.35 en Colombia, persona jurídica). */
+  incomeTaxRate?: number;
+  /** Publicidad (ACOS) como fracción del precio. */
+  adsRate: number;
+  /** Provisión de devoluciones como fracción del precio. */
+  returnsRate: number;
+}
+
+export interface Breakdown {
+  price: number;
+  commission: number;
+  fixedFee: number;
+  shipping: number;
+  taxes: number;
+  ads: number;
+  returns: number;
+  unitCost: number;
+  /** IVA neto a pagar (generado − descontable). */
+  vat: number;
+  /** Utilidad antes de impuesto de renta. */
+  profitBeforeIncomeTax: number;
+  /** Provisión de impuesto de renta. */
+  incomeTax: number;
+  /** Utilidad NETA libre: después de todos los costos e impuestos. */
+  netProfit: number;
+  /** Margen neto sobre el precio de venta. */
+  margin: number;
+  /** Retorno sobre el costo del producto. */
+  roi: number;
+}
+
+const round2 = (n: number) => Math.round(n * 100) / 100;
+
+export function breakdown(price: number, c: CostInputs): Breakdown {
+  const commission = price * c.commissionRate;
+  const fixedFee = c.fixedFee?.(price) ?? 0;
+  const shipping = c.shippingCost?.(price) ?? 0;
+  const taxes = price * c.taxRate;
+  const ads = price * c.adsRate;
+  const returns = price * c.returnsRate;
+  const v = c.vatRate ?? 0;
+  // IVA generado sobre el precio menos IVA descontable de costo, comisión, envío y pauta.
+  const vat = Math.max(0, (price - c.unitCost - commission - fixedFee - shipping - ads) * (v / (1 + v)));
+  const profitBeforeIncomeTax = price - c.unitCost - commission - fixedFee - shipping - taxes - ads - returns - vat;
+  const incomeTax = Math.max(0, profitBeforeIncomeTax) * (c.incomeTaxRate ?? 0);
+  const netProfit = profitBeforeIncomeTax - incomeTax;
+  return {
+    price: round2(price),
+    commission: round2(commission),
+    fixedFee: round2(fixedFee),
+    shipping: round2(shipping),
+    taxes: round2(taxes),
+    ads: round2(ads),
+    returns: round2(returns),
+    unitCost: round2(c.unitCost),
+    vat: round2(vat),
+    profitBeforeIncomeTax: round2(profitBeforeIncomeTax),
+    incomeTax: round2(incomeTax),
+    netProfit: round2(netProfit),
+    margin: price > 0 ? netProfit / price : 0,
+    roi: c.unitCost > 0 ? netProfit / c.unitCost : 0,
+  };
+}
+
+/**
+ * Precio MÍNIMO que deja `margin` neto (después de impuestos). La función de margen no es
+ * monótona (el envío gratis obligatorio aparece al cruzar un umbral), así que se hace un
+ * barrido grueso para encontrar el primer precio factible y luego bisección. Null si es imposible.
+ */
+export function priceForMargin(margin: number, c: CostInputs): number | null {
+  const ok = (p: number) => breakdown(p, c).margin >= margin - 1e-9;
+  const lo = Math.max(c.unitCost, 1);
+  let hi = lo * 2;
+  let guard = 0;
+  while (!ok(hi) && guard++ < 12) hi *= 2;
+  if (!ok(hi)) return null;
+  const steps = 800;
+  let prev = lo;
+  for (let i = 1; i <= steps; i++) {
+    const p = lo + ((hi - lo) * i) / steps;
+    if (ok(p)) {
+      let a = prev;
+      let b = p;
+      for (let k = 0; k < 60; k++) {
+        const m = (a + b) / 2;
+        if (ok(m)) b = m;
+        else a = m;
+      }
+      return b;
+    }
+    prev = p;
+  }
+  return hi;
+}
+
+export interface PriceStats {
+  count: number;
+  min: number;
+  p10: number;
+  p25: number;
+  median: number;
+  p75: number;
+  p90: number;
+  max: number;
+  mean: number;
+}
+
+export function quantile(sorted: number[], q: number): number {
+  if (sorted.length === 0) return NaN;
+  const pos = (sorted.length - 1) * q;
+  const lo = Math.floor(pos);
+  const hi = Math.ceil(pos);
+  const a = sorted[lo]!;
+  const b = sorted[hi]!;
+  return a + (b - a) * (pos - lo);
+}
+
+/** Estadísticas robustas: descarta valores atípicos con la regla de Tukey (1.5·IQR). */
+export function priceStats(prices: number[]): PriceStats | null {
+  const clean = prices.filter((p) => Number.isFinite(p) && p > 0).sort((a, b) => a - b);
+  if (clean.length === 0) return null;
+  let data = clean;
+  if (clean.length >= 8) {
+    const q1 = quantile(clean, 0.25);
+    const q3 = quantile(clean, 0.75);
+    const iqr = q3 - q1;
+    data = clean.filter((p) => p >= q1 - 1.5 * iqr && p <= q3 + 1.5 * iqr);
+  }
+  return {
+    count: data.length,
+    min: data[0]!,
+    p10: quantile(data, 0.1),
+    p25: quantile(data, 0.25),
+    median: quantile(data, 0.5),
+    p75: quantile(data, 0.75),
+    p90: quantile(data, 0.9),
+    max: data[data.length - 1]!,
+    mean: data.reduce((s, x) => s + x, 0) / data.length,
+  };
+}
+
+/** Redondeo psicológico: COP/CLP/ARS terminan en 900; MXN/BRL/PEN/UYU en ,90. */
+export function charmPrice(price: number, currency: string): number {
+  if (["COP", "CLP", "ARS"].includes(currency)) {
+    // ≥ 10.000 → termina en …900 ; menor → termina en …90
+    if (price >= 10_000) return Math.ceil((price + 100) / 1000) * 1000 - 100;
+    return Math.ceil((price + 10) / 100) * 100 - 10;
+  }
+  return Math.round((Math.ceil(price + 0.1) - 0.1) * 100) / 100;
+}
+
+export type Strategy = "penetration" | "competitive" | "premium";
+
+export interface Recommendation {
+  strategy: Strategy;
+  recommendedPrice: number;
+  breakdown: Breakdown;
+  floorPrice: number | null;
+  targetPrice: number | null;
+  marketTarget: number | null;
+  positionVsMedian: number | null;
+  verdict: "ok" | "margin_below_target" | "not_competitive" | "impossible";
+  notes: string[];
+}
+
+/**
+ * Combina el piso de rentabilidad con la posición en el mercado.
+ * - penetration: apunta al p25 menos 1 % (ganar Buy Box/volumen)
+ * - competitive: apunta a la mediana
+ * - premium:     apunta al p75 (marca, mejor ficha, Full, cuotas)
+ * Nunca recomienda por debajo del piso de margen mínimo.
+ */
+export function recommendPrice(params: {
+  costs: CostInputs;
+  market: PriceStats | null;
+  strategy: Strategy;
+  minMargin: number;
+  targetMargin: number;
+  currency: string;
+}): Recommendation {
+  const { costs, market, strategy, minMargin, targetMargin, currency } = params;
+  const notes: string[] = [];
+  const floor = priceForMargin(minMargin, costs);
+  const target = priceForMargin(targetMargin, costs);
+
+  if (floor === null) {
+    const b = breakdown(costs.unitCost * 2, costs);
+    return {
+      strategy, recommendedPrice: NaN, breakdown: b, floorPrice: null, targetPrice: null,
+      marketTarget: null, positionVsMedian: null, verdict: "impossible",
+      notes: ["Las tasas (comisión+impuestos+ads+devoluciones+margen) suman ≥ 100 %: revisa la estructura de costos."],
+    };
+  }
+
+  let marketTarget: number | null = null;
+  if (market && market.count >= 3) {
+    marketTarget =
+      strategy === "penetration" ? market.p25 * 0.99 : strategy === "premium" ? market.p75 : market.median;
+  } else {
+    notes.push("Pocos competidores comparables: se usa el precio de margen objetivo.");
+  }
+
+  let price = marketTarget ?? target ?? floor;
+  let verdict: Recommendation["verdict"] = "ok";
+  if (price < floor) {
+    notes.push(
+      `El precio de mercado (${Math.round(price)}) no cubre el margen mínimo de ${(minMargin * 100).toFixed(0)} %; se sube al piso.`,
+    );
+    price = floor;
+    verdict = market && floor > market.p75 ? "not_competitive" : "margin_below_target";
+  } else if (target !== null && price < target) {
+    verdict = "margin_below_target";
+    notes.push("Rentable, pero por debajo del margen objetivo: compensa con volumen, Full o mejor costo.");
+  }
+
+  price = charmPrice(price, currency);
+  if (breakdown(price, costs).margin < minMargin) price = charmPrice(floor * 1.001, currency);
+  const b = breakdown(price, costs);
+  if (verdict === "not_competitive") {
+    notes.push("Tu costo es alto frente al mercado: negocia con proveedor, cambia a Clásica, o arma kits/combos.");
+  }
+  return {
+    strategy,
+    recommendedPrice: price,
+    breakdown: b,
+    floorPrice: floor,
+    targetPrice: target,
+    marketTarget,
+    positionVsMedian: market ? price / market.median - 1 : null,
+    verdict,
+    notes,
+  };
+}
+
+/**
+ * Plan de meta mensual: cuántas unidades y publicaciones se necesitan para una utilidad neta.
+ * `salesPerListingPerMonth` es la venta media por publicación (mídelo con monthly_orders).
+ */
+export function planGoal(params: {
+  monthlyNetGoal: number;
+  avgNetProfitPerUnit: number;
+  salesPerListingPerMonth: number;
+  activeListings: number;
+  dailyNewListings: number;
+}) {
+  const { monthlyNetGoal, avgNetProfitPerUnit, salesPerListingPerMonth, activeListings, dailyNewListings } = params;
+  const unitsNeeded = avgNetProfitPerUnit > 0 ? Math.ceil(monthlyNetGoal / avgNetProfitPerUnit) : Infinity;
+  const listingsNeeded = salesPerListingPerMonth > 0 ? Math.ceil(unitsNeeded / salesPerListingPerMonth) : Infinity;
+  const missing = Math.max(0, listingsNeeded - activeListings);
+  return {
+    unitsNeeded,
+    ordersPerDay: Math.ceil(unitsNeeded / 30),
+    listingsNeeded,
+    missingListings: missing,
+    daysToReachAtCurrentPace: dailyNewListings > 0 ? Math.ceil(missing / dailyNewListings) : Infinity,
+  };
+}

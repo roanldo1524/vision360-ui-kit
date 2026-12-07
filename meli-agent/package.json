@@ -1,0 +1,28 @@
+{
+  "name": "meli-agent",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Agente de marketing para MercadoLibre: investigación de mercado, precios competitivos con margen y generación/publicación de anuncios.",
+  "type": "module",
+  "engines": {
+    "node": ">=20"
+  },
+  "bin": {
+    "meli-agent": "./src/cli.ts"
+  },
+  "scripts": {
+    "cli": "tsx src/cli.ts",
+    "agent": "tsx src/cli.ts agent",
+    "typecheck": "tsc --noEmit",
+    "test": "node --import tsx --test test/*.test.ts"
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "^1.17.0",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@types/node": "^22.20.7",
+    "tsx": "^4.23.15",
+    "typescript": "^7.0.2"
+  }
+}

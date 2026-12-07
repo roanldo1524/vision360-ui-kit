@@ -1,0 +1,95 @@
+import fs from "node:fs";
+import path from "node:path";
+
+/** Carga simple de .env (sin dependencias). Las variables ya definidas en el entorno ganan. */
+function loadDotEnv(file = path.resolve(process.cwd(), ".env")): void {
+  if (!fs.existsSync(file)) return;
+  for (const line of fs.readFileSync(file, "utf8").split(/\r?\n/)) {
+    const m = line.match(/^\s*([A-Z0-9_]+)\s*=\s*(.*)\s*$/);
+    if (!m) continue;
+    const [, key, raw] = m;
+    if (key && process.env[key] === undefined) {
+      process.env[key] = (raw ?? "").replace(/^["']|["']$/g, "");
+    }
+  }
+}
+loadDotEnv();
+
+const num = (name: string, def: number): number => {
+  const v = process.env[name];
+  if (v === undefined || v === "") return def;
+  const n = Number(v);
+  if (!Number.isFinite(n)) throw new Error(`Variable ${name} inválida: ${v}`);
+  return n;
+};
+
+export type SiteId = "MCO" | "MLM" | "MLA" | "MLC" | "MLB" | "MPE" | "MLU" | (string & {});
+
+export const SITE_CURRENCY: Record<string, string> = {
+  MCO: "COP", MLM: "MXN", MLA: "ARS", MLC: "CLP", MLB: "BRL", MPE: "PEN", MLU: "UYU",
+};
+
+/** Dominio de autorización OAuth por país. */
+export const SITE_AUTH_DOMAIN: Record<string, string> = {
+  MCO: "auth.mercadolibre.com.co",
+  MLM: "auth.mercadolibre.com.mx",
+  MLA: "auth.mercadolibre.com.ar",
+  MLC: "auth.mercadolibre.cl",
+  MLB: "auth.mercadolivre.com.br",
+  MPE: "auth.mercadolibre.com.pe",
+  MLU: "auth.mercadolibre.com.uy",
+};
+
+/**
+ * Umbral desde el cual el envío gratis es obligatorio (lo paga el vendedor).
+ * VERIFICA el valor vigente en tu país y ajústalo con FREE_SHIPPING_THRESHOLD.
+ */
+const DEFAULT_FREE_SHIPPING: Record<string, number> = {
+  MCO: 60_000, MLM: 299, MLA: 33_000, MLC: 19_990, MLB: 79, MPE: 99, MLU: 1_500,
+};
+
+export const config = {
+  siteId: (process.env.MELI_SITE_ID ?? "MCO") as SiteId,
+  get currency(): string {
+    return SITE_CURRENCY[this.siteId] ?? "USD";
+  },
+  meli: {
+    apiBase: process.env.MELI_API_BASE ?? "https://api.mercadolibre.com",
+    clientId: process.env.MELI_CLIENT_ID ?? "",
+    clientSecret: process.env.MELI_CLIENT_SECRET ?? "",
+    redirectUri: process.env.MELI_REDIRECT_URI ?? "https://localhost/callback",
+    tokenFile: path.resolve(process.cwd(), process.env.MELI_TOKEN_FILE ?? "data/meli-token.json"),
+  },
+  claude: {
+    model: process.env.CLAUDE_MODEL ?? "claude-opus-5-5",
+    effort: (process.env.CLAUDE_EFFORT ?? "high") as "low" | "medium" | "high" | "xhigh" | "max",
+  },
+  business: {
+    /** Márgenes NETOS después de impuestos. */
+    minMargin: num("MIN_MARGIN", 0.08),
+    targetMargin: num("TARGET_MARGIN", 0.15),
+    /** Otros impuestos sobre venta bruta (ICA, GMF…). */
+    taxRate: num("TAX_RATE", 0.015),
+    /** IVA (0 si no eres responsable de IVA). */
+    vatRate: num("VAT_RATE", 0.19),
+    /** Provisión de renta sobre la utilidad. */
+    incomeTaxRate: num("INCOME_TAX_RATE", 0.35),
+    /** Meta de utilidad neta mensual (después de impuestos). */
+    monthlyNetGoal: num("MONTHLY_NET_GOAL", 10_000_000),
+    adsRate: num("ADS_RATE", 0.08),
+    returnsRate: num("RETURNS_RATE", 0.02),
+    defaultListingType: process.env.DEFAULT_LISTING_TYPE ?? "gold_pro",
+    /** logistic_type para cotizar comisiones/envío: drop_off | cross_docking | fulfillment | self_service */
+    logisticType: process.env.LOGISTIC_TYPE ?? "drop_off",
+    get freeShippingThreshold(): number {
+      return num("FREE_SHIPPING_THRESHOLD", DEFAULT_FREE_SHIPPING[config.siteId] ?? Infinity);
+    },
+    /** Garantía por defecto para sale_terms */
+    warrantyType: process.env.WARRANTY_TYPE ?? "Garantía del vendedor",
+    warrantyTime: process.env.WARRANTY_TIME ?? "90 días",
+    /** Meta diaria de publicaciones nuevas */
+    dailyTarget: num("DAILY_TARGET", 20),
+  },
+  dryRun: (process.env.DRY_RUN ?? "true").toLowerCase() !== "false",
+  dataDir: path.resolve(process.cwd(), "data"),
+};

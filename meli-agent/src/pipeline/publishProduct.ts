@@ -1,0 +1,99 @@
+import { config } from "../config.ts";
+import { MeliClient } from "../meli/client.ts";
+import type { Product } from "../catalog/products.ts";
+import { MarketResearch, type MarketReport } from "../research/market.ts";
+import { PriceQuoter, type Quote } from "../pricing/quote.ts";
+import { generateListing, repairListing, type ListingDraft } from "../listings/generator.ts";
+import { Publisher, buildItemBody, isUserProductSeller, type PublishResult } from "../listings/publisher.ts";
+import type { Strategy } from "../pricing/engine.ts";
+import { saveRecord } from "../store.ts";
+import { sourcePictures, type PictureSourcing } from "../listings/pictures.ts";
+
+export interface ProductRun {
+  sku: string;
+  startedAt: string;
+  finishedAt?: string;
+  market?: Pick<MarketReport, "category" | "stats" | "warnings" | "bestSellerCount"> & { competitorCount: number };
+  quote?: Quote;
+  draft?: ListingDraft;
+  pictures?: Omit<PictureSourcing, "checks">;
+  result: PublishResult;
+  repairs: number;
+}
+
+/**
+ * Flujo completo para UN producto:
+ * investigación → categoría y ficha técnica → precio con costos reales → copy con Claude →
+ * validación oficial → autocorrección (hasta 2 veces) → publicación (si DRY_RUN=false).
+ */
+export async function publishProduct(
+  meli: MeliClient,
+  inputProduct: Product,
+  opts: { strategy?: Strategy; dryRun?: boolean; maxRepairs?: number } = {},
+): Promise<ProductRun> {
+  let product = inputProduct;
+  const run: ProductRun = { sku: product.sku, startedAt: new Date().toISOString(), result: { sku: product.sku, status: "error" }, repairs: 0 };
+  const research = new MarketResearch(meli);
+  const quoter = new PriceQuoter(meli);
+  const publisher = new Publisher(meli);
+
+  try {
+    const existing = await publisher.findBySku(product.sku);
+    if (existing) {
+      run.result = { sku: product.sku, status: "duplicate", itemId: existing };
+      return run;
+    }
+
+    const pics = await sourcePictures(meli, product);
+    run.pictures = { pictures: pics.pictures, source: pics.source, catalogProductId: pics.catalogProductId, warnings: pics.warnings };
+    if (pics.pictures.length === 0) {
+      run.result = { sku: product.sku, status: "invalid", causes: [{ message: pics.warnings.join(" ") || "Sin fotos válidas." }] };
+      return run;
+    }
+    product = { ...product, pictures: pics.pictures };
+
+    const query = [product.name, product.brand].filter(Boolean).join(" ");
+    const market = await research.research(query, product.categoryId);
+    run.market = { category: market.category, stats: market.stats, warnings: market.warnings,
+      bestSellerCount: market.bestSellerCount, competitorCount: market.competitors.length };
+    const categoryId = product.categoryId ?? market.category?.category_id;
+    if (!categoryId) throw new Error("No se pudo determinar la categoría. Define categoryId en el catálogo.");
+
+    const [attributes, quote] = await Promise.all([
+      research.categoryAttributes(categoryId),
+      quoter.quote({ product, categoryId, market: market.stats, strategy: opts.strategy }),
+    ]);
+    run.quote = quote;
+    if (quote.verdict === "impossible" || !Number.isFinite(quote.recommendedPrice)) {
+      run.result = { sku: product.sku, status: "invalid", causes: [{ message: `Precio imposible: ${quote.notes.join(" ")}` }] };
+      return run;
+    }
+
+    let draft = await generateListing({
+      product, siteId: config.siteId, categoryId, categoryName: market.category?.category_name, attributes,
+      competitorTitles: market.competitors.map((c) => c.title),
+      trendKeywords: market.trendKeywords,
+      priceContext: `Precio de venta ${quote.recommendedPrice} ${config.currency}; mediana del mercado ${market.stats?.median ?? "s/d"}.`,
+    });
+
+    const userProductSeller = await isUserProductSeller(meli);
+    const maxRepairs = opts.maxRepairs ?? 2;
+    for (;;) {
+      run.draft = draft;
+      const body = buildItemBody({ product, draft, categoryId, price: quote.recommendedPrice, listingType: quote.listingType, userProductSeller });
+      if (pics.catalogProductId) body.catalog_product_id = pics.catalogProductId;
+      run.result = await publisher.publish({ product, body, description: draft.description, dryRun: opts.dryRun });
+      if (run.result.status !== "invalid" || !run.result.causes?.length || run.repairs >= maxRepairs) break;
+      // Si el problema es del producto (sin fotos/stock) no hay nada que el copy pueda corregir.
+      if (product.pictures.length === 0 || product.stock <= 0) break;
+      run.repairs++;
+      draft = await repairListing({ draft, causes: run.result.causes, attributes, product });
+    }
+  } catch (e) {
+    run.result = { sku: product.sku, status: "error", error: (e as Error).message };
+  } finally {
+    run.finishedAt = new Date().toISOString();
+    saveRecord("runs", `${run.startedAt.slice(0, 10)}_${product.sku}`, run);
+  }
+  return run;
+}
