@@ -8,3 +8,6 @@
 - 2026-12-06-1: la pelea bajo tierra (maleza vs cultivo: agua, nitrógeno, luz; primeras semanas) · CIENCIA con voz
 - 2026-12-06-2: hojas amarillas: abajo = nitrógeno, arriba con venas verdes = hierro, encharcado = raíz sin aire · CIENCIA con voz
 - 2026-12-06-3: antes del invierno: zanjas, techos y canales, cobertura en lomas, guardar en seco · lista 1-2-3 (fuera del nicho)
+- 2026-12-07-1: lombrices, las obreras del suelo (túneles, grumitos, mezcla; prueba de la palada) · CIENCIA con voz
+- 2026-12-07-2: cada hoja es una fábrica (aire + agua + luz → azúcar; alimenta a los microbios) · CIENCIA con voz
+- 2026-12-07-3: cuide la espalda al alzar bultos (rodillas, carga pegada, no girar, pedir ayuda) · fuera del nicho, con voz
