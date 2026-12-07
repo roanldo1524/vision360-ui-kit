@@ -66,8 +66,8 @@ export const config = {
   },
   business: {
     /** Márgenes NETOS después de impuestos. */
-    minMargin: num("MIN_MARGIN", 0.08),
-    targetMargin: num("TARGET_MARGIN", 0.15),
+    minMargin: num("MIN_MARGIN", 0.15),
+    targetMargin: num("TARGET_MARGIN", 0.2),
     /** Otros impuestos sobre venta bruta (ICA, GMF…). */
     taxRate: num("TAX_RATE", 0.015),
     /** IVA (0 si no eres responsable de IVA). */

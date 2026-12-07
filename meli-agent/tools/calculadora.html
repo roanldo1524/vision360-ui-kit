@@ -135,7 +135,7 @@ const PRESETS=[
   ["Bb26292 Explo Slim 2 lupas",42000,80000],
   ["Explo Slim 4 lupas con regulador",50000,0],
   ["Otro producto",0,0]];
-const DEF={com:18,fix:3000,ship:12000,thr:60000,iva:19,ica:1.5,renta:35,ads:8,pack:1500,ret:5,cla:2,dam:1,war:1,uns:30,inc:3000,minm:8,tgtm:15,maxab:10,goal:10000000};
+const DEF={com:18,fix:3000,ship:12000,thr:60000,iva:19,ica:1.5,renta:35,ads:8,pack:1500,ret:5,cla:2,dam:1,war:1,uns:30,inc:3000,minm:15,tgtm:20,maxab:10,goal:10000000};
 const LAB={com:"Comisión MercadoLibre %",fix:"Cargo fijo bajo el umbral $",ship:"Envío gratis que pagas $",thr:"Umbral de envío gratis $",iva:"IVA % (0 si no eres responsable)",ica:"ICA y otros % de la venta",renta:"Renta % de la utilidad",ads:"Publicidad % de la venta",pack:"Empaque por unidad $",ret:"Devoluciones %",cla:"Reclamos perdidos %",dam:"Mercancía dañada %",war:"Garantías %",uns:"De lo devuelto, no revendible %",inc:"Gestión por incidente $",minm:"Margen neto mínimo %",tgtm:"Margen neto objetivo %",maxab:"Máximo sobre la mediana %",goal:"Meta neta mensual $"};
 const $=id=>document.getElementById(id);
 const num=v=>{const n=parseFloat(String(v).replace(/[^\d.,-]/g,'').replace(/\.(?=\d{3}(\D|$))/g,'').replace(',','.'));return isFinite(n)?n:0};
