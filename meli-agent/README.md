@@ -70,6 +70,26 @@ npm run cli -- daily --catalog data/catalogo.json
 
 No copia fotos de otros vendedores: MercadoLibre lo detecta y suspende publicaciones.
 
+### Investigación del producto real (`PHOTO_SEARCH=true`)
+
+Antes de publicar, el agente investiga en internet **el mismo producto** (fabricantes, mayoristas,
+catálogos de importadores; nunca publicaciones de MercadoLibre):
+
+* Junta fotos **reales** del producto y las verifica con visión contra la foto del proveedor: tiene
+  que ser exactamente el mismo producto, sin marcas de agua ni logos de otros. La de fondo blanco
+  queda de portada. **No genera imágenes con IA.**
+* Arma una ficha técnica con datos que salen de la descripción del proveedor o de fuentes del mismo
+  producto (con su enlace). Si una fuente contradice al proveedor, manda el proveedor.
+* Anota cómo lo buscan los compradores, para títulos que posicionan y convencen.
+
+Se guarda en `data/intel/` y se reutiliza 30 días para todas las variantes de color.
+Para revisar un producto: `npm run cli -- intel DROPI-2369870-2564624 --catalog data/catalogo.json`.
+
+### Venta por kit o por par
+
+`import-dropi ... --pack "pepino=2"` publica en par todo lo que tenga "pepino" en el nombre: el costo
+se multiplica por 2, el stock se divide entre 2 y el título y la descripción dicen "Par".
+
 ## Instalación
 
 ```bash

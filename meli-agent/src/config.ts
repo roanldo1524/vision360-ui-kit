@@ -64,6 +64,11 @@ export const config = {
     model: process.env.CLAUDE_MODEL ?? "claude-opus-5-5",
     effort: (process.env.CLAUDE_EFFORT ?? "high") as "low" | "medium" | "high" | "xhigh" | "max",
   },
+  /** Investigación profunda del producto real en internet (fotos reales + ficha verificada). */
+  photoSearch: {
+    enabled: (process.env.PHOTO_SEARCH ?? "true") !== "false",
+    cacheDays: num("PHOTO_SEARCH_CACHE_DAYS", 30),
+  },
   business: {
     /** Márgenes NETOS después de impuestos. */
     minMargin: num("MIN_MARGIN", 0.15),

@@ -54,7 +54,7 @@ export function buildItemBody(params: {
     category_id: categoryId,
     price: Math.round(price * 100) / 100,
     currency_id: config.currency,
-    available_quantity: product.stock,
+    available_quantity: Math.floor(product.stock / (product.packSize ?? 1)),
     buying_mode: "buy_it_now",
     listing_type_id: listingType,
     condition: product.condition,

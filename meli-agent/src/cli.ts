@@ -3,6 +3,7 @@ import readline from "node:readline/promises";
 import { stdin, stdout } from "node:process";
 import { parseArgs } from "node:util";
 import { config } from "./config.ts";
+import { researchProduct, mergePictures } from "./research/productIntel.ts";
 import { MeliClient } from "./meli/client.ts";
 import { loadProducts, type Product } from "./catalog/products.ts";
 import { MarketResearch } from "./research/market.ts";
@@ -12,7 +13,7 @@ import { runDaily } from "./pipeline/daily.ts";
 import { runOptimize, monthlyOrders } from "./pipeline/optimize.ts";
 import { SalesAgent, type AgentRole } from "./agent/agent.ts";
 import { measureRisk } from "./research/risk.ts";
-import { importDropiFiles } from "./catalog/dropi.ts";
+import { importDropiFiles, applyPackRules } from "./catalog/dropi.ts";
 import { screenCatalog } from "./pipeline/screen.ts";
 import fs from "node:fs";
 
@@ -23,9 +24,12 @@ Uso: npm run cli -- <comando> [opciones]
   auth [CODE]                 Sin CODE muestra la URL de autorización; con CODE guarda el token.
   import-dropi <archivo...>   Convierte el catálogo del proveedor de Dropi (JSON o CSV) al formato del agente.
                               --out data/catalogo.json  --supplier "<nombre>" (filtra un proveedor)
+                              --pack "pepino=2" (vender en par los que contengan "pepino")
   screen                      Evalúa TODO el catálogo (sin publicar): utilidad, competitividad y
                               costo máximo negociable con el proveedor. El Publicador usa este ranking.
   research "<búsqueda>"       Investigación de mercado (categoría, más vendidos, precios, tendencias).
+  intel <SKU>                 Investiga el producto real en internet: fotos reales verificadas del
+                              mismo producto y ficha técnica (--refresh para no usar la caché).
   quote <SKU>                 Precio recomendado con costos e impuestos reales.
   daily                       Jornada del PUBLICADOR: publica hasta la meta diaria (--target).
   optimize                    Jornada del OPTIMIZADOR: audita publicaciones; --apply aplica precios.
@@ -53,6 +57,8 @@ async function main() {
       catalog: { type: "string", default: "examples/productos.csv" },
       out: { type: "string", default: "data/catalogo.json" },
       supplier: { type: "string" },
+      pack: { type: "string" },
+      refresh: { type: "boolean" },
       strategy: { type: "string", default: "competitive" },
       target: { type: "string" },
       category: { type: "string" },
@@ -90,6 +96,7 @@ async function main() {
     case "import-dropi": {
       if (!arg) throw new Error("Uso: import-dropi <archivo.json|csv> [--out data/catalogo.json] [--supplier nombre]");
       const r = importDropiFiles(positionals.slice(1), { supplierFilter: values.supplier });
+      r.products = applyPackRules(r.products, values.pack);
       fs.mkdirSync("data", { recursive: true });
       fs.writeFileSync(values.out!, JSON.stringify(r.products, null, 2));
       console.log(`✔ ${r.products.length} productos listos en ${values.out} · ${r.skipped.length} omitidos`);
@@ -112,6 +119,19 @@ async function main() {
       console.table(r.competitors.slice(0, 15).map((c) => ({ fuente: c.source, pos: c.position ?? "", precio: c.price, titulo: c.title?.slice(0, 60) })));
       console.log("Tendencias:", r.trendKeywords.slice(0, 15).join(", "));
       for (const w of r.warnings) console.log("⚠", w);
+      return;
+    }
+    case "intel": {
+      const product = catalog().find((p) => p.sku === arg);
+      if (!product) throw new Error(`SKU ${arg} no está en ${values.catalog}`);
+      const intel = await researchProduct(product, { refresh: values.refresh });
+      console.log(`Mismo producto encontrado: ${intel.sameProductFound ? "sí" : "no"} · ${intel.productName}`);
+      console.log(`Búsquedas: ${intel.searchTerms.join(", ")}`);
+      for (const s of intel.specs) console.log(`  - ${s.name}: ${s.value}  (${s.source})`);
+      console.log(`Fotos reales verificadas: ${intel.pictures.length}`);
+      for (const p of intel.pictures) console.log(`  [${p.kind}${p.whiteBackground ? ", fondo blanco" : ""}] ${p.url}`);
+      for (const c of intel.conflicts) console.log(`  ⚠ ${c}`);
+      console.log("Fotos que se usarán:", mergePictures(product.pictures, intel));
       return;
     }
     case "quote": {

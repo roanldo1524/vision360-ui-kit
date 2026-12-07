@@ -15,6 +15,7 @@ process.env.ANTHROPIC_API_KEY = "test-key";
 process.env.MELI_SITE_ID = "MCO";
 process.env.DRY_RUN = "false";
 process.env.FREE_SHIPPING_THRESHOLD = "60000";
+process.env.PHOTO_SEARCH = "false";
 
 const calls: string[] = [];
 let validateCalls = 0;

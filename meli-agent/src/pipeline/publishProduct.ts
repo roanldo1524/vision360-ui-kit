@@ -8,6 +8,7 @@ import { Publisher, buildItemBody, isUserProductSeller, type PublishResult } fro
 import { maxUnitCostFor, type Strategy } from "../pricing/engine.ts";
 import { saveRecord } from "../store.ts";
 import { sourcePictures, type PictureSourcing } from "../listings/pictures.ts";
+import { researchProduct, mergePictures, intelNotes, type ProductIntel } from "../research/productIntel.ts";
 
 /**
  * Regla de "no perder dinero y ser competitivo": si el precio necesario para el margen mínimo
@@ -42,6 +43,7 @@ export interface ProductRun {
   quote?: Quote;
   draft?: ListingDraft;
   pictures?: Omit<PictureSourcing, "checks">;
+  intel?: ProductIntel | null;
   result: PublishResult;
   repairs: number;
 }
@@ -74,6 +76,21 @@ export async function publishProduct(
       run.result = { sku: product.sku, status: "invalid", causes: [{ message: `Menciona la marca de terceros "${brandHit}": no se publica (riesgo de suspensión por réplica). Si es original con factura, quítala de BRAND_BLOCKLIST.` }] };
       return run;
     }
+    // Investigación del producto REAL: fotos verificadas del mismo producto + ficha técnica.
+    let intel: ProductIntel | null = null;
+    if (config.photoSearch.enabled) {
+      try {
+        intel = await researchProduct(product);
+      } catch (e) {
+        run.intel = null;
+        console.warn(`Investigación de ${product.sku} falló: ${(e as Error).message}`);
+      }
+    }
+    run.intel = intel;
+    product = { ...product, pictures: mergePictures(product.pictures, intel), notes: (product.notes ?? "") + intelNotes(intel) };
+    if ((product.packSize ?? 1) > 1)
+      product = { ...product, notes: `${product.notes}\n\nSe vende en KIT de ${product.packSize} unidades iguales: el título y la descripción deben decirlo claramente (ej. "Par" o "x${product.packSize}").` };
+
     const pics = await sourcePictures(meli, product);
     run.pictures = { pictures: pics.pictures, source: pics.source, catalogProductId: pics.catalogProductId, warnings: pics.warnings };
     if (pics.pictures.length === 0) {

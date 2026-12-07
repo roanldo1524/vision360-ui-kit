@@ -22,6 +22,8 @@ export const ProductSchema = z.object({
   damageRate: z.coerce.number().min(0).max(1).optional(),
   packagingCost: z.coerce.number().nonnegative().optional(),
   supplier: z.string().optional(),
+  /** Unidades por publicación (2 = se vende el par). El costo y el stock se ajustan solos. */
+  packSize: z.coerce.number().int().min(1).optional(),
 });
 export type Product = z.infer<typeof ProductSchema>;
 

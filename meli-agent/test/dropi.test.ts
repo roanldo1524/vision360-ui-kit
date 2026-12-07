@@ -97,3 +97,25 @@ test("bloquea marcas de terceros", async () => {
   assert.equal(thirdPartyBrand({ ...base, name: "HANDLE GRIP TIPO RIZOMA" }), "rizoma");
   assert.equal(thirdPartyBrand({ ...base, name: "Exploradoras LED 6 módulos" }), null);
 });
+
+test("applyPackRules vende en par y ajusta SKU/nombre", async () => {
+  const { applyPackRules } = await import("../src/catalog/dropi.ts");
+  const base = { unitCost: 17500, stock: 99, condition: "new" as const, pictures: [] };
+  const out = applyPackRules([
+    { ...base, sku: "DROPI-2369870-1", name: "PEPINO TIPO SOL 12Y 24 VOLTIOS ROJO" },
+    { ...base, sku: "DROPI-2", name: "Exploradora" },
+  ], "pepino=2");
+  assert.equal(out[0]!.packSize, 2);
+  assert.equal(out[0]!.sku, "DROPI-2369870-1-X2");
+  assert.ok(out[0]!.name.startsWith("Par "));
+  assert.equal(out[1]!.packSize, undefined);
+});
+
+test("mergePictures pone la foto real de fondo blanco de portada sin duplicar", async () => {
+  const { mergePictures } = await import("../src/research/productIntel.ts");
+  const intel = { family: "x", sameProductFound: true, productName: "p", searchTerms: [], specs: [], packageContents: [], conflicts: [], researchedAt: "",
+    pictures: [{ url: "https://a/blanco.jpg", kind: "principal", whiteBackground: true, pageUrl: "" }, { url: "https://a/uso.jpg", kind: "uso_instalado", whiteBackground: false, pageUrl: "" }] };
+  assert.deepEqual(mergePictures(["https://prov/1.jpg", "https://a/uso.jpg"], intel),
+    ["https://a/blanco.jpg", "https://prov/1.jpg", "https://a/uso.jpg"]);
+  assert.deepEqual(mergePictures(["https://prov/1.jpg"], null), ["https://prov/1.jpg"]);
+});

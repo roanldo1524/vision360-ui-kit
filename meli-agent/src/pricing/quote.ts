@@ -75,7 +75,7 @@ export class PriceQuoter {
     const threshold = config.business.freeShippingThreshold;
     const b = config.business;
 
-    let estimate = market?.median ?? product.unitCost * 2.2;
+    let estimate = market?.median ?? product.unitCost * (product.packSize ?? 1) * 2.2;
     let feeSource: Quote["feeSource"] = "api";
     let shipping = 0;
     let shippingSource: "api" | "fallback" = "api";
@@ -91,7 +91,7 @@ export class PriceQuoter {
     }
 
     const risk = riskFor(product, shipping);
-    const landed = product.unitCost + b.supplierHandlingFee;
+    const landed = product.unitCost * (product.packSize ?? 1) + b.supplierHandlingFee;
     let costs!: CostInputs;
     let rec: Recommendation | null = null;
     let rate = b.fallbackCommission;

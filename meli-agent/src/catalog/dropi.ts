@@ -294,3 +294,19 @@ export function importDropiFiles(files: string[], opts: { imageBase?: string; su
   }
   return out;
 }
+
+/**
+ * Reglas de kit: "pepino=2,bombillo=2" → los productos cuyo nombre contiene "pepino" se publican
+ * en par. Se agrega "Par" / "Kit xN" al nombre para que el copy y el SKU lo reflejen.
+ */
+export function applyPackRules(products: Product[], rules: string | undefined): Product[] {
+  if (!rules) return products;
+  const parsed = rules.split(",").map((r) => r.split("=")).filter((r) => r.length === 2)
+    .map(([k, n]) => ({ key: k!.trim().toLowerCase(), size: Math.max(1, parseInt(n!, 10) || 1) }));
+  return products.map((p) => {
+    const rule = parsed.find((r) => p.name.toLowerCase().includes(r.key));
+    if (!rule || rule.size === 1) return p;
+    const label = rule.size === 2 ? "Par" : `Kit x${rule.size}`;
+    return { ...p, sku: `${p.sku}-X${rule.size}`, name: `${label} ${p.name}`, packSize: rule.size };
+  });
+}
