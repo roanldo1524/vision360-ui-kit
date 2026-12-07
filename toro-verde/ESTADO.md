@@ -1343,3 +1343,4 @@ Carpeta Flujos / Recompra, 20 flujos, todos con Estado y Bandeja de Entrada ence
 - 7-12 6:19 a. m.: confirmada Gloria Amparo Giraldo (Armenia, 2 L). Regla: «los datos son correctos» cuenta como aceptación.
 - 7-12 7:38 a. m.: reunión del lunes (acta semana-2026-12-07.md). Cuello de botella: 225 paquetes en oficina sin reclamar. Compromisos: Ronald sí a recordatorio de oficina y regla 80 (9-12); Karen llama 6+ días en oficina (diario); Karen reclamo Tibú hoy.
 - 2026-12-07 7 a. m.: casino enviado a 186 (0 fallos), 28 saltados por estar en proceso de compra, 90 ya habían comprado; etiquetados. Casino hoy: 1 pedido (sin valor registrado aún). Acumulado: 143 pedidos, $23.828.000.
+- 7-12 8:41 a. m.: garantías: 1 caso nuevo (GRT-R340, sin compra); 2 encuestas enviadas; 12 casos de plata siguen abiertos.
