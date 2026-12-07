@@ -3,7 +3,7 @@ import { MeliClient } from "../meli/client.ts";
 import type { Product } from "../catalog/products.ts";
 import type { PriceStats } from "./engine.ts";
 import { riskFor } from "../research/risk.ts";
-import { recommendPrice, type CostInputs, type Recommendation, type Strategy } from "./engine.ts";
+import { recommendPrice, breakdown, type CostInputs, type Recommendation, type Strategy } from "./engine.ts";
 
 interface ListingPrice {
   listing_type_id: string;
@@ -75,7 +75,7 @@ export class PriceQuoter {
     const threshold = config.business.freeShippingThreshold;
     const b = config.business;
 
-    let estimate = market?.median ?? product.unitCost * (product.packSize ?? 1) * 2.2;
+    let estimate = product.fixedPrice ?? market?.median ?? product.unitCost * (product.packSize ?? 1) * 2.2;
     let feeSource: Quote["feeSource"] = "api";
     let shipping = 0;
     let shippingSource: "api" | "fallback" = "api";
@@ -131,6 +131,17 @@ export class PriceQuoter {
       estimate = rec.recommendedPrice;
     }
     if (feeSource === "fallback") rec!.notes.push("No se pudo consultar listing_prices: se usó comisión de respaldo (${(b.fallbackCommission * 100).toFixed(1)} %). Verifica antes de publicar.");
+    if (product.fixedPrice) {
+      // Precio fijado por el dueño: se respeta; se recalcula comisión/envío a ese precio y se informa la utilidad.
+      const lp = await this.listingPrice(product.fixedPrice, categoryId, listingType, logisticType).catch(() => null);
+      if (lp?.sale_fee_details?.percentage_fee !== undefined) costs!.commissionRate = lp.sale_fee_details.percentage_fee / 100;
+      const bd = breakdown(product.fixedPrice, costs!);
+      const verdict: Recommendation["verdict"] = bd.netProfit <= 0 ? "impossible" : bd.margin < b.minMargin ? "margin_below_target" : "ok";
+      rec = { ...rec!, recommendedPrice: product.fixedPrice, breakdown: bd, verdict, marketTarget: rec!.marketTarget,
+        positionVsMedian: market ? product.fixedPrice / market.median - 1 : null,
+        notes: [`Precio fijado por ti: ${product.fixedPrice}. Utilidad neta ${Math.round(bd.netProfit)} (${(bd.margin * 100).toFixed(1)} %).` +
+          (bd.netProfit <= 0 ? " Pierde dinero: no se publica." : bd.margin < b.minMargin ? ` Bajo el mínimo de ${(b.minMargin * 100).toFixed(0)} %, se publica porque lo fijaste tú.` : "")] };
+    }
     if (shippingSource === "fallback")
       rec!.notes.push(`Envío sin cotizar (falta peso/dimensiones): se costeó con el respaldo de ${b.fallbackShippingCost}. Agrega weightGrams y dimensionsCm para afinarlo.`);
     return { ...rec!, risk, costs, landedUnitCost: landed, listingType, logisticType, commissionRate: rate, shippingCostAboveThreshold: shipping, freeShippingThreshold: threshold, feeSource };

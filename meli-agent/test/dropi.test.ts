@@ -119,3 +119,12 @@ test("mergePictures pone la foto real de fondo blanco de portada sin duplicar", 
     ["https://a/blanco.jpg", "https://prov/1.jpg", "https://a/uso.jpg"]);
   assert.deepEqual(mergePictures(["https://prov/1.jpg"], null), ["https://prov/1.jpg"]);
 });
+
+test("pack con precio fijo y regla de uso", async () => {
+  const { applyPackRules, applyUseRules } = await import("../src/catalog/dropi.ts");
+  const base = { unitCost: 17500, stock: 99, condition: "new" as const, pictures: [], sku: "DROPI-1-2", name: "PEPINO TIPO SOL ROJO" };
+  const [p] = applyUseRules(applyPackRules([base], "pepino=2@99.900"), "pepino=camiones y furgones");
+  assert.equal(p!.packSize, 2);
+  assert.equal(p!.fixedPrice, 99900);
+  assert.equal(p!.useFor, "camiones y furgones");
+});

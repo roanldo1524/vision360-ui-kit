@@ -296,17 +296,32 @@ export function importDropiFiles(files: string[], opts: { imageBase?: string; su
 }
 
 /**
- * Reglas de kit: "pepino=2,bombillo=2" → los productos cuyo nombre contiene "pepino" se publican
- * en par. Se agrega "Par" / "Kit xN" al nombre para que el copy y el SKU lo reflejen.
+ * Reglas de kit y precio: "pepino=2@99900,bombillo=2" → los productos cuyo nombre contiene "pepino"
+ * se publican en par a 99.900 (precio fijado por ti); los "bombillo" en par con precio calculado.
  */
 export function applyPackRules(products: Product[], rules: string | undefined): Product[] {
   if (!rules) return products;
-  const parsed = rules.split(",").map((r) => r.split("=")).filter((r) => r.length === 2)
-    .map(([k, n]) => ({ key: k!.trim().toLowerCase(), size: Math.max(1, parseInt(n!, 10) || 1) }));
+  const parsed = rules.split(",").map((r) => r.split("=")).filter((r) => r.length === 2).map(([k, v]) => {
+    const [n, price] = v!.split("@");
+    return { key: k!.trim().toLowerCase(), size: Math.max(1, parseInt(n!, 10) || 1), price: price ? Number(price.replace(/\D/g, "")) : undefined };
+  });
   return products.map((p) => {
     const rule = parsed.find((r) => p.name.toLowerCase().includes(r.key));
-    if (!rule || rule.size === 1) return p;
+    if (!rule) return p;
+    const withPrice = rule.price ? { ...p, fixedPrice: rule.price } : p;
+    if (rule.size === 1) return withPrice;
     const label = rule.size === 2 ? "Par" : `Kit x${rule.size}`;
-    return { ...p, sku: `${p.sku}-X${rule.size}`, name: `${label} ${p.name}`, packSize: rule.size };
+    return { ...withPrice, sku: `${p.sku}-X${rule.size}`, name: `${label} ${p.name}`, packSize: rule.size };
+  });
+}
+
+/** Reglas de uso: "pepino=camiones y furgones" → se agrega a esos productos para título y descripción. */
+export function applyUseRules(products: Product[], rules: string | undefined): Product[] {
+  if (!rules) return products;
+  const parsed = rules.split(";").map((r) => r.split("=")).filter((r) => r.length === 2)
+    .map(([k, v]) => ({ key: k!.trim().toLowerCase(), use: v!.trim() }));
+  return products.map((p) => {
+    const rule = parsed.find((r) => p.name.toLowerCase().includes(r.key));
+    return rule ? { ...p, useFor: rule.use } : p;
   });
 }

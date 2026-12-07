@@ -24,6 +24,10 @@ export const ProductSchema = z.object({
   supplier: z.string().optional(),
   /** Unidades por publicación (2 = se vende el par). El costo y el stock se ajustan solos. */
   packSize: z.coerce.number().int().min(1).optional(),
+  /** Precio de venta fijado por ti (por publicación). El agente lo respeta y solo calcula la utilidad. */
+  fixedPrice: z.coerce.number().positive().optional(),
+  /** Para quién / en qué se usa (ej. "camiones y furgones"): va al título y la descripción. */
+  useFor: z.string().optional(),
 });
 export type Product = z.infer<typeof ProductSchema>;
 

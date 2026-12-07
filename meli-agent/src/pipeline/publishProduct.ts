@@ -88,6 +88,8 @@ export async function publishProduct(
     }
     run.intel = intel;
     product = { ...product, pictures: mergePictures(product.pictures, intel), notes: (product.notes ?? "") + intelNotes(intel) };
+    if (product.useFor)
+      product = { ...product, notes: `${product.notes}\n\nUso principal: ${product.useFor}. Ponlo en el título y en la descripción.` };
     if ((product.packSize ?? 1) > 1)
       product = { ...product, notes: `${product.notes}\n\nSe vende en KIT de ${product.packSize} unidades iguales: el título y la descripción deben decirlo claramente (ej. "Par" o "x${product.packSize}").` };
 
@@ -115,7 +117,7 @@ export async function publishProduct(
       run.result = { sku: product.sku, status: "invalid", causes: [{ message: `Precio imposible: ${quote.notes.join(" ")}` }] };
       return run;
     }
-    const gate = competitivenessGate(quote, market.stats);
+    const gate = product.fixedPrice ? null : competitivenessGate(quote, market.stats);
     if (gate) {
       run.result = { sku: product.sku, status: "skipped_not_competitive", causes: [{ message: gate }] };
       return run;

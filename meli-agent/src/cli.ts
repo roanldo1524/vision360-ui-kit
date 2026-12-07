@@ -13,7 +13,7 @@ import { runDaily } from "./pipeline/daily.ts";
 import { runOptimize, monthlyOrders } from "./pipeline/optimize.ts";
 import { SalesAgent, type AgentRole } from "./agent/agent.ts";
 import { measureRisk } from "./research/risk.ts";
-import { importDropiFiles, applyPackRules } from "./catalog/dropi.ts";
+import { importDropiFiles, applyPackRules, applyUseRules } from "./catalog/dropi.ts";
 import { screenCatalog } from "./pipeline/screen.ts";
 import fs from "node:fs";
 
@@ -24,7 +24,8 @@ Uso: npm run cli -- <comando> [opciones]
   auth [CODE]                 Sin CODE muestra la URL de autorización; con CODE guarda el token.
   import-dropi <archivo...>   Convierte el catálogo del proveedor de Dropi (JSON o CSV) al formato del agente.
                               --out data/catalogo.json  --supplier "<nombre>" (filtra un proveedor)
-                              --pack "pepino=2" (vender en par los que contengan "pepino")
+                              --pack "pepino=2@99900" (en par y a precio fijo; sin @ el precio lo calcula)
+                              --use "pepino=camiones y furgones" (para quién es; separa reglas con ;)
   screen                      Evalúa TODO el catálogo (sin publicar): utilidad, competitividad y
                               costo máximo negociable con el proveedor. El Publicador usa este ranking.
   research "<búsqueda>"       Investigación de mercado (categoría, más vendidos, precios, tendencias).
@@ -58,6 +59,7 @@ async function main() {
       out: { type: "string", default: "data/catalogo.json" },
       supplier: { type: "string" },
       pack: { type: "string" },
+      use: { type: "string" },
       refresh: { type: "boolean" },
       strategy: { type: "string", default: "competitive" },
       target: { type: "string" },
@@ -96,7 +98,7 @@ async function main() {
     case "import-dropi": {
       if (!arg) throw new Error("Uso: import-dropi <archivo.json|csv> [--out data/catalogo.json] [--supplier nombre]");
       const r = importDropiFiles(positionals.slice(1), { supplierFilter: values.supplier });
-      r.products = applyPackRules(r.products, values.pack);
+      r.products = applyUseRules(applyPackRules(r.products, values.pack), values.use);
       fs.mkdirSync("data", { recursive: true });
       fs.writeFileSync(values.out!, JSON.stringify(r.products, null, 2));
       console.log(`✔ ${r.products.length} productos listos en ${values.out} · ${r.skipped.length} omitidos`);
