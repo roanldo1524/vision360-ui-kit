@@ -107,3 +107,16 @@ test("blendRate: con pocas órdenes manda el prior, con muchas manda lo medido (
   assert.ok(Math.abs(blendRate(0.05, 0.12, 20_000) - 0.12) < 0.001);
   assert.equal(blendRate(0.05, 0.0, 50_000), 0.025);
 });
+
+test("recommendPrice evita la zona muerta encima del umbral de envío gratis", async () => {
+  const { cheaperEqualOrBetter } = await import("../src/pricing/engine.ts");
+  const c: CostInputs = { ...costs, unitCost: 30_000, taxRate: 0, returnsRate: 0 };
+  // A 64.900 se paga envío (9.000) y queda menos que a 59.900, que solo paga cargo fijo (3.000).
+  assert.ok(breakdown(59_900, c).netProfit > breakdown(64_900, c).netProfit);
+  const low = cheaperEqualOrBetter(64_900, c, 0.05, "COP")!;
+  assert.ok(low < 60_000 && breakdown(low, c).netProfit >= breakdown(64_900, c).netProfit);
+  const market = priceStats([64_000, 65_000, 66_000, 64_500, 65_500])!;
+  const r = recommendPrice({ costs: c, market, strategy: "competitive", minMargin: 0.05, targetMargin: 0.1, currency: "COP" });
+  assert.ok(r.recommendedPrice < 60_000, String(r.recommendedPrice));
+  assert.ok(r.notes.some((n) => n.includes("Zona muerta")));
+});

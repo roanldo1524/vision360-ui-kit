@@ -78,23 +78,29 @@ export class PriceQuoter {
     let estimate = market?.median ?? product.unitCost * 2.2;
     let feeSource: Quote["feeSource"] = "api";
     let shipping = 0;
+    let shippingSource: "api" | "fallback" = "api";
     try {
       shipping = await this.shippingCost(product, Math.max(estimate, threshold));
     } catch {
       shipping = 0;
+    }
+    if (!(shipping > 0)) {
+      // Nunca costear el envío gratis en 0: se usa el respaldo configurado.
+      shipping = b.fallbackShippingCost;
+      shippingSource = "fallback";
     }
 
     const risk = riskFor(product, shipping);
     const landed = product.unitCost + b.supplierHandlingFee;
     let costs!: CostInputs;
     let rec: Recommendation | null = null;
-    let rate = 0.15;
-    let fixedLow = 0;
+    let rate = b.fallbackCommission;
+    let fixedLow = b.fallbackFixedFee;
     try {
       // Cargo fijo por debajo del umbral (se consulta una vez)
       if (Number.isFinite(threshold)) {
         const low = await this.listingPrice(Math.min(estimate, threshold * 0.8), categoryId, listingType, logisticType);
-        fixedLow = low.sale_fee_details?.fixed_fee ?? 0;
+        fixedLow = low.sale_fee_details?.fixed_fee ?? fixedLow;
       }
     } catch {
       feeSource = "fallback";
@@ -124,12 +130,9 @@ export class PriceQuoter {
       if (!Number.isFinite(rec.recommendedPrice) || Math.abs(rec.recommendedPrice - estimate) / estimate < 0.02) break;
       estimate = rec.recommendedPrice;
     }
-    if (feeSource === "fallback") rec!.notes.push("No se pudo consultar listing_prices: se usó comisión estimada del 15 %. Verifica antes de publicar.");
-    if (shipping === 0 && rec!.recommendedPrice >= threshold)
-      rec!.notes.push("Falta peso/dimensiones: el costo de envío gratis no se incluyó. Agrega weightGrams y dimensionsCm.");
-
-    if (risk.returnShippingCost === 0)
-      rec!.notes.push("Costo de guía de devolución = 0 (sin cotización de envío): define RETURN_SHIPPING_COST o peso/dimensiones.");
+    if (feeSource === "fallback") rec!.notes.push("No se pudo consultar listing_prices: se usó comisión de respaldo (${(b.fallbackCommission * 100).toFixed(1)} %). Verifica antes de publicar.");
+    if (shippingSource === "fallback")
+      rec!.notes.push(`Envío sin cotizar (falta peso/dimensiones): se costeó con el respaldo de ${b.fallbackShippingCost}. Agrega weightGrams y dimensionsCm para afinarlo.`);
     return { ...rec!, risk, costs, landedUnitCost: landed, listingType, logisticType, commissionRate: rate, shippingCostAboveThreshold: shipping, freeShippingThreshold: threshold, feeSource };
   }
 }

@@ -303,6 +303,13 @@ export function recommendPrice(params: {
 
   price = charmPrice(price, currency);
   if (breakdown(price, costs).margin < minMargin) price = charmPrice(floor * 1.001, currency);
+  const lower = cheaperEqualOrBetter(price, costs, minMargin, currency);
+  if (lower !== null) {
+    notes.push(
+      `Zona muerta: a ${lower} (más barato) se gana igual o más que a ${price}, porque se evita el envío gratis/cargos del tramo superior.`,
+    );
+    price = lower;
+  }
   const b = breakdown(price, costs);
   if (verdict === "not_competitive") {
     notes.push("Tu costo es alto frente al mercado: negocia con proveedor, cambia a Clásica, o arma kits/combos.");
@@ -358,4 +365,23 @@ export function maxUnitCostFor(price: number, margin: number, c: CostInputs): nu
     else hi = mid;
   }
   return lo;
+}
+
+/**
+ * Busca el precio "charm" MÁS BAJO, dentro del 35 % por debajo de `price`, que deje una utilidad
+ * neta igual o mayor y no baje del margen mínimo. Detecta la zona muerta justo encima del umbral
+ * de envío gratis: vender a 59.900 suele dejar más que a 64.900. Null si no hay nada mejor.
+ */
+export function cheaperEqualOrBetter(price: number, c: CostInputs, minMargin: number, currency: string): number | null {
+  const ref = breakdown(price, c).netProfit;
+  const step = ["COP", "CLP", "ARS"].includes(currency) ? (price >= 10_000 ? 1000 : 100) : 1;
+  let best: number | null = null;
+  for (let p = charmPrice(price * 0.65, currency); p < price; p += step) {
+    const b = breakdown(p, c);
+    if (b.margin >= minMargin - 1e-9 && b.netProfit >= ref - 1e-6) {
+      best = p;
+      break;
+    }
+  }
+  return best;
 }

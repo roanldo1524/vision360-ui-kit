@@ -97,6 +97,15 @@ export const config = {
     defaultListingType: process.env.DEFAULT_LISTING_TYPE ?? "gold_pro",
     /** logistic_type para cotizar comisiones/envío: drop_off | cross_docking | fulfillment | self_service */
     logisticType: process.env.LOGISTIC_TYPE ?? "drop_off",
+    /**
+     * Respaldo cuando no se puede cotizar el envío (sin peso/dimensiones o sin cuenta conectada):
+     * nunca se costea en 0. Pon el costo típico de tu envío gratis (ida).
+     */
+    fallbackShippingCost: num("FALLBACK_SHIPPING_COST", 12_000),
+    /** Respaldo del cargo fijo por venta bajo el umbral si listing_prices no responde. */
+    fallbackFixedFee: num("FALLBACK_FIXED_FEE", 3_000),
+    /** Respaldo de la comisión si listing_prices no responde (Premium MCO ≈ 16,5–19 %). */
+    fallbackCommission: num("FALLBACK_COMMISSION", 0.18),
     get freeShippingThreshold(): number {
       return num("FREE_SHIPPING_THRESHOLD", DEFAULT_FREE_SHIPPING[config.siteId] ?? Infinity);
     },
