@@ -1349,3 +1349,4 @@ Carpeta Flujos / Recompra, 20 flujos, todos con Estado y Bandeja de Entrada ence
 - 7-12 2:13 p. m.: Tecnología: lista diaria LLAMAR OFICINA (llamar_oficina.py): 54 paquetes con 6+ días en oficina, $9,98 M; hoja en Drive para Karen.
 - 2026-12-07 1 p. m.: casino enviado a 28 (0 fallos), 22 saltados en proceso de compra; etiquetados. Casino hoy: 5 pedidos, $396.000.
 - 2026-12-07 4 p. m.: casino enviado a 35 (0 fallos), 18 saltados en proceso de compra; etiquetados. Casino hoy: 7 pedidos, $665.000. Inventario de las 3:41 p. m. no corrió (reinicio esperando permiso de Dropi).
+- 7-12 5:23 p. m.: CAS_AUTO 73 casos (espera 17, escalar 26, evidencia 1, oficina 1, entregados 2, cerrados 26); 21 mensajes al CAS; 0 PARA_IA.
