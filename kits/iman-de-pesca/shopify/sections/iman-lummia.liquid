@@ -35,7 +35,7 @@ addEventListener('error',function(e){var m=(e&&e.message)||'';if(/java object is
 <div id="cz-host"></div>
 
 <template id="cz-tpl"><style>
-.z{--bone:#F5F2EA;--ink:#12232E;--sea:#2F5D73;--brass:#B8862B;--mist:#E3ECEF;--body:#5C6770;--line:rgba(18,35,46,.10);--card:rgba(255,255,255,.55);--ease:cubic-bezier(.23,1,.32,1);
+.z{--bone:#F5F2EA;--ink:#12232E;--sea:#2F5D73;--brass:#C4202A;--mist:#E8EDEF;--body:#5C6770;--line:rgba(18,35,46,.10);--card:rgba(255,255,255,.55);--ease:cubic-bezier(.23,1,.32,1);
   --txt:'Hanken Grotesk',system-ui,-apple-system,'Segoe UI',sans-serif;
   display:block;background:var(--bone);color:var(--ink);font:400 16.5px/1.6 var(--txt);-webkit-font-smoothing:antialiased;overflow-x:clip;padding-bottom:78px}
 :where(.z) *{box-sizing:border-box;margin:0;padding:0}
@@ -55,7 +55,7 @@ svg.ic{width:24px;height:24px;fill:none;stroke:var(--ink);stroke-width:1.6;strok
 .hd svg{width:26px;height:26px}.hd b{font:800 15px/1 var(--txt);letter-spacing:.2em;text-transform:uppercase}
 .gal{max-width:536px;margin:4px auto 0;border-radius:24px;overflow:hidden;background:var(--mist);position:relative;width:calc(100% - 24px)}
 .slides{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior-x:contain}.slides::-webkit-scrollbar{display:none}
-.slides figure{flex:0 0 100%;scroll-snap-align:center;aspect-ratio:4/5;position:relative;overflow:hidden}
+.slides figure{flex:0 0 100%;scroll-snap-align:center;aspect-ratio:1/1;position:relative;overflow:hidden}
 .slides img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .gal .tag{position:absolute;z-index:3;left:12px;top:12px;padding:7px 11px;border-radius:99px;background:rgba(18,35,46,.82);color:#EEF3F5;font:700 10.5px/1 var(--txt);letter-spacing:.14em;text-transform:uppercase}
 .dots{position:absolute;left:0;right:0;bottom:10px;display:flex;justify-content:center;gap:6px;pointer-events:none}
@@ -64,29 +64,29 @@ svg.ic{width:24px;height:24px;fill:none;stroke:var(--ink);stroke-width:1.6;strok
 .thumbs button{flex:none;width:62px;height:62px;border-radius:14px;overflow:hidden;border:2px solid transparent;opacity:.65;transition:opacity 200ms,border-color 200ms,transform 160ms var(--ease);background:var(--mist)}
 .thumbs button:active{transform:scale(.96)}.thumbs button.on{opacity:1;border-color:var(--ink)}.thumbs img{width:100%;height:100%;object-fit:cover}
 .wa{position:fixed;right:14px;bottom:92px;z-index:35;width:52px;height:52px;border-radius:50%;background:#25D366;display:grid;place-items:center;box-shadow:0 10px 24px -8px rgba(0,0,0,.35)}.wa svg{width:27px;height:27px}
-.x2{position:absolute;z-index:3;right:12px;bottom:104px;width:84px;height:84px;border-radius:50%;background:var(--brass);color:#fff;display:grid;place-content:center;text-align:center;box-shadow:0 14px 30px -10px rgba(122,87,20,.55);animation:bp 2.8s var(--ease) infinite}
+.x2{position:absolute;z-index:3;right:12px;bottom:104px;width:84px;height:84px;border-radius:50%;background:var(--brass);color:#fff;display:grid;place-content:center;text-align:center;box-shadow:0 14px 30px -10px rgba(140,16,24,.55);animation:bp 2.8s var(--ease) infinite}
 .x2 b{font:800 30px/.9 var(--txt);letter-spacing:-.04em}.x2 small{display:block;margin-top:3px;font:700 9.5px/1 var(--txt);letter-spacing:.1em;text-transform:uppercase}
 @keyframes bp{0%,100%{transform:scale(1)}50%{transform:scale(1.05)}}
 .deal{position:relative;margin-top:18px;padding:18px 18px 16px;border-radius:24px;background:var(--ink);color:#EEF3F5;overflow:hidden;box-shadow:0 30px 60px -15px rgba(18,35,46,.28),0 15px 30px -10px rgba(18,35,46,.12)}
 .deal .row{display:flex;align-items:center;gap:16px}
-.deal .big{flex:none;font:800 64px/.85 var(--txt);letter-spacing:-.06em;color:#E7B955}
+.deal .big{flex:none;font:800 64px/.85 var(--txt);letter-spacing:-.06em;color:#FF6B72}
 .deal .tx b{display:block;font:800 21px/1.15 var(--txt);letter-spacing:-.03em;color:#fff}
 .deal .tx span{display:block;margin-top:5px;font:600 13.5px/1.35 var(--txt);color:#B7C4CC}
 .deal .tx s{color:#8FA0AA}
 .deal .sv{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
 .deal .sv i{font-style:normal;padding:7px 11px;border-radius:99px;background:rgba(255,255,255,.09);font:700 12.5px/1 var(--txt);color:#fff}
-.deal .sv i.g{background:#E7B955;color:#12232E}
-.pl.xl{background:rgba(184,134,43,.10);border-color:rgba(184,134,43,.55)}
-.pl.xl.on{border-color:var(--brass);box-shadow:0 0 0 2px var(--brass),0 14px 34px -10px rgba(184,134,43,.45)}
+.deal .sv i.g{background:#FF6B72;color:#12232E}
+.pl.xl{background:rgba(196,32,42,.10);border-color:rgba(196,32,42,.55)}
+.pl.xl.on{border-color:var(--brass);box-shadow:0 0 0 2px var(--brass),0 14px 34px -10px rgba(196,32,42,.45)}
 .pl.xl .th i{background:var(--brass)}
 .dl{margin-top:22px;display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .dl .card{padding:18px 16px}.dl .m{grid-column:span 2;background:var(--ink);color:#EEF3F5;border-color:transparent;padding:24px 20px}
-.dl .m .n{font:800 clamp(72px,24vw,110px)/.82 var(--txt);letter-spacing:-.07em;color:#E7B955}
+.dl .m .n{font:800 clamp(72px,24vw,110px)/.82 var(--txt);letter-spacing:-.07em;color:#FF6B72}
 .dl .m b{display:block;margin-top:12px;font:800 24px/1.12 var(--txt);letter-spacing:-.03em;color:#fff}
 .dl .m p{margin-top:8px;color:#B7C4CC;font-size:15.5px}
 .dl .m .math{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;margin-top:14px}.dl .m .math b{margin:0;font-size:34px;color:#fff}.dl .m .math s{color:#8FA0AA;font:500 17px/1 var(--txt)}
 .dl .card b{display:block;font:700 15.5px/1.25 var(--txt)}.dl .card span{display:block;margin-top:4px;font-size:14.5px;line-height:1.45;color:var(--body)}
-.dl .cta{grid-column:span 2;margin-top:2px;background:var(--brass);box-shadow:0 14px 28px -12px rgba(122,87,20,.6)}
+.dl .cta{grid-column:span 2;margin-top:2px;background:var(--brass);box-shadow:0 14px 28px -12px rgba(140,16,24,.6)}
 @media (prefers-reduced-motion:reduce){.x2{animation:none}}
 .buy{padding-top:20px}
 .chip{display:inline-block;padding:6px 11px;border-radius:99px;background:var(--mist);font:700 10.5px/1 var(--txt);letter-spacing:.14em;text-transform:uppercase;color:var(--sea)}
@@ -96,7 +96,7 @@ svg.ic{width:24px;height:24px;fill:none;stroke:var(--ink);stroke-width:1.6;strok
 .b4{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:18px}
 .b4 .card{display:flex;gap:10px;align-items:center;padding:12px}.b4 .card .ic{flex:none;width:22px;height:22px}.b4 span{font:600 13.5px/1.3 var(--txt)}
 .pricebox{display:flex;align-items:baseline;flex-wrap:wrap;gap:6px 10px;margin-top:18px;padding-top:16px;border-top:1px solid var(--line)}
-.pricebox b{font:700 34px/1 var(--txt);letter-spacing:-.03em}.pricebox s{font:500 17px/1 var(--txt);color:#97A0A7}.pricebox em{font:700 12.5px/1 var(--txt);font-style:normal;padding:7px 11px;border-radius:99px;background:rgba(184,134,43,.16);color:#7A5714}
+.pricebox b{font:700 34px/1 var(--txt);letter-spacing:-.03em}.pricebox s{font:500 17px/1 var(--txt);color:#97A0A7}.pricebox em{font:700 12.5px/1 var(--txt);font-style:normal;padding:7px 11px;border-radius:99px;background:rgba(196,32,42,.16);color:#8E1219}
 .swap{opacity:.2;transform:translateY(2px)}.pricebox b,.pricebox s,.pricebox em{transition:opacity 160ms ease-out,transform 160ms var(--ease)}
 .vlab{margin-top:16px;font:600 14px/1 var(--txt);color:var(--body)}.vlab b{color:var(--ink)}
 .plans{display:grid;gap:10px;margin-top:12px}
@@ -110,7 +110,7 @@ svg.ic{width:24px;height:24px;fill:none;stroke:var(--ink);stroke-width:1.6;strok
 .pl .pp{text-align:right}.pl .pp b{display:block;font:700 17px/1.1 var(--txt);letter-spacing:-.02em}
 .pl .pp s{display:block;margin-top:3px;font:500 12px/1 var(--txt);color:#97A0A7}
 .pl .rb{position:absolute;right:14px;top:-9px;padding:5px 9px;border-radius:99px;background:var(--brass);color:#fff;font:700 10px/1 var(--txt);letter-spacing:.12em;text-transform:uppercase}
-.cta.hot{background:var(--brass);box-shadow:0 14px 28px -12px rgba(122,87,20,.6)}
+.cta.hot{background:var(--brass);box-shadow:0 14px 28px -12px rgba(140,16,24,.6)}
 .cta{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;min-height:60px;margin-top:18px;padding:0 20px;border-radius:99px;background:var(--ink);color:#fff;font:700 17px/1.1 var(--txt);text-align:center;box-shadow:0 14px 28px -12px rgba(18,35,46,.5);transition:transform 200ms ease-out}
 .cta:active{transform:scale(.98)}
 @media (hover:hover){.cta:hover{transform:scale(1.01)}}
@@ -187,59 +187,125 @@ svg.ic{width:24px;height:24px;fill:none;stroke:var(--ink);stroke-width:1.6;strok
 .rvl{opacity:0;transform:translateY(12px);transition:opacity 420ms var(--ease),transform 420ms var(--ease)}.rvl.in{opacity:1;transform:none}
 @media (prefers-reduced-motion:reduce){.rvl{opacity:1;transform:none;transition:none}.z *{transition-duration:0ms!important;animation:none!important}}
 @media (min-width:900px){.w{max-width:620px}.z{padding-bottom:0}.sb{display:none}}
+
+/* ---- pulido premium ---- */
+svg.ic{stroke-width:1.5}
+.lb{display:flex;align-items:center;gap:12px}.lb::after{content:"";width:36px;height:1px;background:currentColor;opacity:.45}
+.buy h1{letter-spacing:-.045em}
+.rows{margin-top:22px;border-top:1px solid var(--line)}
+.rows .row{display:grid;grid-template-columns:26px 1fr;gap:16px;padding:18px 0;border-bottom:1px solid var(--line)}
+.rows .row .ic{width:24px;height:24px;margin-top:1px;stroke:var(--sea)}
+.rows .row b{display:block;font:700 16px/1.3 var(--txt);letter-spacing:-.015em}
+.rows .row span{display:block;margin-top:3px;font-size:15px;line-height:1.5;color:var(--body)}
+.rows.feat{margin-top:20px}.rows.feat .row{padding:14px 0}
+.dl .rows{margin-top:6px}
+.gar{display:flex;gap:14px;align-items:flex-start;margin-top:18px;padding:16px 0 0;border-top:1px solid var(--line)}
+.gar .ic{flex:none;stroke:var(--sea)}
+.faq{background:none;border:0;border-radius:0;box-shadow:none;padding:0;border-top:1px solid var(--line)}
+.faq details{border-top:0;border-bottom:1px solid var(--line)}
+.spec{background:none;border:0;border-radius:0;box-shadow:none;border-top:1px solid var(--line)}
+.spec div{padding:14px 0;border-top:0;border-bottom:1px solid var(--line)}
+.stats{gap:0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.stats .card{background:none;border:0;border-radius:0;box-shadow:none;border-left:1px solid var(--line);padding:18px 8px}.stats .card:first-child{border-left:0}
+.stats b{font-size:28px}
+.ph{border-radius:20px;box-shadow:0 30px 60px -25px rgba(18,35,46,.25)}
+.ic2,.of,.pl{backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
+.deal{border-radius:22px}.deal .big{font-size:68px}
+.deal .sv i{background:none;border:1px solid rgba(255,255,255,.18)}.deal .sv i.g{border-color:transparent}
+.sec h2{letter-spacing:-.04em}
+@media (min-width:960px){
+  .z{font-size:17px}
+  .bar{font-size:13.5px}
+  .prod{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:64px;max-width:1180px;margin:0 auto;padding:28px 32px 0;align-items:start}
+  .media{position:sticky;top:60px}
+  .gal{width:100%;margin:0;max-width:none}
+  .thumbs{padding:0;margin:12px 0 0;max-width:none}
+  .prod .buy{max-width:none;padding:0}
+  .buy h1{font-size:46px}
+  .w{max-width:780px}.w.wide{max-width:1080px}
+  .sec{padding-top:112px}.sec h2{font-size:44px}
+  .rows.two{display:grid;grid-template-columns:1fr 1fr;column-gap:56px}
+  .offer{grid-template-columns:minmax(0,520px);justify-content:center}
+  .of{display:flex;flex-direction:column}.of .cta{margin-top:auto}.of.big ul{margin-bottom:18px}
+  .reel{margin-left:0;margin-right:0;padding:0}.reel figure{flex:0 0 220px}
+  .end{max-width:960px;padding:56px 40px 44px}.end h2{font-size:46px}.end .cta{max-width:420px;margin-inline:auto}
+  .x2{width:96px;height:96px}.x2 b{font-size:34px}
+}
+
+/* ---- hilo rojo: detalle propio de la marca ---- */
+.z{--rope:repeating-linear-gradient(118deg,#C4202A 0 5px,#8E1219 5px 8px)}
+.lb::after{height:4px;width:52px;border-radius:4px;background:var(--rope);opacity:1}
+.tl::before{width:5px;left:5px;background:var(--rope);border-radius:5px;opacity:1}
+.deal::before{content:"";position:absolute;left:0;right:0;top:0;height:6px;background:var(--rope)}
+.end::before{content:"";display:block;width:84px;height:6px;margin:0 auto 22px;border-radius:6px;background:var(--rope)}
+.hd{position:relative}.hd::after{content:"";position:absolute;left:50%;bottom:-2px;width:64px;height:4px;margin-left:-32px;border-radius:4px;background:var(--rope)}
+.of.big::before{content:"";position:absolute;left:18px;right:18px;top:0;height:4px;border-radius:0 0 4px 4px;background:var(--rope)}
+.chip{background:rgba(196,32,42,.10);color:#8E1219}
+.rows .row .ic{stroke:var(--brass)}
+.cta{background:var(--ink)}.cta.hot{background:var(--brass)}
+.dots b.on{background:#fff}
 </style>
 <main class="z" id="z">
-<div class="bar">2x1 HOY · Lleva 2 imanes por {{ p2 | times: 100 | money_without_trailing_zeros }} · Pagas al recibir</div>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<symbol id="i-bolt" viewBox="0 0 24 24"><path d="M13 3 5.5 13.5H11L10 21l7.500-10.500H12z"/></symbol>
+<symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3.500 19 6v5.500c0 4.200-2.800 7.400-7 9-4.200-1.600-7-4.800-7-9V6z"/><path d="m9 12 2.200 2.200L15.500 10"/></symbol>
+<symbol id="i-anchor" viewBox="0 0 24 24"><circle cx="12" cy="5.500" r="2.200"/><path d="M12 7.700V20M8 11.500h8M5 15c.8 3 3.500 5 7 5s6.200-2 7-5"/></symbol>
+<symbol id="i-gift" viewBox="0 0 24 24"><rect x="4" y="10" width="16" height="10" rx="1.500"/><path d="M3 7h18v3H3zM12 7v13M12 7C11 4 7.500 4 7.500 5.700S10.500 7 12 7zm0 0c1-3 4.500-3 4.500-1.300S13.500 7 12 7z"/></symbol>
+<symbol id="i-drop" viewBox="0 0 24 24"><path d="M12 3.500c3.500 4 6 7 6 10a6 6 0 0 1-12 0c0-3 2.500-6 6-10z"/></symbol>
+<symbol id="i-wallet" viewBox="0 0 24 24"><path d="M4 8.500A2.500 2.500 0 0 1 6.500 6H18v3"/><rect x="4" y="8.500" width="16" height="10.500" rx="2"/><path d="M15.500 13.800h.01"/></symbol>
+<symbol id="i-users" viewBox="0 0 24 24"><circle cx="9" cy="8.500" r="3"/><path d="M3.500 19c0-3.200 2.400-5.500 5.500-5.500s5.500 2.300 5.500 5.500M15.500 6.200a2.800 2.800 0 0 1 0 5.400M17 13.800c2 .5 3.500 2.300 3.500 5.200"/></symbol>
+<symbol id="i-truck" viewBox="0 0 24 24"><path d="M3 6.500h11V16H3zM14 9.500h4l3 3V16h-7z"/><circle cx="7.500" cy="18" r="1.600"/><circle cx="17" cy="18" r="1.600"/></symbol>
+<symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12.500 4.500 4.500L19 7.500"/></symbol>
+</defs></svg>
+
+<div class="bar">2x1 HOY · Compra 1 y lleva 2 por {{ p2 | times: 100 | money_without_trailing_zeros }} · Pagas al recibir</div>
 <header class="hd"><svg viewBox="0 0 32 32" fill="none" stroke="#12232E" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M8 6v10a8 8 0 0 0 16 0V6"/><path d="M8 11h5M19 11h5"/></svg><b>Cazatesoros</b></header>
 
-<section aria-label="Producto">
+<section aria-label="Producto" class="prod">
+  <div class="media">
   <div class="gal"><div class="slides" id="slides">
-    <figure><img src="{{ 'ct-1-principal.jpg' | file_url }}&width=720" srcset="{{ 'ct-1-principal.jpg' | file_url }}&width=480 480w, {{ 'ct-1-principal.jpg' | file_url }}&width=720 720w" sizes="(max-width:560px) 92vw, 520px" alt="Imán de pesca de 140 kg con cuerda de 10 metros de regalo" width="720" height="720" fetchpriority="high" decoding="async"></figure>
+    <figure><img src="{{ 'ct-oferta-2x1.jpg' | file_url }}&width=720" data-fb="1" alt="Oferta 2x1: compra 1 y lleva 2 imanes de pesca con cuerda roja de 10 metros" width="720" height="720" fetchpriority="high" decoding="async"></figure>
+    <figure><img src="{{ 'ct-1-principal.jpg' | file_url }}&width=720" srcset="{{ 'ct-1-principal.jpg' | file_url }}&width=480 480w, {{ 'ct-1-principal.jpg' | file_url }}&width=720 720w" sizes="(max-width:560px) 92vw, 520px" alt="Imán de pesca de 140 kg con cuerda de 10 metros de regalo" width="720" height="720" loading="lazy" decoding="async"></figure>
     <figure><img src="{{ 'ct-hero-rio.jpg' | file_url }}&width=720" alt="Imán de pesca lanzado al río" width="720" height="720" loading="lazy" decoding="async"></figure>
     <figure><img src="{{ 'ct-2-ficha.jpg' | file_url }}&width=720" alt="Ficha técnica: 140 kg, 60 mm, neodimio, argolla inox, cuerda de 10 m" width="720" height="720" loading="lazy" decoding="async"></figure>
     <figure><img src="{{ 'ct-papa-hijo.jpg' | file_url }}&width=720" alt="Papá e hijo pescando con imán en un muelle" width="720" height="720" loading="lazy" decoding="async"></figure>
     <figure><img src="{{ 'ct-submarina.jpg' | file_url }}&width=720" alt="Imán de pesca bajo el agua atrayendo metal" width="720" height="720" loading="lazy" decoding="async"></figure>
-  </div><span class="tag">Neodimio · 140 kg</span><span class="x2" aria-label="Oferta 2x1"><span><b>2x1</b><small>{{ p2 | times: 100 | money_without_trailing_zeros }}</small></span></span><div class="dots" id="dots"></div></div>
+  </div><span class="tag">Neodimio · 140 kg</span><div class="dots" id="dots"></div></div>
   <div class="thumbs" id="thumbs"></div>
+  </div>
   {%- if wa != blank -%}<a class="wa" href="https://wa.me/{{ wa | remove: ' ' | remove: '+' }}?text=Hola%2C%20tengo%20una%20pregunta%20sobre%20el%20im%C3%A1n%20de%20pesca" target="_blank" rel="noopener" aria-label="Escríbenos por WhatsApp"><svg viewBox="0 0 24 24" fill="#fff"><path d="M12 2a10 10 0 0 0-8.6 15L2 22l5.2-1.4A10 10 0 1 0 12 2zm5.2 13.9c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.6-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.8s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .5l-.4.6-.4.4c-.1.2-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.4 2.4 1.5.3.1.5.1.6-.1l.9-1.1c.2-.3.4-.2.6-.1l2 1c.3.1.5.2.5.4.1.1.1.7-.1 1.3z"/></svg></a>{%- endif -%}
   <div class="w buy" id="oferta">
     <span class="chip">Oferta 2x1</span>{% if rv_count > 0 %}<a class="rating" href="#resenas"><i>★★★★★</i> {{ rv_avg }} · {{ rv_count }} {% if rv_count == 1 %}reseña{% else %}reseñas{% endif %}</a>{% endif %}
     <h1>Saca del fondo del río lo que el agua se guardó</h1>
     <p class="sub">Imán de neodimio de 140 kg con argolla de acero inoxidable. Lo lanzas desde un puente, un muelle o la orilla y sube monedas, herramientas, llaves y hasta rines. Sin pilas, sin licencia y sin bote.</p>
-    <div class="deal"><div class="row"><span class="big">2x1</span><div class="tx"><b>2 imanes por {{ p2 | times: 100 | money_without_trailing_zeros }}</b><span>Antes <s>{{ t2 | times: 100 | money_without_trailing_zeros }}</s> · el segundo imán te sale en solo {{ seg | times: 100 | money_without_trailing_zeros }}</span></div></div><div class="sv"><i class="g">Ahorras {{ ahorro2 | times: 100 | money_without_trailing_zeros }}</i><i>Cada uno a {{ p2 | divided_by: 2 | times: 100 | money_without_trailing_zeros }}</i><i>Cuerda 10 m gratis</i></div></div>
-    <div class="b4">
-      <div class="card"><svg class="ic" viewBox="0 0 24 24"><path d="M13 3L5 14h6l-1 7 8-11h-6z"/></svg><span>Hasta 140 kg de agarre, probado en máquina hidráulica</span></div>
-      <div class="card"><svg class="ic" viewBox="0 0 24 24"><path d="M12 3l7 3v5c0 5-3 8-7 10-4-2-7-5-7-10V6z"/></svg><span>Acero inoxidable: aguanta agua y barro</span></div>
-      <div class="card"><svg class="ic" viewBox="0 0 24 24"><path d="M12 4v10m0 0l-4-4m4 4l4-4M5 20h14"/></svg><span>Para todos: lo enganchas, lo lanzas y lo recoges</span></div>
-      <div class="card"><svg class="ic" viewBox="0 0 24 24"><rect x="4" y="9" width="16" height="11" rx="2"/><path d="M4 13h16M12 9v11M12 9c-2-4-5-4-5-2s3 2 5 2zm0 0c2-4 5-4 5-2s-3 2-5 2z"/></svg><span>Cuerda de 10 m con mosquetón y guía de regalo</span></div>
+    <div class="deal"><div class="row"><span class="big">2x1</span><div class="tx"><b>Compra 1 y lleva 2 imanes</b><span>Todo por {{ p2 | times: 100 | money_without_trailing_zeros }} · antes <s>{{ t2 | times: 100 | money_without_trailing_zeros }}</s></span></div></div><div class="sv"><i class="g">Ahorras {{ ahorro2 | times: 100 | money_without_trailing_zeros }}</i><i>Cada uno a {{ p2 | divided_by: 2 | times: 100 | money_without_trailing_zeros }}</i><i>Cuerda 10 m gratis</i></div></div>
+    <div class="rows feat">
+      <div class="row"><svg class="ic" aria-hidden="true"><use href="#i-bolt"/></svg><div><b>Hasta 140 kg de agarre</b><span>Probado en máquina hidráulica, tirando derecho sobre acero.</span></div></div>
+      <div class="row"><svg class="ic" aria-hidden="true"><use href="#i-drop"/></svg><div><b>Acero inoxidable</b><span>Aguanta agua dulce, barro y piedras salida tras salida.</span></div></div>
+      <div class="row"><svg class="ic" aria-hidden="true"><use href="#i-anchor"/></svg><div><b>Lo enganchas, lo lanzas, lo recoges</b><span>Sin bote, sin licencia y sin experiencia.</span></div></div>
+      <div class="row"><svg class="ic" aria-hidden="true"><use href="#i-gift"/></svg><div><b>Cuerda de 10 m y guía de regalo</b><span>Mosquetón incluido. Lo abres y sales.</span></div></div>
     </div>
-    <div class="pricebox"><b id="pNow"></b><s id="pWas"></s><em id="pOff"></em></div>
-    <div class="vlab">Tu opción: <b id="vName">2x1</b></div>
-    <div class="plans" role="radiogroup" aria-label="Elige tu oferta">
-      <button class="pl xl on" type="button" role="radio" aria-checked="true" data-k="2"><span class="rb">2x1 · ahorras {{ ahorro2 | times: 100 | money_without_trailing_zeros }}</span><span class="th"><img src="{{ 'ct-producto-mini.jpg' | file_url }}&width=120" alt="" width="56" height="56" loading="lazy"><i>×2</i></span><span><strong>2x1 · 2 imanes</strong><small id="pl2"></small></span><span class="pp"><b>{{ p2 | times: 100 | money_without_trailing_zeros }}</b><s>{{ t2 | times: 100 | money_without_trailing_zeros }}</s></span></button>
-      <button class="pl" type="button" role="radio" aria-checked="false" data-k="3"><span class="th"><img src="{{ 'ct-producto-mini.jpg' | file_url }}&width=120" alt="" width="56" height="56" loading="lazy"><i>×3</i></span><span><strong>Combo de 3 imanes</strong><small id="pl3"></small></span><span class="pp"><b>{{ p3 | times: 100 | money_without_trailing_zeros }}</b><s>{{ t3 | times: 100 | money_without_trailing_zeros }}</s></span></button>
-      <button class="pl" type="button" role="radio" aria-checked="false" data-k="1"><span class="th"><img src="{{ 'ct-producto-mini.jpg' | file_url }}&width=120" alt="" width="56" height="56" loading="lazy"><i>×1</i></span><span><strong>1 imán</strong><small id="pl1"></small></span><span class="pp"><b>{{ p1 | times: 100 | money_without_trailing_zeros }}</b></span></button>
-    </div>
-    <button class="cta hot js-order" type="button" id="heroBtn"><span id="heroTxt">Pedir mi 2x1</span><span>→</span></button>
+    <div class="pricebox"><b id="pNow">{{ p2 | times: 100 | money_without_trailing_zeros }}</b><s id="pWas">{{ t2 | times: 100 | money_without_trailing_zeros }}</s><em id="pOff">Ahorras {{ ahorro2 | times: 100 | money_without_trailing_zeros }}</em></div>
+    <button class="cta hot js-order" type="button" id="heroBtn"><span id="heroTxt">Pedir mi 2x1 · {{ p2 | times: 100 | money_without_trailing_zeros }}</span><span>→</span></button>
     <p class="fear">Pagas al recibir · Envío a toda Colombia · Cuerda de 10 m de regalo</p>
-    <div class="card gar"><svg class="ic" viewBox="0 0 24 24" style="width:30px;height:30px"><path d="M12 3l7 3v5c0 5-3 8-7 10-4-2-7-5-7-10V6z"/><path d="M9 12l2 2 4-4"/></svg><div><b>No pagas nada por adelantado</b><span>Revisas tu pedido y pagas en efectivo cuando lo tienes en la mano.</span></div></div>
+    <div class="gar"><svg class="ic" style="width:28px;height:28px" aria-hidden="true"><use href="#i-wallet"/></svg><div><b>No pagas nada por adelantado</b><span>Revisas tu pedido y pagas en efectivo cuando lo tienes en la mano.</span></div></div>
   </div>
 </section>
 
 <section class="sec"><div class="w">
-  <span class="lb rvl">Qué es</span>
+  <span class="lb rvl">01 · Qué es</span>
   <h2 class="rvl">Un imán que trabaja por ti mientras tú disfrutas el río</h2>
   <p class="txt rvl">Neodimio es el imán permanente más fuerte que existe. Este tiene 60 mm de diámetro, argolla de acero inoxidable y una cuerda roja de 10 metros. Lo lanzas, lo arrastras por el fondo y lo sacas con lo que el agua lleva años escondiendo.</p>
-  <div class="pair">
-    <div class="card rvl"><svg class="ic" viewBox="0 0 24 24"><path d="M13 3L5 14h6l-1 7 8-11h-6z"/></svg><b>Fuerza de 140 kg</b><span>Sube herramientas, candados, cadenas, partes de bicicleta y rines.</span></div>
-    <div class="card rvl"><svg class="ic" viewBox="0 0 24 24"><path d="M12 3c4 2 7 6 7 10a7 7 0 0 1-14 0c0-4 3-8 7-10z"/></svg><b>No se oxida</b><span>Argolla y carcasa de acero inoxidable.</span></div>
-    <div class="card rvl"><svg class="ic" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><b>Cero costo por salida</b><span>Sin pilas, sin carga, sin gasolina.</span></div>
+  <div class="rows two">
+    <div class="row rvl"><svg class="ic" aria-hidden="true"><use href="#i-bolt"/></svg><div><b>Fuerza de 140 kg</b><span>Sube herramientas, candados, cadenas, partes de bicicleta y rines.</span></div></div>
+    <div class="row rvl"><svg class="ic" aria-hidden="true"><use href="#i-drop"/></svg><div><b>No se oxida</b><span>Argolla y carcasa de acero inoxidable.</span></div></div>
+    <div class="row rvl"><svg class="ic" aria-hidden="true"><use href="#i-wallet"/></svg><div><b>Cero costo por salida</b><span>Sin pilas, sin carga, sin gasolina.</span></div></div>
   </div>
   <figure class="ph rvl"><img src="{{ 'ct-submarina.jpg' | file_url }}&width=720" alt="Imán de pesca bajo el agua atrayendo piezas de metal" width="720" height="540" loading="lazy" decoding="async"></figure>
 </div></section>
 
 <section class="sec"><div class="w">
-  <span class="lb rvl">Cómo se usa</span>
+  <span class="lb rvl">02 · Cómo se usa</span>
   <h2 class="rvl">Del pedido al primer tesoro</h2>
   <ol class="tl rvl">
     <li><b>Hoy</b><span>Llenas el formulario en un minuto. No pagas nada por adelantado.</span></li>
@@ -250,13 +316,13 @@ svg.ic{width:24px;height:24px;fill:none;stroke:var(--ink);stroke-width:1.6;strok
 </div></section>
 
 <section class="sec"><div class="w">
-  <span class="lb rvl">La prueba</span>
+  <span class="lb rvl">03 · La prueba</span>
   <h2 class="rvl">Lo probamos en una máquina hidráulica</h2>
   <p class="txt rvl">No te lo decimos de memoria: lo medimos. Tirando derecho sobre acero grueso y limpio, el imán aguanta hasta 140 kg.</p>
   <figure class="ph rvl"><img src="{{ 'ct-prueba-hidraulica.jpg' | file_url }}&width=720" alt="El imán en la máquina hidráulica de tracción" width="720" height="540" loading="lazy" decoding="async"></figure>
   <div class="stats rvl"><div class="card"><b>140 kg</b><span>de agarre</span></div><div class="card"><b>60 mm</b><span>de diámetro</span></div><div class="card"><b>10 m</b><span>de cuerda</span></div></div>
   <p class="cap rvl">Truco de cazador: sube derecho y sin tirones, así rinde sus 140 kg. En el fondo hay óxido y barro, así que la fuerza real baja un poco.</p>
-  <dl class="spec card rvl">
+  <dl class="spec rvl">
     <div><dt>Material</dt><dd>Neodimio y acero inoxidable</dd></div>
     <div><dt>Fuerza</dt><dd>Hasta 140 kg</dd></div>
     <div><dt>Diámetro</dt><dd>60 mm</dd></div>
@@ -266,7 +332,7 @@ svg.ic{width:24px;height:24px;fill:none;stroke:var(--ink);stroke-width:1.6;strok
 </div></section>
 
 <section class="sec"><div class="w">
-  <span class="lb rvl">Míralo en acción</span>
+  <span class="lb rvl">04 · Míralo en acción</span>
   <h2 class="rvl">Así de fuerte se pega</h2>
   <div class="reel rvl" id="reel">
     <figure><div class="v"><video data-src="{{ 'ct-user-muelle2.mp4' | file_url }}" poster="{{ 'ct-user-muelle2.jpg' | file_url }}&width=360" muted loop playsinline preload="none" aria-label="Lanzando el imán desde un muelle y sacando una cadena y piezas de metal del fondo"></video></div><figcaption>Del muelle al fondo: mira todo lo que sale</figcaption></figure>
@@ -277,19 +343,18 @@ svg.ic{width:24px;height:24px;fill:none;stroke:var(--ink);stroke-width:1.6;strok
 </div></section>
 
 <section class="sec"><div class="w">
-  <span class="lb rvl">Oferta 2x1</span>
-  <h2 class="rvl">Dos imanes por menos de lo que cuestan dos</h2>
+  <span class="lb rvl">05 · Oferta 2x1</span>
+  <h2 class="rvl">Compra 1 y lleva 2 imanes</h2>
   <div class="dl">
-    <div class="card m rvl"><div class="n">2x1</div><b>2 imanes por {{ p2 | times: 100 | money_without_trailing_zeros }}</b><p>El segundo imán te sale en {{ seg | times: 100 | money_without_trailing_zeros }}. Cada uno queda en {{ p2 | divided_by: 2 | times: 100 | money_without_trailing_zeros }}.</p><div class="math"><b>{{ p2 | times: 100 | money_without_trailing_zeros }}</b><s>{{ t2 | times: 100 | money_without_trailing_zeros }}</s></div></div>
-    <div class="card rvl"><svg class="ic" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3"/><circle cx="17" cy="9" r="2.4"/><path d="M3 20c0-3.5 2.7-6 6-6s6 2.5 6 6M15 14.5c3 0 6 1.7 6 5.5"/></svg><b>Uno para ti, otro para tu compañero</b><span>Pesquen juntos y cubran más fondo.</span></div>
-    <div class="card rvl"><svg class="ic" viewBox="0 0 24 24"><rect x="4" y="9" width="16" height="11" rx="2"/><path d="M4 13h16M12 9v11"/></svg><b>O un regalo con sentido</b><span>Ideal para papá, hermano o amigo.</span></div>
+    <div class="card m rvl"><div class="n">2x1</div><b>Compra 1 y lleva 2 imanes</b><p>Pagas {{ p2 | times: 100 | money_without_trailing_zeros }} por los dos. Cada uno queda en {{ p2 | divided_by: 2 | times: 100 | money_without_trailing_zeros }}.</p><div class="math"><b>{{ p2 | times: 100 | money_without_trailing_zeros }}</b><s>{{ t2 | times: 100 | money_without_trailing_zeros }}</s></div></div>
+    <div class="rows two" style="grid-column:span 2"><div class="row rvl"><svg class="ic" aria-hidden="true"><use href="#i-users"/></svg><div><b>Uno para ti, otro para tu compañero</b><span>Pesquen juntos y cubran más fondo.</span></div></div><div class="row rvl"><svg class="ic" aria-hidden="true"><use href="#i-gift"/></svg><div><b>O un regalo con sentido</b><span>Ideal para papá, hermano o amigo.</span></div></div></div>
     <button class="cta hot js-order" type="button" data-k="2">Quiero mi 2x1 · {{ p2 | times: 100 | money_without_trailing_zeros }}</button>
   </div>
 </div></section>
 
 {%- if rv_count > 0 -%}
 <section class="sec" id="resenas"><div class="w">
-  <span class="lb rvl">Compradores</span>
+  <span class="lb rvl">06 · Compradores</span>
   <h2 class="rvl">Lo que dicen quienes ya lo tienen</h2>
   <div class="rv-sum rvl"><b>{{ rv_avg }}</b><i>★★★★★</i><small>{{ rv_count }} {% if rv_count == 1 %}reseña{% else %}reseñas{% endif %} de compradores</small></div>
   <div class="rvl-list">
@@ -304,7 +369,7 @@ svg.ic{width:24px;height:24px;fill:none;stroke:var(--ink);stroke-width:1.6;strok
 {%- endif -%}
 
 <section class="sec"><div class="w">
-  <span class="lb rvl">Lo que más sorprende</span>
+  <span class="lb rvl">07 · Lo que más sorprende</span>
   <h2 class="rvl">Más hallazgos, menos plata</h2>
   <p class="txt rvl">Con un detector sabes que hay algo. Con el imán, lo sacas.</p>
   <div class="ctabs rvl" role="tablist" aria-label="Compara con"><button type="button" role="tab" aria-selected="true" data-c="0">Detector de metales</button><button type="button" role="tab" aria-selected="false" data-c="1">Buscar a mano</button></div>
@@ -312,7 +377,7 @@ svg.ic{width:24px;height:24px;fill:none;stroke:var(--ink);stroke-width:1.6;strok
 </div></section>
 
 <section class="sec"><div class="w">
-  <span class="lb rvl">Tu pedido incluye</span>
+  <span class="lb rvl">08 · Tu pedido incluye</span>
   <h2 class="rvl">Todo para salir el primer día</h2>
   <div class="inc">
     <div class="card ic2 rvl"><img src="{{ 'ct-producto-mini.jpg' | file_url }}&width=160" alt="" width="64" height="64" loading="lazy"><div><b>Imán de neodimio 140 kg</b><small>60 mm (como una tapa de frasco) · argolla inox</small></div><em>Incluido</em></div>
@@ -322,55 +387,45 @@ svg.ic{width:24px;height:24px;fill:none;stroke:var(--ink);stroke-width:1.6;strok
 </div></section>
 
 <section class="sec"><div class="w">
-  <span class="lb rvl">Preguntas</span>
+  <span class="lb rvl">09 · Preguntas</span>
   <h2 class="rvl">Antes de pedir</h2>
   {%- if wa != blank -%}<a class="chat rvl" href="https://wa.me/{{ wa | remove: ' ' | remove: '+' }}?text=Hola%2C%20tengo%20una%20pregunta%20sobre%20el%20im%C3%A1n%20de%20pesca" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" style="width:20px;height:20px"><path d="M12 2a10 10 0 0 0-8.6 15L2 22l5.2-1.4A10 10 0 1 0 12 2zm5.2 13.9c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.6-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.8s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .5l-.4.6-.4.4c-.1.2-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.4 2.4 1.5.3.1.5.1.6-.1l.9-1.1c.2-.3.4-.2.6-.1l2 1c.3.1.5.2.5.4.1.1.1.7-.1 1.3z"/></svg>Chatea con nosotros</a>{%- endif -%}
-  <div class="faq card rvl">
+  <div class="faq rvl">
     <details><summary>¿Qué tan fuerte es de verdad?<i></i></summary><div class="a"><div><p>Hasta 140 kg de atracción sobre acero plano y limpio, tirando derecho. En el fondo del río los objetos suelen estar oxidados o con barro, así que la fuerza real es menor; aun así sube herramientas, cadenas y rines.</p></div></div></details>
     <details><summary>Si lo pego en una puerta, ¿por qué lo puedo despegar?<i></i></summary><div class="a"><div><p>Porque hay dos fuerzas distintas. Los 140 kg son halando derecho, perpendicular, sobre acero grueso. Si lo deslizas de lado, el imán resbala con mucha menos fuerza. Además una puerta o una nevera son de lámina delgada y pintada, y eso le quita agarre.</p></div></div></details>
     <details><summary>¿Dónde lo puedo usar?<i></i></summary><div class="a"><div><p>Ríos, lagos, quebradas, muelles y puentes peatonales. Evita zonas privadas, represas con acceso restringido y lugares donde esté prohibido.</p></div></div></details>
     <details><summary>¿Qué hago si saco algo peligroso?<i></i></summary><div class="a"><div><p>Si sacas munición, armas o algo sospechoso, no lo manipules: déjalo en un lugar seguro y llama a la Policía al 123.</p></div></div></details>
     <details><summary>¿Se oxida o se daña?<i></i></summary><div class="a"><div><p>La carcasa y la argolla son de acero inoxidable. Después de usarlo, enjuágalo con agua limpia y sécalo para que dure años.</p></div></div></details>
-    <details><summary>¿Cómo funciona el 2x1?<i></i></summary><div class="a"><div><p>Pides 2 imanes y pagas $129.900 en total, en vez de $198.000. Es como llevar el segundo por $30.900. Se paga al recibir.</p></div></div></details>
+    <details><summary>¿Cómo funciona el 2x1?<i></i></summary><div class="a"><div><p>Compras 1 y llevas 2 imanes: pagas $129.900 en total, en vez de $198.000. Se paga al recibir.</p></div></div></details>
     <details><summary>¿Lo pueden usar los niños?<i></i></summary><div class="a"><div><p>Sí, es un plan bueno en familia. Como es un imán muy fuerte, lo ideal es que un adulto lo despegue cuando se pega al metal.</p></div></div></details>
     <details><summary>¿Y si no estoy cuando llegue?<i></i></summary><div class="a"><div><p>El transportador te llama antes de entregar. Si no estás, intenta de nuevo o lo puede recibir alguien de tu confianza. Si sabes que no vas a estar, escríbenos por WhatsApp.</p></div></div></details>
     <details><summary>¿Cómo es el pago y el envío?<i></i></summary><div class="a"><div><p>Pagas en efectivo cuando recibes. Enviamos a ciudades, municipios y zona rural de toda Colombia. Antes de despachar te confirmamos el pedido.</p></div></div></details>
   </div>
 </div></section>
 
-<section class="sec" id="plan"><div class="w">
-  <span class="lb rvl">La oferta</span>
-  <h2 class="rvl">Elige cuántos imanes quieres</h2>
+<section class="sec" id="plan"><div class="w wide">
+  <span class="lb rvl">10 · La oferta</span>
+  <h2 class="rvl">Tu oferta 2x1</h2>
   <div class="offer">
     <div class="card of big rvl" data-k="2"><span class="rb">2x1 · ahorras {{ ahorro2 | times: 100 | money_without_trailing_zeros }}</span>
-      <h3>2x1 · 2 imanes</h3>
+      <h3>Compra 1 y lleva 2</h3>
       <div class="pr"><b>{{ p2 | times: 100 | money_without_trailing_zeros }}</b><s>{{ t2 | times: 100 | money_without_trailing_zeros }}</s></div>
-      <div class="pf" id="of2"></div>
+      <div class="pf">Cada imán a {{ p2 | divided_by: 2 | times: 100 | money_without_trailing_zeros }} · ahorras {{ ahorro2 | times: 100 | money_without_trailing_zeros }}</div>
       <ul>
-        <li><svg class="ic" viewBox="0 0 24 24"><path d="M5 12l4 4 10-10"/></svg>2 imanes de neodimio 140 kg</li>
-        <li><svg class="ic" viewBox="0 0 24 24"><path d="M5 12l4 4 10-10"/></svg>Cuerda de 10 m con mosquetón de regalo</li>
-        <li><svg class="ic" viewBox="0 0 24 24"><path d="M5 12l4 4 10-10"/></svg>Guía digital "Entierros y Oro"</li>
-        <li><svg class="ic" viewBox="0 0 24 24"><path d="M5 12l4 4 10-10"/></svg>Envío a toda Colombia · pagas al recibir</li>
+        <li><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg>2 imanes de neodimio 140 kg</li>
+        <li><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg>Cuerda de 10 m con mosquetón de regalo</li>
+        <li><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg>Guía digital "Entierros y Oro"</li>
+        <li><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg>Envío a toda Colombia · pagas al recibir</li>
       </ul>
       <button class="cta hot js-order" type="button" data-k="2">Pedir mi 2x1 · {{ p2 | times: 100 | money_without_trailing_zeros }}</button>
-    </div>
-    <div class="card of rvl" data-k="3"><h3>Combo de 3 imanes</h3>
-      <div class="pr"><b>{{ p3 | times: 100 | money_without_trailing_zeros }}</b><s>{{ t3 | times: 100 | money_without_trailing_zeros }}</s></div>
-      <div class="pf" id="of3"></div>
-      <button class="cta js-order" type="button" data-k="3">Pedir el combo · Pago contra entrega</button>
-    </div>
-    <div class="card of rvl" data-k="1"><h3>1 imán</h3>
-      <div class="pr"><b>{{ p1 | times: 100 | money_without_trailing_zeros }}</b></div>
-      <div class="pf">Con cuerda de 10 m de regalo</div>
-      <button class="cta js-order" type="button" data-k="1">Pedir 1 imán · Pago contra entrega</button>
     </div>
   </div>
   <div class="trust rvl"><span>Pagas en efectivo cuando recibes</span><span>Envío a toda Colombia</span></div>
 </div></section>
 
 <section class="end rvl">
-  <h2>2x1: 2 imanes por {{ p2 | times: 100 | money_without_trailing_zeros }}</h2>
-  <p>El segundo te sale en {{ seg | times: 100 | money_without_trailing_zeros }}. Pídelo hoy y paga cuando lo tengas en la mano.</p>
+  <h2>Compra 1 y lleva 2 imanes</h2>
+  <p>Todo por {{ p2 | times: 100 | money_without_trailing_zeros }}. Pídelo hoy y paga cuando lo tengas en la mano.</p>
   <button class="cta js-order" type="button" data-k="2">Pedir mi 2x1 · {{ p2 | times: 100 | money_without_trailing_zeros }} →</button>
   <div class="trust" style="margin-top:14px"><span>Pagas al recibir</span><span>Cuerda de 10 m de regalo</span></div>
 </section>
@@ -390,17 +445,15 @@ const fmt=n=>'$'+Math.round(n).toLocaleString('es-CO');
 const clr=n=>{try{window.clarity&&clarity('event',n)}catch(_){}};
 const vib=ms=>{try{navigator.vibrate&&navigator.vibrate(ms)}catch(_){}};
 function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('show');clearTimeout(toast.t);toast.t=setTimeout(()=>t.classList.remove('show'),2600)}
-let kit=2;
-[1,2,3].forEach(k=>{const e=fmt(P[k]/F[k])+' por imán';const a=$('#pl'+k);if(a)a.textContent=e;const b=$('#of'+k);if(b)b.textContent=e+(TA[k]?' · ahorras '+fmt(TA[k]-P[k]):'')});
-const setKit=k=>{
-  if(k!==kit){clr('elige_kit_'+F[k]);vib(10);const sw=['#pNow','#pWas','#pOff'].map(x=>$(x));sw.forEach(e=>e.classList.add('swap'));setTimeout(()=>sw.forEach(e=>e.classList.remove('swap')),160)}
-  kit=k;$$('.pl').forEach(b=>{const on=+b.dataset.k===k;b.classList.toggle('on',on);b.setAttribute('aria-checked',on)});
-  $('#pNow').textContent=fmt(P[k]);const t=TA[k];$('#pWas').textContent=t?fmt(t):'';$('#pWas').style.display=t?'':'none';$('#pOff').textContent=t?'Ahorras '+fmt(t-P[k]):'Con cuerda de regalo';
-  $('#vName').textContent=T[k];$('#heroTxt').textContent=k===2?'Pedir mi 2x1 · '+fmt(P[2]):k===3?'Pedir el combo de 3':'Pedir mi imán';$('#sbTxt').textContent=(k===2?'Pedir mi 2x1 · '+fmt(P[2]):k===3?'Pedir el combo · '+fmt(P[3]):'Pedir mi imán · '+fmt(P[1]))};
-$$('.pl').forEach(b=>b.addEventListener('click',()=>setKit(+b.dataset.k)));setKit(2);
+const kit=2;
+$('#pNow').textContent=fmt(P[2]);$('#pWas').textContent=fmt(TA[2]);$('#pOff').textContent='Ahorras '+fmt(TA[2]-P[2]);
 const sl=$('#slides'),dt=$('#dots'),tb=$('#thumbs');
-[...sl.children].forEach((f,i)=>{const d=document.createElement('b');if(!i)d.className='on';dt.appendChild(d);const im=f.querySelector('img');const t=document.createElement('button');t.type='button';t.setAttribute('aria-label','Ver foto '+(i+1));if(!i)t.className='on';const ti=document.createElement('img');ti.src=im.src.replace(/width=\d+/,'width=140');ti.alt='';ti.width=62;ti.height=62;ti.loading='lazy';t.appendChild(ti);t.addEventListener('click',()=>sl.scrollTo({left:i*sl.clientWidth,behavior:'smooth'}));tb.appendChild(t)});
+function buildGal(){dt.innerHTML='';tb.innerHTML='';
+[...sl.children].forEach((f,i)=>{const d=document.createElement('b');if(!i)d.className='on';dt.appendChild(d);const im=f.querySelector('img');const t=document.createElement('button');t.type='button';t.setAttribute('aria-label','Ver foto '+(i+1));if(!i)t.className='on';const ti=document.createElement('img');ti.src=im.src.replace(/width=\d+/,'width=140');ti.alt='';ti.width=62;ti.height=62;ti.loading='lazy';t.appendChild(ti);t.addEventListener('click',()=>sl.scrollTo({left:i*sl.clientWidth,behavior:'smooth'}));tb.appendChild(t)})}
 const gs=()=>{const i=Math.round(sl.scrollLeft/sl.clientWidth);[...dt.children].forEach((d,j)=>d.classList.toggle('on',i===j));[...tb.children].forEach((d,j)=>d.classList.toggle('on',i===j))};
+const fb=sl.querySelector('img[data-fb]');
+if(fb){const gone=()=>{fb.closest('figure').remove();buildGal()};if(fb.complete&&!fb.naturalWidth)gone();else fb.addEventListener('error',gone,{once:true})}
+buildGal();
 sl.addEventListener('scroll',()=>requestAnimationFrame(gs),{passive:true});
 const CM=[{n:'Detector de metales',i:[['Funciona bajo el agua',0],['Saca el objeto del fondo',0],['Sin pilas ni carga',0],['Lo usas desde el primer día',2]]},{n:'Buscar a mano',i:[['Funciona bajo el agua',2],['Saca el objeto del fondo',2],['Sin pilas ni carga',1],['Lo usas desde el primer día',1]]}];
 const mk=v=>v===1?'<i class="ok">✔</i>':v===0?'<i class="no">✘</i>':'<i>~</i>';
@@ -413,14 +466,14 @@ if('IntersectionObserver' in window&&!matchMedia('(prefers-reduced-motion: reduc
   vids.forEach(v=>vo.observe(v));
 }else{vids.forEach(v=>{v.controls=true;v.src=v.dataset.src})}
 /* pedido: abre EasySell con la oferta (orden en EasySell: 1 imán, 2x1, 3 imanes) */
-function order(k){if(k)kit=k;
+function order(k){
   try{sessionStorage.setItem('cz_kit',T[kit]);}catch(_){}
   const es=document.getElementById('es-sticky')||document.querySelector('.es-button:not(.js-order),[data-es-button]');
   if(es){es.click();let n=0;(function pick(){const qo=document.querySelectorAll('.es-modal .es-qo-container');if(qo[kit-1]){qo[kit-1].click()}else if(n++<30){setTimeout(pick,150)}})();return}
   const f=document.getElementById('cz-product-form');if(f){f.querySelector('[name=quantity]').value=F[kit];f.submit();return}
   toast('No pudimos abrir el formulario. Recarga la página e inténtalo de nuevo.');
 }
-root.addEventListener('click',e=>{const b=e.target.closest('.js-order');if(b){e.preventDefault();clr('abre_formulario');try{window.fbq&&fbq('track','AddToCart',{value:P[+b.dataset.k||kit],currency:'COP',content_name:T[+b.dataset.k||kit]})}catch(_){}order(+b.dataset.k||0)}},true);
+root.addEventListener('click',e=>{const b=e.target.closest('.js-order');if(b){e.preventDefault();clr('abre_formulario');try{window.fbq&&fbq('track','AddToCart',{value:P[kit],currency:'COP',content_name:T[kit]})}catch(_){}order()}},true);
 document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('.es-modal button,.es-modal [type="submit"]');if(b&&/pedir|comprar|completar|confirmar|enviar|finalizar/i.test(b.textContent||''))clr('envia_pedido')},true);
 const sb=$('#sb'),hb=$('#heroBtn'),eb=$('.end');let hv=true,ev=false;const upd=()=>sb.classList.toggle('on',!hv&&!ev);
 if('IntersectionObserver' in window){
