@@ -108,7 +108,12 @@ for f in sorted(glob.glob(f'{W}/respuestas/*.json')):
         hechos[clave] = 'comprobante repetido sin aprobación explícita'; al_grupo(f"🚨 El comprobante de {nombre} (pedido {pedido}) ya se usó en el pedido {lect['repetido']}. Para despacharlo escriban «aprobado VALOR BANCO»."); n += 1; continue
     ver = node('reemplazo.js', 'ver', str(pedido))
     try: o = json.loads(ver.strip().splitlines()[-1])
-    except Exception: hechos[clave] = 'no se pudo leer el pedido en Dropi'; continue
+    except Exception:
+        # 8-12: tras un reinicio del servidor la sesión de Dropi se cae y el pedido no se lee. Se vuelve a entrar y se reintenta;
+        # si aun así falla, NO se marca como hecho (se reintenta en la próxima vuelta) para no perder la aprobación de Ronald.
+        node('entrar.js', t=200); ver = node('reemplazo.js', 'ver', str(pedido))
+        try: o = json.loads(ver.strip().splitlines()[-1])
+        except Exception: print('ABONO_REINTENTAR', pedido); continue
     total = int(float(o.get('total') or 0))
     if 'CANCEL' in str(o.get('status')):
         # Ronald 8-12: «cancelamos un pedido por muchas devoluciones, después el cliente vuelve y consigna: deberás volver a subir el
