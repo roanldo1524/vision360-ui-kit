@@ -264,13 +264,13 @@ svg.ic{stroke-width:1.5}
 <section aria-label="Producto" class="prod">
   <div class="media">
   <div class="gal"><div class="slides" id="slides">
-    <figure><img src="{{ 'ct-oferta-2x1.jpg' | file_url }}&width=720" data-fb="1" alt="Oferta 2x1: compra 1 y lleva 2 imanes de pesca con cuerda roja de 10 metros" width="720" height="720" fetchpriority="high" decoding="async"></figure>
-    <figure><img src="{{ 'ct-beneficios.jpg' | file_url }}&width=720" data-fb="1" alt="Imán de pesca sacando una llave inglesa oxidada del agua, con cuerda roja y mosquetón" width="720" height="720" loading="lazy" decoding="async"></figure>
-    <figure><img src="{{ 'ct-1-principal.jpg' | file_url }}&width=720" srcset="{{ 'ct-1-principal.jpg' | file_url }}&width=480 480w, {{ 'ct-1-principal.jpg' | file_url }}&width=720 720w" sizes="(max-width:560px) 92vw, 520px" alt="Imán de pesca de 140 kg con cuerda de 10 metros de regalo" width="720" height="720" loading="lazy" decoding="async"></figure>
-    <figure><img src="{{ 'ct-hero-rio.jpg' | file_url }}&width=720" alt="Imán de pesca lanzado al río" width="720" height="720" loading="lazy" decoding="async"></figure>
-    <figure><img src="{{ 'ct-2-ficha.jpg' | file_url }}&width=720" alt="Ficha técnica: 140 kg, 60 mm, neodimio, argolla inox, cuerda de 10 m" width="720" height="720" loading="lazy" decoding="async"></figure>
-    <figure><img src="{{ 'ct-papa-hijo.jpg' | file_url }}&width=720" alt="Papá e hijo pescando con imán en un muelle" width="720" height="720" loading="lazy" decoding="async"></figure>
-    <figure><img src="{{ 'ct-submarina.jpg' | file_url }}&width=720" alt="Imán de pesca bajo el agua atrayendo metal" width="720" height="720" loading="lazy" decoding="async"></figure>
+    <figure><img src="{% if section.settings.foto_1 != blank %}{{ section.settings.foto_1 | image_url: width: 720 }}{% else %}{{ 'ct-oferta-2x1.jpg' | file_url }}&width=720{% endif %}" data-fb="1" alt="Oferta 2x1: compra 1 y lleva 2 imanes de pesca con cuerda roja de 10 metros" width="720" height="720" fetchpriority="high" decoding="async"></figure>
+    <figure><img src="{% if section.settings.foto_2 != blank %}{{ section.settings.foto_2 | image_url: width: 720 }}{% else %}{{ 'ct-beneficios.jpg' | file_url }}&width=720{% endif %}" data-fb="1" alt="Imán de pesca sacando una llave inglesa oxidada del agua, con cuerda roja y mosquetón" width="720" height="720" loading="lazy" decoding="async"></figure>
+    <figure><img src="{% if section.settings.foto_3 != blank %}{{ section.settings.foto_3 | image_url: width: 720 }}{% else %}{{ 'ct-1-principal.jpg' | file_url }}&width=720{% endif %}" alt="Imán de pesca de 140 kg con cuerda de 10 metros de regalo" width="720" height="720" loading="lazy" decoding="async"></figure>
+    <figure><img src="{% if section.settings.foto_4 != blank %}{{ section.settings.foto_4 | image_url: width: 720 }}{% else %}{{ 'ct-hero-rio.jpg' | file_url }}&width=720{% endif %}" alt="Imán de pesca lanzado al río" width="720" height="720" loading="lazy" decoding="async"></figure>
+    <figure><img src="{% if section.settings.foto_5 != blank %}{{ section.settings.foto_5 | image_url: width: 720 }}{% else %}{{ 'ct-2-ficha.jpg' | file_url }}&width=720{% endif %}" alt="Ficha técnica: 140 kg, 60 mm, neodimio, argolla inox, cuerda de 10 m" width="720" height="720" loading="lazy" decoding="async"></figure>
+    <figure><img src="{% if section.settings.foto_6 != blank %}{{ section.settings.foto_6 | image_url: width: 720 }}{% else %}{{ 'ct-papa-hijo.jpg' | file_url }}&width=720{% endif %}" alt="Papá e hijo pescando con imán en un muelle" width="720" height="720" loading="lazy" decoding="async"></figure>
+    <figure><img src="{% if section.settings.foto_7 != blank %}{{ section.settings.foto_7 | image_url: width: 720 }}{% else %}{{ 'ct-submarina.jpg' | file_url }}&width=720{% endif %}" alt="Imán de pesca bajo el agua atrayendo metal" width="720" height="720" loading="lazy" decoding="async"></figure>
   </div><span class="tag">Neodimio · 140 kg</span><div class="dots" id="dots"></div></div>
   <div class="thumbs" id="thumbs"></div>
   </div>
@@ -490,6 +490,13 @@ try{window.fbq&&fbq('track','ViewContent',{content_name:'Imán de pesca 140 kg'}
 {
   "name": "Cazatesoros · Imán 2x1",
   "settings": [
+    {"type":"image_picker","id":"foto_1","label":"Foto 1 (principal, oferta 2x1)","info":"Opcional. Si la dejas vacía se usa la foto de la página. Recomendado: cuadrada, 1200 x 1200."},
+    {"type":"image_picker","id":"foto_2","label":"Foto 2 (beneficios)","info":"Opcional. Si la dejas vacía se usa la foto de la página. Recomendado: cuadrada, 1200 x 1200."},
+    {"type":"image_picker","id":"foto_3","label":"Foto 3","info":"Opcional. Si la dejas vacía se usa la foto de la página. Recomendado: cuadrada, 1200 x 1200."},
+    {"type":"image_picker","id":"foto_4","label":"Foto 4","info":"Opcional. Si la dejas vacía se usa la foto de la página. Recomendado: cuadrada, 1200 x 1200."},
+    {"type":"image_picker","id":"foto_5","label":"Foto 5","info":"Opcional. Si la dejas vacía se usa la foto de la página. Recomendado: cuadrada, 1200 x 1200."},
+    {"type":"image_picker","id":"foto_6","label":"Foto 6","info":"Opcional. Si la dejas vacía se usa la foto de la página. Recomendado: cuadrada, 1200 x 1200."},
+    {"type":"image_picker","id":"foto_7","label":"Foto 7","info":"Opcional. Si la dejas vacía se usa la foto de la página. Recomendado: cuadrada, 1200 x 1200."},
     {"type":"number","id":"precio_1","label":"1 imán (pesos)","default":99000},
     {"type":"number","id":"precio_2","label":"2x1: precio de los 2 imanes","default":129900},
     {"type":"number","id":"tachado_2","label":"Precio tachado del 2x1","default":198000},
