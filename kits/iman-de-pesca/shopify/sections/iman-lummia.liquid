@@ -1,0 +1,410 @@
+{% comment %}
+  CAZATESOROS · Landing imán de pesca 140 kg (estructura tipo Lummia, suave y de marca).
+  Celular primero, Shadow DOM, sin librerías. Oferta 2x1. Solo reseñas reales (metaobjeto resena_cliente).
+  Reglas: /CLAUDE.md
+{% endcomment %}
+{%- liquid
+  assign p1 = section.settings.precio_1 | default: 99000
+  assign p2 = section.settings.precio_2 | default: 129900
+  assign t2 = section.settings.tachado_2 | default: 198000
+  assign p3 = section.settings.precio_3 | default: 199200
+  assign t3 = section.settings.tachado_3 | default: 297000
+  assign wa = section.settings.whatsapp | default: '573233080393'
+  assign rv_count = 0
+  assign rv_sum = 0
+  for r in shop.metaobjects.resena_cliente.values
+    if r.producto.value.id == product.id
+      assign rv_count = rv_count | plus: 1
+      assign st0 = r.estrellas.value | default: 5
+      assign rv_sum = rv_sum | plus: st0
+    endif
+  endfor
+  if rv_count > 0
+    assign rv_avg = rv_sum | times: 1.0 | divided_by: rv_count | round: 1
+  endif
+-%}
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700;800&display=swap" onload="this.onload=null;this.rel='stylesheet'"><noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700;800&display=swap"></noscript>
+<style>header,footer,.shopify-section-group-header-group,.shopify-section-group-footer-group,#shopify-section-header,#shopify-section-footer{display:none!important}body{margin:0;background:#F5F2EA}#es-sticky{opacity:0!important;pointer-events:none!important}#cz-apps{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}#cz-host{display:block;min-height:100vh}</style>
+<div id="cz-apps" aria-hidden="true">{%- for block in section.blocks -%}{%- if block.type == '@app' -%}{% render block %}{%- endif -%}{%- endfor -%}</div>
+<div style="display:none">{%- form 'product', product, id: 'cz-product-form' -%}<input type="hidden" name="id" value="{{ product.selected_or_first_available_variant.id }}"><input type="hidden" name="quantity" value="1">{%- endform -%}</div>
+<script>(function(){try{var pm=window.postMessage;if(pm&&!pm.__cz){var w=function(){try{return pm.apply(this,arguments)}catch(e){}};w.__cz=1;window.postMessage=w}}catch(e){}
+addEventListener('error',function(e){var m=(e&&e.message)||'';if(/java object is gone|Script error/i.test(m)){if(e.preventDefault)e.preventDefault();return true}},true)})();</script>
+<div id="cz-host"></div>
+
+<template id="cz-tpl"><style>
+.z{--bone:#F5F2EA;--ink:#12232E;--sea:#2F5D73;--brass:#B8862B;--mist:#E3ECEF;--body:#5C6770;--line:rgba(18,35,46,.10);--card:rgba(255,255,255,.55);--ease:cubic-bezier(.23,1,.32,1);
+  --txt:'Hanken Grotesk',system-ui,-apple-system,'Segoe UI',sans-serif;
+  display:block;background:var(--bone);color:var(--ink);font:400 16.5px/1.6 var(--txt);-webkit-font-smoothing:antialiased;overflow-x:clip;padding-bottom:78px}
+:where(.z) *{box-sizing:border-box;margin:0;padding:0}
+:where(.z) :is(img,svg,video){display:block;max-width:100%}
+:where(.z) button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+:where(.z) :is(h1,h2,h3){font-family:var(--txt);font-weight:800;letter-spacing:-.035em;line-height:1.12;text-wrap:balance;color:var(--ink)}
+:where(.z) h3{font-weight:700;letter-spacing:-.02em}:where(.z) p{text-wrap:pretty}
+.w{width:100%;max-width:560px;margin:0 auto;padding:0 20px}
+.lb{display:inline-block;font:700 11px/1 var(--txt);letter-spacing:.15em;text-transform:uppercase;color:var(--brass)}
+.sec{padding:72px 0 0;content-visibility:auto;contain-intrinsic-size:auto 640px}
+.sec h2{font-size:clamp(28px,7.6vw,36px);margin-top:10px}
+.txt{margin-top:14px;color:var(--body);font-size:16.5px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:20px;box-shadow:0 4px 20px -2px rgba(18,35,46,.05),0 2px 8px -1px rgba(18,35,46,.03)}
+svg.ic{width:24px;height:24px;fill:none;stroke:var(--ink);stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.bar{position:sticky;top:0;z-index:30;background:var(--ink);color:#EEF3F5;text-align:center;padding:9px 14px;font:600 12.5px/1.3 var(--txt);letter-spacing:.01em}
+.hd{max-width:560px;margin:0 auto;padding:14px 12px 10px;display:flex;justify-content:center;align-items:center;gap:9px}
+.hd svg{width:26px;height:26px}.hd b{font:800 15px/1 var(--txt);letter-spacing:.2em;text-transform:uppercase}
+.gal{max-width:536px;margin:4px auto 0;border-radius:24px;overflow:hidden;background:var(--mist);position:relative;width:calc(100% - 24px)}
+.slides{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior-x:contain}.slides::-webkit-scrollbar{display:none}
+.slides figure{flex:0 0 100%;scroll-snap-align:center;aspect-ratio:4/5;position:relative;overflow:hidden}
+.slides img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.gal .tag{position:absolute;z-index:3;left:12px;top:12px;padding:7px 11px;border-radius:99px;background:rgba(18,35,46,.82);color:#EEF3F5;font:700 10.5px/1 var(--txt);letter-spacing:.14em;text-transform:uppercase}
+.dots{position:absolute;left:0;right:0;bottom:10px;display:flex;justify-content:center;gap:6px;pointer-events:none}
+.dots b{width:6px;height:6px;border-radius:99px;background:rgba(255,255,255,.65);transition:width 220ms var(--ease),background-color 220ms}.dots b.on{width:18px;background:#fff}
+.thumbs{display:flex;gap:8px;max-width:536px;margin:10px auto 0;padding:0 12px;overflow-x:auto;scrollbar-width:none}.thumbs::-webkit-scrollbar{display:none}
+.thumbs button{flex:none;width:62px;height:62px;border-radius:14px;overflow:hidden;border:2px solid transparent;opacity:.65;transition:opacity 200ms,border-color 200ms,transform 160ms var(--ease);background:var(--mist)}
+.thumbs button:active{transform:scale(.96)}.thumbs button.on{opacity:1;border-color:var(--ink)}.thumbs img{width:100%;height:100%;object-fit:cover}
+.wa{position:fixed;right:14px;bottom:92px;z-index:35;width:52px;height:52px;border-radius:50%;background:#25D366;display:grid;place-items:center;box-shadow:0 10px 24px -8px rgba(0,0,0,.35)}.wa svg{width:27px;height:27px}
+.buy{padding-top:20px}
+.chip{display:inline-block;padding:6px 11px;border-radius:99px;background:var(--mist);font:700 10.5px/1 var(--txt);letter-spacing:.14em;text-transform:uppercase;color:var(--sea)}
+.rating{display:inline-block;margin-left:8px;font:600 12.5px/1 var(--txt);color:var(--body);text-decoration:none}.rating i{font-style:normal;color:var(--brass);letter-spacing:1px}
+.buy h1{font-size:clamp(30px,8.8vw,40px);margin-top:12px}
+.sub{margin-top:12px;color:var(--body);font-size:16px;line-height:1.55}
+.b4{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:18px}
+.b4 .card{display:flex;gap:10px;align-items:center;padding:12px}.b4 .card .ic{flex:none;width:22px;height:22px}.b4 span{font:600 13.5px/1.3 var(--txt)}
+.pricebox{display:flex;align-items:baseline;flex-wrap:wrap;gap:6px 10px;margin-top:18px;padding-top:16px;border-top:1px solid var(--line)}
+.pricebox b{font:700 34px/1 var(--txt);letter-spacing:-.03em}.pricebox s{font:500 17px/1 var(--txt);color:#97A0A7}.pricebox em{font:700 12.5px/1 var(--txt);font-style:normal;padding:7px 11px;border-radius:99px;background:rgba(184,134,43,.16);color:#7A5714}
+.swap{opacity:.2;transform:translateY(2px)}.pricebox b,.pricebox s,.pricebox em{transition:opacity 160ms ease-out,transform 160ms var(--ease)}
+.vlab{margin-top:16px;font:600 14px/1 var(--txt);color:var(--body)}.vlab b{color:var(--ink)}
+.plans{display:grid;gap:10px;margin-top:12px}
+.pl{position:relative;display:grid;grid-template-columns:56px 1fr auto;align-items:center;gap:12px;text-align:left;padding:13px 14px;border-radius:16px;background:rgba(255,255,255,.7);border:1px solid var(--line);box-shadow:0 4px 20px -2px rgba(18,35,46,.05);transition:transform 200ms var(--ease),border-color 200ms,box-shadow 200ms}
+.pl:active{transform:scale(.98)}
+.pl .th{position:relative;width:56px;height:56px;border-radius:50%;background:var(--mist);overflow:hidden}.pl .th img{width:100%;height:100%;object-fit:cover}
+.pl .th i{position:absolute;right:-2px;bottom:-2px;padding:3px 6px;border-radius:99px;background:var(--ink);color:#EEF3F5;font:700 10.5px/1 var(--txt);font-style:normal}
+.pl.on{border-color:var(--sea);box-shadow:0 0 0 1.5px var(--sea),0 8px 30px rgba(18,35,46,.08)}
+.pl strong{display:block;font:700 15.5px/1.2 var(--txt)}
+.pl small{display:block;margin-top:2px;font:600 12.5px/1.3 var(--txt);color:var(--body)}
+.pl .pp{text-align:right}.pl .pp b{display:block;font:700 17px/1.1 var(--txt);letter-spacing:-.02em}
+.pl .pp s{display:block;margin-top:3px;font:500 12px/1 var(--txt);color:#97A0A7}
+.pl .rb{position:absolute;right:14px;top:-9px;padding:5px 9px;border-radius:99px;background:var(--brass);color:#fff;font:700 10px/1 var(--txt);letter-spacing:.12em;text-transform:uppercase}
+.cta{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;min-height:60px;margin-top:18px;padding:0 20px;border-radius:99px;background:var(--ink);color:#fff;font:700 17px/1.1 var(--txt);text-align:center;box-shadow:0 14px 28px -12px rgba(18,35,46,.5);transition:transform 200ms ease-out}
+.cta:active{transform:scale(.98)}
+@media (hover:hover){.cta:hover{transform:scale(1.01)}}
+.fear{margin-top:12px;text-align:center;font:600 13px/1.45 var(--txt);color:var(--body)}
+.gar{display:flex;gap:12px;align-items:center;margin-top:16px;padding:14px 16px}
+.gar b{display:block;font:700 15px/1.25 var(--txt)}.gar span{display:block;margin-top:2px;font:500 13.5px/1.4 var(--txt);color:var(--body)}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:22px}
+.pair .card{padding:18px 16px}.pair .card:first-child{grid-column:span 2}
+.pair b{display:block;margin-top:10px;font:700 15.5px/1.25 var(--txt)}.pair span{display:block;margin-top:3px;font-size:14.5px;line-height:1.45;color:var(--body)}
+.ph{margin-top:22px;border-radius:24px;overflow:hidden;aspect-ratio:4/3;background:var(--mist);position:relative}.ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.cap{margin-top:10px;font:600 13px/1.45 var(--txt);color:var(--body)}
+.tl{list-style:none;margin-top:22px;position:relative;padding-left:26px}
+.tl::before{content:"";position:absolute;left:7px;top:6px;bottom:6px;width:2px;background:rgba(18,35,46,.14);border-radius:2px}
+.tl li{position:relative;padding:0 0 20px}.tl li:last-child{padding-bottom:0}
+.tl li::before{content:"";position:absolute;left:-26px;top:5px;width:16px;height:16px;border-radius:50%;background:var(--bone);border:3px solid var(--sea)}
+.tl b{display:block;font:700 17px/1.2 var(--txt)}.tl span{display:block;margin-top:3px;font-size:15.5px;color:var(--body)}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:16px}.stats .card{padding:14px 8px;text-align:center}.stats b{display:block;font:800 24px/1 var(--txt);letter-spacing:-.03em}.stats span{display:block;margin-top:5px;font:600 12px/1.25 var(--txt);color:var(--body)}
+.spec{margin-top:20px;border-radius:20px;overflow:hidden}.spec div{display:grid;grid-template-columns:.8fr 1.2fr;gap:12px;padding:13px 16px;border-top:1px solid var(--line);font-size:15px}.spec div:first-child{border-top:0}.spec dt{font-weight:700}.spec dd{color:var(--body)}
+.ctabs{display:flex;gap:8px;margin-top:20px;overflow-x:auto;scrollbar-width:none}.ctabs::-webkit-scrollbar{display:none}
+.ctabs button{flex:none;min-height:44px;padding:0 18px;border-radius:99px;border:1px solid var(--line);background:rgba(255,255,255,.7);font:700 14px/1 var(--txt);transition:transform 160ms var(--ease),background-color 200ms,color 200ms}
+.ctabs button:active{transform:scale(.97)}.ctabs button[aria-selected="true"]{background:var(--ink);color:#EEF3F5;border-color:var(--ink)}
+.cmp{display:grid;grid-template-columns:1fr 1fr;margin-top:14px;overflow:hidden}
+.cc{padding:16px 14px}.cc h3{font:700 16px/1.2 var(--txt);margin-bottom:10px}.cc ul{list-style:none;display:grid;gap:10px}
+.cc li{display:flex;gap:8px;font:600 13.5px/1.35 var(--txt)}.cc li i{flex:none;font-style:normal;font-weight:700}
+.cc.yn{background:rgba(47,93,115,.10)}.ok{color:#2F7A52}.no{color:#B0614F}
+.reel{display:flex;gap:10px;margin-top:20px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;padding:0 20px;margin-left:-20px;margin-right:-20px}.reel::-webkit-scrollbar{display:none}
+.reel figure{flex:0 0 62%;max-width:250px;scroll-snap-align:center}
+.reel .v{position:relative;aspect-ratio:9/16;border-radius:20px;overflow:hidden;background:var(--mist);box-shadow:0 4px 20px -2px rgba(18,35,46,.08)}
+.reel video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.reel figcaption{margin-top:8px;font:600 13px/1.4 var(--txt);color:var(--body)}
+.rv-sum{display:flex;align-items:center;gap:10px;margin-top:14px}.rv-sum b{font:800 30px/1 var(--txt)}.rv-sum i{font-style:normal;color:var(--brass);letter-spacing:2px}.rv-sum small{color:var(--body);font:600 13px/1.2 var(--txt)}
+.rvl-list{display:grid;gap:10px;margin-top:16px}
+.rcard{display:grid;grid-template-columns:84px 1fr;gap:14px;padding:12px;align-items:start}.rcard.nof{grid-template-columns:1fr}
+.rcard img{width:84px;height:84px;border-radius:14px;object-fit:cover}
+.rcard .s{color:var(--brass);letter-spacing:2px;font-size:13px}.rcard p{margin-top:4px;font-size:15px;line-height:1.5}.rcard .who{display:block;margin-top:6px;font:700 13px/1.2 var(--txt);color:var(--body)}
+.inc{display:grid;gap:10px;margin-top:22px}
+.ic2{display:grid;grid-template-columns:64px 1fr auto;gap:14px;align-items:center;padding:12px}
+.ic2 img{width:64px;height:64px;border-radius:14px;object-fit:cover}
+.ic2 b{display:block;font:700 15.5px/1.25 var(--txt)}.ic2 small{display:block;margin-top:2px;font:500 13.5px/1.4 var(--txt);color:var(--body)}
+.ic2 em{font:700 11px/1 var(--txt);font-style:normal;padding:6px 9px;border-radius:99px;background:rgba(47,93,115,.12);color:var(--sea);letter-spacing:.08em;text-transform:uppercase}
+.faq{margin-top:20px;border-radius:24px;padding:4px 18px}
+.faq details{border-top:1px solid var(--line)}.faq details:first-child{border-top:0}
+.faq summary{list-style:none;display:flex;align-items:center;justify-content:space-between;gap:14px;min-height:56px;padding:14px 0;cursor:pointer;font:700 15.5px/1.3 var(--txt);-webkit-tap-highlight-color:transparent}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary i{flex:none;width:18px;height:18px;position:relative;transition:transform 260ms var(--ease)}
+.faq summary i::before,.faq summary i::after{content:"";position:absolute;left:3px;right:3px;top:8px;height:1.8px;border-radius:2px;background:var(--ink)}
+.faq summary i::after{transform:rotate(90deg)}
+.faq details[open] summary i{transform:rotate(45deg)}
+.faq .a{display:grid;grid-template-rows:0fr;transition:grid-template-rows 260ms var(--ease)}
+.faq details[open] .a{grid-template-rows:1fr}
+.faq .a>div{overflow:hidden}.faq .a p{padding:0 0 16px;color:var(--body);font-size:15.5px}
+.chat{display:inline-flex;align-items:center;gap:8px;margin-top:14px;min-height:46px;padding:0 18px;border-radius:99px;background:#25D366;color:#fff;font:700 14.5px/1 var(--txt);text-decoration:none}
+.offer{display:grid;gap:14px;margin-top:22px}
+.of{position:relative;padding:20px 18px}
+.of.big{background:rgba(255,255,255,.8);border:1.5px solid var(--sea);box-shadow:0 30px 60px -15px rgba(18,35,46,.14),0 15px 30px -10px rgba(18,35,46,.06)}
+.of .rb{position:absolute;left:18px;top:-11px;padding:6px 11px;border-radius:99px;background:var(--brass);color:#fff;font:700 10.5px/1 var(--txt);letter-spacing:.13em;text-transform:uppercase}
+.of h3{font:700 22px/1.1 var(--txt);margin-top:4px}
+.of .pr{display:flex;align-items:baseline;gap:10px;margin-top:10px;flex-wrap:wrap}
+.of .pr b{font:700 36px/1 var(--txt);letter-spacing:-.03em}.of .pr s{font:500 16px/1 var(--txt);color:#97A0A7}
+.of .pf{margin-top:4px;font:700 14px/1.3 var(--txt);color:var(--sea)}
+.of ul{list-style:none;margin-top:14px;display:grid;gap:8px}
+.of li{display:flex;gap:9px;font:600 14.5px/1.35 var(--txt)}
+.of li svg{flex:none;width:18px;height:18px;margin-top:1px;stroke:var(--sea);stroke-width:2.4}
+.of .cta{margin-top:16px}
+.trust{margin-top:10px;display:flex;flex-wrap:wrap;justify-content:center;gap:6px 14px;font:600 13px/1.3 var(--txt);color:var(--body)}
+.end{margin:96px auto 0;width:calc(100% - 24px);max-width:536px;padding:34px 22px 26px;border-radius:28px;background:var(--ink);color:#EEF3F5;text-align:center;content-visibility:auto;contain-intrinsic-size:auto 420px}
+.end h2{color:#EEF3F5;font-size:clamp(27px,7.4vw,34px)}.end p{margin-top:10px;color:#B7C4CC;font-size:16px}.end .trust{color:#B7C4CC}
+.end .cta{background:#F5F2EA;color:var(--ink);box-shadow:none}
+.legal{margin:28px auto 0;max-width:560px;padding:0 20px;text-align:center;font:500 12.5px/1.65 var(--txt);color:#7E8890}.legal a{color:inherit;text-decoration:underline;text-underline-offset:3px}
+.sb{position:fixed;left:0;right:0;bottom:0;z-index:40;padding:10px 14px calc(10px + env(safe-area-inset-bottom));background:rgba(245,242,234,.92);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border-top:1px solid var(--line);transform:translateY(110%);transition:transform 260ms var(--ease)}
+.sb.on{transform:none}.sb .cta{margin:0;min-height:54px;max-width:520px;margin-inline:auto}
+.toast{position:fixed;left:50%;bottom:96px;transform:translate(-50%,10px);opacity:0;padding:12px 16px;border-radius:12px;background:var(--ink);color:#fff;font:600 14px/1.3 var(--txt);transition:opacity 200ms,transform 200ms var(--ease);pointer-events:none;z-index:50;max-width:90vw}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+.rvl{opacity:0;transform:translateY(12px);transition:opacity 420ms var(--ease),transform 420ms var(--ease)}.rvl.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){.rvl{opacity:1;transform:none;transition:none}.z *{transition-duration:0ms!important;animation:none!important}}
+@media (min-width:900px){.w{max-width:620px}.z{padding-bottom:0}.sb{display:none}}
+</style>
+<main class="z" id="z">
+<div class="bar">Pagas al recibir · Envío a toda Colombia · Cuerda de 10 m de regalo</div>
+<header class="hd"><svg viewBox="0 0 32 32" fill="none" stroke="#12232E" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M8 6v10a8 8 0 0 0 16 0V6"/><path d="M8 11h5M19 11h5"/></svg><b>Cazatesoros</b></header>
+
+<section aria-label="Producto">
+  <div class="gal"><div class="slides" id="slides">
+    <figure><img src="{{ 'ct-1-principal.jpg' | file_url }}&width=720" srcset="{{ 'ct-1-principal.jpg' | file_url }}&width=480 480w, {{ 'ct-1-principal.jpg' | file_url }}&width=720 720w" sizes="(max-width:560px) 92vw, 520px" alt="Imán de pesca de 140 kg con cuerda de 10 metros de regalo" width="720" height="720" fetchpriority="high" decoding="async"></figure>
+    <figure><img src="{{ 'ct-hero-rio.jpg' | file_url }}&width=720" alt="Imán de pesca lanzado al río" width="720" height="720" loading="lazy" decoding="async"></figure>
+    <figure><img src="{{ 'ct-2-ficha.jpg' | file_url }}&width=720" alt="Ficha técnica: 140 kg, 60 mm, neodimio, argolla inox, cuerda de 10 m" width="720" height="720" loading="lazy" decoding="async"></figure>
+    <figure><img src="{{ 'ct-papa-hijo.jpg' | file_url }}&width=720" alt="Papá e hijo pescando con imán en un muelle" width="720" height="720" loading="lazy" decoding="async"></figure>
+    <figure><img src="{{ 'ct-submarina.jpg' | file_url }}&width=720" alt="Imán de pesca bajo el agua atrayendo metal" width="720" height="720" loading="lazy" decoding="async"></figure>
+  </div><span class="tag">Neodimio · 140 kg</span><div class="dots" id="dots"></div></div>
+  <div class="thumbs" id="thumbs"></div>
+  {%- if wa != blank -%}<a class="wa" href="https://wa.me/{{ wa | remove: ' ' | remove: '+' }}?text=Hola%2C%20tengo%20una%20pregunta%20sobre%20el%20im%C3%A1n%20de%20pesca" target="_blank" rel="noopener" aria-label="Escríbenos por WhatsApp"><svg viewBox="0 0 24 24" fill="#fff"><path d="M12 2a10 10 0 0 0-8.6 15L2 22l5.2-1.4A10 10 0 1 0 12 2zm5.2 13.9c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.6-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.8s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .5l-.4.6-.4.4c-.1.2-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.4 2.4 1.5.3.1.5.1.6-.1l.9-1.1c.2-.3.4-.2.6-.1l2 1c.3.1.5.2.5.4.1.1.1.7-.1 1.3z"/></svg></a>{%- endif -%}
+  <div class="w buy" id="oferta">
+    <span class="chip">Oferta 2x1</span>{% if rv_count > 0 %}<a class="rating" href="#resenas"><i>★★★★★</i> {{ rv_avg }} · {{ rv_count }} {% if rv_count == 1 %}reseña{% else %}reseñas{% endif %}</a>{% endif %}
+    <h1>Saca del fondo del río lo que el agua se guardó</h1>
+    <p class="sub">Imán de neodimio de 140 kg con argolla de acero inoxidable. Lo lanzas desde un puente, un muelle o la orilla y sube monedas, herramientas, llaves y hasta rines. Sin pilas, sin licencia y sin bote.</p>
+    <div class="b4">
+      <div class="card"><svg class="ic" viewBox="0 0 24 24"><path d="M13 3L5 14h6l-1 7 8-11h-6z"/></svg><span>Hasta 140 kg de agarre, probado en máquina hidráulica</span></div>
+      <div class="card"><svg class="ic" viewBox="0 0 24 24"><path d="M12 3l7 3v5c0 5-3 8-7 10-4-2-7-5-7-10V6z"/></svg><span>Acero inoxidable: aguanta agua y barro</span></div>
+      <div class="card"><svg class="ic" viewBox="0 0 24 24"><path d="M12 4v10m0 0l-4-4m4 4l4-4M5 20h14"/></svg><span>Para todos: lo enganchas, lo lanzas y lo recoges</span></div>
+      <div class="card"><svg class="ic" viewBox="0 0 24 24"><rect x="4" y="9" width="16" height="11" rx="2"/><path d="M4 13h16M12 9v11M12 9c-2-4-5-4-5-2s3 2 5 2zm0 0c2-4 5-4 5-2s-3 2-5 2z"/></svg><span>Cuerda de 10 m con mosquetón y guía de regalo</span></div>
+    </div>
+    <div class="pricebox"><b id="pNow"></b><s id="pWas"></s><em id="pOff"></em></div>
+    <div class="vlab">Tu opción: <b id="vName">2x1</b></div>
+    <div class="plans" role="radiogroup" aria-label="Elige tu oferta">
+      <button class="pl on" type="button" role="radio" aria-checked="true" data-k="2"><span class="rb">2x1 · el más elegido</span><span class="th"><img src="{{ 'ct-producto-mini.jpg' | file_url }}&width=120" alt="" width="56" height="56" loading="lazy"><i>×2</i></span><span><strong>Lleva 2, paga 1</strong><small id="pl2"></small></span><span class="pp"><b>{{ p2 | times: 100 | money_without_trailing_zeros }}</b><s>{{ t2 | times: 100 | money_without_trailing_zeros }}</s></span></button>
+      <button class="pl" type="button" role="radio" aria-checked="false" data-k="3"><span class="th"><img src="{{ 'ct-producto-mini.jpg' | file_url }}&width=120" alt="" width="56" height="56" loading="lazy"><i>×3</i></span><span><strong>Combo de 3 imanes</strong><small id="pl3"></small></span><span class="pp"><b>{{ p3 | times: 100 | money_without_trailing_zeros }}</b><s>{{ t3 | times: 100 | money_without_trailing_zeros }}</s></span></button>
+      <button class="pl" type="button" role="radio" aria-checked="false" data-k="1"><span class="th"><img src="{{ 'ct-producto-mini.jpg' | file_url }}&width=120" alt="" width="56" height="56" loading="lazy"><i>×1</i></span><span><strong>1 imán</strong><small id="pl1"></small></span><span class="pp"><b>{{ p1 | times: 100 | money_without_trailing_zeros }}</b></span></button>
+    </div>
+    <button class="cta js-order" type="button" id="heroBtn"><span id="heroTxt">Pedir mi 2x1</span><span>→</span></button>
+    <p class="fear">Pagas al recibir · Envío a toda Colombia · Cuerda de 10 m de regalo</p>
+    <div class="card gar"><svg class="ic" viewBox="0 0 24 24" style="width:30px;height:30px"><path d="M12 3l7 3v5c0 5-3 8-7 10-4-2-7-5-7-10V6z"/><path d="M9 12l2 2 4-4"/></svg><div><b>No pagas nada por adelantado</b><span>Revisas tu pedido y pagas en efectivo cuando lo tienes en la mano.</span></div></div>
+  </div>
+</section>
+
+<section class="sec"><div class="w">
+  <span class="lb rvl">Qué es</span>
+  <h2 class="rvl">Un imán que trabaja por ti mientras tú disfrutas el río</h2>
+  <p class="txt rvl">Neodimio es el imán permanente más fuerte que existe. Este tiene 60 mm de diámetro, argolla de acero inoxidable y una cuerda roja de 10 metros. Lo lanzas, lo arrastras por el fondo y lo sacas con lo que el agua lleva años escondiendo.</p>
+  <div class="pair">
+    <div class="card rvl"><svg class="ic" viewBox="0 0 24 24"><path d="M13 3L5 14h6l-1 7 8-11h-6z"/></svg><b>Fuerza de 140 kg</b><span>Sube herramientas, candados, cadenas, partes de bicicleta y rines.</span></div>
+    <div class="card rvl"><svg class="ic" viewBox="0 0 24 24"><path d="M12 3c4 2 7 6 7 10a7 7 0 0 1-14 0c0-4 3-8 7-10z"/></svg><b>No se oxida</b><span>Argolla y carcasa de acero inoxidable.</span></div>
+    <div class="card rvl"><svg class="ic" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><b>Cero costo por salida</b><span>Sin pilas, sin carga, sin gasolina.</span></div>
+  </div>
+  <figure class="ph rvl"><img src="{{ 'ct-submarina.jpg' | file_url }}&width=720" alt="Imán de pesca bajo el agua atrayendo piezas de metal" width="720" height="540" loading="lazy" decoding="async"></figure>
+</div></section>
+
+<section class="sec"><div class="w">
+  <span class="lb rvl">Cómo se usa</span>
+  <h2 class="rvl">Del pedido al primer tesoro</h2>
+  <ol class="tl rvl">
+    <li><b>Hoy</b><span>Llenas el formulario en un minuto. No pagas nada por adelantado.</span></li>
+    <li><b>Día 1</b><span>Te escribimos para confirmar la dirección y sale despachado.</span></li>
+    <li><b>Día 2 a 7</b><span>Llega a tu puerta. Pagas en efectivo al transportador.</span></li>
+    <li><b>Ese fin de semana</b><span>Río, lago, quebrada o muelle: lo enganchas, lo lanzas y lo recoges.</span></li>
+  </ol>
+</div></section>
+
+<section class="sec"><div class="w">
+  <span class="lb rvl">La prueba</span>
+  <h2 class="rvl">Lo probamos en una máquina hidráulica</h2>
+  <p class="txt rvl">No te lo decimos de memoria: lo medimos. Tirando derecho sobre acero grueso y limpio, el imán aguanta hasta 140 kg.</p>
+  <figure class="ph rvl"><img src="{{ 'ct-prueba-hidraulica.jpg' | file_url }}&width=720" alt="El imán en la máquina hidráulica de tracción" width="720" height="540" loading="lazy" decoding="async"></figure>
+  <div class="stats rvl"><div class="card"><b>140 kg</b><span>de agarre</span></div><div class="card"><b>60 mm</b><span>de diámetro</span></div><div class="card"><b>10 m</b><span>de cuerda</span></div></div>
+  <p class="cap rvl">Truco de cazador: sube derecho y sin tirones, así rinde sus 140 kg. En el fondo hay óxido y barro, así que la fuerza real baja un poco.</p>
+  <dl class="spec card rvl">
+    <div><dt>Material</dt><dd>Neodimio y acero inoxidable</dd></div>
+    <div><dt>Fuerza</dt><dd>Hasta 140 kg</dd></div>
+    <div><dt>Diámetro</dt><dd>60 mm</dd></div>
+    <div><dt>Incluye</dt><dd>Imán + cuerda de 10 m con mosquetón</dd></div>
+    <div><dt>Dónde usarlo</dt><dd>Ríos, lagos, quebradas y muelles</dd></div>
+  </dl>
+</div></section>
+
+<section class="sec"><div class="w">
+  <span class="lb rvl">Míralo en acción</span>
+  <h2 class="rvl">Así de fuerte se pega</h2>
+  <div class="reel rvl" id="reel">
+    <figure><div class="v"><video data-src="{{ 'ct-user-muelle2.mp4' | file_url }}" poster="{{ 'ct-user-muelle2.jpg' | file_url }}&width=360" muted loop playsinline preload="none" aria-label="Lanzando el imán desde un muelle y sacando una cadena y piezas de metal del fondo"></video></div><figcaption>Del muelle al fondo: mira todo lo que sale</figcaption></figure>
+    <figure><div class="v"><video data-src="{{ 'ct-user-laptop.mp4' | file_url }}" poster="{{ 'ct-user-laptop.jpg' | file_url }}&width=360" muted loop playsinline preload="none" aria-label="Sacando una laptop del fondo de un canal con un imán"></video></div><figcaption>Hasta una laptop salió del fondo del canal</figcaption></figure>
+    <figure><div class="v"><video data-src="{{ 'ct-video-frasco-s.mp4' | file_url }}" poster="{{ 'ct-video-frasco.jpg' | file_url }}&width=360" muted loop playsinline preload="none" aria-label="Monedas saltando al imán a través de una bolsa"></video></div><figcaption>Las monedas saltan al imán, hasta a través del plástico</figcaption></figure>
+    <figure><div class="v"><video data-src="{{ 'ct-video-pozo-s.mp4' | file_url }}" poster="{{ 'ct-video-pozo.jpg' | file_url }}&width=360" muted loop playsinline preload="none" aria-label="Lanzando el imán en un pozo antiguo"></video></div><figcaption>Lo lanzamos a un pozo antiguo para ver qué sale</figcaption></figure>
+  </div>
+</div></section>
+
+{%- if rv_count > 0 -%}
+<section class="sec" id="resenas"><div class="w">
+  <span class="lb rvl">Compradores</span>
+  <h2 class="rvl">Lo que dicen quienes ya lo tienen</h2>
+  <div class="rv-sum rvl"><b>{{ rv_avg }}</b><i>★★★★★</i><small>{{ rv_count }} {% if rv_count == 1 %}reseña{% else %}reseñas{% endif %} de compradores</small></div>
+  <div class="rvl-list">
+    {%- for r in shop.metaobjects.resena_cliente.values -%}{%- if r.producto.value.id == product.id -%}
+    <article class="card rcard rvl{% if r.foto.value == blank %} nof{% endif %}">
+      {%- if r.foto.value != blank -%}<img src="{{ r.foto.value | image_url: width: 240 }}" alt="Foto de {{ r.nombre.value | escape }}" width="84" height="84" loading="lazy" decoding="async">{%- endif -%}
+      <div>{%- assign st = r.estrellas.value | default: 5 -%}<div class="s" aria-label="{{ st }} de 5 estrellas">{% for i in (1..st) %}★{% endfor %}</div><p>{{ r.texto.value | escape | newline_to_br }}</p><span class="who">{{ r.nombre.value | escape }}{% if r.ciudad.value != blank %} · {{ r.ciudad.value | escape }}{% endif %}</span></div>
+    </article>
+    {%- endif -%}{%- endfor -%}
+  </div>
+</div></section>
+{%- endif -%}
+
+<section class="sec"><div class="w">
+  <span class="lb rvl">Lo que más sorprende</span>
+  <h2 class="rvl">Más hallazgos, menos plata</h2>
+  <p class="txt rvl">Con un detector sabes que hay algo. Con el imán, lo sacas.</p>
+  <div class="ctabs rvl" role="tablist" aria-label="Compara con"><button type="button" role="tab" aria-selected="true" data-c="0">Detector de metales</button><button type="button" role="tab" aria-selected="false" data-c="1">Buscar a mano</button></div>
+  <div class="cmp card rvl"><div class="cc"><h3 id="cmpA">Detector</h3><ul id="cmpAL"></ul></div><div class="cc yn"><h3>Imán 140 kg</h3><ul id="cmpYL"></ul></div></div>
+</div></section>
+
+<section class="sec"><div class="w">
+  <span class="lb rvl">Tu pedido incluye</span>
+  <h2 class="rvl">Todo para salir el primer día</h2>
+  <div class="inc">
+    <div class="card ic2 rvl"><img src="{{ 'ct-producto-mini.jpg' | file_url }}&width=160" alt="" width="64" height="64" loading="lazy"><div><b>Imán de neodimio 140 kg</b><small>60 mm (como una tapa de frasco) · argolla inox</small></div><em>Incluido</em></div>
+    <div class="card ic2 rvl"><img src="{{ 'ct-mosqueton.jpg' | file_url }}&width=160" alt="" width="64" height="64" loading="lazy"><div><b>Cuerda de 10 m con mosquetón</b><small>Alta resistencia, lista para lanzar</small></div><em>Gratis</em></div>
+    <div class="card ic2 rvl"><img src="{{ 'ct-guia-entierros-oro.jpg' | file_url }}&width=160" alt="" width="64" height="64" loading="lazy"><div><b>Guía digital "Entierros y Oro"</b><small>Cómo buscar entierros, sacar oro del río y encontrar joyas perdidas</small></div><em>Gratis</em></div>
+  </div>
+</div></section>
+
+<section class="sec"><div class="w">
+  <span class="lb rvl">Preguntas</span>
+  <h2 class="rvl">Antes de pedir</h2>
+  {%- if wa != blank -%}<a class="chat rvl" href="https://wa.me/{{ wa | remove: ' ' | remove: '+' }}?text=Hola%2C%20tengo%20una%20pregunta%20sobre%20el%20im%C3%A1n%20de%20pesca" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" style="width:20px;height:20px"><path d="M12 2a10 10 0 0 0-8.6 15L2 22l5.2-1.4A10 10 0 1 0 12 2zm5.2 13.9c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.6-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.8s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .5l-.4.6-.4.4c-.1.2-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.4 2.4 1.5.3.1.5.1.6-.1l.9-1.1c.2-.3.4-.2.6-.1l2 1c.3.1.5.2.5.4.1.1.1.7-.1 1.3z"/></svg>Chatea con nosotros</a>{%- endif -%}
+  <div class="faq card rvl">
+    <details><summary>¿Qué tan fuerte es de verdad?<i></i></summary><div class="a"><div><p>Hasta 140 kg de atracción sobre acero plano y limpio, tirando derecho. En el fondo del río los objetos suelen estar oxidados o con barro, así que la fuerza real es menor; aun así sube herramientas, cadenas y rines.</p></div></div></details>
+    <details><summary>Si lo pego en una puerta, ¿por qué lo puedo despegar?<i></i></summary><div class="a"><div><p>Porque hay dos fuerzas distintas. Los 140 kg son halando derecho, perpendicular, sobre acero grueso. Si lo deslizas de lado, el imán resbala con mucha menos fuerza. Además una puerta o una nevera son de lámina delgada y pintada, y eso le quita agarre.</p></div></div></details>
+    <details><summary>¿Dónde lo puedo usar?<i></i></summary><div class="a"><div><p>Ríos, lagos, quebradas, muelles y puentes peatonales. Evita zonas privadas, represas con acceso restringido y lugares donde esté prohibido.</p></div></div></details>
+    <details><summary>¿Qué hago si saco algo peligroso?<i></i></summary><div class="a"><div><p>Si sacas munición, armas o algo sospechoso, no lo manipules: déjalo en un lugar seguro y llama a la Policía al 123.</p></div></div></details>
+    <details><summary>¿Se oxida o se daña?<i></i></summary><div class="a"><div><p>La carcasa y la argolla son de acero inoxidable. Después de usarlo, enjuágalo con agua limpia y sécalo para que dure años.</p></div></div></details>
+    <details><summary>¿Cómo funciona el 2x1?<i></i></summary><div class="a"><div><p>Pides 2 imanes y pagas el precio de la oferta: $129.900 en total, en vez de $198.000. Se paga al recibir.</p></div></div></details>
+    <details><summary>¿Lo pueden usar los niños?<i></i></summary><div class="a"><div><p>Sí, es un plan bueno en familia. Como es un imán muy fuerte, lo ideal es que un adulto lo despegue cuando se pega al metal.</p></div></div></details>
+    <details><summary>¿Y si no estoy cuando llegue?<i></i></summary><div class="a"><div><p>El transportador te llama antes de entregar. Si no estás, intenta de nuevo o lo puede recibir alguien de tu confianza. Si sabes que no vas a estar, escríbenos por WhatsApp.</p></div></div></details>
+    <details><summary>¿Cómo es el pago y el envío?<i></i></summary><div class="a"><div><p>Pagas en efectivo cuando recibes. Enviamos a ciudades, municipios y zona rural de toda Colombia. Antes de despachar te confirmamos el pedido.</p></div></div></details>
+  </div>
+</div></section>
+
+<section class="sec" id="plan"><div class="w">
+  <span class="lb rvl">La oferta</span>
+  <h2 class="rvl">Elige cuántos imanes quieres</h2>
+  <div class="offer">
+    <div class="card of big rvl" data-k="2"><span class="rb">2x1 · el más elegido</span>
+      <h3>Lleva 2, paga 1</h3>
+      <div class="pr"><b>{{ p2 | times: 100 | money_without_trailing_zeros }}</b><s>{{ t2 | times: 100 | money_without_trailing_zeros }}</s></div>
+      <div class="pf" id="of2"></div>
+      <ul>
+        <li><svg class="ic" viewBox="0 0 24 24"><path d="M5 12l4 4 10-10"/></svg>2 imanes de neodimio 140 kg</li>
+        <li><svg class="ic" viewBox="0 0 24 24"><path d="M5 12l4 4 10-10"/></svg>Cuerda de 10 m con mosquetón de regalo</li>
+        <li><svg class="ic" viewBox="0 0 24 24"><path d="M5 12l4 4 10-10"/></svg>Guía digital "Entierros y Oro"</li>
+        <li><svg class="ic" viewBox="0 0 24 24"><path d="M5 12l4 4 10-10"/></svg>Envío a toda Colombia · pagas al recibir</li>
+      </ul>
+      <button class="cta js-order" type="button" data-k="2">Pedir mi 2x1 · Pago contra entrega</button>
+    </div>
+    <div class="card of rvl" data-k="3"><h3>Combo de 3 imanes</h3>
+      <div class="pr"><b>{{ p3 | times: 100 | money_without_trailing_zeros }}</b><s>{{ t3 | times: 100 | money_without_trailing_zeros }}</s></div>
+      <div class="pf" id="of3"></div>
+      <button class="cta js-order" type="button" data-k="3">Pedir el combo · Pago contra entrega</button>
+    </div>
+    <div class="card of rvl" data-k="1"><h3>1 imán</h3>
+      <div class="pr"><b>{{ p1 | times: 100 | money_without_trailing_zeros }}</b></div>
+      <div class="pf">Con cuerda de 10 m de regalo</div>
+      <button class="cta js-order" type="button" data-k="1">Pedir 1 imán · Pago contra entrega</button>
+    </div>
+  </div>
+  <div class="trust rvl"><span>Pagas en efectivo cuando recibes</span><span>Envío a toda Colombia</span></div>
+</div></section>
+
+<section class="end rvl">
+  <h2>Tu próximo sábado, en el río</h2>
+  <p>Pídelo hoy y paga cuando lo tengas en la mano.</p>
+  <button class="cta js-order" type="button" data-k="2">Pedir mi 2x1 →</button>
+  <div class="trust" style="margin-top:14px"><span>Pagas al recibir</span><span>Cuerda de 10 m de regalo</span></div>
+</section>
+<p class="legal">Cazatesoros · alcomprar.shop{%- if wa != blank -%} · <a href="https://wa.me/{{ wa | remove: ' ' | remove: '+' }}">WhatsApp</a>{%- endif -%} · <a href="/policies/shipping-policy">Envíos</a> · <a href="/policies/refund-policy">Devoluciones</a> · <a href="/policies/privacy-policy">Privacidad</a><br>140 kg es tirando derecho sobre acero grueso, plano y limpio. Con óxido, pintura, lámina delgada o superficies curvas, la fuerza baja.</p>
+
+<div class="sb" id="sb"><button class="cta js-order" type="button"><span id="sbTxt">Pedir mi 2x1 · Pagas al recibir</span></button></div>
+<div class="toast" id="toast" role="status"></div>
+</main></template>
+
+<script>
+(function(){
+const host=document.getElementById('cz-host');if(!host||host.shadowRoot)return;
+const root=host.attachShadow({mode:'open'});root.appendChild(document.getElementById('cz-tpl').content.cloneNode(true));
+const $=s=>root.querySelector(s),$$=s=>[...root.querySelectorAll(s)];
+const P={1:{{ p1 }},2:{{ p2 }},3:{{ p3 }}},F={1:1,2:2,3:3},TA={2:{{ t2 }},3:{{ t3 }}},T={1:'1 imán',2:'2x1',3:'Combo de 3'};
+const fmt=n=>'$'+Math.round(n).toLocaleString('es-CO');
+const clr=n=>{try{window.clarity&&clarity('event',n)}catch(_){}};
+const vib=ms=>{try{navigator.vibrate&&navigator.vibrate(ms)}catch(_){}};
+function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('show');clearTimeout(toast.t);toast.t=setTimeout(()=>t.classList.remove('show'),2600)}
+let kit=2;
+[1,2,3].forEach(k=>{const e=fmt(P[k]/F[k])+' por imán';const a=$('#pl'+k);if(a)a.textContent=e;const b=$('#of'+k);if(b)b.textContent=e+(TA[k]?' · ahorras '+fmt(TA[k]-P[k]):'')});
+const setKit=k=>{
+  if(k!==kit){clr('elige_kit_'+F[k]);vib(10);const sw=['#pNow','#pWas','#pOff'].map(x=>$(x));sw.forEach(e=>e.classList.add('swap'));setTimeout(()=>sw.forEach(e=>e.classList.remove('swap')),160)}
+  kit=k;$$('.pl').forEach(b=>{const on=+b.dataset.k===k;b.classList.toggle('on',on);b.setAttribute('aria-checked',on)});
+  $('#pNow').textContent=fmt(P[k]);const t=TA[k];$('#pWas').textContent=t?fmt(t):'';$('#pWas').style.display=t?'':'none';$('#pOff').textContent=t?'Ahorras '+fmt(t-P[k]):'Con cuerda de regalo';
+  $('#vName').textContent=T[k];$('#heroTxt').textContent=k===2?'Pedir mi 2x1':k===3?'Pedir el combo de 3':'Pedir mi imán';$('#sbTxt').textContent=(k===2?'Pedir mi 2x1':k===3?'Pedir el combo':'Pedir mi imán')+' · Pagas al recibir'};
+$$('.pl').forEach(b=>b.addEventListener('click',()=>setKit(+b.dataset.k)));setKit(2);
+const sl=$('#slides'),dt=$('#dots'),tb=$('#thumbs');
+[...sl.children].forEach((f,i)=>{const d=document.createElement('b');if(!i)d.className='on';dt.appendChild(d);const im=f.querySelector('img');const t=document.createElement('button');t.type='button';t.setAttribute('aria-label','Ver foto '+(i+1));if(!i)t.className='on';const ti=document.createElement('img');ti.src=im.src.replace(/width=\d+/,'width=140');ti.alt='';ti.width=62;ti.height=62;ti.loading='lazy';t.appendChild(ti);t.addEventListener('click',()=>sl.scrollTo({left:i*sl.clientWidth,behavior:'smooth'}));tb.appendChild(t)});
+const gs=()=>{const i=Math.round(sl.scrollLeft/sl.clientWidth);[...dt.children].forEach((d,j)=>d.classList.toggle('on',i===j));[...tb.children].forEach((d,j)=>d.classList.toggle('on',i===j))};
+sl.addEventListener('scroll',()=>requestAnimationFrame(gs),{passive:true});
+const CM=[{n:'Detector de metales',i:[['Funciona bajo el agua',0],['Saca el objeto del fondo',0],['Sin pilas ni carga',0],['Lo usas desde el primer día',2]]},{n:'Buscar a mano',i:[['Funciona bajo el agua',2],['Saca el objeto del fondo',2],['Sin pilas ni carga',1],['Lo usas desde el primer día',1]]}];
+const mk=v=>v===1?'<i class="ok">✔</i>':v===0?'<i class="no">✘</i>':'<i>~</i>';
+const cmpGo=n=>{const d=CM[n];$('#cmpA').textContent=d.n;$('#cmpAL').innerHTML=d.i.map(x=>'<li>'+mk(x[1])+'<span>'+x[0]+(x[1]===2?' (depende)':'')+'</span></li>').join('');$('#cmpYL').innerHTML=d.i.map(x=>'<li><i class="ok">✔</i><span>'+x[0]+'</span></li>').join('');$$('.ctabs button').forEach((b,k)=>b.setAttribute('aria-selected',k===n))};
+$$('.ctabs button').forEach((b,k)=>b.addEventListener('click',()=>cmpGo(k)));cmpGo(0);
+/* videos: cargan y se reproducen solo cuando se ven */
+const vids=$$('.reel video');
+if('IntersectionObserver' in window&&!matchMedia('(prefers-reduced-motion: reduce)').matches){
+  const vo=new IntersectionObserver(en=>en.forEach(x=>{const v=x.target;if(x.isIntersecting){if(!v.src&&v.dataset.src)v.src=v.dataset.src;v.play().catch(()=>{})}else v.pause()}),{threshold:.55});
+  vids.forEach(v=>vo.observe(v));
+}else{vids.forEach(v=>{v.controls=true;v.src=v.dataset.src})}
+/* pedido: abre EasySell con la oferta (orden en EasySell: 1 imán, 2x1, 3 imanes) */
+function order(k){if(k)kit=k;
+  try{sessionStorage.setItem('cz_kit',T[kit]);}catch(_){}
+  const es=document.getElementById('es-sticky')||document.querySelector('.es-button:not(.js-order),[data-es-button]');
+  if(es){es.click();let n=0;(function pick(){const qo=document.querySelectorAll('.es-modal .es-qo-container');if(qo[kit-1]){qo[kit-1].click()}else if(n++<30){setTimeout(pick,150)}})();return}
+  const f=document.getElementById('cz-product-form');if(f){f.querySelector('[name=quantity]').value=F[kit];f.submit();return}
+  toast('No pudimos abrir el formulario. Recarga la página e inténtalo de nuevo.');
+}
+root.addEventListener('click',e=>{const b=e.target.closest('.js-order');if(b){e.preventDefault();clr('abre_formulario');try{window.fbq&&fbq('track','AddToCart',{value:P[+b.dataset.k||kit],currency:'COP',content_name:T[+b.dataset.k||kit]})}catch(_){}order(+b.dataset.k||0)}},true);
+document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('.es-modal button,.es-modal [type="submit"]');if(b&&/pedir|comprar|completar|confirmar|enviar|finalizar/i.test(b.textContent||''))clr('envia_pedido')},true);
+const sb=$('#sb'),hb=$('#heroBtn'),eb=$('.end');let hv=true,ev=false;const upd=()=>sb.classList.toggle('on',!hv&&!ev);
+if('IntersectionObserver' in window){
+  new IntersectionObserver(en=>{hv=en[0].isIntersecting||en[0].boundingClientRect.top>0;upd()}).observe(hb);
+  new IntersectionObserver(en=>{ev=en[0].isIntersecting;upd()}).observe(eb);
+  const io=new IntersectionObserver(en=>en.forEach(x=>{if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target)}}),{rootMargin:'0px 0px -6% 0px'});
+  $$('.rvl').forEach(el=>io.observe(el));
+}else{$$('.rvl').forEach(el=>el.classList.add('in'));sb.classList.add('on')}
+try{window.fbq&&fbq('track','ViewContent',{content_name:'Imán de pesca 140 kg'})}catch(_){}
+})();
+</script>
+
+{% schema %}
+{
+  "name": "Cazatesoros · Imán 2x1",
+  "settings": [
+    {"type":"number","id":"precio_1","label":"1 imán (pesos)","default":99000},
+    {"type":"number","id":"precio_2","label":"2x1: precio de los 2 imanes","default":129900},
+    {"type":"number","id":"tachado_2","label":"Precio tachado del 2x1","default":198000},
+    {"type":"number","id":"precio_3","label":"Combo de 3 imanes","default":199200},
+    {"type":"number","id":"tachado_3","label":"Precio tachado del combo de 3","default":297000},
+    {"type":"text","id":"whatsapp","label":"WhatsApp (con 57, sin espacios)","default":"573233080393"}
+  ],
+  "blocks": [ {"type":"@app"} ]
+}
+{% endschema %}

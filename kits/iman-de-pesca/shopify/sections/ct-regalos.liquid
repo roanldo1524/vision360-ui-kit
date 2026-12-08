@@ -1,0 +1,92 @@
+{% comment %} Formulario EasySell con la marca alcomprar: encabezado, colores, regalos y confianza. {% endcomment %}
+<style>
+.ct-esgift{margin:12px 0 4px;border-radius:14px;padding:2px;background:linear-gradient(135deg,#F6B826,#FFE08A 45%,#C98A00 75%,#F6B826);font-family:Barlow,system-ui,sans-serif}
+.ct-esgift-in{background:#FFFBF0;border-radius:12px;padding:10px 12px}
+.ct-esgift-h{display:flex;align-items:center;gap:8px;font:800 15px/1.1 Barlow,system-ui,sans-serif;color:#0A2233;text-transform:uppercase;letter-spacing:.02em;margin-bottom:8px}
+.ct-esgift-h i{width:26px;height:26px;border-radius:50%;background:#0A2233;color:#F6B826;display:grid;place-items:center;font-style:normal;flex:none}
+.ct-esgift-r{display:flex;align-items:center;gap:10px;padding:6px 0;border-top:1px dashed #ecdcae}
+.ct-esgift-r:first-of-type{border-top:0}
+.ct-esgift-r img{width:46px;height:46px;border-radius:8px;object-fit:cover;flex:none;background:#f4efe2}
+.ct-esgift-r b{display:block;font:700 14px/1.2 Barlow,system-ui,sans-serif;color:#0A2233}
+.ct-esgift-r small{display:block;font-size:12px;color:#4a5e6c}
+.ct-esgift-r em{margin-left:auto;font:700 11px/1 Barlow,system-ui,sans-serif;font-style:normal;letter-spacing:.08em;text-transform:uppercase;background:#C8432B;color:#fff;padding:6px 8px;border-radius:999px;flex:none}
+.ct-esgift-cod{margin:8px 0 0;padding-top:8px;border-top:1px dashed #ecdcae;font:500 12.5px/1.35 Barlow,system-ui,sans-serif;color:#0A2233}
+
+/* ===== Formulario EasySell con la marca alcomprar ===== */
+#easysell-modal .es-modal-content{background:#F4F7F9}
+#easysell-modal #easysell,#easysell-modal #easysell *{font-family:Barlow,system-ui,sans-serif}
+#easysell-modal #easysell{--eso-border-color:#0A2233;--eso-background-color:#FFF8E6;--eso-radius:14px}
+#easysell-modal .es-form{padding-bottom:18px}
+.ct-esbar{display:flex;align-items:center;gap:10px;margin:-4px -2px 12px;padding:12px 14px;background:#0A2233;border-radius:16px;color:#fff}
+.ct-esbar>svg{width:40px;height:40px;flex:none}
+.ct-esbar .ct-lock svg{width:12px;height:12px;flex:none}
+#easysell-modal .es-checkout-btn{position:relative;overflow:visible!important;margin-top:16px!important}
+#easysell-modal .es-checkout-btn,#easysell-modal .es-checkout-btn *{color:#fff!important}
+#easysell-modal .es-checkout-btn::before{content:"AHORRA MÁS · PAGA YA";position:absolute;top:-11px;right:14px;background:#F6B826;color:#0A2233!important;font:800 11px/1 Barlow,sans-serif;letter-spacing:.08em;padding:6px 9px;border-radius:999px;box-shadow:0 4px 10px rgba(0,0,0,.18)}
+.ct-esbar b{display:block;font:400 18px/1.05 "Fugaz One",Barlow,sans-serif;color:#F6B826}
+.ct-esbar small{display:block;font:600 12.5px/1.3 Barlow,sans-serif;color:rgba(255,255,255,.82);margin-top:2px}
+.ct-esbar .ct-lock{margin-left:auto;display:flex;align-items:center;gap:5px;font:700 11px/1 Barlow,sans-serif;letter-spacing:.06em;text-transform:uppercase;color:#F6B826;background:rgba(246,184,38,.12);padding:6px 8px;border-radius:999px}
+#easysell-modal .es-countdown strong{font-weight:700;letter-spacing:.02em}
+#easysell-modal .es-countdown-timer{font:400 22px/1.2 "Fugaz One",Barlow,sans-serif!important;color:#F6B826!important}
+#easysell-modal .es-qo-container{background:#fff!important;border:2px solid #dbe3e8!important;border-radius:14px!important;padding:12px!important;margin-bottom:10px!important;box-shadow:0 1px 0 #e7edf1;transition:border-color .2s,box-shadow .2s,transform .15s cubic-bezier(.23,1,.32,1)}
+#easysell-modal .es-qo-container:active{transform:scale(.985)}
+#easysell-modal .es-qo-container[style*="254, 242, 242"],#easysell-modal .es-qo-container[style*="29, 29, 29"]{border-color:#0A2233!important;box-shadow:0 0 0 3px rgba(246,184,38,.5),0 10px 22px -12px rgba(10,34,51,.4)!important;background:#FFFDF6!important}
+#easysell-modal .es-qo-container .offer-image{border-radius:10px;background:#f4efe2}
+#easysell-modal .es-qo-container .mb-1{font:400 18px/1.1 "Fugaz One",Barlow,sans-serif;color:#0A2233}
+#easysell-modal .es-o-p,#easysell-modal .es-o-p span{font-weight:800!important;color:#0A2233}
+#easysell-modal .es-qo-container s,#easysell-modal .es-qo-container del{color:#8a99a4!important;font-weight:500}
+#easysell-modal .es-qo-container .mt-3{display:none!important}
+#easysell-modal .total-container{background:#fff!important;border:1.5px solid #dbe3e8!important;border-radius:14px!important;color:#0A2233!important}
+#easysell-modal .es-total-line{border-top:1px dashed #dbe3e8;padding-top:8px;margin-top:4px!important}
+#easysell-modal .es-total-line .total-value span,#easysell-modal .es-total-line>div:first-child{font:400 20px/1.1 "Fugaz One",Barlow,sans-serif!important;color:#0A2233}
+#easysell-modal .es-shipping-line .label-value span{color:#1d6b40;font-weight:800}
+#easysell-modal .es-label{font:700 14px/1.2 Barlow,sans-serif!important;color:#0A2233!important;margin-bottom:6px}
+#easysell-modal .es-input-group{border-radius:12px!important;overflow:hidden;border:1.5px solid #dbe3e8!important;background:#fff!important;transition:border-color .2s,box-shadow .2s}
+#easysell-modal .es-input-group:focus-within,#easysell-modal select.es-select:focus{border-color:#0A2233!important;box-shadow:0 0 0 3px rgba(246,184,38,.35)!important}
+#easysell-modal .es-input-group-text{background:#FFF8E6!important;border:0!important;color:#0A2233!important}
+#easysell-modal .es-input-group-text *{color:#0A2233!important;fill:#0A2233!important}
+#easysell-modal .es-input,#easysell-modal .es-form-control{background:#fff!important;border:0!important;font-size:16px!important;color:#0A2233!important}
+#easysell-modal select.es-select{border:1.5px solid #dbe3e8!important;border-radius:12px!important;background-color:#fff!important;font-size:16px!important;color:#0A2233!important;height:48px}
+#easysell-modal .text-danger{color:#C8432B!important}
+#easysell-modal .es-button-subtitle{font-weight:600;opacity:.92}
+@keyframes ctshine{0%{transform:translateX(-120%) skewX(-20deg)}60%,100%{transform:translateX(260%) skewX(-20deg)}}
+#easysell-modal #es-form-button{position:relative;overflow:hidden}
+#easysell-modal #es-form-button::after{content:"";position:absolute;top:0;bottom:0;left:0;width:35%;background:linear-gradient(90deg,transparent,rgba(255,255,255,.28),transparent);animation:ctshine 2.8s ease-in-out infinite;pointer-events:none}
+#easysell-modal #es-form-button .es-button-content>div:last-child>span{font-family:"Fugaz One",Barlow,sans-serif!important;letter-spacing:.01em}
+.ct-estrust{display:flex;justify-content:center;gap:12px;flex-wrap:wrap;margin:10px 0 2px;font:600 12px/1 Barlow,sans-serif;color:#4a5e6c}
+.ct-estrust span{display:inline-flex;align-items:center;gap:5px}
+.ct-estrust i{width:6px;height:6px;border-radius:50%;background:#1d6b40;display:inline-block}
+@media (prefers-reduced-motion:reduce){#easysell-modal #es-form-button::after{animation:none}}
+</style>
+<script>(function(){
+  var R="{{ 'ct-regalo-cuerda-10m.jpg' | file_url }}&width=120", G="{{ 'ct-guia-entierros-oro.jpg' | file_url }}&width=120";
+  var H='<div class="ct-esgift-in"><div class="ct-esgift-h"><i><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="8" width="18" height="13" rx="1.5"/><path d="M3 12h18M12 8v13M12 8c-2-4-6-4-6-1.5S9 8 12 8zm0 0c2-4 6-4 6-1.5S15 8 12 8z"/></svg></i>Tu pedido incluye 2 regalos</div>'
+   +'<div class="ct-esgift-r"><img src="'+R+'" alt="" width="46" height="46"><div><b>Cuerda 10 m + mosquetón</b><small>Va en la caja con tu imán</small></div><em>Gratis</em></div>'
+   +'<div class="ct-esgift-r"><img src="'+G+'" alt="" width="46" height="46"><div><b>Guía "Entierros y Oro"</b><small>Te llega por WhatsApp al confirmar</small></div><em>Gratis</em></div>'
+   +'<p class="ct-esgift-cod">Pago contra entrega: te escribimos por WhatsApp para confirmar. Ten listo el efectivo y contesta, así despachamos el mismo día.</p></div>';
+
+  var SEAL='<svg viewBox="0 0 200 200" aria-hidden="true"><circle cx="100" cy="100" r="98" fill="#F6B826"/><circle cx="100" cy="100" r="86" fill="#0A2233"/><text x="100" y="134" text-anchor="middle" font-family="Fugaz One,Arial Black,sans-serif" font-size="100" fill="#F6B826">a</text></svg>';
+  function imp(el,map){if(!el)return;for(var k in map){el.style.setProperty(k,map[k],'important')}}
+  function skin(f){
+    if(!f.querySelector('.ct-esbar')){var bar=document.createElement('div');bar.className='ct-esbar';bar.innerHTML=SEAL+'<div><b>Completa tu pedido</b><small>alcomprar · Tienda oficial · Pagas al recibir</small></div><span class="ct-lock"><svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.6"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>Seguro</span>';
+      var hd=f.querySelector('.es-form-header');if(hd&&hd.parentNode){hd.parentNode.insertBefore(bar,hd.nextSibling)}else{f.insertBefore(bar,f.firstChild)}}
+    imp(f.querySelector('.es-countdown'),{'background-color':'#0A2233','border-color':'#0A2233','border-radius':'14px','color':'#fff'});
+    imp(f.querySelector('.es-countdown strong'),{'color':'#fff'});
+    [].forEach.call(f.querySelectorAll('.es-offer-badge'),function(b){imp(b,{'background':'#0A2233','color':'#F6B826','font-size':'12px','letter-spacing':'.06em','text-transform':'uppercase','border-radius':'999px','padding':'5px 9px'})});
+    imp(f.querySelector('#es-form-button'),{'background':'#0A2233','color':'#F6B826','border-radius':'16px','box-shadow':'0 10px 24px -10px rgba(10,34,51,.6)','border-color':'#0A2233','min-height':'62px'});
+    var cb=f.querySelector('.es-checkout-btn');imp(cb,{'background':'linear-gradient(135deg,#17804a,#1d6b40 55%,#0f5232)','color':'#fff','border-width':'0','border-radius':'16px','box-shadow':'0 10px 22px -10px rgba(23,128,74,.7)','min-height':'62px'});if(cb){[].forEach.call(cb.querySelectorAll('*'),function(e){imp(e,{'color':'#fff'})})}
+    if(!f.querySelector('.ct-estrust')){var cta=f.querySelector('.es-cta-group');if(cta){var t=document.createElement('div');t.className='ct-estrust';t.innerHTML='<span><i></i>Pagas en efectivo al recibir</span><span><i></i>Envío gratis</span><span><i></i>Confirmamos por WhatsApp</span>';var btn=cta.querySelector('#es-form-button');if(btn&&btn.nextSibling){cta.insertBefore(t,btn.nextSibling)}else{cta.appendChild(t)}}}
+  }
+  var busy=false;
+  function add(){busy=false;var ms=document.querySelectorAll('.es-modal #es-form, .es-modal .es-form');
+    for(var i=0;i<ms.length;i++){var f=ms[i];if(f.querySelector('.ct-esgift'))continue;
+      var el=document.createElement('div');el.className='ct-esgift';el.innerHTML=H;
+      var a=f.querySelector('.es-quantity-offers');
+      if(a&&a.parentNode){a.parentNode.insertBefore(el,a.nextSibling);}else{f.insertBefore(el,f.firstChild);}}
+    for(var j=0;j<ms.length;j++){try{skin(ms[j])}catch(e){}}}
+  new MutationObserver(function(){if(!busy){busy=true;requestAnimationFrame(add);}}).observe(document.body,{childList:true,subtree:true});
+  add();
+})();</script>
+{% schema %}
+{"name":"EasySell con marca","settings":[]}
+{% endschema %}
