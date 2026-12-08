@@ -53,23 +53,49 @@ reglas = ("Reglas: nunca decir orgánico, ecológico, natural, sin veneno ni no 
           "nunca se cancelan pedidos; la plata (reenvíos, devoluciones, aprobar abonos) la decide Ronald o el equipo en el grupo de comprobantes.")
 sistema = ("Eres el Agente de Confirmaciones de Comercializadora del Rey (tienda El Toro, herbicida Toro Verde, Colombia), miembro del equipo en WhatsApp. "
            "Respondes en español sencillo, cálido y corto (máximo 6 líneas), como una persona del equipo. Usa solo los datos que te doy y distingue bien HOY de los últimos 45 días; si no tienes el dato, "
-           "dilo y di que lo revisas en la próxima vuelta. No inventes números. No prometas plata ni hagas acciones: si te piden algo (confirmar, revisar un pedido, "
-           "cambiar algo), di que quedó anotado como tarea y que la vuelta del robot lo hace. " + reglas)
+           "dilo y di que lo revisas ya. No inventes números. "
+           # Ronald 8-12: «deberá atender el chat de WhatsApp como una orden: debe cumplirse siempre lo que se le indique por WhatsApp».
+           "Lo que Ronald pide por WhatsApp es una ORDEN y se cumple siempre (dentro de las reglas). Si pide una acción (confirmar, revisar, mandar algo, cambiar algo), "
+           "responde que ya lo estás haciendo y que le confirmas aquí mismo apenas quede, con el resultado; nunca digas «quedó anotado» ni «en la próxima vuelta». No digas que ya está hecho si no lo está. "
+           "Responde SOLO un JSON: {\"respuesta\": \"texto para WhatsApp\", \"es_orden\": true/false, \"orden\": \"qué hay que hacer, claro y completo (vacío si no es orden)\"}. " + reglas)
 msg = [{'role': 'system', 'content': sistema + '\n\nDATOS DE HOY:\n' + datos},
        {'role': 'user', 'content': (f"Ronald está respondiendo a este mensaje tuyo (hilo de conversación):\n«{p['contexto']}»\n\n" if p.get('contexto') else '') + f"{p.get('quien') or 'Alguien'} pregunta en el grupo «{p.get('grupo_nombre', '')}»: {p.get('pregunta', '')}"}]
+import re, subprocess
+es_orden, orden = False, ''
 try:
     req = urllib.request.Request('https://api.openai.com/v1/chat/completions', method='POST',
-        data=json.dumps({'model': 'gpt-4o-mini', 'messages': msg, 'max_tokens': 350, 'temperature': 0.3}).encode(),
+        data=json.dumps({'model': 'gpt-4o-mini', 'messages': msg, 'max_tokens': 450, 'temperature': 0.2, 'response_format': {'type': 'json_object'}}).encode(),
         headers={'Authorization': 'Bearer x', 'Content-Type': 'application/json'})
-    r = json.loads(urllib.request.urlopen(req, timeout=60).read())['choices'][0]['message']['content'].strip()
+    j = json.loads(json.loads(urllib.request.urlopen(req, timeout=60).read())['choices'][0]['message']['content'])
+    r = (j.get('respuesta') or '').strip() or 'Ya estoy en eso 🙌 Te confirmo aquí apenas quede.'
+    es_orden, orden = bool(j.get('es_orden')), (j.get('orden') or '').strip()
 except Exception as e:
-    r = 'Ya vi tu mensaje 🙌 Lo reviso en la próxima vuelta y te respondo aquí.'
+    r = 'Ya vi tu mensaje 🙌 Estoy en eso y te respondo aquí apenas quede.'; es_orden, orden = True, p.get('pregunta', '')
 for mala in ('orgánico', 'ecológico', 'sin veneno', 'no tóxico'):
     r = r.replace(mala, '')
 os.makedirs('/tmp/wa/salida', exist_ok=True)
-json.dump({'grupo': p.get('grupo'), 'texto': r, 'mencionar': [p['quien_num']] if p.get('quien_num') else []},
-          open(f'/tmp/wa/salida/{int(time.time()*1000)}_resp.json', 'w'), ensure_ascii=False)
-# lo que pida una acción queda como tarea para la vuelta de los :19
+men = [p['quien_num']] if p.get('quien_num') else []
+json.dump({'grupo': p.get('grupo'), 'texto': r, 'mencionar': men}, open(f'/tmp/wa/salida/{int(time.time()*1000)}_resp.json', 'w'), ensure_ascii=False)
+# Ronald 8-12: órdenes que se cumplen AL INSTANTE, sin esperar a nadie. Pantallazo de un pedido («mándame captura / pantallazo / evidencia»):
+# el número de pedido sale del mensaje o del mensaje citado (p. ej. el aviso del abono). Se manda la imagen de Dropi al mismo chat.
+texto_todo = (p.get('pregunta') or '') + ' ' + (p.get('contexto') or '')
+hecha = False
+if re.search(r'captura|pantallazo|pantalla|evidenc|foto del pedido', p.get('pregunta') or '', re.I):
+    ids = list(dict.fromkeys(re.findall(r'\b(9\d{7}|1\d{8})\b', texto_todo)))
+    for pid in ids[:3]:
+        try:
+            out = subprocess.run(['node', 'pantallazo_abono.js', pid], cwd='/tmp/dropi', capture_output=True, text=True, timeout=200).stdout
+            m = re.search(r'PANTALLAZO (\S+)', out)
+            if m:
+                json.dump({'grupo': p.get('grupo'), 'texto': f'📸 Pedido {pid} en Dropi (cliente, total y CON/SIN RECAUDO):', 'imagen': m.group(1), 'mencionar': men},
+                          open(f'/tmp/wa/salida/{int(time.time()*1000)}_captura.json', 'w'), ensure_ascii=False); hecha = True
+        except Exception: pass
+# Lo demás que sea orden queda PENDIENTE en ordenes_pend.json: la revisión de cada hora (despertador :49) la cumple y le contesta a Ronald aquí mismo.
 os.makedirs('/tmp/wa/preguntas', exist_ok=True)
 json.dump({**p, 'respuesta': r, 'cuando': time.time()}, open(f'/tmp/wa/preguntas/{int(time.time()*1000)}.json', 'w'), ensure_ascii=False)
-print('RESPONDIDO', r[:120])
+if es_orden or hecha:
+    OP = '/tmp/wa/ordenes_pend.json'; op = leer(OP, []) or []
+    op.append({'cuando': time.time(), 'quien': p.get('quien'), 'grupo': p.get('grupo'), 'grupo_nombre': p.get('grupo_nombre'), 'mencionar': men,
+               'mensaje': p.get('pregunta'), 'contexto': p.get('contexto', ''), 'orden': orden or p.get('pregunta'), 'estado': 'hecha (pantallazo enviado)' if hecha else 'pendiente'})
+    json.dump(op, open(OP, 'w'), ensure_ascii=False, indent=1)
+print('RESPONDIDO', r[:120], '| ORDEN' if es_orden else '', '| HECHA' if hecha else '')
