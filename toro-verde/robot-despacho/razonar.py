@@ -137,7 +137,9 @@ for d in det:
     # Ronald 3-12: excepción REACTIVADA («le damos una oportunidad»): una devolución más que entregas, no respondió al anticipo y ya recibió el audio
     _exc = False   # Ronald 3-12 (después): más del 50 % de devoluciones = anticipo completo, sin excepción. Antes: d['id'] in EXCEPCION and dev - ent == 1
     if ent + dev > 0 and dev / (ent + dev) > 0.5 and not _exc: motivos.append(f'recibe solo el {round(100*ent/(ent+dev))} % ({ent} entregados, {dev} devueltos)')
-    if re.search(r'riesgosa|cr[ií]tica', gp.get('risk_label') or '', re.I): motivos.append(f'Dropi lo marca {gp.get("risk_label")}')
+    # Ronald 8-12: «hasta 50 % se confirma»; la marca «riesgosa» de Dropi ya no frena sola (Karen aprobó 12 de 12, entregados 6 de 6).
+    # Solo frena «crítica» o más del 50 % de devoluciones (arriba).
+    if re.search(r'cr[ií]tica', gp.get('risk_label') or '', re.I): motivos.append(f'Dropi lo marca {gp.get("risk_label")}')
     # Repetido en Dropi
     abiertos = [o for o in d.get('otros', []) if not re.search(r'CANCELADO|ENTREGADO|DEVOLUCION|DEVUELTO|ANULAD|RECHAZ|INDEMNIZ|REEMPLAZADA', o['status'] or '')]
     if abiertos: motivos.append('tiene otro pedido abierto en Dropi: ' + ', '.join(f"{o['id']} ({o['status']})" for o in abiertos))
@@ -236,13 +238,13 @@ for d in det:
         if not idc: motivos.append(f'el cliente pidió la transportadora {tc}: revisarlo a mano')
         elif oficina and tc != 'INTERRAPIDISIMO':
             # Ronald 27-11: la oficina de Interrapidísimo manda (4 de 4 los confirmó una persona así). Va por Interrapidísimo si con ella recibe más del 50 %.
-            if sum(act) and tasa(act) <= 0.5 and d['dc'] == 3: motivos.append(f'es para oficina de Interrapidísimo y con Interrapidísimo recibe solo {act[0]} de {sum(act)}')
-            elif d['dc'] != 3 and sum(hc.get(3, [0, 0])) and tasa(hc[3]) <= 0.5: motivos.append(f'es para oficina de Interrapidísimo y con Interrapidísimo recibe solo {hc[3][0]} de {sum(hc[3])}')
+            if sum(act) and tasa(act) < 0.5 and d['dc'] == 3: motivos.append(f'es para oficina de Interrapidísimo y con Interrapidísimo recibe solo {act[0]} de {sum(act)}')
+            elif d['dc'] != 3 and sum(hc.get(3, [0, 0])) and tasa(hc[3]) < 0.5: motivos.append(f'es para oficina de Interrapidísimo y con Interrapidísimo recibe solo {hc[3][0]} de {sum(hc[3])}')
             elif d['dc'] != 3 and not motivos: editar['transportadora'] = UI['INTERRAPIDISIMO']
-        elif sum(zc) and tasa(zc) <= 0.5: motivos.append(f'el cliente pidió {tc} pero con esa recibe solo {zc[0]} de {sum(zc)}')
+        elif sum(zc) and tasa(zc) < 0.5: motivos.append(f'el cliente pidió {tc} pero con esa recibe solo {zc[0]} de {sum(zc)}')
         elif idc != d['dc'] and not motivos: editar['transportadora'] = UI[TR[idc]]
     elif oficina:
-        if sum(act) and tasa(act) <= 0.5 and not _exc: motivos.append(f'es para oficina de Interrapidísimo y con Interrapidísimo recibe solo {act[0]} de {sum(act)}')
+        if sum(act) and tasa(act) < 0.5 and not _exc: motivos.append(f'es para oficina de Interrapidísimo y con Interrapidísimo recibe solo {act[0]} de {sum(act)}')
     # Ronald 3-12: mismas entregas que devoluciones → va por la transportadora (de su historial) con MENOS devoluciones;
     # si empatan, la que más le ha entregado.
     elif _exc:
@@ -262,7 +264,7 @@ for d in det:
         # Ronald 3-12: sin compras ni envíos con ninguna transportadora → se confirma y despacha por Interrapidísimo
         # (antes, 21-11: la más barata entre Envía e Interrapidísimo).
         if d['dc'] != 3: editar['transportadora'] = UI['INTERRAPIDISIMO']
-    elif sum(act) and tasa(act) <= 0.5: motivos.append(f'con {TR.get(d["dc"])} devuelve y no hay otra transportadora con buen historial')
+    elif sum(act) and tasa(act) < 0.5: motivos.append(f'con {TR.get(d["dc"])} devuelve y no hay otra transportadora con buen historial')
     # 6) Flete
     # Ronald 3-12: «sube el tope; pero si el flete es demasiado alto, pedirle al cliente un abono de $10.000: el envío a tu ciudad es muy
     # alto, nos abonas 10.000 y pagas el producto al recibir; nosotros asumimos el resto». Tope ahora +30 % (antes +15 %):
@@ -272,7 +274,9 @@ for d in det:
     # Ronald 3-12: «la poma de 20 litros, máximo $70.000».
     _poma = any('POMA' in (i['pres'] or '').upper() for i in d['items'])
     tope = 70000 if _poma else 37000 if _base == FLETE_MAX_GALON else round(_base * 1.15)
-    if d['flete'] > tope and 'transportadora' not in editar: motivos.append(f'flete ${d["flete"]:,.0f} mayor a ${tope:,.0f}: pedir abono de $10.000'.replace(',', '.'))
+    # Ronald 8-12: flete por encima del tope → si el cliente YA recibió (1+ entregas y 0 devoluciones) se confirma igual
+    # (Karen aprobó 23, entregados 16 de 16); sin historial → se le pide el abono y espera la aprobación del pago.
+    if d['flete'] > tope and 'transportadora' not in editar and not (ent >= 1 and dev == 0): motivos.append(f'flete ${d["flete"]:,.0f} mayor a ${tope:,.0f}: pedir abono de $10.000'.replace(',', '.'))
     # 27-11 (Rosa, Libardo): «RECLAMA EN OFICINA INTERRAPIDÍSIMO» pero la guía va por otra transportadora → se cambia a Interrapidísimo
     # (antes quedaba frenado sin aviso en confirmar.js). Dropi crea un ID nuevo y en la próxima vuelta se confirma.
     if oficina and d['dc'] != 3 and not motivos and 'transportadora' not in editar: editar['transportadora'] = UI['INTERRAPIDISIMO']
