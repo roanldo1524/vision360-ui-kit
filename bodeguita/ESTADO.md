@@ -342,3 +342,22 @@ Taloneras 9 % (11) · Paraguas 0 % (11) · Chaleco 0 % (7).
 - 2026-12-07 10:07 a. m.: envío A/B de 399 (casino 199, fuente 200), 0 fallos. Ayer (6-dic): casino 4 pedidos ($644.710), fuente 5 ($504.810). Acumulado sin duplicados: fuente 19 ($2.167.320), casino 19 ($2.166.330); total 38 pedidos y $4.333.650. Empate exacto.
 - 2026-12-07 4:07 p. m.: envío A/B de 308 (casino 154, fuente 154), 0 fallos. Hoy: fuente 2 pedidos ($245.100), casino 1 ($75.900). Acumulado sin duplicados: fuente 20 ($2.296.320), casino 19 ($2.113.230); total 39 pedidos y $4.409.550.
 - 2026-12-08: las preguntas frecuentes del catálogo se habían vuelto a borrar (Lucid rehace el catálogo desde su panel). Ahora están en las REGLAS (456432) como bloque «0C»: 45 preguntas de 12 productos. Ese campo no se borra. Script: bodeguita/bot/faq_en_reglas.py (necesita arreglos.py y sh_arreglo.py en la misma carpeta). El IMÁN en el catálogo ahora dice 1 unidad $129.900 y 2 unidades $129.900: hay que confirmarlo con Ronald.
+
+### 2026-12-08 — fricciones de todos los productos (828 chats nuevos del 4 al 8 de diciembre; script bodeguita/bot/medir.py)
+- Compraron 213 de 828 (26 % en la muestra). Tensor 39 %, detector 36 %, afilador de cadena 29 %, mandala 26 %, duo 26 %, imán 17 %, cubre canas 14 %.
+- De los 615 que no compraron:
+  - 222 (36 %) nunca respondieron al mensaje inicial.
+  - 91 (15 %) pidieron el precio y no lo recibieron en texto: el mensaje inicial salía con 8 a 10 fotos y audios, sin precio.
+  - 153 respondieron y se fueron.
+  - Objeciones pocas: «caro» 14, desconfianza 14, sin plata 11, cobertura 10, tienda 10, tiempo 7.
+- Los mensajes iniciales SÍ se pueden editar por la API (campo 332832 «mensajes_iniciales_lucidsales»). Hecho:
+  - Precio en texto agregado a afilador de cadena, tensor, duo y mandala.
+  - Esperas de 12 a 35 s bajadas a 5 s en 9 productos.
+  - Script: bodeguita/bot/iniciales_precio.py. Respaldo: scratchpad/botf/2dic/332832_8dic.json.
+  - El cubre canas ya tenía el mensaje nuevo con precio (Sandra lo pegó).
+- Regla 0B.17: cerrar en un solo paso (pedir tono, nombre y dirección en un mensaje; nunca preguntar la cantidad aparte).
+- PENDIENTE con Ronald:
+  - Detector: el mensaje inicial dice «SOLO $99.900» y el catálogo dice $109.000. ¿Cuál es el precio?
+  - Imán: «paga 1 lleva 2 por $129.900» (el catálogo tiene 1 y 2 unidades a $129.900, coherente con la promo).
+- Postventa: 33 clientes antiguos escribieron por NOVEDAD de envío y el bot contesta «te escribirá nuestro asesor». Si nadie les escribe, el pedido se devuelve.
+- «Beneficio adicional» aparece en 93 chats: viene de otros flujos de Lucid (inactividad o remarketing), que no se pueden editar por la API.
