@@ -1350,3 +1350,4 @@ Carpeta Flujos / Recompra, 20 flujos, todos con Estado y Bandeja de Entrada ence
 - 2026-12-07 1 p. m.: casino enviado a 28 (0 fallos), 22 saltados en proceso de compra; etiquetados. Casino hoy: 5 pedidos, $396.000.
 - 2026-12-07 4 p. m.: casino enviado a 35 (0 fallos), 18 saltados en proceso de compra; etiquetados. Casino hoy: 7 pedidos, $665.000. Inventario de las 3:41 p. m. no corrió (reinicio esperando permiso de Dropi).
 - 7-12 5:23 p. m.: CAS_AUTO 73 casos (espera 17, escalar 26, evidencia 1, oficina 1, entregados 2, cerrados 26); 21 mensajes al CAS; 0 PARA_IA.
+- 2026-12-07 8 p. m.: recordatorio con urgencia a 89 (de 245 candidatos). Casino 7-12: 11 pedidos, $1.510.000 (250 enviados en el día). Aprendizaje: mensaje 1 sube a peso 2,06 (1 venta de 164), mensaje 2 baja a 1,52, mensaje 0 sin ventas (1,08). Trafficker de las 6 p. m. no terminó (reinicio esperando permiso de Meta); alguien subió TV112 a $185.000, EDITADOS NAVIDAD a $300.000 y FK005 a $250.000.
