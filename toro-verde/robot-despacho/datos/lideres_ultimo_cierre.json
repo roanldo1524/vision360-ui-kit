@@ -10,10 +10,10 @@
  "Confirmador de pedidos": {
   "area": "Robot de confirmación",
   "voz": "glassy",
-  "nuevo": "4-12: el robot reconoce más formas de decir «sí» (datos correctos, excelente, esos son los datos, correto, ahora sí está correcto); revisar.sh corre cada hora y no reenvía si el pedido ya está en Dropi.",
-  "mejoro": "Hoy el robot confirmó 36 de 82 (43 %). Entrega semana 48: robot 97 % vs persona 95 %.",
-  "problema": "El servidor se reinicia varias veces al día y el robot queda apagado hasta la siguiente vuelta: el equipo confirma primero.",
-  "solucion": "Servidor propio (VPS) para que el robot no se apague; mientras tanto se prende solo en cada vuelta programada."
+  "nuevo": "7-12: arreglado un error que frenaba las reglas (of_dro); el robot entiende números romanos en la dirección y mide la edad del «sí» desde que se creó el pedido; las 11 dudas del día las revisó y confirmó (0 vetos).",
+  "mejoro": "Hoy el robot confirmó 51 de 93 (54 %), ayer 59 de 59 (100 %). Entrega semana 49: robot 98 % vs persona 97 %.",
+  "problema": "El servidor se durmió y el robot solo hizo 13 vueltas hoy (cada 2 horas en el día): Karen confirmó primero 42 pedidos.",
+  "solucion": "Servidor propio (VPS) que nunca se duerma; mientras tanto, despertador cada hora (:49) y vuelta completa (:19)."
  },
  "Gestor de tickets y CAS": {
   "area": "Logística y CAS",
@@ -42,10 +42,13 @@
  "Líder de Tecnología": {
   "area": "Tecnología e innovación",
   "voz": "glassy",
-  "nuevo": "Auditoría automática de devoluciones: cada noche dice si el error fue nuestro (confirmación) o del cliente. 236 casos: 40 % oficina sin reclamar, 7 % error nuestro.",
+  "nuevo": "Lista diaria LLAMAR OFICINA para Karen: 54 paquetes con 6+ días en oficina ($9,98 M), con dirección y teléfono de la oficina.",
   "mejoro": "El confirmador ya no deja pasar direcciones urbanas genéricas y las veredas van a oficina con aviso. El reporte nocturno muestra los paquetes en oficina sin reclamar (225 hoy).",
-  "problema": "El bot de ventas ofrece la oficina a clientes con dirección completa, y sin plantilla no se les recuerda reclamar cuando el chat está cerrado.",
-  "solucion": "Regla 80 «casa primero» lista para pegar en Lucid, y plantilla de recordatorio de oficina esperando el sí de Ronald."
+  "problema": "225 paquetes en oficina sin reclamar ($43,7 M); el recordatorio automático sigue sin el sí de Ronald.",
+  "solucion": "Regla 80 «casa primero» lista para pegar en Lucid, y plantilla de recordatorio de oficina esperando el sí de Ronald.",
+  "fecha": "2026-12-07",
+  "mejoró": "Antes nadie sabía a quién llamar primero; ahora 54 clientes ordenados por urgencia (45 con dirección exacta).",
+  "solución": "Karen llama con la hoja de Drive y anota el resultado; falta el sí de Ronald a la plantilla de recordatorio."
  },
  "Casino y remarketing": {
   "area": "Marketing y remarketing",
