@@ -361,3 +361,4 @@ Taloneras 9 % (11) · Paraguas 0 % (11) · Chaleco 0 % (7).
   - Imán: «paga 1 lleva 2 por $129.900» (el catálogo tiene 1 y 2 unidades a $129.900, coherente con la promo).
 - Postventa: 33 clientes antiguos escribieron por NOVEDAD de envío y el bot contesta «te escribirá nuestro asesor». Si nadie les escribe, el pedido se devuelve.
 - «Beneficio adicional» aparece en 93 chats: viene de otros flujos de Lucid (inactividad o remarketing), que no se pueden editar por la API.
+- 2026-12-08 10:07 a. m.: envío A/B de 235 (casino 117, fuente 118), 0 fallos. Ayer (7-dic): fuente 4 pedidos ($430.900), casino 3 ($305.700). Acumulado sin duplicados: fuente 22 ($2.482.120), casino 21 ($2.343.030); total 43 pedidos y $4.825.150.
