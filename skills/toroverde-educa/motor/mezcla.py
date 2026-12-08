@@ -8,7 +8,7 @@ P = os.path.abspath(sys.argv[1]); OUT = os.path.join(P, 'salida')
 cfg = json.load(open(os.path.join(P, 'config.json'))) if os.path.exists(os.path.join(P, 'config.json')) else {}
 durs = json.load(open(os.path.join(OUT, 'durs.json'))); GAP = .35; ST = []; s = .4
 for d in durs: ST.append(s); s += d + GAP
-END = ST[-1] + durs[-1] + .3; D = min(40, END + 2.6); SR = 44100; n = int(SR * D)
+END = ST[-1] + durs[-1] + .3; D = min(cfg.get('max_seg', 40), END + 2.6); SR = 44100; n = int(SR * D)
 mus, sfx, voice = np.zeros(n), np.zeros(n), np.zeros(n); rng = np.random.default_rng(3)
 def add(buf, sig, at):
     i = int(at * SR); j = min(n, i + len(sig))

@@ -81,3 +81,12 @@ Referencia: video de los bultos UREA/DAP/Triple 17 (fondo azul oscuro, mucho col
 - Licencia: Remotion es gratis para personas y empresas de hasta 3 personas; si Toro Verde tiene más, necesita licencia.
 - **Música "dopamina"** (`"musica":"dopamina","semilla":N`): canción distinta por video (tempo, tono, acordes y gancho melódico cambian con la semilla; use una semilla nueva en cada video). El "drop" cae en la 2.ª frase, sube tensión antes de cada corte y golpe en el corte. Es composición por código: los modelos de música con IA (MusicGen, etc.) están bloqueados en esta nube y los de pago no se usan.
 - **SIEMPRE LA VERDAD (Ronald, 08-12):** cada dato del guion debe ser real y comprobable. Si un dato es casi cierto, se corrige (ej.: las arrieras adultas también toman savia → "el hongo es la comida de sus crías"). Si un dibujo no está a escala, se dice.
+
+### Línea dopaminérgica (Ronald, 08-12) — obligatoria en los videos Remotion
+- Duración: hasta 60 s (`"max_seg": 62` en config.json).
+- Estructura: GANCHO con promesa abierta en los primeros 3 s ("4 cosas… la cuarta parece mentira") → lista numerada (`<Numero>` golpea la pantalla en cada dato, `<Puntos>` muestra el avance) → giro o dato más fuerte al final → pregunta para comentarios → CTA "Síganos" (`<Seguir>`: botón que se toca y cambia a "Siguiendo ✓").
+- A mitad del video, `<AvisoSeguir>` (3 s) para ganar seguidores antes de que se vayan.
+- Algo nuevo en pantalla cada 2–3 s: corte, número, chip, zoom, cambio de luz.
+- Movimiento realista: `sp()` (resortes físicos con rebote), gravedad en gotas y caídas, desenfoque de fondo (`Bokeh`), ciclos día/noche, grano de cine (`<Grano>`), separación RGB y giro leve en cada corte (automático en `Camara`).
+- Temas: cosas que la gente del campo ve todos los días pero no sabe explicar (ej.: las gotas en la punta de la hoja no siempre son rocío). Siempre verdad: si una vista es ilustrativa, decirlo en pantalla ("VISTA DE CALOR (dibujo)").
+- Cuidado: un fotograma puede dibujarse 0,16 s antes de que empiece su escena (tiempo local negativo): usar `((x % 1) + 1) % 1` cuando el resultado se use como índice.

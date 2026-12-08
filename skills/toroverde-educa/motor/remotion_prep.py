@@ -5,7 +5,8 @@ import sys, os, json
 P = os.path.abspath(sys.argv[1]); N = os.path.basename(P); OUT = os.path.join(P, 'salida')
 durs = json.load(open(os.path.join(OUT, 'durs.json'))); GAP = .35; ST = []; s = .4
 for d in durs: ST.append(round(s, 3)); s += d + GAP
-end = ST[-1] + durs[-1] + .3; dur = min(40, end + 2.6)
+cfg = json.load(open(os.path.join(P, 'config.json'))) if os.path.exists(os.path.join(P, 'config.json')) else {}
+end = ST[-1] + durs[-1] + .3; dur = min(cfg.get('max_seg', 40), end + 2.6)
 words = []
 for c in json.load(open(os.path.join(OUT, 'chunks.json'))):
     for w in c['words']:

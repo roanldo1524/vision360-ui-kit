@@ -2,7 +2,7 @@
    Fondo oscuro de color, subtítulos con los colores de la marca (arriba, palabra por palabra, clave en recuadro),
    cámara con golpes de zoom, cortes rápidos con barrido y destello, tarjeta final con el logo. */
 import React from "react";
-import {AbsoluteFill, Easing, Img, interpolate, random, staticFile, useCurrentFrame, useVideoConfig} from "remotion";
+import {AbsoluteFill, Easing, Img, interpolate, random, spring, staticFile, useCurrentFrame, useVideoConfig} from "remotion";
 import {loadFont} from "@remotion/fonts";
 
 export const FONT = "Montserrat";
@@ -129,7 +129,22 @@ export const Camara: React.FC<{tl: Timeline; children: React.ReactNode; temblore
     sy += Math.cos(t * 83) * 12 * e;
   }
   const drift = 1 + .03 * Math.sin(t * .35);
-  return <AbsoluteFill style={{scale: String(drift + kick), translate: `${sx}px ${sy}px`}}>{children}</AbsoluteFill>;
+  let rgb = 0, rot = 0;
+  tl.ST.forEach((a, i) => {if (i && t >= a - .02 && t < a + .3) {const e = 1 - (t - a) / .3; rgb = Math.max(rgb, e * 18); rot = (i % 2 ? 1 : -1) * 2.2 * e;}});
+  return (
+    <AbsoluteFill style={{scale: String(drift + kick), translate: `${sx}px ${sy}px`, rotate: `${rot}deg`, filter: rgb > .5 ? "url(#rgbsplit)" : undefined}}>
+      <svg width={0} height={0} style={{position: "absolute"}}>
+        <filter id="rgbsplit" x="-5%" y="-5%" width="110%" height="110%">
+          <feColorMatrix in="SourceGraphic" type="matrix" values="1 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 1 0" result="r" />
+          <feOffset in="r" dx={rgb} dy={0} result="r2" />
+          <feColorMatrix in="SourceGraphic" type="matrix" values="0 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 1 0" result="gb" />
+          <feOffset in="gb" dx={-rgb * .6} dy={0} result="gb2" />
+          <feBlend in="r2" in2="gb2" mode="screen" />
+        </filter>
+      </svg>
+      {children}
+    </AbsoluteFill>
+  );
 };
 
 /* ---------- Escenas con corte rápido: barrido con desenfoque + destello ---------- */
@@ -227,3 +242,102 @@ export const Progreso: React.FC<{tl: Timeline}> = ({tl}) => {
 
 /* ---------- Sombra brillante para SVG ---------- */
 export const glow = (c: string, r = 24) => `drop-shadow(0 0 ${r}px ${c})`;
+
+/* ---------- Resorte (movimiento físico real: rebote y asentamiento) ---------- */
+export const sp = (t: number, t0: number, damping = 11, stiffness = 140, mass = .8) =>
+  t < t0 ? 0 : spring({frame: (t - t0) * 30, fps: 30, config: {damping, stiffness, mass}});
+
+/* ---------- Grano de cine (textura que da realismo) ---------- */
+export const Grano: React.FC<{op?: number}> = ({op = .07}) => {
+  const f = useCurrentFrame();
+  return (
+    <AbsoluteFill style={{pointerEvents: "none", mixBlendMode: "overlay", opacity: op}}>
+      <svg width={1080} height={1920}><filter id="grano"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves={2} seed={f % 12} /></filter>
+        <rect width={1080} height={1920} filter="url(#grano)" /></svg>
+    </AbsoluteFill>
+  );
+};
+
+/* ---------- Número grande que golpea (listas: 1, 2, 3…) ---------- */
+export const Numero: React.FC<{n: number; total: number; t0: number; col?: string}> = ({n, total, t0, col = MARCA.lima}) => {
+  const t = useT();
+  const lt = t - t0;
+  if (lt < 0 || lt > 1.3) return null;
+  const s = sp(t, t0, 9, 180);
+  const out = P(lt, 1, 1.3);
+  return (
+    <AbsoluteFill style={{justifyContent: "center", alignItems: "center", pointerEvents: "none", opacity: 1 - out}}>
+      <div style={{position: "absolute", width: 520, height: 520, borderRadius: "50%", border: `14px solid ${col}`, scale: String(.4 + P(lt, 0, .5) * 1.4), opacity: 1 - P(lt, 0, .5)}} />
+      <div style={{fontFamily: FONT, fontWeight: 900, fontSize: 380, color: "#fff", scale: String(s * (1 + out * .6)), rotate: `${(1 - s) * -20}deg`,
+        textShadow: `0 0 60px ${col}, 0 20px 40px rgba(0,0,0,.6)`, lineHeight: 1}}>
+        {n}<span style={{fontSize: 120, color: col}}>/{total}</span>
+      </div>
+    </AbsoluteFill>
+  );
+};
+
+/* ---------- Puntos de avance (en qué dato vamos) ---------- */
+export const Puntos: React.FC<{inicios: number[]; y?: number}> = ({inicios, y = 470}) => {
+  const t = useT();
+  const cur = inicios.filter((a) => t >= a).length;
+  if (!cur) return null;
+  return (
+    <div style={{position: "absolute", top: y, left: 0, right: 0, display: "flex", justifyContent: "center", gap: 18}}>
+      {inicios.map((a, i) => (
+        <div key={i} style={{width: i < cur ? 64 : 22, height: 14, borderRadius: 7, background: i < cur ? MARCA.lima : "rgba(255,255,255,.3)",
+          boxShadow: i === cur - 1 ? `0 0 18px ${MARCA.lima}` : undefined}} />
+      ))}
+    </div>
+  );
+};
+
+/* ---------- Aviso a mitad del video: «Síganos» ---------- */
+export const AvisoSeguir: React.FC<{t0: number; dur?: number; txt?: string}> = ({t0, dur = 3, txt = "Síganos para más datos así"}) => {
+  const t = useT();
+  if (t < t0 || t > t0 + dur) return null;
+  const s = sp(t, t0, 12), o = P(t, t0 + dur - .35, t0 + dur);
+  return (
+    <div style={{position: "absolute", left: 540, top: 1770, translate: `${-50 + (1 - s) * 120 + o * 120}% -50%`, opacity: 1 - o, display: "flex", alignItems: "center", gap: 18,
+      background: "rgba(255,255,255,.96)", borderRadius: 999, padding: "14px 30px 14px 14px", boxShadow: "0 12px 40px rgba(0,0,0,.45)", whiteSpace: "nowrap"}}>
+      <div style={{width: 72, height: 72, borderRadius: "50%", background: MARCA.verde, display: "flex", alignItems: "center", justifyContent: "center"}}>
+        <Img src={staticFile("logo_blanco.png")} style={{width: 60}} />
+      </div>
+      <span style={{fontFamily: FONT, fontWeight: 800, fontSize: 40, color: MARCA.verde}}>{txt}</span>
+      <span style={{fontFamily: FONT, fontWeight: 900, fontSize: 36, color: "#0A0F24", background: MARCA.lima, borderRadius: 999, padding: "8px 22px"}}>+ Seguir</span>
+    </div>
+  );
+};
+
+/* ---------- Llamado final: tarjeta con botón «Seguir» que se toca y cambia a «Siguiendo» ---------- */
+export const Seguir: React.FC<{t0: number; t1: number}> = ({t0, t1}) => {
+  const t = useT();
+  if (t < t0 || t > t1) return null;
+  const s = sp(t, t0, 12), tap = t0 + 1.1, ok = t >= tap + .12;
+  const hx = lerp(900, 640, ease(P(t, t0 + .4, tap))), hy = lerp(1700, 1235, ease(P(t, t0 + .4, tap)));
+  const press = t >= tap && t < tap + .15 ? .9 : 1;
+  return (
+    <AbsoluteFill style={{background: `rgba(5,8,22,${.75 * P(t, t0, t0 + .3)})`, justifyContent: "center", alignItems: "center"}}>
+      <div style={{scale: String(s), width: 820, background: "#fff", borderRadius: 48, padding: "56px 50px", display: "flex", flexDirection: "column", alignItems: "center", gap: 26,
+        boxShadow: "0 30px 90px rgba(0,0,0,.6)"}}>
+        <div style={{width: 200, height: 200, borderRadius: "50%", background: MARCA.verde, display: "flex", alignItems: "center", justifyContent: "center", border: `8px solid ${MARCA.lima}`}}>
+          <Img src={staticFile("logo_blanco.png")} style={{width: 160}} />
+        </div>
+        <div style={{fontFamily: FONT, fontWeight: 900, fontSize: 58, color: MARCA.verde}}>Toro Verde Educa</div>
+        <div style={{fontFamily: FONT, fontWeight: 600, fontSize: 36, color: "#4A5560", textAlign: "center"}}>Datos reales de su finca, explicados fácil</div>
+        <div style={{marginTop: 10, width: 560, height: 110, borderRadius: 30, display: "flex", alignItems: "center", justifyContent: "center", scale: String(press),
+          fontFamily: FONT, fontWeight: 900, fontSize: 50, background: ok ? "#E8ECEF" : MARCA.lima, color: ok ? MARCA.verde : "#0A0F24"}}>
+          {ok ? "Siguiendo ✓" : "+ Seguir"}
+        </div>
+      </div>
+      {/* mano que toca */}
+      <svg width={1080} height={1920} style={{position: "absolute", left: 0, top: 0}}>
+        {ok && Array.from({length: 10}, (_, k) => {const u = P(t, tap + .1, tap + 1.2), a = k / 10 * Math.PI * 2;
+          return <text key={k} x={640 + Math.cos(a) * 260 * u} y={1235 + Math.sin(a) * 200 * u - u * 120} fontSize={60} opacity={1 - u} textAnchor="middle">💚</text>;})}
+        <g transform={`translate(${hx},${hy}) scale(${press})`}>
+          <path d="M0,0 l0,-70 a18,18 0 0 1 36,0 l0,50 l14,-6 a16,16 0 0 1 22,8 l10,-4 a16,16 0 0 1 22,10 l8,-2 a16,16 0 0 1 20,14 l0,70 c0,40 -30,70 -70,70 l-30,0 c-30,0 -50,-20 -60,-46 l-28,-70 a16,16 0 0 1 28,-14Z"
+            fill="#FFE0C2" stroke="#3A2A1E" strokeWidth={6} strokeLinejoin="round" />
+        </g>
+      </svg>
+    </AbsoluteFill>
+  );
+};

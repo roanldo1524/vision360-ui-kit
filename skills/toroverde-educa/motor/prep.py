@@ -49,7 +49,8 @@ for i, ln in enumerate(guion):
 GAP = .35; ST = []; s = .4
 for d in durs: ST.append(s); s += d + GAP
 total = ST[-1] + durs[-1] + .3 + 2.6
-amp = np.zeros(int(min(40, total) * 30) + 2)
+MAX = cfg.get('max_seg', 40)
+amp = np.zeros(int(min(MAX, total) * 30) + 2)
 for i in range(len(guion)):
     v, _ = sf.read(os.path.join(OUT, f'l{i}.wav')); hop = SR // 30
     for f in range(len(v) // hop):
@@ -70,4 +71,4 @@ json.dump(chunks, open(os.path.join(OUT, 'chunks.json'), 'w'), ensure_ascii=Fals
 json.dump(durs, open(os.path.join(OUT, 'durs.json'), 'w'))
 open(os.path.join(OUT, 'timeline.js'), 'w').write(
     'window.DURS=%s;window.AMP=%s;window.CHUNKS=%s;' % (json.dumps(durs), json.dumps([round(float(x), 2) for x in amp]), json.dumps(chunks, ensure_ascii=False)))
-print(f'duración total ≈ {min(40,total):.1f} s' + ('  ⚠ pasa de 40 s: acorte el guion' if total > 40 else ''))
+print(f'duración total ≈ {min(MAX,total):.1f} s' + (f'  ⚠ pasa de {MAX} s: acorte el guion' if total > MAX else ''))

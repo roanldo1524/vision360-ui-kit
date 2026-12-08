@@ -14,3 +14,4 @@
 - 2026-12-08-1: el maíz pide auxilio (olor que llama avispitas; cuidar las aliadas) · REMOTION 4K con voz
 - 2026-12-08-2: las arrieras no se comen las hojas (cultivan un hongo; reina y hongo adentro) · REMOTION 4K, música dopamina
 - 2026-12-08-3: los rayos abonan la tierra (N₂ del aire → nitrato con la lluvia; aportan poquito, las bacterias de los nódulos del frijol aportan más) · REMOTION 4K, música dopamina
+- 2026-12-09-1: 4 cosas que hacen sus plantas (gutación, frijol duerme, hojas sudan, girasol sigue al sol) · REMOTION 4K, 51 s, línea dopaminérgica + CTA Síganos
