@@ -5,7 +5,10 @@
 #   POSITIVA con valor («aprobado 50000», «sí llegó 269.000 nequi») → en Dropi: total = total − abono (si queda algo por cobrar),
 #       estado PENDIENTE (confirmado) + etiqueta CONFIRMADO AGENTE; avisa en el grupo y deja el abono listo para el registro.
 #   POSITIVA sin valor («sí», «confirmado», «ok», 👍) → usa el monto leído de la foto (Ronald 3-12); solo pregunta si no se leyó ningún monto.
-#   Abono igual o mayor al total (pagó todo) → no lo toca: pide en el grupo que Karen lo marque SIN RECAUDO (cambio de forma de pago).
+#   Abono igual o mayor al total (pagó todo) → Ronald 8-12: el robot lo marca SIN RECAUDO en Dropi, lo confirma y lo etiqueta
+#       (CONFIRMADO AGENTE + PEDIDO SIN RECAUDO). Si Dropi no deja, le avisa a Karen.
+#   En los dos casos manda al grupo un pantallazo del pedido en Dropi (cliente, total, CON/SIN RECAUDO) — pantallazo_abono.js.
+#   Aprueban Ronald o Leidy Solarte (Ronald 8-12: «Leidy también es encargada de confirmar comprobantes, hazle caso»), y Karen.
 #   NEGATIVA («no ha llegado», «no está») → no despacha; lo anota y avisa en el grupo.
 # El registro (fila en REGISTRO DE ABONOS 2026, hoja EL TORO, y la foto en la carpeta del mes) lo hace la vuelta de los :19
 # con los conectores de Google, leyendo /tmp/wa/abonos_registro.json. Uso: python3 -I abonos.py [--enviar]
@@ -31,13 +34,32 @@ def es_equipo(r):
         if n in q: return nom
     m = re.search(r'ronald|karen|leidy', r.get('nombre') or '', re.I)
     return m.group(0).title() if m else None
-def al_grupo(texto, karen=False):
+def al_grupo(texto, karen=False, imagen=''):
     if not ENVIAR: return
     os.makedirs(f'{W}/salida', exist_ok=True)
-    json.dump({'texto': texto, 'mencionar': ['573206357423'] if karen else []}, open(f'{W}/salida/{int(time.time()*1000)}_abono.json', 'w'), ensure_ascii=False)
+    j = {'grupo': 'Comprobantes de Pago', 'texto': texto, 'mencionar': ['573206357423'] if karen else []}
+    if imagen and os.path.exists(imagen): j['imagen'] = imagen
+    json.dump(j, open(f'{W}/salida/{int(time.time()*1000)}_abono.json', 'w'), ensure_ascii=False)
 def node(*a, t=150):
     try: return subprocess.run(['node', *a], cwd=D, capture_output=True, text=True, timeout=t).stdout
     except Exception as e: return 'ERROR ' + str(e)[:60]
+def pantallazo(pedido):
+    # Ronald 8-12: «envías por el grupo un pantallazo del descuento donde se evidencien los datos del cliente y por cuánto está la orden dentro de Dropi».
+    out = node('pantallazo_abono.js', str(pedido), t=200)
+    m = re.search(r'PANTALLAZO (\S+)', out or '')
+    return m.group(1) if m else ''
+def pago(pedido):
+    try: return json.loads((node('ver_pago.js', str(pedido)) or '').strip().splitlines()[-1])
+    except Exception: return {}
+def sin_recaudo(pedido):
+    # Ronald 8-12: «si yo confirmo una consignación estás autorizado en: enviar sin recaudo si es abono completo ... y etiquetarlos».
+    # Dropi: rate_type «SIN RECAUDO» + estado PENDIENTE (confirmado) + etiquetas CONFIRMADO AGENTE (93483) y PEDIDO SIN RECAUDO (44471).
+    node('editar.js', str(pedido), json.dumps({'rate_type': 'SIN RECAUDO', 'status': 'PENDIENTE'}))
+    ok = pago(pedido).get('rate_type') == 'SIN RECAUDO'
+    open(f'{D}/uno_ids.txt', 'w').write(str(pedido))
+    node('etiq_lote.js', f'{D}/uno_ids.txt', '93483')
+    if ok: node('etiq_lote.js', f'{D}/uno_ids.txt', '44471')
+    return ok
 
 def descontar(pedido, cel, nuevo):
     # Ronald 6-12: «si son abonos, descuenta el dinero en Dropi de manera real, sin falla» + etiqueta ABONO DE DINERO (44420).
@@ -88,6 +110,13 @@ for f in sorted(glob.glob(f'{W}/respuestas/*.json')):
     try: o = json.loads(ver.strip().splitlines()[-1])
     except Exception: hechos[clave] = 'no se pudo leer el pedido en Dropi'; continue
     total = int(float(o.get('total') or 0))
+    if 'CANCEL' in str(o.get('status')):
+        # Dropi no deja revivir un pedido cancelado (8-12, Luis 99431965): hay que subirlo de nuevo con el descuento.
+        hechos[clave] = 'pedido CANCELADO: resubir'
+        al_grupo(f"⚠️ {aprobo} aprobó el pago de {nombre} (pedido {pedido}), pero ese pedido está CANCELADO en Dropi y Dropi no deja reactivarlo. Karen: súbelo de nuevo descontando el pago.", karen=True)
+        reg.append({'fecha': (datetime.datetime.now(datetime.timezone.utc) - datetime.timedelta(hours=5)).strftime('%d/%m/%Y'), 'mes': 12, 'cliente': nombre, 'telefono': cel, 'pedido': pedido, 'producto': '',
+                    'abono': v or lect.get('monto'), 'banco': banco or lect.get('banco', ''), 'motivo': 'A/ VOLUNTARIO', 'imagen': ref.get('imagen', ''), 'referencia': lect.get('referencia', ''), 'estado': 'pedido cancelado: Karen lo resube', 'aprobo': aprobo, 'registrado': False})
+        n += 1; continue
     # Ronald 3-12: «si compró un galón, claro es el total; debes saberlo». La foto no dejó leer el monto pero el equipo dijo «sí»:
     # se toma como PAGO TOTAL del pedido (no se le pregunta a nadie). Si fue un abono, el equipo lo dice con «aprobado VALOR BANCO».
     if v is None and total:
@@ -105,16 +134,20 @@ for f in sorted(glob.glob(f'{W}/respuestas/*.json')):
             al_grupo(f"✅ {aprobo} aprobó el abono de flete de {nombre} (pedido {pedido}, ${v:,.0f}). Pedido CONFIRMADO por ${total:,.0f}: el cliente paga el producto completo al recibir.".replace(',', '.'))
         estado = f'abono de flete (adicional): pedido confirmado por {total}'
     elif v >= total:
-        al_grupo(f"✅ {aprobo} aprobó el pago COMPLETO de {nombre} (pedido {pedido}, ${v:,.0f}). Karen: márcalo SIN RECAUDO en Dropi y despáchalo (el robot no cambia la forma de pago).".replace(',', '.'), karen=True)
-        estado = 'pago completo: Karen marca SIN RECAUDO'
+        ok = sin_recaudo(pedido) if ENVIAR else True
+        estado = 'pago completo: SIN RECAUDO (robot)' if ok else 'pago completo: Karen marca SIN RECAUDO'
+        if ok:
+            al_grupo(f"✅ {aprobo} aprobó el pago COMPLETO de {nombre} (pedido {pedido}, ${v:,.0f}). Pedido CONFIRMADO y marcado SIN RECAUDO en Dropi: el cliente no paga nada al recibir. Etiquetas: CONFIRMADO AGENTE + PEDIDO SIN RECAUDO. Pantallazo de Dropi 👇".replace(',', '.'), imagen=pantallazo(pedido) if ENVIAR else '')
+        else:
+            al_grupo(f"⚠️ {aprobo} aprobó el pago COMPLETO de {nombre} (pedido {pedido}, ${v:,.0f}), pero Dropi no me dejó cambiarlo a SIN RECAUDO. Karen: márcalo SIN RECAUDO y despáchalo.".replace(',', '.'), karen=True)
     else:
         nuevo = total - v
         if ENVIAR:
             pedido, ok = descontar(pedido, cel, nuevo)
         else: ok = True
         estado = 'despachado' if ok else 'ERROR al editar en Dropi'
-        al_grupo((f"✅ Despachado: {nombre} (pedido {pedido}). Abono ${v:,.0f} descontado: el cliente paga ${nuevo:,.0f} al recibir." if ok else
-                  f"⚠️ No pude actualizar el pedido {pedido} en Dropi. Karen, revísalo: descontar ${v:,.0f} del total y confirmar.").replace(',', '.'), karen=not ok)
+        al_grupo((f"✅ Despachado: {nombre} (pedido {pedido}). Abono ${v:,.0f} descontado: el cliente paga ${nuevo:,.0f} al recibir. Etiquetas: CONFIRMADO AGENTE + ABONO DE DINERO. Pantallazo de Dropi 👇" if ok else
+                  f"⚠️ No pude actualizar el pedido {pedido} en Dropi. Karen, revísalo: descontar ${v:,.0f} del total y confirmar.").replace(',', '.'), karen=not ok, imagen=pantallazo(pedido) if (ENVIAR and ok) else '')
     hoy = (datetime.datetime.now(datetime.timezone.utc) - datetime.timedelta(hours=5))
     reg.append({'fecha': hoy.strftime('%d/%m/%Y'), 'mes': hoy.month, 'cliente': nombre, 'telefono': cel, 'pedido': pedido, 'producto': '',
                 'abono': v, 'banco': banco, 'motivo': 'A/ VOLUNTARIO', 'imagen': ref.get('imagen', ''), 'referencia': lect.get('referencia', ''), 'cuenta_destino': lect.get('cuenta_destino', ''), 'estado': estado, 'aprobo': aprobo, 'registrado': False})
