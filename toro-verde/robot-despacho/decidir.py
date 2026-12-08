@@ -77,6 +77,8 @@ for c, lst in por_contacto.items():
     res = campo(c, '880500'); p = parse(res); msg = campo(c, '386920')
     try: info = get(f'/contacts/{c}'); info = info.get('data', info); en_humano = bool(info.get('live_chat'))
     except Exception: en_humano = False
+    # Ronald 8-12: «me voy el 20 de diciembre, no habrá nadie»: desde el 20-12 el modo humano ya no frena (nadie atiende esos chats).
+    if datetime.datetime.utcnow() >= datetime.datetime(2026, 12, 20, 5, 0): en_humano = False
     try: t = get(f'/contacts/{c}/messages?limit=25'); t = t.get('data', t); t = t if isinstance(t, str) else json.dumps(t, ensure_ascii=False)
     except Exception: t = ''
     usuario = ' '.join(l for l in re.split(r'\n(?=(?:Yo|Usuario) \()', t) if l.startswith('Usuario'))
@@ -131,7 +133,7 @@ if '--contactos' in sys.argv:
         confirmo = re.search(r'^Usuario \([^)]*\):\s*(confirmar pedido|s[ií]\b|si,? es correcto|es correcto|correcto|confirmo)', t, re.I | re.M) or SI.search(t) or shop_si(t, c)
         if not confirmo: motivos.append('pedido de la página: el cliente aún no confirma en el chat (no tocó «CONFIRMAR PEDIDO» ni dijo sí)')
         if re.search(r'reclam|recog|me (mandan|env[ií]an) (el )?c[oó]digo|en la oficina', usuario, re.I): motivos.append('en el chat habla de reclamar en oficina: revisar la dirección')
-        if info.get('live_chat') and motivos: motivos.append('una persona del equipo está atendiendo este chat (modo humano en Lucid): no lo toco')  # Ronald 27-11: sin otro motivo, se confirma aunque esté en humano
+        if info.get('live_chat') and motivos and datetime.datetime.utcnow() < datetime.datetime(2026, 12, 20, 5, 0): motivos.append('una persona del equipo está atendiendo este chat (modo humano en Lucid): no lo toco')  # Ronald 27-11: sin otro motivo, se confirma aunque esté en humano
         es_shop, carrito = marcas(c)
         filas.append({'contacto': c, 'shopify': es_shop, 'carrito': carrito, 'trans_cliente': trans_pedida(usuario), 'nombre': info.get('first_name') or '', 'ciudad': '', 'producto': '', 'valor': '', 'producto_lucid': '', 'valor_lucid': '',
                       'entrega': '', 'transportadora': '', 'id_lucidsales': [], 'origen': 'pagina', 'decision': 'POR CANCELAR' if motivos else 'SALE', 'motivos': motivos})
