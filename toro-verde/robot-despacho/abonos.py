@@ -111,12 +111,46 @@ for f in sorted(glob.glob(f'{W}/respuestas/*.json')):
     except Exception: hechos[clave] = 'no se pudo leer el pedido en Dropi'; continue
     total = int(float(o.get('total') or 0))
     if 'CANCEL' in str(o.get('status')):
-        # Dropi no deja revivir un pedido cancelado (8-12, Luis 99431965): hay que subirlo de nuevo con el descuento.
-        hechos[clave] = 'pedido CANCELADO: resubir'
-        al_grupo(f"⚠️ {aprobo} aprobó el pago de {nombre} (pedido {pedido}), pero ese pedido está CANCELADO en Dropi y Dropi no deja reactivarlo. Karen: súbelo de nuevo descontando el pago.", karen=True)
-        reg.append({'fecha': (datetime.datetime.now(datetime.timezone.utc) - datetime.timedelta(hours=5)).strftime('%d/%m/%Y'), 'mes': 12, 'cliente': nombre, 'telefono': cel, 'pedido': pedido, 'producto': '',
-                    'abono': v or lect.get('monto'), 'banco': banco or lect.get('banco', ''), 'motivo': 'A/ VOLUNTARIO', 'imagen': ref.get('imagen', ''), 'referencia': lect.get('referencia', ''), 'estado': 'pedido cancelado: Karen lo resube', 'aprobo': aprobo, 'registrado': False})
-        n += 1; continue
+        # Ronald 8-12: «cancelamos un pedido por muchas devoluciones, después el cliente vuelve y consigna: deberás volver a subir el
+        # pedido restando el abono, con el id correcto, pero se monta desde Dropi, no desde Sales». Dropi no deja revivir un cancelado.
+        # 1) Si el cliente ya tiene otro pedido activo más nuevo (alguien lo resubió), se descuenta ahí. 2) Si no, resubir.js crea uno
+        # NUEVO copiando el cancelado (cliente, dirección, ciudad, transportadora, producto) con total − abono, y se confirma y etiqueta.
+        hoy = (datetime.datetime.now(datetime.timezone.utc) - datetime.timedelta(hours=5))
+        va = v if v is not None else int(lect.get('monto') or 0)
+        activo = None
+        try:
+            subprocess.run(['node', 'hoy.js'], cwd=D, env={**os.environ, 'DIAS': '5', 'SALIDA': f'{D}/_abono_hoy.json'}, capture_output=True, timeout=400)
+            cs = [x for x in json.load(open(f'{D}/_abono_hoy.json')) if str(x.get('phone')) == str(cel) and int(x['id']) > int(pedido) and not re.search(r'CANCEL|REEMPLAZ|ENTREGADO|DEVOL', str(x.get('status')))]
+            activo = max(cs, key=lambda x: int(x['id'])) if cs else None
+        except Exception: pass
+        nuevo_id, ok = None, False
+        if not va:
+            estado = 'pedido cancelado y sin valor del abono'
+            al_grupo(f"⚠️ {aprobo} aprobó el pago de {nombre} (pedido {pedido}, CANCELADO), pero no pude leer el valor. Respóndeme citando el comprobante: «aprobado VALOR BANCO».")
+        elif activo:
+            if ENVIAR:
+                nuevo_id, ok = descontar(activo['id'], cel, max(0, int(float(activo['total'])) - va))
+            estado = f'cancelado; abono descontado en el pedido activo {nuevo_id}' if ok else 'ERROR al descontar en el pedido activo'
+        elif ENVIAR:
+            out = node('resubir.js', str(pedido), str(va), '--crear', t=200)
+            m = re.search(r'NUEVO (\d+) ([\d.]+)', out or '')
+            if m:
+                nuevo_id = int(m.group(1)); ok = True
+                node('editar.js', str(nuevo_id), json.dumps({'status': 'PENDIENTE'}))
+                open(f'{D}/uno_ids.txt', 'w').write(str(nuevo_id))
+                node('etiq_lote.js', f'{D}/uno_ids.txt', '93483'); node('etiq_lote.js', f'{D}/uno_ids.txt', '44420')
+                if float(m.group(2)) == 0: node('etiq_lote.js', f'{D}/uno_ids.txt', '44471')
+            estado = f'cancelado → resubido en Dropi: pedido nuevo {nuevo_id}' if ok else 'ERROR al resubir el pedido cancelado'
+        else:
+            estado = 'cancelado → se resubiría (prueba)'
+        if va and ENVIAR:
+            if ok:
+                al_grupo(f"✅ {nombre} ({cel}): su pedido {pedido} estaba CANCELADO. Con el pago de ${va:,.0f} que aprobó {aprobo}, quedó en el pedido {nuevo_id}, confirmado en Dropi con el pago descontado. Etiquetas: CONFIRMADO AGENTE + ABONO DE DINERO. Pantallazo de Dropi 👇".replace(',', '.'), imagen=pantallazo(nuevo_id))
+            else:
+                al_grupo(f"⚠️ {aprobo} aprobó el pago de {nombre} (pedido {pedido}, CANCELADO), pero no pude subirlo de nuevo en Dropi. Karen: súbelo descontando ${va:,.0f}.".replace(',', '.'), karen=True)
+        reg.append({'fecha': hoy.strftime('%d/%m/%Y'), 'mes': hoy.month, 'cliente': nombre, 'telefono': cel, 'pedido': nuevo_id or pedido, 'producto': '',
+                    'abono': va, 'banco': banco or lect.get('banco', ''), 'motivo': 'A/ VOLUNTARIO', 'imagen': ref.get('imagen', ''), 'referencia': lect.get('referencia', ''), 'cuenta_destino': lect.get('cuenta_destino', ''), 'estado': estado, 'aprobo': aprobo, 'registrado': False})
+        hechos[clave] = estado; n += 1; continue
     # Ronald 3-12: «si compró un galón, claro es el total; debes saberlo». La foto no dejó leer el monto pero el equipo dijo «sí»:
     # se toma como PAGO TOTAL del pedido (no se le pregunta a nadie). Si fue un abono, el equipo lo dice con «aprobado VALOR BANCO».
     if v is None and total:
