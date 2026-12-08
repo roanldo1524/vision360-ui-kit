@@ -90,3 +90,9 @@ Referencia: video de los bultos UREA/DAP/Triple 17 (fondo azul oscuro, mucho col
 - Movimiento realista: `sp()` (resortes físicos con rebote), gravedad en gotas y caídas, desenfoque de fondo (`Bokeh`), ciclos día/noche, grano de cine (`<Grano>`), separación RGB y giro leve en cada corte (automático en `Camara`).
 - Temas: cosas que la gente del campo ve todos los días pero no sabe explicar (ej.: las gotas en la punta de la hoja no siempre son rocío). Siempre verdad: si una vista es ilustrativa, decirlo en pantalla ("VISTA DE CALOR (dibujo)").
 - Cuidado: un fotograma puede dibujarse 0,16 s antes de que empiece su escena (tiempo local negativo): usar `((x % 1) + 1) % 1` cuando el resultado se use como índice.
+
+### Voz OFICIAL y enfermedades (Ronald, 09-12)
+- **Voz: `ef_dora` (velocidad 1.12) — a Ronald le gusta. Usarla en todos los videos** (salvo voz grabada en voz/).
+- **Temas de ENFERMEDADES**: cosas curiosas de la enfermedad + cómo solucionarlo. Estructura: gancho curioso y verdadero (historia, dato raro) → qué es y cómo se ve → cómo se riega/entra → qué daño hace → 2–3 soluciones numeradas (manejo: variedades resistentes, nutrición, monitoreo, ventilación, sanidad; si hace falta un producto, "pida asesoría a su técnico antes de aplicar") → pregunta → Síganos. Modelo: `remotion/src/videos/Roya.tsx`.
+- En soluciones: nada de venta ni nombres de productos; nada que prometa curar o eliminar del todo; solo prácticas reales y reconocidas (Cenicafé, Agrosavia, ICA no se menciona).
+- Emojis: no ponerlos en chips (se ven diminutos); usar texto.
