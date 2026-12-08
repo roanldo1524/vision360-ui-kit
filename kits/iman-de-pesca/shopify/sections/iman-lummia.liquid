@@ -265,6 +265,7 @@ svg.ic{stroke-width:1.5}
   <div class="media">
   <div class="gal"><div class="slides" id="slides">
     <figure><img src="{{ 'ct-oferta-2x1.jpg' | file_url }}&width=720" data-fb="1" alt="Oferta 2x1: compra 1 y lleva 2 imanes de pesca con cuerda roja de 10 metros" width="720" height="720" fetchpriority="high" decoding="async"></figure>
+    <figure><img src="{{ 'ct-beneficios.jpg' | file_url }}&width=720" data-fb="1" alt="Imán de pesca sacando una llave inglesa oxidada del agua, con cuerda roja y mosquetón" width="720" height="720" loading="lazy" decoding="async"></figure>
     <figure><img src="{{ 'ct-1-principal.jpg' | file_url }}&width=720" srcset="{{ 'ct-1-principal.jpg' | file_url }}&width=480 480w, {{ 'ct-1-principal.jpg' | file_url }}&width=720 720w" sizes="(max-width:560px) 92vw, 520px" alt="Imán de pesca de 140 kg con cuerda de 10 metros de regalo" width="720" height="720" loading="lazy" decoding="async"></figure>
     <figure><img src="{{ 'ct-hero-rio.jpg' | file_url }}&width=720" alt="Imán de pesca lanzado al río" width="720" height="720" loading="lazy" decoding="async"></figure>
     <figure><img src="{{ 'ct-2-ficha.jpg' | file_url }}&width=720" alt="Ficha técnica: 140 kg, 60 mm, neodimio, argolla inox, cuerda de 10 m" width="720" height="720" loading="lazy" decoding="async"></figure>
@@ -451,8 +452,7 @@ const sl=$('#slides'),dt=$('#dots'),tb=$('#thumbs');
 function buildGal(){dt.innerHTML='';tb.innerHTML='';
 [...sl.children].forEach((f,i)=>{const d=document.createElement('b');if(!i)d.className='on';dt.appendChild(d);const im=f.querySelector('img');const t=document.createElement('button');t.type='button';t.setAttribute('aria-label','Ver foto '+(i+1));if(!i)t.className='on';const ti=document.createElement('img');ti.src=im.src.replace(/width=\d+/,'width=140');ti.alt='';ti.width=62;ti.height=62;ti.loading='lazy';t.appendChild(ti);t.addEventListener('click',()=>sl.scrollTo({left:i*sl.clientWidth,behavior:'smooth'}));tb.appendChild(t)})}
 const gs=()=>{const i=Math.round(sl.scrollLeft/sl.clientWidth);[...dt.children].forEach((d,j)=>d.classList.toggle('on',i===j));[...tb.children].forEach((d,j)=>d.classList.toggle('on',i===j))};
-const fb=sl.querySelector('img[data-fb]');
-if(fb){const gone=()=>{fb.closest('figure').remove();buildGal()};if(fb.complete&&!fb.naturalWidth)gone();else fb.addEventListener('error',gone,{once:true})}
+sl.querySelectorAll('img[data-fb]').forEach(fb=>{const gone=()=>{if(fb.isConnected){fb.closest('figure').remove();buildGal()}};if(fb.complete&&!fb.naturalWidth&&fb.getAttribute('loading')!=='lazy')gone();else fb.addEventListener('error',gone,{once:true})});
 buildGal();
 sl.addEventListener('scroll',()=>requestAnimationFrame(gs),{passive:true});
 const CM=[{n:'Detector de metales',i:[['Funciona bajo el agua',0],['Saca el objeto del fondo',0],['Sin pilas ni carga',0],['Lo usas desde el primer día',2]]},{n:'Buscar a mano',i:[['Funciona bajo el agua',2],['Saca el objeto del fondo',2],['Sin pilas ni carga',1],['Lo usas desde el primer día',1]]}];
