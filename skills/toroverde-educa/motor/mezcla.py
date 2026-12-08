@@ -11,7 +11,9 @@ for d in durs: ST.append(s); s += d + GAP
 END = ST[-1] + durs[-1] + .3; D = min(cfg.get('max_seg', 40), END + 2.6); SR = 44100; n = int(SR * D)
 mus, sfx, voice = np.zeros(n), np.zeros(n), np.zeros(n); rng = np.random.default_rng(3)
 def add(buf, sig, at):
-    i = int(at * SR); j = min(n, i + len(sig))
+    i = int(at * SR)
+    if i < 0: sig = sig[-i:]; i = 0  # empieza antes del segundo 0: se recorta el comienzo
+    j = min(n, i + len(sig))
     if j > i: buf[i:j] += sig[:j - i]
 def env(a, r, L):
     e = np.ones(L); A, R = min(L, int(a * SR)), min(L, int(r * SR))
