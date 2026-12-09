@@ -1440,3 +1440,7 @@ Carpeta Flujos / Recompra, 20 flujos, todos con Estado y Bandeja de Entrada ence
 - Se envió a 14 personas sin fallos y quedaron etiquetadas. Se saltaron 27 en proceso de compra.
 - Ventas del casino hoy: 10 pedidos, $1.570.000, de la meta de $3,5 M (45 %).
 - 9-12 11:20 a. m.: Ronald avisó «eso no es un comprobante» (Agusto 100172545): pedir_anticipo.py ya no manda al grupo de Comprobantes una foto que el lector leyó como NO comprobante o sin monto ni referencia. Dudas confirmadas: Elisabeth Oidor 100190089 (dirección corregida a CL 5 A # 12 - 09 BARRIO PRIMERA DE MAYO, La Plata) y Doli Albares (5 entregas, oficina Inter San Miguel). Fotos ABN 13-15 subidas y filas en hoja de abonos. Pendiente: escribir GRT-R354…R360 en el Excel de garantías.
+
+### 9-12 · Vigía de pedidos 11:41 a. m.
+- José Erminson Chala (Neiva, galón, $269.000): sigue fallando por el campo de descuento vacío («discountPercent debe ser un número positivo»). No está en Dropi. Se reenvió a mano y volvió a fallar; queda para subir a mano o reintentar en la próxima vuelta.
+- Los campos de descuento del contacto son iguales en los pedidos que suben y en los que no, así que el fallo es intermitente y viene del flujo de Lucid Sales.
