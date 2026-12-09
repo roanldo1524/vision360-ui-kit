@@ -1456,3 +1456,9 @@ Carpeta Flujos / Recompra, 20 flujos, todos con Estado y Bandeja de Entrada ence
 - José Erminson Chala sigue sin subir: hay que subirlo a mano.
 - 9-12 2:40 p. m.: TECNOLOGÍA (innovación 9-12): revisar.sh reintenta pedidos de Lucid en «Error al subir» hasta 7 días (antes 26 h) y reenvía resúmenes ya corregidos; recuperados 2 pedidos ($438.000). Hallazgo: 6 pedidos fallan por {{discount_percentage}} vacío en el flujo de Lucid → guía para Ronald en lucid-sales/error-descuento-subida.md.
 - 9-12 2:40 p. m. (vuelta): confirmado Vicente Gómez 100250177 (1 L, vía al Tambo, parqueadero Vereda Cajete, Popayán; dijo «sí» el 6-12) — es uno de los pedidos recuperados por la ventana de 7 días de revisar.sh. Fabio 100250164 confirmado por reglas.
+
+### 9-12 · Consignación de $270.000 (aviso de Ronald)
+- Era de Merardo Guevara (La Macarena, Meta): galón de $269.000 con pago anticipado a Ahorros Bancolombia. Mandó la foto del comprobante a las 2:41 p. m.
+- Su pedido no había subido a Sales por el error del descuento vacío. Se reenvió y quedó ok:true (id 8741041, SIN RECAUDO). Ya debe pasar a Dropi.
+- José Erminson Chala también subió al reintentarlo (ok:true).
+- Aprendizaje: el error del descuento a veces se arregla solo con reenviar 1 o 2 veces más.
