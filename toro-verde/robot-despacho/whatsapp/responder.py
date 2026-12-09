@@ -11,7 +11,7 @@ R = '/home/user/vision360-ui-kit/toro-verde/robot-despacho'
 if p.get('modo') == 'supli':
     import re, subprocess
     # Ronald 9-12: si en el grupo piden las guías sin despacho / el reporte, se manda el reporte real (pendientes sin guía + preparados), nunca «no tengo acceso».
-    if re.search(r'gu[ií]as?|sin despach|pendiente|preparad|reporte|listado|lista', p.get('pregunta') or '', re.I) and not re.search(r'\b(9\d{7}|1\d{8})\b', p.get('pregunta') or ''):
+    if re.search(r'(env[ií]a|manda|pasa|cu[aá]les|revisa|necesito|dame|comparte|listado|lista)\b.{0,60}(gu[ií]as?|sin despach|pendientes?|preparad|reporte)', p.get('pregunta') or '', re.I) and not re.search(r'\b(9\d{7}|1\d{8})\b', p.get('pregunta') or ''):
         o = subprocess.run(['python3', '-I', R + '/despachos_supli.py', '--enviar', '--forzar'], capture_output=True, text=True, timeout=300, cwd='/tmp/dropi')
         if 'enviado' in o.stdout: print('RESPONDIDO_SUPLI reporte de despachos'); sys.exit()
     ids = list(dict.fromkeys(re.findall(r'\b(9\d{7}|1\d{8})\b', (p.get('pregunta') or '') + ' ' + (p.get('contexto') or ''))))
@@ -29,14 +29,23 @@ if p.get('modo') == 'supli':
            "Habla como una persona más del equipo, natural y bacano pero profesional, sin sonar a máquina. Hablas como una persona del equipo que reacciona a lo que le dicen: agradeces, celebras cuando despachan, "
            "preguntas con amabilidad, y si algo no cuadra lo dices con respeto. Máximo 4 líneas, español colombiano natural, 1 o 2 emojis como mucho. "
            "SOLO hablas de despachos: estado de pedidos, guías, novedades de bodega. Nunca das ventas, plata, clientes completos ni datos internos. "
-           "Si te piden algo que no sabes, dices que lo revisas con el equipo de CDR y avisas aquí.")
+           "Si te piden algo que no sabes, dices que lo revisas con el equipo de CDR y avisas aquí. "
+           "Ronald 9-12: KAREN es la de CDR que se encarga de la logística. Si lo que dicen necesita que alguien de CDR haga algo (dar una dirección, "
+           "confirmar con el cliente, revisar stock, cambiar transportadora, una novedad, mandar datos o números de guía por escrito, validar algo), "
+           "termina tu respuesta con una línea aparte que empiece EXACTO por «KAREN:» y diga la tarea concreta para ella, con los números de pedido o guía. "
+           "Si no hace falta nada de CDR, no pongas esa línea.")
     usr = ((f"Te están respondiendo a este mensaje tuyo:\n«{p['contexto'][:800]}»\n\n" if p.get('contexto') else '')
            + f"{p.get('quien') or 'Alguien de Supli'} escribe: {p.get('pregunta', '')}" + (f"\n\nDATOS DE LOS PEDIDOS QUE MENCIONA:\n{info}" if info else ''))
     r = (_c.pensar_texto(sis, usr, temp=0.6) if _c else None) or '¡Gracias por la respuesta! 🙌 Lo reviso con el equipo de CDR y les confirmo por aquí.'
     r = r.strip()
     if _c: r = _c.filtrar(r)
+    men = [p['quien_num']] if p.get('quien_num') else []
+    m = re.search(r'^\s*\**KAREN\**\s*:\s*(.+)$', r, re.I | re.M)
+    if m:   # Ronald 9-12: «debes responder mencionando a Karen, que es la que se encarga de la logística, si le asignas una tarea»
+        r = (r[:m.start()].strip() + f"\n\nKaren, te dejo esta tarea porfa: {m.group(1).strip()} 🙏").strip()
+        men.append('573206357423')
     os.makedirs('/tmp/wa/salida', exist_ok=True)
-    json.dump({'grupo': p.get('grupo'), 'texto': r, 'mencionar': [p['quien_num']] if p.get('quien_num') else []},
+    json.dump({'grupo': p.get('grupo'), 'texto': r, 'mencionar': men},
               open(f'/tmp/wa/salida/{int(time.time()*1000)}_supli_resp.json', 'w'), ensure_ascii=False)
     print('RESPONDIDO_SUPLI', r[:120]); sys.exit()
 def leer(f, d=None):

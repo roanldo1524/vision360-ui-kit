@@ -125,7 +125,14 @@ function escuchar(){ if (!sock) return; sock.ev.on('messages.upsert', ({ message
     if (citaAlBot && !esComprobante && (esRonald || enSupli) && tx2) {
       const datos = JSON.stringify({ pregunta: tx2.replace(/@\d+/g, '').trim(), contexto: qt.slice(0, 1500), quien: m.pushName || 'Ronald', quien_num: /^57\d{10}$/.test(qn) ? qn : '', grupo: m.key.remoteJid, grupo_nombre: (grupos[m.key.remoteJid] || {}).subject || 'chat privado', modo: (enSupli && !esRonald) ? 'supli' : '' });
       const ch = require('child_process').spawn('python3', ['-I', path.join(BASE, 'responder.py')], { cwd: BASE }); ch.stdin.end(datos);
-      ch.stdout.on('data', d => log('RESPONDER', String(d).trim().slice(0, 120))); log('HILO', m.pushName || '', tx2.slice(0, 60)); continue; } }
+      ch.stdout.on('data', d => log('RESPONDER', String(d).trim().slice(0, 120))); log('HILO', m.pushName || '', tx2.slice(0, 60)); continue; }
+    // Ronald 9-12: «ahí contestaron, debes responder». En el grupo de Supli el robot lee TODO lo que escribe la bodega (aunque no lo mencionen ni citen)
+    // y contesta como una persona del equipo; si le toca algo a CDR, menciona a Karen (logística). No contesta a Ronald ni a sí mismo ni a un «ok».
+    if (enSupli && !esRonald && !m.key.fromMe && tx2 && tx2.replace(/[^\p{L}\d]/gu, '').length > 3) {
+      let ult = ''; try { const ids = leerIds(); const v = Object.values(ids).filter(x => /SUPP?LI/i.test(x.grupo_nombre || '') || x.jid === m.key.remoteJid).sort((a, b) => (b.cuando || 0) - (a.cuando || 0)); ult = (v[0] || {}).texto || ''; } catch (e) {}
+      const datos = JSON.stringify({ pregunta: tx2.replace(/@\d+/g, '').trim(), contexto: (qt || ult).slice(0, 1500), quien: m.pushName || 'Alguien de Supli', quien_num: /^57\d{10}$/.test(qn) ? qn : '', grupo: m.key.remoteJid, grupo_nombre: (grupos[m.key.remoteJid] || {}).subject || '', modo: 'supli' });
+      const ch = require('child_process').spawn('python3', ['-I', path.join(BASE, 'responder.py')], { cwd: BASE }); ch.stdin.end(datos);
+      ch.stdout.on('data', d => log('RESPONDER', String(d).trim().slice(0, 120))); log('SUPLI_LEE', m.pushName || '', tx2.slice(0, 60)); continue; } }
   let ref = ctx.stanzaId && leerIds()[ctx.stanzaId];
   if (!ref && ctx.quotedMessage){ const q = ctx.quotedMessage, qt = q.conversation || (q.extendedTextMessage || {}).text || (q.imageMessage || {}).caption || '';
     if (/Comprobante de anticipo/i.test(qt) && /Pedido Dropi:\s*\d+/.test(qt)) ref = { texto: qt }; }

@@ -31,7 +31,8 @@ for f in ('hoy30.json', 'hoy10.json', 'hoy.json'):
 quietos = []
 for o in peds.values():
     st = o.get('status') or ''
-    if st not in ('PENDIENTE', 'PREPARADO PARA TRANSPORTADORA'): continue
+    # Ronald 9-12: «revisar bien Dropi con filtros; si hay errores de despacho, informarlo por el grupo». GUIA_GENERADA = guía hecha pero la bodega no la entregó a la transportadora.
+    if st not in ('PENDIENTE', 'PREPARADO PARA TRANSPORTADORA', 'GUIA_GENERADA'): continue
     try: c = datetime.datetime.fromisoformat((o.get('created') or '')[:19])
     except Exception: continue
     hh = horas_habiles(c, ahora)
@@ -48,7 +49,7 @@ try:
         try: x = json.loads(l); guia[x['id']] = x
         except Exception: pass
 except Exception: pass
-grupos_est = {'PENDIENTE': [], 'PREPARADO PARA TRANSPORTADORA': []}
+grupos_est = {'PENDIENTE': [], 'PREPARADO PARA TRANSPORTADORA': [], 'GUIA_GENERADA': []}
 for hh, o in quietos:
     g = guia.get(str(o['id']), {}); st = g.get('status') or o['status']
     if st not in grupos_est: continue        # ya cambió de estado (salió de bodega): no se reporta
@@ -56,7 +57,7 @@ for hh, o in quietos:
 quietos = [(h, o) for v in grupos_est.values() for h, o, _, _ in v]
 if not quietos: print('DESPACHOS_SUPLI todo despachado'); sys.exit()
 def lista(items, con_guia):
-    return '\n'.join(f"{n}. {o['id']}" + (f" · guía {gu}" if con_guia and gu else '') + (f" ({dc.title()})" if con_guia and dc else '') + f" · {int(hh // 24) or 1} d"
+    return '\n'.join(f"{n}. {o['id']}" + (f" · guía {gu}" if con_guia and gu else '') + (f" ({dc.title()})" if con_guia and dc else '') + f" · {int(hh // 24) or 1} d" + (" ⚠️" if hh >= 72 else '')
                       for n, (hh, o, gu, dc) in enumerate(items[:40], 1))
 saludo = 'Buenas tardes' if ahora.hour >= 12 else 'Buenos días'
 # Ronald 9-12: «preséntate UNA sola vez, no en todo mensaje, y habla con ellos como humano». La presentación sale solo la primera vez.
@@ -75,7 +76,11 @@ if grupos_est['PENDIENTE']:
     partes.append(f"\n*PENDIENTES, sin guía ({len(grupos_est['PENDIENTE'])}):*\n" + lista(grupos_est['PENDIENTE'], False))
 if grupos_est['PREPARADO PARA TRANSPORTADORA']:
     partes.append(f"\n*PREPARADOS PARA TRANSPORTADORA ({len(grupos_est['PREPARADO PARA TRANSPORTADORA'])}):*\n" + lista(grupos_est['PREPARADO PARA TRANSPORTADORA'], True))
-partes.append("\n(d = días hábiles en bodega)\n" + random.choice(["¿Me ayudan a revisarlos y me cuentan cuándo salen? Si alguno tiene novedad, me dicen y lo resolvemos. ¡Gracias! 💪",
+if grupos_est['GUIA_GENERADA']:
+    partes.append(f"\n*GUÍA GENERADA, sin entregar a la transportadora ({len(grupos_est['GUIA_GENERADA'])}):*\n" + lista(grupos_est['GUIA_GENERADA'], True))
+viejo = max(quietos, key=lambda x: x[0])
+if viejo[0] >= 72: partes.append(f"\nOjo con el {viejo[1]['id']}: ya lleva {int(viejo[0] // 24)} días hábiles quieto, ese es el más urgente 🙏")
+partes.append("\n(d = días hábiles en bodega · ⚠️ = 3 días o más)\n" + random.choice(["¿Me ayudan a revisarlos y me cuentan cuándo salen? Si alguno tiene novedad, me dicen y lo resolvemos. ¡Gracias! 💪",
               "Si alguno tiene novedad (stock, dirección o transportadora) me avisan por aquí. Mil gracias 🙌",
               "Me cuentan cuándo quedan despachados, porfa. ¡Gracias, equipo!"]))
 texto = '\n'.join(partes)
