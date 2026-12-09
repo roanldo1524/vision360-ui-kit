@@ -31,7 +31,9 @@ while true; do
   # Ronald 8-12: cliente con muchas devoluciones que rechaza el anticipo → se cancela 6 h después; sin nada positivo → 48 h (la IA lee el chat).
   if [ "$H" -ge 6 ] && [ "$H" -lt 21 ]; then (cd /tmp/dropi && cp $R/cancelar_devol.js . && timeout 900 python3 -I $R/cancelar_anticipo.py --enviar >> /tmp/robot/cancelar_anticipo.log 2>&1); fi
   # Ronald 8-12: a las 4:30 p. m. (lun-vie) reporte formal al grupo de Supli con los pedidos quietos en bodega.
-  if [ "$H" -eq 16 ] && [ "$(TZ=America/Bogota date +%M)" -ge 30 ] && [ "$(cat /tmp/dropi/supli.dia 2>/dev/null)" != "$(date +%F)" ]; then
+  # 9-12: después de las 2 p. m. el bucle duerme 1 h (vueltas a los :17), así que «16 y minuto ≥ 30» casi nunca se cumplía. Ahora: de 4:30 a 6 p. m., una vez al día.
+  HM=$(TZ=America/Bogota date +%-H%M)
+  if [ "$HM" -ge 1630 ] && [ "$HM" -lt 1800 ] && [ "$(cat /tmp/dropi/supli.dia 2>/dev/null)" != "$(date +%F)" ]; then
     (cd /tmp/dropi && timeout 300 python3 -I $R/despachos_supli.py --enviar >> /tmp/robot/despachos_supli.log 2>&1); date +%F > /tmp/dropi/supli.dia
   fi
   if [ "$H" -ge 6 ] && [ "$H" -lt 21 ] && [ -f /tmp/wa/auth/creds.json ]; then timeout 600 python3 -I $R/comprobantes_pend.py --enviar >> /tmp/robot/comprobantes.log 2>&1; (cd /tmp/wa && timeout 300 python3 -I abonos.py --enviar >> /tmp/robot/comprobantes.log 2>&1); fi
@@ -43,5 +45,8 @@ while true; do
   # Ronald 26-11: «a las 9 a. m. todo confirmado»: cada 15 min de 5 a 9 a. m.; después, cada 30 min (Ronald 26-11 1 p. m.: «veo que estás confirmando pocas»)
   # Ronald 30-11: «en la mañana, antes de las 2, más intenso; después de las 2 por bloques»: hasta la 1:59 p. m. vuelta seguida (5 min de
   # descanso); desde las 2 p. m., una vuelta por hora.
-  if [ "$(TZ=America/Bogota date +%-H)" -lt 14 ]; then sleep 300; else sleep 3600; fi
+  if [ "$(TZ=America/Bogota date +%-H)" -lt 14 ]; then sleep 300; else
+    # 9-12: si la próxima hora pasa por las 4:30 p. m., se despierta justo a las 4:31 para el reporte de Supli
+    hm=$(TZ=America/Bogota date +%-H%M); ah=$(( $(TZ=America/Bogota date +%-H)*60 + 10#$(TZ=America/Bogota date +%M) ))
+    if [ "$hm" -lt 1631 ] && [ $(( 16*60+31 - ah )) -lt 60 ] && [ $(( 16*60+31 - ah )) -gt 0 ] && [ "$(cat /tmp/dropi/supli.dia 2>/dev/null)" != "$(date +%F)" ]; then sleep $(( (16*60+31 - ah)*60 )); else sleep 3600; fi; fi
 done

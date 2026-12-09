@@ -1479,3 +1479,4 @@ Carpeta Flujos / Recompra, 20 flujos, todos con Estado y Bandeja de Entrada ence
   - Sergio Arango Londoño (Sonsón, galón, $269.000)
   - Luis Humberto Espitia (Bogotá, galón, $269.000)
 - Hoy ya van unos 16 pedidos caídos por el mismo error. Urge arreglar el campo «discount_percentage» en el flujo de Lucid Sales.
+- 9-12 4:55 p. m.: Reporte Supli enviado a las 4:31 p. m. a mano (42 pedidos quietos: 1 pendiente, 37 preparados, 4 guía generada). Causa de que no saliera solo: después de las 2 p. m. el bucle da vueltas a los :17 y la condición «16 h y minuto ≥ 30» nunca se cumplía. Arreglo en bucle.sh: ventana 4:30-6 p. m. una vez al día, y el bucle se despierta a las 4:31 si la siguiente hora pasa por ahí.
