@@ -1479,3 +1479,6 @@ Carpeta Flujos / Recompra, 20 flujos, todos con Estado y Bandeja de Entrada ence
   - Sergio Arango Londoño (Sonsón, galón, $269.000)
   - Luis Humberto Espitia (Bogotá, galón, $269.000)
 - Hoy ya van unos 16 pedidos caídos por el mismo error. Urge arreglar el campo «discount_percentage» en el flujo de Lucid Sales.
+
+### 9-12, 5:41 p. m. — Vigilancia de pedidos
+- Subieron a Lucid Sales 3 pedidos que se habían quedado: Jhon Fredy Cano Muñoz (litro, venta del casino de hoy; error del descuento), Mauricio Tobar (litro; "producto no existe") y Luisa Aristizabal (litro; "faltan campos"). Reglas del bot OK.
