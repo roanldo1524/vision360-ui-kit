@@ -37,7 +37,7 @@ def filtrar(texto):
 
 # Ronald 8-12: «en todo el razonamiento debes ser superior: Fable». El cerebro piensa con Claude Fable (el modelo más fuerte),
 # por Claude Code en modo headless, con contexto mínimo (~US$0,03 por decisión). Si Fable no responde, piensa con gpt-4o-mini.
-MODELO_FUERTE = os.environ.get('CEREBRO_MODELO_FUERTE', 'claude-fable-5-2')
+MODELO_FUERTE = os.environ.get('CEREBRO_MODELO_FUERTE', 'claude-haiku-5-5')
 
 def fable(sistema, mensaje, timeout=150):
     import subprocess

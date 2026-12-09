@@ -45,5 +45,5 @@ agentes:   # rol de cada agente del equipo; todos usan este mismo cerebro
   creativo: "Máquina Creativa: guiones UGC con las reglas de marca."
 
 # Ronald 8-12: «en todo el razonamiento debes ser superior: Fable». Modelo que piensa las decisiones (robot: cerebro_comun.py vía Claude Code).
-modelo_fuerte: claude-fable-5-2
+modelo_fuerte: claude-haiku-5-5  # Ronald 8-12: liviano para decisiones simples, mismo razonamiento
 modelo_respaldo: gpt-4o-mini
