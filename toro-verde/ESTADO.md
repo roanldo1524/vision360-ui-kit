@@ -1446,3 +1446,7 @@ Carpeta Flujos / Recompra, 20 flujos, todos con Estado y Bandeja de Entrada ence
 - Los campos de descuento del contacto son iguales en los pedidos que suben y en los que no, así que el fallo es intermitente y viene del flujo de Lucid Sales.
 
 - 12:41 p. m.: José Erminson Chala sigue sin subir (mismo error de descuento). Hay que subirlo a mano en Dropi.
+
+### 9-12 · Casino 1 p. m.
+- Se envió a 55 personas sin fallos y quedaron etiquetadas. Se saltaron 29 en proceso de compra.
+- Ventas del casino hoy: 14 pedidos, $2.008.000, de la meta de $3,5 M (57 %).
