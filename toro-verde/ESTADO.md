@@ -1444,3 +1444,5 @@ Carpeta Flujos / Recompra, 20 flujos, todos con Estado y Bandeja de Entrada ence
 ### 9-12 · Vigía de pedidos 11:41 a. m.
 - José Erminson Chala (Neiva, galón, $269.000): sigue fallando por el campo de descuento vacío («discountPercent debe ser un número positivo»). No está en Dropi. Se reenvió a mano y volvió a fallar; queda para subir a mano o reintentar en la próxima vuelta.
 - Los campos de descuento del contacto son iguales en los pedidos que suben y en los que no, así que el fallo es intermitente y viene del flujo de Lucid Sales.
+
+- 12:41 p. m.: José Erminson Chala sigue sin subir (mismo error de descuento). Hay que subirlo a mano en Dropi.
