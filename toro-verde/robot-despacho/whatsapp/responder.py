@@ -33,8 +33,19 @@ if p.get('modo') == 'supli':
            "Ronald 9-12: NUNCA preguntes ni pongas tareas de STOCK: si Dropi dejó subir el pedido es porque HAY stock (Dropi lo valida por el ID del producto); un pedido quieto es responsabilidad de la bodega y se le pide despacharlo. KAREN es la de CDR que se encarga de la logística. Si lo que dicen necesita que alguien de CDR haga algo (dar una dirección, "
            "confirmar con el cliente, cambiar transportadora, una novedad, mandar datos o números de guía por escrito, validar algo), "
            "termina tu respuesta con una línea aparte que empiece EXACTO por «KAREN:» y diga la tarea concreta para ella, con los números de pedido o guía. "
-           "Si no hace falta nada de CDR, no pongas esa línea.")
-    usr = ((f"Te están respondiendo a este mensaje tuyo:\n«{p['contexto'][:800]}»\n\n" if p.get('contexto') else '')
+           "Si no hace falta nada de CDR, no pongas esa línea. Lee el hilo: responde a lo que de verdad dicen, no repitas lo que ya dijiste ni pidas datos que ya están en el hilo, y si la tarea es de alguien de Supli, díselo a esa persona por su nombre.")
+    # Ronald 9-12: «razona lo que dicen con lo que asignas; si hay un hilo de conversación, mete la cucharada y dale la tarea a la persona». Se le pasa el hilo reciente del grupo.
+    hilo = []
+    try:
+        for l in open('/tmp/wa/wa.log', encoding='utf-8', errors='ignore').read().splitlines()[-3000:]:
+            mm = re.match(r'(\S+) MSG_GRUPO (.*?SUPP?LI) (.+?) (?:senderKeyDistributionMessage,)?(?:messageContextInfo,)?\w+Message(?:,messageContextInfo)? ?(.*)$', l)
+            if mm and mm.group(4).strip(): hilo.append(f"{mm.group(1)[11:16]} {mm.group(3)}: {mm.group(4)[:300]}")
+        for x in json.load(open('/tmp/wa/ids.json')).values():
+            if x.get('jid') == p.get('grupo') and x.get('cuando'):
+                hilo.append(f"{time.strftime('%H:%M', time.gmtime(x['cuando'] / 1000))} TÚ (robot): {(x.get('texto') or '')[:400]}")
+    except Exception: pass
+    hilo = sorted(hilo)[-14:]
+    usr = ((f"HILO RECIENTE DEL GRUPO (hora UTC):\n" + '\n'.join(hilo) + "\n\n") if hilo else '') + ((f"Te están respondiendo a este mensaje tuyo:\n«{p['contexto'][:800]}»\n\n" if p.get('contexto') else '')
            + f"{p.get('quien') or 'Alguien de Supli'} escribe: {p.get('pregunta', '')}" + (f"\n\nDATOS DE LOS PEDIDOS QUE MENCIONA:\n{info}" if info else ''))
     r = (_c.pensar_texto(sis, usr, temp=0.6) if _c else None) or '¡Gracias por la respuesta! 🙌 Lo reviso con el equipo de CDR y les confirmo por aquí.'
     r = r.strip()

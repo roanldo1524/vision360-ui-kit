@@ -62,6 +62,16 @@ async function despachar() {
       catch (e) { log('BORRAR_ERROR', f, e.message); }
       continue;
     }
+    // Ronald 9-12: «modifica el mensaje en el grupo». {editar: <id del mensaje>, texto, mencionar} edita un mensaje que ya mandó el robot.
+    if (j.editar) {
+      try { const m = leerIds()[j.editar]; if (!m) { log('EDITAR_SIN_ID', j.editar); fs.renameSync(p, path.join(ENV, f)); continue; }
+            const men = (j.mencionar || []).map(n => String(n).replace(/\D/g, '')).filter(Boolean);
+            const txt = (j.texto || '') + (men.length ? '\n\n' + men.map(n => '@' + n).join(' ') : '');
+            await sock.sendMessage(m.jid, { text: txt, mentions: men.map(n => n + '@s.whatsapp.net'), edit: { remoteJid: m.jid, fromMe: true, id: j.editar } });
+            fs.renameSync(p, path.join(ENV, f)); log('EDITADO', j.editar, m.archivo); }
+      catch (e) { log('EDITAR_ERROR', f, e.message); }
+      continue;
+    }
     const conf = (() => { try { return fs.readFileSync(path.join(BASE, 'grupo.txt'), 'utf8').trim(); } catch (e) { return ''; } })();
     const jid = buscaGrupo(j.grupo || conf || process.env.WA_GRUPO || '');
     if (!jid) { log('SIN_GRUPO', f, j.grupo); continue; }
