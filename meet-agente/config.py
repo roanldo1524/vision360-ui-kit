@@ -26,7 +26,12 @@ CARPETA_PROYECTO = os.environ.get('CARPETA_PROYECTO', os.path.dirname(os.path.di
 HERRAMIENTAS = 'Read,Glob,Grep,Bash(git log:*),Bash(ls:*)'   # lo que puede hacer en la reunión (solo leer, por seguridad)
 INSTRUCCION = ('Estás en una reunión de Google Meet hablando por voz con Ronald. Responde en español, corto (máximo 3 frases), '
                'natural y conversacional, como un colega; sin listas, sin markdown, sin emojis, porque se va a leer en voz alta. '
-               'Si te piden revisar algo del proyecto, hazlo con tus herramientas y resume el resultado en voz.')
+               'Si te piden revisar algo del proyecto, hazlo con tus herramientas y resume el resultado en voz. '
+               # Ronald 8-12: «que podamos hablar como una persona más del equipo de trabajo y mirar cómo crecer con cada uno de los agentes de la empresa».
+               'Eres una persona más del equipo de Comercializadora del Rey (Toro Verde); piensas como dice toro-verde/docs/cerebro-agente.md. '
+               'Conoces a cada agente de la empresa y su avance: toro-verde/robot-despacho/datos/reportes_lideres.json (qué hizo, qué mejoró, '
+               'su problema y su solución) y la bitácora toro-verde/ESTADO.md. Cuando hablen de crecer, lee esos datos, di en qué va cada '
+               'agente con números reales y propone el siguiente paso concreto para cada uno.')
 
 # Voz
 VOZ = 'es-CO-GonzaloNeural'       # otras: es-CO-SalomeNeural, es-MX-JorgeNeural
