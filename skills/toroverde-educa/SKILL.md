@@ -96,3 +96,7 @@ Referencia: video de los bultos UREA/DAP/Triple 17 (fondo azul oscuro, mucho col
 - **Temas de ENFERMEDADES**: cosas curiosas de la enfermedad + cómo solucionarlo. Estructura: gancho curioso y verdadero (historia, dato raro) → qué es y cómo se ve → cómo se riega/entra → qué daño hace → 2–3 soluciones numeradas (manejo: variedades resistentes, nutrición, monitoreo, ventilación, sanidad; si hace falta un producto, "pida asesoría a su técnico antes de aplicar") → pregunta → Síganos. Modelo: `remotion/src/videos/Roya.tsx`.
 - En soluciones: nada de venta ni nombres de productos; nada que prometa curar o eliminar del todo; solo prácticas reales y reconocidas (Cenicafé, Agrosavia, ICA no se menciona).
 - Emojis: no ponerlos en chips (se ven diminutos); usar texto.
+
+### Aprendizaje diario y entrega (Ronald, 09-12: «busca cada día un nuevo aprendizaje… que queden brutales, lo mejor de internet»)
+- Antes de hacer los videos del día: investigar UNA técnica nueva de viralidad/edición/animación (gratis), aplicarla y anotarla en `proyectos/APRENDIZAJES.md` (fecha, técnica, en qué video). No repetir aprendizajes; releer los anteriores y seguir usándolos.
+- Entregar SIEMPRE la versión 1080p liviana (`ffmpeg -i X-4k.mp4 -vf scale=1080:1920:flags=lanczos -c:v libx264 -preset slow -crf 21 -c:a aac -b:a 160k -movflags +faststart X-1080.mp4`) con SendUserFile display "attach"; el 4K pesa demasiado para descargar en la app.
