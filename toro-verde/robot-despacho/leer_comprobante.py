@@ -11,9 +11,10 @@ PROMPT = ("Eres un lector de comprobantes de pago colombianos (Nequi, Bancolombi
           "titular_destino (nombre a quien se envió; '' si no se ve), monto (número entero en pesos, sin puntos), fecha (como aparece), "
           "referencia (número de comprobante o referencia; '' si no hay), fecha_iso (la fecha del pago como AAAA-MM-DD; '' si no se ve), estado (EXITOSO, PENDIENTE, RECHAZADO o NO_SE_VE), "
           "dudas (texto corto si algo se ve editado, borroso, recortado o raro; '' si nada). No inventes: si un dato no se ve, déjalo vacío.")
-def leer(ruta):
+def leer(ruta, modelo='gpt-4o-mini'):
+    # Ronald 9-12: «usa los modelos más económicos». Primero el mini (unas 16 veces más barato); si no ve monto ni referencia, se relee con gpt-4o.
     img = base64.b64encode(open(ruta, 'rb').read()).decode()
-    body = {'model': 'gpt-4o', 'temperature': 0, 'max_tokens': 300, 'response_format': {'type': 'json_object'},
+    body = {'model': modelo, 'temperature': 0, 'max_tokens': 300, 'response_format': {'type': 'json_object'},
             'messages': [{'role': 'user', 'content': [{'type': 'text', 'text': PROMPT},
                                                       {'type': 'image_url', 'image_url': {'url': 'data:image/jpeg;base64,' + img}}]}]}
     req = urllib.request.Request('https://api.openai.com/v1/chat/completions', method='POST', data=json.dumps(body).encode(),
@@ -23,6 +24,8 @@ def leer(ruta):
     except Exception: d['monto'] = 0
     cta = re.sub(r'\D', '', str(d.get('cuenta_destino') or ''))
     d['cuenta_nuestra'] = next((n for c, n in NUESTRAS.items() if cta and (c.endswith(cta[-4:]) if len(cta) < len(c) else cta.endswith(c))), '')
+    if modelo != 'gpt-4o' and d.get('es_comprobante') and not (d.get('monto') and (d.get('referencia') or d.get('cuenta_destino'))): return leer(ruta, 'gpt-4o')
+    d['modelo'] = modelo
     return d
 def linea(d):
     """Texto corto para el grupo de comprobantes."""
