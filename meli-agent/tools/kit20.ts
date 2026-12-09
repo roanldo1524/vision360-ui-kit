@@ -117,10 +117,22 @@ const L: L[] = [
     category: EXPLO, hook: "Cuerpo de aluminio y 4 lupas: exploradoras hechas para trabajar duro.",
     bullets: ["4 lupas por exploradora", "Carcasa de aluminio", "Luz blanca y ámbar", "Viene en PAR"],
     includes: "2 exploradoras de aluminio.", check: "Confirmar voltaje y si la ámbar es otra exploradora o un modo.", photo: {} },
+  { sku: "DROPI-2029974", title: "Par Exploradoras Led 3 Lupas Con Capa Moto Carro Bb1731-3",
+    category: EXPLO, hook: "Tres lupas por exploradora con capa protectora: luz potente con estilo robusto.",
+    bullets: ["3 lupas por exploradora", "Capa superior protectora", "Base con tornillo para montaje", "Viene en PAR"],
+    includes: "2 exploradoras BB1731-3.", check: "Confirmar voltaje y colores de luz.", photo: {} },
 ];
 
+// Solo productos con stock alto Y ventas comprobadas en Dropi (Dropkiller, 8-dic-2026): unidades vendidas en total / últimos 30 días.
+const DEMAND: Record<string, [number, number]> = {
+  "DROPI-2369870-": [42, 42], "DROPI-2097363-2026091": [1206, 0], "DROPI-2097363-2026089": [1206, 0],
+  "DROPI-1619353": [3525, 15], "DROPI-2029974": [1587, 113], "DROPI-2138449": [1103, 750],
+  "DROPI-1772055": [838, 55], "DROPI-1065367": [585, 0], "DROPI-2168949": [482, 30], "DROPI-2091611": [241, 0],
+};
+const ACTIVE = L.filter((l) => l.sku in DEMAND);
+
 const exclude: Record<string, string[]> = { "DROPI-2369779-": ["H4"] };
-const out = L.map((l, i) => {
+const out = ACTIVE.map((l, i) => {
   let items = cat.filter((x) => x.sku === l.sku || (l.sku.endsWith("-") && x.sku.startsWith(l.sku)));
   for (const e of exclude[l.sku] ?? []) items = items.filter((x) => !x.name.toLowerCase().endsWith(e.toLowerCase()));
   if (!items.length) throw new Error("sin match " + l.sku);
@@ -148,7 +160,7 @@ const out = L.map((l, i) => {
     net: Math.round(b.netProfit), margin: +(b.margin * 100).toFixed(1), freeShipping: true,
     listingType: "Clásica", condition: "Nuevo", variantLabel: l.variantLabel ?? null, variants,
     stockTotal: variants.reduce((a, v) => a + v.stock, 0), source: items[0].pictures[0], photo: l.photo,
-    description, check: l.check ?? null, base };
+    description, check: l.check ?? null, base, sold: DEMAND[l.sku] };
 });
 for (const o of out) {
   if (o.titleLen > 60) throw new Error("título largo: " + o.title);
