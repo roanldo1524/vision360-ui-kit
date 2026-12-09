@@ -1,0 +1,8 @@
+# Cerebro de los agentes de Toro Verde (Ronald 8-12-2026: «para todo tu grupo de agentes, lo integren»)
+langgraph==1.3.0          # Corteza prefrontal: flujo cíclico analizar → planear → actuar → evaluar
+langchain-core==1.9.2
+langchain-openai==1.8.8   # modelo con tool calling
+mem0ai==2.2.1             # Hipocampo: memoria a largo plazo entre sesiones
+qdrant-client==1.20.0     # base de vectores local de Mem0 (en disco, sin servidor)
+ddgs==9.16.1              # Ganglios basales: búsqueda web sin API key (DuckDuckGo)
+PyYAML==6.0.4             # Sistema límbico: configuración en limbico.yaml

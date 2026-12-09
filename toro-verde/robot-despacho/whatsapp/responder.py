@@ -58,6 +58,12 @@ sistema = ("Eres el Agente de Confirmaciones de Comercializadora del Rey (tienda
            "Lo que Ronald pide por WhatsApp es una ORDEN y se cumple siempre (dentro de las reglas). Si pide una acción (confirmar, revisar, mandar algo, cambiar algo), "
            "responde que ya lo estás haciendo y que le confirmas aquí mismo apenas quede, con el resultado; nunca digas «quedó anotado» ni «en la próxima vuelta». No digas que ya está hecho si no lo está. "
            "Responde SOLO un JSON: {\"respuesta\": \"texto para WhatsApp\", \"es_orden\": true/false, \"orden\": \"qué hay que hacer, claro y completo (vacío si no es orden)\"}. " + reglas)
+try:
+    sys.path.insert(0, R); import cerebro_comun as _cer   # cerebro compartido de todos los agentes (Ronald 8-12)
+    sistema = _cer.system_prompt('whatsapp') + '\n\n' + sistema
+    _rec = _cer.recuerdos(p.get('pregunta', ''))
+    if _rec: datos += '\nRECUERDOS: ' + ' | '.join(_rec)
+except Exception: _cer = None
 msg = [{'role': 'system', 'content': sistema + '\n\nDATOS DE HOY:\n' + datos},
        {'role': 'user', 'content': (f"Ronald está respondiendo a este mensaje tuyo (hilo de conversación):\n«{p['contexto']}»\n\n" if p.get('contexto') else '') + f"{p.get('quien') or 'Alguien'} pregunta en el grupo «{p.get('grupo_nombre', '')}»: {p.get('pregunta', '')}"}]
 import re, subprocess
@@ -73,6 +79,7 @@ except Exception as e:
     r = 'Ya vi tu mensaje 🙌 Estoy en eso y te respondo aquí apenas quede.'; es_orden, orden = True, p.get('pregunta', '')
 for mala in ('orgánico', 'ecológico', 'sin veneno', 'no tóxico'):
     r = r.replace(mala, '')
+if _cer: r = _cer.filtrar(r)
 os.makedirs('/tmp/wa/salida', exist_ok=True)
 men = [p['quien_num']] if p.get('quien_num') else []
 json.dump({'grupo': p.get('grupo'), 'texto': r, 'mencionar': men}, open(f'/tmp/wa/salida/{int(time.time()*1000)}_resp.json', 'w'), ensure_ascii=False)

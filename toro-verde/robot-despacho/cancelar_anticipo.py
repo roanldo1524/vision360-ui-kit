@@ -31,19 +31,13 @@ def chat(c):
         out.append((q, ts, txt.strip()))
     return out
 def ia(msgs):
+    # Cerebro compartido (toro-verde/cerebro, sistema límbico + recuerdos): decide como una persona.
+    sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); import cerebro_comun as cer
     conv = '\n'.join(f"{'Cliente' if q == 'Usuario' else 'Tienda'}: {t[:300]}" for q, _, t in msgs[-20:])
-    pide = ('Eres Karen, de confirmaciones de una tienda colombiana que vende contra entrega. A este cliente, que ha devuelto muchos pedidos, '
-            'se le pidió consignar un anticipo antes de despachar. Lee la conversación desde ese momento y decide como una persona con criterio: '
-            'RECHAZO = deja claro que no va a consignar (se niega, insulta, dice que no confía, que solo paga al recibir y no acepta el anticipo); '
-            'POSITIVO = va a pagar o ya pagó, manda o promete comprobante con intención real, o negocia de buena fe; '
-            'NADA = no respondió, dejó en visto, respuestas vagas o sin relación. '
-            'Responde SOLO JSON: {"decision": "RECHAZO|POSITIVO|NADA", "frase": "frase exacta del cliente que lo prueba", "por_que": "una línea"}.')
-    try:
-        req = urllib.request.Request('https://api.openai.com/v1/chat/completions', method='POST', headers={'Authorization': 'Bearer x', 'Content-Type': 'application/json'},
-            data=json.dumps({'model': 'gpt-4o-mini', 'temperature': 0, 'response_format': {'type': 'json_object'},
-                             'messages': [{'role': 'system', 'content': pide}, {'role': 'user', 'content': conv}]}).encode())
-        return json.loads(json.loads(urllib.request.urlopen(req, timeout=60).read())['choices'][0]['message']['content'])
-    except Exception: return None
+    return cer.juzgar(conv, ['RECHAZO', 'POSITIVO', 'NADA'],
+        'A este cliente, que ha devuelto muchos pedidos, se le pidió consignar un anticipo antes de despachar. Lee la conversación desde ese momento. '
+        'RECHAZO = se niega claramente a consignar con rabia o insultos (ratas, ladrones, estafadores, no les voy a consignar nada). POSITIVO = va a consignar o ya consignó el anticipo, manda o promete '
+        'comprobante con intención real, o negocia de buena fe. NADA = no respondió, dejó en visto, respuestas vagas, o insiste con educación en pagar solo contra entrega (se le dan las 48 h).', agente='comprobantes')
 ahora = time.time(); n = 0
 for c, r in ant.items():
     pid = str(r.get('pedido')); env = float(r.get('enviado') or 0)
