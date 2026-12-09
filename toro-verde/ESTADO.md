@@ -1406,3 +1406,8 @@ Carpeta Flujos / Recompra, 20 flujos, todos con Estado y Bandeja de Entrada ence
 - 8-12 11:55 p. m.: Ronald: «para esas cosas no se requiere tanto razonamiento, algo normalito sin consumir tantos tokens». Cerebro del robot pasa a Claude Haiku (claude-haiku-5-5): 3 de 3 decisiones bien, ~US$0,0003 por decisión (100 veces más barato que Fable). Respaldo gpt-4o-mini. Para cambiarlo: variable CEREBRO_MODELO_FUERTE.
 - 9-12 5:24 a. m.: Quejas CAS: 25 puestas (9 nuevas: 5 Inter, 4 Envía; 16 seguimientos: 13 Envía, 3 Inter); 7 fallas (3 sin caja para reabrir en Inter, 3 ya no hacía falta, 1 Dropi lento). De 300 guías con queja, 195 ya se movieron y 105 siguen quietas. Casos revisados: el agente de IA de Dropi atiende, nada pendiente para Karen.
 - 9-12 6:49 a. m.: PROBLEMA: el servidor se apaga cuando la sesión queda quieta y corta las vueltas del robot (5:49 y 6:19 sin terminar, 0 confirmados en la mañana). Arreglo: en cada despertada se deja una tarea de fondo de ~55 min que mantiene el servidor despierto. Solución de fondo: VPS (falta el sí de Ronald). Pendiente: subir a Drive las fotos ABN 13-15 (Eleuteria, Luis, Fulvio), la subida esperó una aprobación.
+
+### 9-12 · Casino 7 a. m.
+- Se envió a 297 personas sin fallos. Se saltaron 37 en proceso de compra y 93 que ya compraron. Las 297 quedaron con la etiqueta CASINO ENVIADO.
+- Ventas del casino hoy: 3 pedidos, $467.000, frente a la meta de $3,5 M.
+- El 8-12 cerró en 15 pedidos y $3.811.000 (pasó la meta).
