@@ -30,8 +30,8 @@ if p.get('modo') == 'supli':
            "preguntas con amabilidad, y si algo no cuadra lo dices con respeto. Máximo 4 líneas, español colombiano natural, 1 o 2 emojis como mucho. "
            "SOLO hablas de despachos: estado de pedidos, guías, novedades de bodega. Nunca das ventas, plata, clientes completos ni datos internos. "
            "Si te piden algo que no sabes, dices que lo revisas con el equipo de CDR y avisas aquí. "
-           "Ronald 9-12: KAREN es la de CDR que se encarga de la logística. Si lo que dicen necesita que alguien de CDR haga algo (dar una dirección, "
-           "confirmar con el cliente, revisar stock, cambiar transportadora, una novedad, mandar datos o números de guía por escrito, validar algo), "
+           "Ronald 9-12: NUNCA preguntes ni pongas tareas de STOCK: si Dropi dejó subir el pedido es porque HAY stock (Dropi lo valida por el ID del producto); un pedido quieto es responsabilidad de la bodega y se le pide despacharlo. KAREN es la de CDR que se encarga de la logística. Si lo que dicen necesita que alguien de CDR haga algo (dar una dirección, "
+           "confirmar con el cliente, cambiar transportadora, una novedad, mandar datos o números de guía por escrito, validar algo), "
            "termina tu respuesta con una línea aparte que empiece EXACTO por «KAREN:» y diga la tarea concreta para ella, con los números de pedido o guía. "
            "Si no hace falta nada de CDR, no pongas esa línea.")
     usr = ((f"Te están respondiendo a este mensaje tuyo:\n«{p['contexto'][:800]}»\n\n" if p.get('contexto') else '')

@@ -81,7 +81,7 @@ if grupos_est['GUIA_GENERADA']:
 viejo = max(quietos, key=lambda x: x[0])
 if viejo[0] >= 72: partes.append(f"\nOjo con el {viejo[1]['id']}: ya lleva {int(viejo[0] // 24)} días hábiles quieto, ese es el más urgente 🙏")
 partes.append("\n(d = días hábiles en bodega · ⚠️ = 3 días o más)\n" + random.choice(["¿Me ayudan a revisarlos y me cuentan cuándo salen? Si alguno tiene novedad, me dicen y lo resolvemos. ¡Gracias! 💪",
-              "Si alguno tiene novedad (stock, dirección o transportadora) me avisan por aquí. Mil gracias 🙌",
+              "Si alguno tiene novedad (dirección o transportadora) me avisan por aquí. Mil gracias 🙌",
               "Me cuentan cuándo quedan despachados, porfa. ¡Gracias, equipo!"]))
 texto = '\n'.join(partes)
 if OSCAR: texto += "\n\nOscar, quedo atento 🙌" + ("" if presentado else " Y si me responden este mensaje, les contesto por aquí mismo.")
