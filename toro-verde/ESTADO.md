@@ -1450,3 +1450,7 @@ Carpeta Flujos / Recompra, 20 flujos, todos con Estado y Bandeja de Entrada ence
 ### 9-12 · Casino 1 p. m.
 - Se envió a 55 personas sin fallos y quedaron etiquetadas. Se saltaron 29 en proceso de compra.
 - Ventas del casino hoy: 14 pedidos, $2.008.000, de la meta de $3,5 M (57 %).
+
+### 9-12 · Vigía de pedidos 1:41 p. m.
+- Luz Nailen Ruiz (Nunchía, 2 litros, $169.000): falló por el descuento vacío; se corrigió y quedó ok:true en Sales.
+- José Erminson Chala sigue sin subir: hay que subirlo a mano.
