@@ -62,7 +62,7 @@ t = (f"{'☀️ Buenos días' if modo == 'manana' else '🌙 Cierre del día'} �
      f"🛒 Ventas {dia} (chat Lucid): {v_ok} pedidos aceptados por el cliente · {mill(v_val)}" + (f" · {v_et.get('Pendiente por confirmar')} sin aceptar aún" if v_et.get('Pendiente por confirmar') else '') + "\n"
      f"📦 Llegaron a Dropi {dia}: {len(dd)} pedidos · {mill(d_val)}" + (f" · cancelados {d_can}" if d_can else '')
      + (f" · ⚠️ {rep['represados']} en Lucid sin llegar a Dropi desde las {rep['ultimo_dropi_bogota'][6:]}" if rep.get('alarma') else '') + "\n"
-     f"✅ Confirmados {dia} (todos): {conf} → robot {r['conf_robot']} ({pct} %) · equipo {r['conf_humano']}\n"
+     f"✅ Confirmados {dia} (todos): {conf} → robot {r['conf_robot']} de {len(dd)} que llegaron ({round(100*r['conf_robot']/len(dd)) if dd else 0} %) · equipo {r['conf_humano']}\n"
      f"🔧 Novedades resueltas {dia}: {r['nov_sol']} · abiertas ahora: {r['nov_abiertas']}\n"
      f"📨 Tickets puestos {dia}: {len(q)} quejas a transportadoras (CAS)"
      + (f" · {len(dv)} devoluciones injustificadas (ticket {', '.join('#' + x for x in tk)})" if dv else '') + "\n"
@@ -118,11 +118,12 @@ if modo == 'noche' and os.path.exists('/tmp/wa/auth/creds.json'):
             if not _re.search(r'ENTREGADO|DEVOLUCION|DEVUELTO|INDEMNIZ', o.get('status') or ''): _vistos_t.add(t_); _vistos_n.add(k_)
         reales = len(reales_l); valor = sum(float(o.get('total') or 0) for o in reales_l)
         pc = round(100 * canc / len(ped)) if ped else 0
-        pr = round(100 * r['conf_robot'] / conf) if conf else 0
+        # Ronald 8-12: el % del robot es sobre TODO lo que entró hoy a Dropi (no sobre lo ya confirmado, que daría casi 100 % sin humanos).
+        pr = round(100 * r['conf_robot'] / len(ped)) if ped else 0
         g = [f"🌙 *Cierre del día {ahora.strftime('%d/%m')} · Toro Verde*", "",
              f"🛒 *Ventas reales del día:* {reales} clientes · *{mill(valor)}*",
              f"   (entraron {len(ped)} a Dropi: {canc} cancelados, {rep_n} repetidos" + (f", {bf_n} represados de Black Friday" if bf_n else '') + f"; ayer a esta hora entraron {ayer})",
-             f"✅ *Confirmados hoy:* robot {r['conf_robot']} ({pr} %) · equipo {r['conf_humano']} · faltan {r['pendientes']}",
+             f"✅ *Confirmados hoy:* robot {r['conf_robot']} de {len(ped)} que entraron ({pr} %) · equipo {r['conf_humano']} · faltan {r['pendientes']}",
              f"❌ *Cancelados:* {canc} ({pc} % de lo que entró hoy)",
              f"🔧 *Novedades:* resueltas hoy {r['nov_sol']} · abiertas ahora {r['nov_abiertas']}"]
         # Ronald 2-12: «mejorar las tasas de entrega, que las devoluciones sean casi cero». El 40 % de las devoluciones es un paquete

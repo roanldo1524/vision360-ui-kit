@@ -12,7 +12,7 @@
   "area": "Robot de confirmación",
   "voz": "glassy",
   "nuevo": "8-12: decisiones de Ronald programadas (riesgosa ya no frena, 50 % se confirma, flete alto con historial se confirma, modo humano deja de frenar desde el 20-12); resubir pedidos cancelados desde Dropi con el abono; SIN RECAUDO y pantallazo en comprobantes.",
-  "mejoro": "Hoy el robot confirmó 68 de 69 (98 %); ayer 51 de 93 (54 %). Entrega semana 49: robot 98 % vs persona 96 %.",
+  "mejoro": "Hoy entraron 118 y el robot confirmó 90 (76 % de lo que entró); 26 sin confirmar, 1 cancelado. Entrega semana 49: robot 98 % vs persona 96 %.",
   "problema": "El servidor se reinicia y corta las vueltas; Dropi no deja cambiar a SIN RECAUDO un pedido ya confirmado.",
   "solucion": "Servidor propio (VPS); cambio de forma de pago por la pantalla de Dropi."
  },

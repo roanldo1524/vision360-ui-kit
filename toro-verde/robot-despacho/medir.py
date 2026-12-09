@@ -28,9 +28,13 @@ print('MOTIVO: total → persona aprobó / cancelado / esperando')
 for m, c in sorted(t.items(), key=lambda x: -x[1]['persona aprobó']):
     print(f"{m}: {sum(c.values())} → {c['persona aprobó']} / {c['cancelado']} / {c['esperando']}")
 hoy = (datetime.datetime.now(datetime.timezone.utc) - datetime.timedelta(hours=5)).strftime('%Y-%m-%d')
-d = [o for o in H.values() if o['created'].startswith(hoy) and 'CANCEL' not in o['status'] and o['status'] != 'PENDIENTE CONFIRMACION']
-rob = sum(1 for o in d if 'CONFIRMADO AGENTE' in tg(o))
-print(f'HOY {hoy}: salieron {len(d)}, confirmados por el robot {rob} ({100*rob//max(1,len(d))} %)')
+# Ronald 8-12: «no digas que confirmé el 100 %: di de los pedidos que ENTRARON hoy qué porcentaje confirmó». El % es sobre TODO lo
+# que entró hoy (sin contar los reemplazados por una edición), no sobre lo ya confirmado.
+e = [o for o in H.values() if o['created'].startswith(hoy) and 'REEMPLAZ' not in o['status']]
+rob = sum(1 for o in e if 'CONFIRMADO AGENTE' in tg(o) and 'CANCEL' not in o['status'] and o['status'] != 'PENDIENTE CONFIRMACION')
+sin = sum(1 for o in e if o['status'] == 'PENDIENTE CONFIRMACION'); can = sum(1 for o in e if 'CANCEL' in o['status'])
+per = len(e) - rob - sin - can
+print(f'HOY {hoy}: entraron {len(e)}; el robot confirmó {rob} ({100*rob//max(1,len(e))} % de lo que entró); persona {per}; sin confirmar {sin}; cancelados {can}')
 
 # Tasa de ENTREGA (Ronald 23-11: «garantizar la tasa de entrega, ya que es contra entrega»).
 H30 = {str(o['id']): o for o in json.load(open('hoy30.json'))} if os.path.exists('hoy30.json') else H  # DIAS=30 SALIDA=/tmp/dropi/hoy30.json node hoy.js
