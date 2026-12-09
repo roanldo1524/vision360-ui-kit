@@ -38,19 +38,36 @@ for o in peds.values():
     if hh > 24: quietos.append((hh, o))
 quietos.sort(key=lambda x: -x[0])
 if not quietos: print('DESPACHOS_SUPLI sin pedidos quietos'); sys.exit()
-def fila(hh, o):
-    dias = int(hh // 24) or 1
-    est = 'Pendiente (sin guía)' if o['status'] == 'PENDIENTE' else 'Preparado para transportadora'
-    return f"• Pedido {o['id']} · {(o.get('name') or '').split(' ')[0].title()} · {(o.get('city') or '').title()} · {est} · {dias} día{'s' if dias > 1 else ''} hábil{'es' if dias > 1 else ''}"
-pend = sum(1 for _, o in quietos if o['status'] == 'PENDIENTE'); prep = len(quietos) - pend
+# Ronald 8-12: «debe enviar el reporte del estado y cada uno de los números de pedido o números de guía; es más fácil y cómodo en listado».
+# Guía y estado al momento del reporte, leídos de Dropi (guias.js). Si un pedido ya salió, no se lista.
+import subprocess
+guia = {}
+try:
+    out = subprocess.run(['node', 'guias.js', *[str(o['id']) for _, o in quietos[:60]]], cwd=D, capture_output=True, text=True, timeout=300).stdout
+    for l in out.splitlines():
+        try: x = json.loads(l); guia[x['id']] = x
+        except Exception: pass
+except Exception: pass
+grupos_est = {'PENDIENTE': [], 'PREPARADO PARA TRANSPORTADORA': []}
+for hh, o in quietos:
+    g = guia.get(str(o['id']), {}); st = g.get('status') or o['status']
+    if st not in grupos_est: continue        # ya cambió de estado (salió de bodega): no se reporta
+    grupos_est[st].append((hh, o, g.get('guia', ''), g.get('dc', '')))
+quietos = [(h, o) for v in grupos_est.values() for h, o, _, _ in v]
+if not quietos: print('DESPACHOS_SUPLI todo despachado'); sys.exit()
+def lista(items, con_guia):
+    return '\n'.join(f"{n}. {o['id']}" + (f" · guía {gu}" if con_guia and gu else '') + (f" ({dc.title()})" if con_guia and dc else '') + f" · {int(hh // 24) or 1} d"
+                      for n, (hh, o, gu, dc) in enumerate(items[:40], 1))
 saludo = 'Buenas tardes' if ahora.hour >= 12 else 'Buenos días'
-texto = (f"¡{saludo}, equipo Supli! 👋 Les habla el Robot de Despachos de CDR 🤖📦, el que le hace seguimiento a cada pedido de Toro Verde. "
-         f"Hoy en mi revisión veo {len(quietos)} pedidos que llevan más de un día hábil sin salir de bodega"
-         f" ({pend} en Pendiente, sin guía, y {prep} en Preparado para transportadora):\n\n"
-         + '\n'.join(fila(h, o) for h, o in quietos[:40])
-         + (f"\n… y {len(quietos) - 40} más." if len(quietos) > 40 else '')
-         + "\n\n¿Me ayudan a revisarlos y me cuentan cuándo quedan despachados? Si alguno tiene una novedad (stock, dirección o transportadora), "
-         "me dicen por aquí y lo resolvemos de una. ¡Mil gracias por el apoyo, equipo! 💪")
+partes = [f"¡{saludo}, equipo Supli! 👋 Les habla el Robot de Despachos de CDR 🤖📦, el que le hace seguimiento a cada pedido de Toro Verde. "
+          f"Hoy tengo {len(quietos)} pedidos con más de un día hábil en bodega:"]
+if grupos_est['PENDIENTE']:
+    partes.append(f"\n*PENDIENTES, sin guía ({len(grupos_est['PENDIENTE'])}):*\n" + lista(grupos_est['PENDIENTE'], False))
+if grupos_est['PREPARADO PARA TRANSPORTADORA']:
+    partes.append(f"\n*PREPARADOS PARA TRANSPORTADORA ({len(grupos_est['PREPARADO PARA TRANSPORTADORA'])}):*\n" + lista(grupos_est['PREPARADO PARA TRANSPORTADORA'], True))
+partes.append("\n(d = días hábiles en bodega)\n¿Me ayudan a revisarlos y me cuentan cuándo quedan despachados? Si alguno tiene una novedad (stock, dirección o transportadora), "
+              "me dicen por aquí y lo resolvemos de una. ¡Mil gracias, equipo! 💪")
+texto = '\n'.join(partes)
 if OSCAR: texto += f"\n\nOscar, quedo atento a tu confirmación 🙌 Y si me responden este mensaje, les contesto por aquí mismo."
 print(texto)
 grupos = json.load(open(f'{W}/grupos.json')) if os.path.exists(f'{W}/grupos.json') else []
