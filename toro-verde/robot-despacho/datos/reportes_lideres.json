@@ -11,10 +11,10 @@
  "Confirmador de pedidos": {
   "area": "Robot de confirmación",
   "voz": "glassy",
-  "nuevo": "7-12: arreglado un error que frenaba las reglas (of_dro); el robot entiende números romanos en la dirección y mide la edad del «sí» desde que se creó el pedido; las 11 dudas del día las revisó y confirmó (0 vetos).",
-  "mejoro": "Hoy el robot confirmó 51 de 93 (54 %), ayer 59 de 59 (100 %). Entrega semana 49: robot 98 % vs persona 97 %.",
-  "problema": "El servidor se durmió y el robot solo hizo 13 vueltas hoy (cada 2 horas en el día): Karen confirmó primero 42 pedidos.",
-  "solucion": "Servidor propio (VPS) que nunca se duerma; mientras tanto, despertador cada hora (:49) y vuelta completa (:19)."
+  "nuevo": "8-12: decisiones de Ronald programadas (riesgosa ya no frena, 50 % se confirma, flete alto con historial se confirma, modo humano deja de frenar desde el 20-12); resubir pedidos cancelados desde Dropi con el abono; SIN RECAUDO y pantallazo en comprobantes.",
+  "mejoro": "Hoy el robot confirmó 68 de 69 (98 %); ayer 51 de 93 (54 %). Entrega semana 49: robot 98 % vs persona 96 %.",
+  "problema": "El servidor se reinicia y corta las vueltas; Dropi no deja cambiar a SIN RECAUDO un pedido ya confirmado.",
+  "solucion": "Servidor propio (VPS); cambio de forma de pago por la pantalla de Dropi."
  },
  "Gestor de tickets y CAS": {
   "area": "Logística y CAS",
