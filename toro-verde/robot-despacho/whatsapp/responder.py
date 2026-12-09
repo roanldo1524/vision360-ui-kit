@@ -22,6 +22,19 @@ if p.get('modo') == 'supli':
         except Exception: pass
     info = '\n'.join(f"Pedido {i}: estado {ped[i]['status']}, cliente {(ped[i].get('name') or '').split(' ')[0]}, {ped[i].get('city')}, creado {ped[i]['created'][:10]}"
                      if i in ped else f'Pedido {i}: no lo tengo en la lectura de hoy' for i in ids[:15])
+    # Ronald 9-12: «cuando haya errores de que no generó la guía, el sistema debe entender: cambiar de transportadora y notificarle a Karen».
+    acciones = []
+    preg = p.get('pregunta') or ''
+    if re.search(r'(no (se )?(pudo |puede |dej[oó] |deja )?gener|error|falla|no (deja|permite|recibe|cubre)|rechaz|sin cobertura|no hay cobertura).{0,50}(gu[ií]a|transportadora|despach)|cambi(ar|en|o)?\s+(de |la )?transportadora', preg, re.I):
+        ids_err = list(dict.fromkeys(re.findall(r'\b(9\d{7}|1\d{8})\b', preg))) or list(dict.fromkeys(re.findall(r'\b(9\d{7}|1\d{8})\b', p.get('contexto') or '')))[:1]
+        for i in ids_err[:5]:
+            try:
+                o = subprocess.run(['node', 'cambiar_transportadora.js', i, '--hacer'], cwd='/tmp/dropi', capture_output=True, text=True, timeout=150).stdout.strip().splitlines()[-1]
+                x = json.loads(o)
+                acciones.append(f"Pedido {i}: " + (f"YA cambiaste la transportadora de {x.get('antes')} a {x.get('ahora')} en Dropi" if x.get('ok') else f"NO se pudo cambiar la transportadora ({x.get('motivo')}); Karen debe hacerlo a mano"))
+            except Exception as e: acciones.append(f"Pedido {i}: no se pudo cambiar la transportadora (error del sistema); Karen debe hacerlo a mano")
+        try: open('/tmp/wa/cambios_transportadora.log', 'a').write(time.strftime('%F %T ') + ' | '.join(acciones) + '\n')
+        except Exception: pass
     try:
         sys.path.insert(0, R); import cerebro_comun as _c; base = _c.system_prompt('despachos')
     except Exception: _c = None; base = ''
@@ -46,11 +59,13 @@ if p.get('modo') == 'supli':
     except Exception: pass
     hilo = sorted(hilo)[-14:]
     usr = ((f"HILO RECIENTE DEL GRUPO (hora UTC):\n" + '\n'.join(hilo) + "\n\n") if hilo else '') + ((f"Te están respondiendo a este mensaje tuyo:\n«{p['contexto'][:800]}»\n\n" if p.get('contexto') else '')
-           + f"{p.get('quien') or 'Alguien de Supli'} escribe: {p.get('pregunta', '')}" + (f"\n\nDATOS DE LOS PEDIDOS QUE MENCIONA:\n{info}" if info else ''))
+           + f"{p.get('quien') or 'Alguien de Supli'} escribe: {p.get('pregunta', '')}" + (f"\n\nDATOS DE LOS PEDIDOS QUE MENCIONA:\n{info}" if info else '') + (('\n\nLO QUE YA HICISTE EN DROPI POR ESTE MENSAJE (cuéntalo natural y asígnale a Karen verificarlo o hacerlo a mano si no se pudo):\n' + '\n'.join(acciones)) if acciones else ''))
     r = (_c.pensar_texto(sis, usr, temp=0.6) if _c else None) or '¡Gracias por la respuesta! 🙌 Lo reviso con el equipo de CDR y les confirmo por aquí.'
     r = r.strip()
     if _c: r = _c.filtrar(r)
     men = [p['quien_num']] if p.get('quien_num') else []
+    m = re.search(r'^\s*\**KAREN\**\s*:\s*(.+)$', r, re.I | re.M)
+    if acciones and not m: r += '\n\nKAREN: verificar en Dropi el cambio de transportadora: ' + '; '.join(acciones)
     m = re.search(r'^\s*\**KAREN\**\s*:\s*(.+)$', r, re.I | re.M)
     if m:   # Ronald 9-12: «debes responder mencionando a Karen, que es la que se encarga de la logística, si le asignas una tarea»
         r = (r[:m.start()].strip() + f"\n\nKaren, te dejo esta tarea porfa: {m.group(1).strip()} 🙏").strip()
