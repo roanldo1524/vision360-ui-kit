@@ -130,6 +130,9 @@ for c, r in reg.items():
                 import sys; sys.path.insert(0, '/home/user/vision360-ui-kit/toro-verde/robot-despacho'); import leer_comprobante as lector
                 lect, lt = lector.revisar(img, r['pedido']) if img else ({}, '')
             except Exception: lect, lt = {}, ''
+            # Ronald 9-12: «ojo, eso no es un comprobante, aprenda hermano». Si la foto se leyó y NO es un pago (o no se ve monto ni referencia), no va al grupo.
+            if lect and (not lect.get('es_comprobante') or not (lect.get('monto') or lect.get('referencia'))):
+                print('NO_ES_COMPROBANTE', r['pedido'], r['nombre'], c[2:]); nuevos.pop(); continue
             pie = ("\n👉 Si la plata está en la cuenta, respondan CITANDO este mensaje solo «sí» y el robot descuenta lo leído y lo despacha."
                    if lect and lector.aprobable(lect, r.get('total')) else "\n👉 Respondan CITANDO: «aprobado VALOR BANCO» (ej.: aprobado 50000 nequi).")
             json.dump({'grupo': os.environ.get('WA_GRUPO', ''), 'imagen': img, 'pedido': r['pedido'], 'cel': c[2:], 'nombre': r['nombre'], 'total': r.get('total'), 'lectura': lect,
