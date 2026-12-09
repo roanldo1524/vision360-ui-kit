@@ -139,6 +139,10 @@ function escuchar(){ if (!sock) return; sock.ev.on('messages.upsert', ({ message
     if (enSupli && esCDR) { global.cdrHablo = global.cdrHablo || {}; global.cdrHablo[m.key.remoteJid] = Date.now(); }
     const cdrReciente = enSupli && !esRonald && global.cdrHablo && (Date.now() - (global.cdrHablo[m.key.remoteJid] || 0) < 3 * 3600 * 1000);
     if (cdrReciente && citaAlBot) { log('SUPLI_CALLA', m.pushName || '', 'una persona de CDR está atendiendo'); continue; }
+    // Ronald 9-12: si en Supli alguien cita el reporte solo para MENCIONAR a otra persona (sin texto), el robot no responde.
+    if (citaAlBot && enSupli && !tx2.replace(/@\d+/g, '').replace(/[^\p{L}\d]/gu, '').trim()) { log('SUPLI_SOLO_MENCION', m.pushName || ''); continue; }
+    // y en Supli a Ronald no le contesta el robot: Ronald habla con la bodega.
+    if (citaAlBot && enSupli && esRonald) { log('SUPLI_RONALD_HABLA', m.pushName || ''); continue; }
     if (citaAlBot && !esComprobante && (esRonald || enSupli) && tx2) {
       const datos = JSON.stringify({ pregunta: tx2.replace(/@\d+/g, '').trim(), contexto: qt.slice(0, 1500), quien: m.pushName || 'Ronald', quien_num: /^57\d{10}$/.test(qn) ? qn : '', grupo: m.key.remoteJid, grupo_nombre: (grupos[m.key.remoteJid] || {}).subject || 'chat privado', modo: (enSupli && !esRonald) ? 'supli' : '' });
       const ch = require('child_process').spawn('python3', ['-I', path.join(BASE, 'responder.py')], { cwd: BASE }); ch.stdin.end(datos);
