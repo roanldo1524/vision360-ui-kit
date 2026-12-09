@@ -160,6 +160,10 @@ for f in sorted(glob.glob(f'{W}/respuestas/*.json')):
     # se toma como PAGO TOTAL del pedido (no se le pregunta a nadie). Si fue un abono, el equipo lo dice con «aprobado VALOR BANCO».
     if v is None and total:
         v = total
+    # Ronald 8-12 (Fulvio, $160.500 de $169.000): «ojo, ese es sin recaudo, se le hizo un descuento» → si la aprobación dice
+    # sin recaudo / pago completo / pagó todo / descuento, es PAGO TOTAL aunque el valor sea menor al total del pedido.
+    if re.search(r'sin recaudo|pago (completo|total)|pag[oó] todo|completo|descuento', texto, re.I) and total:
+        v = max(v or 0, total)
     if v is None:
         al_grupo(f"Ronald, ¿de cuánto fue el abono de {nombre} (pedido {pedido}, total ${total:,.0f})? Respóndeme citando el comprobante, por ejemplo: «aprobado 50000 nequi».".replace(',', '.'))
         hechos[clave] = 'falta valor'; n += 1; continue
