@@ -1468,3 +1468,14 @@ Carpeta Flujos / Recompra, 20 flujos, todos con Estado y Bandeja de Entrada ence
 - Su pedido ya está en Dropi (100024820, guía 024036071025, «preparado para transportadora») pero quedó CONTRA ENTREGA. Hay que cambiarlo a SIN RECAUDO en Dropi antes de que lo recoja la transportadora, para que no le cobren otra vez. Desde aquí no se puede cambiar.
 - El bot le dijo que un asesor validaba el pago, pero nadie le ha confirmado.
 - 9-12 4:20 p. m.: Dudas vetadas: Salvador Otálvaro 100264733 (pidió despachar el VIERNES 11-12; el bot le escribe ese día) y Jonnathan Clavijo 100267996 (dio Vereda Manga, Togüi, pero quedó para oficina: se le preguntó por Lucid). ARREGLO: /tmp/dropi/aclaraciones.json estaba vacío desde el 7-12 y aclarar.py se caía cada vuelta (no se preguntaba nada a los clientes con dirección dudosa); ahora tolera el archivo vacío y quedó con datos.
+
+### 9-12 · Casino 4 p. m. y vigía de pedidos 3:41-4:41 p. m.
+- Casino 4 p. m.: se envió a 59 personas sin fallos y quedaron etiquetadas; se saltaron 25 en proceso de compra. El casino lleva hoy 17 pedidos, $3.370.000 (96 % de la meta de $3,5 M).
+- Pedidos recuperados en Sales (todos caídos por el descuento vacío; todos ok:true):
+  - Jairo Achinte (El Tambo, 1 litro, $99.000), al tercer reintento
+  - Flor María González (Lejanías, galón, $269.000)
+  - Álvaro Buelvas (Cartagena, 2 litros, $169.000)
+  - Juan David López (Valparaíso, 1 litro, $99.000)
+  - Sergio Arango Londoño (Sonsón, galón, $269.000)
+  - Luis Humberto Espitia (Bogotá, galón, $269.000)
+- Hoy ya van unos 16 pedidos caídos por el mismo error. Urge arreglar el campo «discount_percentage» en el flujo de Lucid Sales.
