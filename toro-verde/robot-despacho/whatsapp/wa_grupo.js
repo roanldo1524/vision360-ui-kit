@@ -69,7 +69,7 @@ async function despachar() {
     // (El grupo de comprobantes se mantiene porque ahí el robot pone los pagos que Ronald aprueba, 26-11.)
     // Ronald 8-12: también el grupo de despachos de Supli (RONALDO ESCOBAR - SUPLI), solo para el reporte de pedidos quietos de las 4:30 p. m.
     { const nom = ((grupos[jid] || {}).subject || '').toUpperCase();
-      const ok = jid.endsWith('@s.whatsapp.net') ? jid.startsWith('573218940042') : /ESTRATEGICO|ESTRATÉGICO|EL TORO CDR|TORO VERDE|COMPROBANTES DE PAGO|SUPLI/.test(nom);
+      const ok = jid.endsWith('@s.whatsapp.net') ? jid.startsWith('573218940042') : /ESTRATEGICO|ESTRATÉGICO|EL TORO CDR|TORO VERDE|COMPROBANTES DE PAGO|SUPP?LI/.test(nom);
       if (!ok) { log('BLOQUEADO_GRUPO_NO_AUTORIZADO', f, nom || jid); fs.renameSync(p, path.join(ENV, 'BLOQUEADO_' + f)); continue; } }
     try {
       // Ronald 26-11: «mencionar a Ronaldo, a Karen y a Leidy» → @ en el texto + mentions (números en /tmp/wa/mencionar.txt o en j.mencionar)

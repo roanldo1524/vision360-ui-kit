@@ -9,7 +9,7 @@ import json, os, re, sys, time, datetime
 ENVIAR = '--enviar' in sys.argv
 D = '/tmp/dropi'; W = '/tmp/wa'
 CONF = json.load(open(f'{W}/supli.json')) if os.path.exists(f'{W}/supli.json') else {}
-GRUPO = CONF.get('grupo', 'SUPLI'); OSCAR = re.sub(r'\D', '', CONF.get('oscar', ''))   # número de Oscar (57...) cuando se sepa
+GRUPO = CONF.get('grupo', 'SUPP?LI'); OSCAR = re.sub(r'\D', '', CONF.get('oscar', ''))   # número de Oscar (57...) cuando se sepa
 ahora = datetime.datetime.now(datetime.timezone.utc).replace(tzinfo=None) - datetime.timedelta(hours=5)
 if ahora.weekday() >= 5 and '--forzar' not in sys.argv: print('DESPACHOS_SUPLI fin de semana: no se envía'); sys.exit()
 # Festivos de Colombia (la bodega no despacha): diciembre 2026 y primer semestre 2027.
