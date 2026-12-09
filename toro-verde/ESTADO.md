@@ -1428,3 +1428,10 @@ Carpeta Flujos / Recompra, 20 flujos, todos con Estado y Bandeja de Entrada ence
 - Elizabeth Marínez (Llorente, 1 litro, $99.000): se corrigió el error del campo de descuento vacío; subida y ya está en Dropi (100184433).
 - Doli Yinet Albares Molina (San Miguel, Putumayo, galón, $269.000): falló dos veces por el mismo campo. No estaba en Dropi; al tercer intento a mano quedó ok:true en Sales.
 - Ojo: el campo «discount_percentage» vacío está tumbando pedidos seguido. Revisar en Lucid Sales que el flujo no mande esa variable sin valor.
+
+### 9-12 · Vigía de pedidos 9:41 a. m.
+- Se recuperaron 3 pedidos que falló el campo de descuento vacío; los 3 quedaron ok:true en Sales:
+  - Dora Rodríguez (Bogotá, galón, $242.100)
+  - Nelson Mejía (Puerto Boyacá, 1 litro, $99.000)
+  - Guillermo Cardona (Casabianca, 2 litros, $169.000)
+- Hoy van 6 pedidos con el mismo error («discount_percentage» vacío). Hay que arreglar el flujo en Lucid Sales.
