@@ -1462,3 +1462,8 @@ Carpeta Flujos / Recompra, 20 flujos, todos con Estado y Bandeja de Entrada ence
 - Su pedido no había subido a Sales por el error del descuento vacío. Se reenvió y quedó ok:true (id 8741041, SIN RECAUDO). Ya debe pasar a Dropi.
 - José Erminson Chala también subió al reintentarlo (ok:true).
 - Aprendizaje: el error del descuento a veces se arregla solo con reenviar 1 o 2 veces más.
+
+### 9-12 · Segunda consignación de $270.000 (de la mañana)
+- Era de Alfonso Rojas Amezquita (Neiva, galón de $269.000). Pagó por transferencia a Bancolombia a las 8:26 a. m. y pidió que el envío salga ya pagado.
+- Su pedido ya está en Dropi (100024820, guía 024036071025, «preparado para transportadora») pero quedó CONTRA ENTREGA. Hay que cambiarlo a SIN RECAUDO en Dropi antes de que lo recoja la transportadora, para que no le cobren otra vez. Desde aquí no se puede cambiar.
+- El bot le dijo que un asesor validaba el pago, pero nadie le ha confirmado.
