@@ -118,6 +118,9 @@ function escuchar(){ if (!sock) return; sock.ev.on('messages.upsert', ({ message
       // Ronald 8-12: en el grupo de Supli el robot de despachos conversa con la bodega (solo de despachos), con quien lo mencione.
       const esSupli = /SUPP?LI/i.test((grupos[m.key.remoteJid] || {}).subject || '');
       if (!esSupli && !(['573218940042', '94502349988013'].includes(quien_num) || /ronald/i.test(m.pushName || ''))) { log('MENCION_IGNORADA', m.pushName || '', quien_num); continue; }
+      const mCDR = /leidy|karen|ronald/i.test(m.pushName || '') || ['573218940042', '573206357423', '573234209080'].includes(quien_num);
+      if (esSupli && mCDR) { global.cdrHablo = global.cdrHablo || {}; global.cdrHablo[m.key.remoteJid] = Date.now(); }
+      if (esSupli && !mCDR && global.cdrHablo && Date.now() - (global.cdrHablo[m.key.remoteJid] || 0) < 3 * 3600 * 1000) { log('SUPLI_CALLA', m.pushName || '', 'una persona de CDR está atendiendo'); continue; }
       const datos = JSON.stringify({ pregunta: tx.replace(/@\d+/g, '').trim(), quien: m.pushName || '', quien_num: /^57\d{10}$/.test(quien_num) ? quien_num : '', grupo: m.key.remoteJid, grupo_nombre: (grupos[m.key.remoteJid] || {}).subject || '', modo: esSupli ? 'supli' : '' });
       const ch = require('child_process').spawn('python3', ['-I', path.join(BASE, 'responder.py')], { cwd: BASE }); ch.stdin.end(datos);
       ch.stdout.on('data', d => log('RESPONDER', String(d).trim().slice(0, 120))); log('MENCION', m.pushName || '', tx.slice(0, 60)); continue;
@@ -132,17 +135,16 @@ function escuchar(){ if (!sock) return; sock.ev.on('messages.upsert', ({ message
     const esRonald = ['573218940042', '94502349988013'].includes(qn) || /ronald/i.test(m.pushName || '');
     const tx2 = msg.conversation || (msg.extendedTextMessage || {}).text || '';
     const enSupli = /SUPP?LI/i.test((grupos[m.key.remoteJid] || {}).subject || '');
+    const esCDR = esRonald || /leidy|karen|ronald/i.test(m.pushName || '') || ['573206357423', '573234209080'].includes(qn);
+    if (enSupli && esCDR) { global.cdrHablo = global.cdrHablo || {}; global.cdrHablo[m.key.remoteJid] = Date.now(); }
+    const cdrReciente = enSupli && !esRonald && global.cdrHablo && (Date.now() - (global.cdrHablo[m.key.remoteJid] || 0) < 3 * 3600 * 1000);
+    if (cdrReciente && citaAlBot) { log('SUPLI_CALLA', m.pushName || '', 'una persona de CDR está atendiendo'); continue; }
     if (citaAlBot && !esComprobante && (esRonald || enSupli) && tx2) {
       const datos = JSON.stringify({ pregunta: tx2.replace(/@\d+/g, '').trim(), contexto: qt.slice(0, 1500), quien: m.pushName || 'Ronald', quien_num: /^57\d{10}$/.test(qn) ? qn : '', grupo: m.key.remoteJid, grupo_nombre: (grupos[m.key.remoteJid] || {}).subject || 'chat privado', modo: (enSupli && !esRonald) ? 'supli' : '' });
       const ch = require('child_process').spawn('python3', ['-I', path.join(BASE, 'responder.py')], { cwd: BASE }); ch.stdin.end(datos);
       ch.stdout.on('data', d => log('RESPONDER', String(d).trim().slice(0, 120))); log('HILO', m.pushName || '', tx2.slice(0, 60)); continue; }
-    // Ronald 9-12: «ahí contestaron, debes responder». En el grupo de Supli el robot lee TODO lo que escribe la bodega (aunque no lo mencionen ni citen)
-    // y contesta como una persona del equipo; si le toca algo a CDR, menciona a Karen (logística). No contesta a Ronald ni a sí mismo ni a un «ok».
-    if (enSupli && !esRonald && !m.key.fromMe && tx2 && tx2.replace(/[^\p{L}\d]/gu, '').length > 3) {
-      let ult = ''; try { const ids = leerIds(); const v = Object.values(ids).filter(x => /SUPP?LI/i.test(x.grupo_nombre || '') || x.jid === m.key.remoteJid).sort((a, b) => (b.cuando || 0) - (a.cuando || 0)); ult = (v[0] || {}).texto || ''; } catch (e) {}
-      const datos = JSON.stringify({ pregunta: tx2.replace(/@\d+/g, '').trim(), contexto: (qt || ult).slice(0, 1500), quien: m.pushName || 'Alguien de Supli', quien_num: /^57\d{10}$/.test(qn) ? qn : '', grupo: m.key.remoteJid, grupo_nombre: (grupos[m.key.remoteJid] || {}).subject || '', modo: 'supli' });
-      const ch = require('child_process').spawn('python3', ['-I', path.join(BASE, 'responder.py')], { cwd: BASE }); ch.stdin.end(datos);
-      ch.stdout.on('data', d => log('RESPONDER', String(d).trim().slice(0, 120))); log('SUPLI_LEE', m.pushName || '', tx2.slice(0, 60)); continue; } }
+    // Ronald 9-12: «cuando un humano hable, deja que él hable; tú solo los reportes». Ya no lee ni contesta todo el grupo por su cuenta.
+  }
   let ref = ctx.stanzaId && leerIds()[ctx.stanzaId];
   if (!ref && ctx.quotedMessage){ const q = ctx.quotedMessage, qt = q.conversation || (q.extendedTextMessage || {}).text || (q.imageMessage || {}).caption || '';
     if (/Comprobante de anticipo/i.test(qt) && /Pedido Dropi:\s*\d+/.test(qt)) ref = { texto: qt }; }
