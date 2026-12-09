@@ -8,6 +8,9 @@ import {Arrieras} from "./videos/Arrieras";
 import {Rayos} from "./videos/Rayos";
 import {PlantasSecretos} from "./videos/PlantasSecretos";
 import {Roya} from "./videos/Roya";
+import {BrocaCafe} from "./videos/Broca";
+import {Raices} from "./videos/Raices";
+import {GalloSecretos} from "./videos/Gallo";
 
 type Props = {tl: Timeline | null};
 const meta = (id: string): CalculateMetadataFunction<Props> => async () => {
@@ -21,6 +24,9 @@ const VIDEOS: {id: string; C: React.FC<{tl: Timeline}>}[] = [
   {id: "2026-12-08-3", C: Rayos},
   {id: "2026-12-09-1", C: PlantasSecretos},
   {id: "2026-12-09-2", C: Roya},
+  {id: "2026-12-09-3", C: BrocaCafe},
+  {id: "2026-12-09-4", C: Raices},
+  {id: "2026-12-09-5", C: GalloSecretos},
 ];
 
 export const RemotionRoot: React.FC = () => (

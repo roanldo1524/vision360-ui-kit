@@ -16,3 +16,6 @@
 - 2026-12-08-3: los rayos abonan la tierra (N₂ del aire → nitrato con la lluvia; aportan poquito, las bacterias de los nódulos del frijol aportan más) · REMOTION 4K, música dopamina
 - 2026-12-09-1: 4 cosas que hacen sus plantas (gutación, frijol duerme, hojas sudan, girasol sigue al sol) · REMOTION 4K, 51 s, línea dopaminérgica + CTA Síganos
 - 2026-12-09-2: la roya del café (esporas, agua, caída de hojas, Sri Lanka café→té; 3 soluciones) · ENFERMEDAD + solución, REMOTION 4K
+- 2026-12-09-3: la broca del café (entra por el ombligo, túneles y huevos, pasilla; machos que no vuelan ni salen del grano, ~10 hembras por macho; 3 soluciones: cosechar maduro/sobremaduro/seco, recoger los del suelo, revisar y pedir asesoría) · PLAGA + solución, REMOTION 4K
+- 2026-12-09-4: lo que hay debajo de una mata (centeno de Dittmer 1937: >600 km de raíces y >10.000 km de pelitos; 3 consejos: no apretar suelo mojado, no encharcar, trasplantar con pan de tierra) · suelo/planta, REMOTION 4K
+- 2026-12-09-5: 3 secretos del gallo (reloj interno, el jefe canta primero, se le tapa parte del oído al cantar) · fuera del nicho, REMOTION 4K
