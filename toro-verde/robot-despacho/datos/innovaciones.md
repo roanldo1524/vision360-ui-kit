@@ -58,3 +58,11 @@
 2. Causa de raíz: el cliente no va y nadie lo llama; la plantilla de recordatorio para chats cerrados sigue esperando el «sí» de Ronald.
 3. Cambio: llamar_oficina.py arma cada día la lista para Karen ordenada por urgencia (días y valor), con celular, guía y la dirección exacta y teléfono de la oficina Interrapidísimo (45 de 54 con dirección). Sale en datos/llamar_oficina.csv y en Drive como hoja «LLAMAR OFICINA 7-12» con columna «Resultado de la llamada».
 4. Valor: si las llamadas salvan la mitad de los 54, son unos 27 pedidos y ≈ $5 M cobrados en vez de devueltos, más los fletes de ida y vuelta.
+
+## Innovación 9-12 (Santiago): pedidos de Lucid que se quedaban trabados para siempre
+
+1. Dónde se pierde más: en Lucid había 26 clientes en «Error al subir»; 23 llevaban más de 26 horas y 22 nunca llegaron a Dropi. Los 5 más recientes (3 a 5 días) suman $905.000 en pedidos que el cliente ya había aceptado. Hoy 3 clientes de Isnos (Sandra, Edgar y Edgar) salieron con 4 días de atraso por lo mismo.
+2. Causa de raíz: revisar.sh solo miraba las últimas 26 horas. Cuando el servidor estaba apagado (se duerme cada hora) o el primer reintento fallaba, el pedido salía de la ventana y nadie lo volvía a intentar. Además, si el resumen ya estaba corregido, el programa decía «SIN_CAMBIO» y no lo reenviaba.
+3. Cambio (código, cero IA): la ventana pasa a 7 días (variable HORAS_ERR), el freno contra duplicados ahora mira Dropi de los últimos 8 días (hoy.json + hoy10.json) y se mantiene el tope de 3 intentos. Si el resumen ya estaba limpio y el error es «Producto 2», se vuelve a mandar solo.
+4. Prueba con datos reales: recuperados en esta vuelta 2 pedidos que llevaban 4-5 días trabados: 3128945247 ($169.000) y Abelardo Gómez, Tame ($269.000) = $438.000. Ninguno duplicado (los 2 que ya estaban en Dropi se saltaron: YA_EN_DROPI).
+5. Hallazgo para Ronald: 6 pedidos fallan ahora con un error NUEVO de Lucid: «discountPercent debe ser un número positivo» (el flujo de subida manda {{discount_percentage}} vacío). Eso no se arregla por la API: ver toro-verde/lucid-sales/error-descuento-subida.md.

@@ -1,4 +1,8 @@
-cd "$(dirname "$0")"; [ -s lucidbot.key ] || { echo "SIN_LLAVE"; echo FIN; exit 0; }
+cd "$(dirname "$0")";
+# Santiago 9-12: antes solo miraba 26 h; si el servidor estaba apagado, el pedido quedaba trabado para siempre en «Error al subir»
+# (22 clientes así; 5 de 3 a 5 días con $905.000). Ahora mira 7 días (HORAS_ERR), con el mismo freno de 3 intentos y
+# revisando Dropi de los últimos 8 días para no duplicar.
+ [ -s lucidbot.key ] || { echo "SIN_LLAVE"; echo FIN; exit 0; }
 # Ronald 30-11: sistema en pausa mientras Karen sube pedidos a mano (no resubir nada a Dropi).
 [ -f /tmp/dropi/PAUSA_CONFIRMAR ] && { echo PAUSA_SUBIDAS: $(cat /tmp/dropi/PAUSA_CONFIRMAR); exit 0; }
 K=$(cat lucidbot.key); rm -rf oh; mkdir oh
@@ -11,7 +15,7 @@ for f in glob.glob('oh/*.json'):
 now=dt.datetime.utcnow()
 for x in o.values():
   t=dt.datetime.strptime(x['created_at'],'%Y-%m-%d %H:%M:%S')
-  if x['stage']['name']=='Error al subir' and now-t<dt.timedelta(hours=26): print(x['contact_id'])
+  if x['stage']['name']=='Error al subir' and now-t<dt.timedelta(hours=int(__import__('os').environ.get('HORAS_ERR','168'))): print(x['contact_id'])
 " | sort -u > errs.txt
 FIX=""
 touch ya_subidos.txt
@@ -25,9 +29,12 @@ for c in $(grep -vxFf no_subir.txt errs.txt); do
   n_int=$(grep -cx "$c" ya_subidos.txt)
   if python3 -I -W ignore -c "
 import json,sys,datetime as d
-t=sys.argv[1][-10:]; h=(d.datetime.utcnow()-d.timedelta(days=3)).strftime('%Y-%m-%d')
-try: o=json.load(open('/tmp/dropi/hoy.json'))
-except Exception: sys.exit(0)
+t=sys.argv[1][-10:]; h=(d.datetime.utcnow()-d.timedelta(days=8)).strftime('%Y-%m-%d')
+o=[]
+for f in ('/tmp/dropi/hoy.json','/tmp/dropi/hoy10.json'):
+  try: o+=json.load(open(f))
+  except Exception: pass
+if not o: sys.exit(0)
 sys.exit(0 if any((x.get('phone') or '')[-10:]==t and (x.get('created') or '')>=h and 'CANCEL' not in (x.get('status') or '') for x in o) else 1)" "$c"; then echo "YA_EN_DROPI $c (no se reintenta)"; continue; fi
   if [ "$n_int" -ge 3 ]; then echo "OJO_YA_SUBIDO $c (3 intentos y sigue fallando: revisarlo a mano)"; continue; fi
   q=$(curl -s -H "X-ACCESS-TOKEN: $K" "https://panel.lucidbot.co/api/contacts/$c/messages" | python3 -I -W ignore cancela.py)
@@ -37,7 +44,7 @@ sys.exit(0 if any((x.get('phone') or '')[-10:]==t and (x.get('created') or '')>=
   case "$(echo "$v" | tr 'A-Z' 'a-z')" in *stock*|*inventario*|*agotad*|*existencia*) echo "SIN_STOCK $c (lo sube Ronald a mano)"; continue;; esac
   echo "ERR $c $v"; python3 -c "import json;print('RES', json.load(open('regalo/$c.json'))['value'])"
   if python3 -c "import json,re,sys;v=re.sub(r'(?i)(gal[oó]n|poma) *\((4|20) litros\)','X',json.load(open('regalo/$c.json'))['value']);sys.exit(0 if re.search(r'1 x [^)]*(Poma|Gal[oó]n|[2-9]0? [Ll]itros)',v) else 1)"; then echo "OJO_CANTIDAD $c (se pasa a N unidades)"; fi
-  case "$v" in *'Producto '*|*'Faltan campos'*|*'Ciudad o departamento'*|*'quantity'*|*'variation'*|*'Invalid JSON'*) if python3 -I regalo/fix2.py $c >/dev/null; then curl -s -o /dev/null -H "X-ACCESS-TOKEN: $K" --data-urlencode "value@regalo/${c}_nuevo.txt" "https://panel.lucidbot.co/api/contacts/$c/custom_fields/880500"; curl -s -o /dev/null -X POST -H "X-ACCESS-TOKEN: $K" "https://panel.lucidbot.co/api/contacts/$c/send/1773882547097"; FIX="$FIX $c"; fi;; esac
+  case "$v" in *'Producto '*|*'Faltan campos'*|*'Ciudad o departamento'*|*'quantity'*|*'variation'*|*'Invalid JSON'*) if python3 -I regalo/fix2.py $c >/dev/null; then curl -s -o /dev/null -H "X-ACCESS-TOKEN: $K" --data-urlencode "value@regalo/${c}_nuevo.txt" "https://panel.lucidbot.co/api/contacts/$c/custom_fields/880500"; curl -s -o /dev/null -X POST -H "X-ACCESS-TOKEN: $K" "https://panel.lucidbot.co/api/contacts/$c/send/1773882547097"; FIX="$FIX $c"; elif [ "$n_int" -lt 3 ] && case "$v" in *"Producto "*|*discount*) true;; *) false;; esac && ! grep -qi "obsequio" "regalo/$c.json"; then curl -s -o /dev/null -X POST -H "X-ACCESS-TOKEN: $K" "https://panel.lucidbot.co/api/contacts/$c/send/1773882547097"; FIX="$FIX $c"; echo "REENVIO $c (el resumen ya estaba corregido: solo se vuelve a mandar)"; fi;; esac
   [ -z "$v" ] && { curl -s -o /dev/null -X POST -H "X-ACCESS-TOKEN: $K" "https://panel.lucidbot.co/api/contacts/$c/send/1773882547097"; FIX="$FIX $c"; }
 done
 [ -n "$FIX" ] && sleep 55

@@ -1454,3 +1454,4 @@ Carpeta Flujos / Recompra, 20 flujos, todos con Estado y Bandeja de Entrada ence
 ### 9-12 · Vigía de pedidos 1:41 p. m.
 - Luz Nailen Ruiz (Nunchía, 2 litros, $169.000): falló por el descuento vacío; se corrigió y quedó ok:true en Sales.
 - José Erminson Chala sigue sin subir: hay que subirlo a mano.
+- 9-12 2:40 p. m.: TECNOLOGÍA (innovación 9-12): revisar.sh reintenta pedidos de Lucid en «Error al subir» hasta 7 días (antes 26 h) y reenvía resúmenes ya corregidos; recuperados 2 pedidos ($438.000). Hallazgo: 6 pedidos fallan por {{discount_percentage}} vacío en el flujo de Lucid → guía para Ronald en lucid-sales/error-descuento-subida.md.
