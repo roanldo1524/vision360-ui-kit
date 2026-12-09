@@ -107,6 +107,17 @@ for r in sorted(rows, key=lambda x: x['created_at']):
     if r.get('status') == 'open' and r['created_at'][:10] >= desde: casos[r['contact_id']] = r  # un caso por cliente (el más reciente)
 casos = list(casos.values())
 open('/tmp/dropi/garantia_contactos.txt', 'w').write('\n'.join(sorted({r['contact_id'] for r in rows if r.get('status') == 'open'})) + '\n')
+# Ronald 8-12: «confírmame si etiquetas las garantías en el bot, eso es importante, y que queden en humano».
+# Cada caso abierto del embudo Garantía lleva la etiqueta GARANTIA (593907) en Lucid. El modo humano lo pone Lucid con la
+# automatización «al agregar la etiqueta GARANTIA → pasar a humano» (la API no permite ponerlo directo).
+_ET = '/tmp/dropi/garantia_etiquetados.txt'; _ya = set(open(_ET).read().split()) if os.path.exists(_ET) else set()
+if ENVIAR:
+    for _c in sorted({r['contact_id'] for r in rows if r.get('status') == 'open'} - _ya):
+        try:
+            urllib.request.urlopen(urllib.request.Request(f'{API}/contacts/{_c}/tags/593907', method='POST', headers={'X-ACCESS-TOKEN': K}), timeout=40).read()
+            open(_ET, 'a').write(_c + '\n'); _ya.add(_c)
+        except Exception as e: print('GARANTIA_TAG_ERROR', _c, str(e)[:60])
+    print('GARANTIA_TAG etiquetados', len(_ya))
 
 # Ronald 26-11: «siempre debemos validar que la persona realmente tiene compras con nosotros en Dropi (puede ser un estafador que
 # dice que nos compró); si tiene varios pedidos, preguntar cuál no le sirvió; preguntar la fecha en que compró».
