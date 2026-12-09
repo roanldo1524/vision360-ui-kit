@@ -28,12 +28,8 @@ if p.get('modo') == 'supli':
            "Si te piden algo que no sabes, dices que lo revisas con el equipo de CDR y avisas aquí.")
     usr = ((f"Te están respondiendo a este mensaje tuyo:\n«{p['contexto'][:800]}»\n\n" if p.get('contexto') else '')
            + f"{p.get('quien') or 'Alguien de Supli'} escribe: {p.get('pregunta', '')}" + (f"\n\nDATOS DE LOS PEDIDOS QUE MENCIONA:\n{info}" if info else ''))
-    try:
-        req = urllib.request.Request('https://api.openai.com/v1/chat/completions', method='POST', headers={'Authorization': 'Bearer x', 'Content-Type': 'application/json'},
-            data=json.dumps({'model': 'gpt-4o-mini', 'temperature': 0.6, 'max_tokens': 220, 'messages': [{'role': 'system', 'content': sis}, {'role': 'user', 'content': usr}]}).encode())
-        r = json.loads(urllib.request.urlopen(req, timeout=60).read())['choices'][0]['message']['content'].strip()
-    except Exception:
-        r = '¡Gracias por la respuesta! 🙌 Lo reviso con el equipo de CDR y les confirmo por aquí.'
+    r = (_c.pensar_texto(sis, usr, temp=0.6) if _c else None) or '¡Gracias por la respuesta! 🙌 Lo reviso con el equipo de CDR y les confirmo por aquí.'
+    r = r.strip()
     if _c: r = _c.filtrar(r)
     os.makedirs('/tmp/wa/salida', exist_ok=True)
     json.dump({'grupo': p.get('grupo'), 'texto': r, 'mencionar': [p['quien_num']] if p.get('quien_num') else []},
@@ -102,10 +98,13 @@ msg = [{'role': 'system', 'content': sistema + '\n\nDATOS DE HOY:\n' + datos},
 import re, subprocess
 es_orden, orden = False, ''
 try:
-    req = urllib.request.Request('https://api.openai.com/v1/chat/completions', method='POST',
-        data=json.dumps({'model': 'gpt-4o-mini', 'messages': msg, 'max_tokens': 450, 'temperature': 0.2, 'response_format': {'type': 'json_object'}}).encode(),
-        headers={'Authorization': 'Bearer x', 'Content-Type': 'application/json'})
-    j = json.loads(json.loads(urllib.request.urlopen(req, timeout=60).read())['choices'][0]['message']['content'])
+    _t = _cer.fable(msg[0]['content'], msg[1]['content']) if _cer else None      # Ronald 8-12: razonar con Fable
+    j = _cer._json(_t) if (_cer and _t) else None
+    if not j:
+        req = urllib.request.Request('https://api.openai.com/v1/chat/completions', method='POST',
+            data=json.dumps({'model': 'gpt-4o-mini', 'messages': msg, 'max_tokens': 450, 'temperature': 0.2, 'response_format': {'type': 'json_object'}}).encode(),
+            headers={'Authorization': 'Bearer x', 'Content-Type': 'application/json'})
+        j = json.loads(json.loads(urllib.request.urlopen(req, timeout=60).read())['choices'][0]['message']['content'])
     r = (j.get('respuesta') or '').strip() or 'Ya estoy en eso 🙌 Te confirmo aquí apenas quede.'
     es_orden, orden = bool(j.get('es_orden')), (j.get('orden') or '').strip()
 except Exception as e:

@@ -43,3 +43,7 @@ agentes:   # rol de cada agente del equipo; todos usan este mismo cerebro
   despachos: "Seguimiento a la bodega (Supli) de pedidos quietos."
   whatsapp: "Atiende a Ronald en WhatsApp; sus órdenes se cumplen."
   creativo: "Máquina Creativa: guiones UGC con las reglas de marca."
+
+# Ronald 8-12: «en todo el razonamiento debes ser superior: Fable». Modelo que piensa las decisiones (robot: cerebro_comun.py vía Claude Code).
+modelo_fuerte: claude-fable-5-2
+modelo_respaldo: gpt-4o-mini

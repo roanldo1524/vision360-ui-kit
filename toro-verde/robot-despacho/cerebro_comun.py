@@ -35,14 +35,44 @@ def filtrar(texto):
         texto = re.sub(rf'\b{re.escape(p)}\b', '', texto, flags=re.I)
     return re.sub(r'  +', ' ', texto).strip()
 
+# Ronald 8-12: «en todo el razonamiento debes ser superior: Fable». El cerebro piensa con Claude Fable (el modelo más fuerte),
+# por Claude Code en modo headless, con contexto mínimo (~US$0,03 por decisión). Si Fable no responde, piensa con gpt-4o-mini.
+MODELO_FUERTE = os.environ.get('CEREBRO_MODELO_FUERTE', 'claude-fable-5-2')
+
+def fable(sistema, mensaje, timeout=150):
+    import subprocess
+    try:
+        r = subprocess.run(['claude', '-p', mensaje, '--model', MODELO_FUERTE, '--system-prompt', sistema, '--tools', '',
+                            '--setting-sources', '', '--output-format', 'json'], capture_output=True, text=True, timeout=timeout, cwd='/tmp')
+        j = json.loads(r.stdout)
+        return None if j.get('is_error') else (j.get('result') or '').strip() or None
+    except Exception: return None
+
+def _gpt(sistema, mensaje, json_mode=False, temp=0):
+    try:
+        body = {'model': 'gpt-4o-mini', 'temperature': temp, 'messages': [{'role': 'system', 'content': sistema}, {'role': 'user', 'content': mensaje}]}
+        if json_mode: body['response_format'] = {'type': 'json_object'}
+        req = urllib.request.Request('https://api.openai.com/v1/chat/completions', method='POST', headers={'Authorization': 'Bearer x', 'Content-Type': 'application/json'}, data=json.dumps(body).encode())
+        return json.loads(urllib.request.urlopen(req, timeout=60).read())['choices'][0]['message']['content']
+    except Exception: return None
+
+def pensar_texto(sistema, mensaje, temp=0.5):
+    """Respuesta en texto (WhatsApp, mensajes): Fable primero, gpt-4o-mini si falla."""
+    return fable(sistema, mensaje) or _gpt(sistema, mensaje, temp=temp)
+
+def _json(t):
+    if not t: return None
+    m = re.search(r'\{.*\}', t, re.S)
+    try: return json.loads(m.group(0)) if m else None
+    except Exception: return None
+
 def juzgar(texto, opciones, criterio, agente='general'):
     rec = recuerdos(criterio)
     sis = system_prompt(agente) + (f"\nRECUERDOS: {rec}" if rec else '')
-    try:
-        req = urllib.request.Request('https://api.openai.com/v1/chat/completions', method='POST', headers={'Authorization': 'Bearer x', 'Content-Type': 'application/json'},
-            data=json.dumps({'model': 'gpt-4o-mini', 'temperature': 0, 'response_format': {'type': 'json_object'}, 'messages': [
-                {'role': 'system', 'content': sis},
-                {'role': 'user', 'content': f"{criterio}\nOpciones: {', '.join(opciones)}.\nPiensa paso a paso (contexto, objetivo, dos caminos) y responde SOLO JSON "
-                                            '{"decision": "...", "por_que": "una línea", "frase": "frase exacta que lo prueba"}.\n\n' + texto}]}).encode())
-        return json.loads(json.loads(urllib.request.urlopen(req, timeout=60).read())['choices'][0]['message']['content'])
-    except Exception: return None
+    msg = (f"{criterio}\nOpciones: {', '.join(opciones)}.\nPiensa paso a paso (contexto, objetivo, dos caminos) y responde SOLO JSON "
+           '{"decision": "...", "por_que": "una línea", "frase": "frase exacta que lo prueba"}.\n\n' + texto)
+    j = _json(fable(sis, msg))
+    if j and j.get('decision') in opciones: j['modelo'] = MODELO_FUERTE; return j
+    j = _json(_gpt(sis, msg, json_mode=True))
+    if j: j['modelo'] = 'gpt-4o-mini'
+    return j
