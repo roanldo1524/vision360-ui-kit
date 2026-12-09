@@ -1380,3 +1380,8 @@ Carpeta Flujos / Recompra, 20 flujos, todos con Estado y Bandeja de Entrada ence
 - 2026-12-08 5:43 p. m. Vigilancia: 2 pedidos que Lucid no pudo subir (semilla como «Producto 2») corregidos y SUBIDOS: 573128470307 y 573185776382. Reglas OK.
 - 8-12 5:10 p. m.: ÓRDENES POR WHATSAPP (Ronald 8-12: «atender el chat de WhatsApp como una orden; debe cumplirse siempre lo que se le indique»). responder.py ya no dice «quedó anotado»: dice que lo está haciendo y avisa con el resultado. Pantallazo de un pedido («mándame captura/pantallazo/evidencia») se manda AL INSTANTE (pantallazo_abono.js, número del pedido del mensaje o del citado). Las demás órdenes quedan en /tmp/wa/ordenes_pend.json (estado «pendiente»); la revisión de cada hora las cumple y le contesta en el mismo chat. Falta: cambiar el texto de la rutina de cada hora (la aprobación no se respondió).
 - 8-12 5:30 p. m.: CAS_AUTO 62 casos (espera 14, escalar 19, evidencia 1, oficina 1, entregados 2, cerrados 25); 20 mensajes al CAS; 0 clientes avisados; 0 PARA_IA.
+
+### 8-12 · Casino 8 p. m.
+- Empujón de urgencia a 50 personas que recibieron el casino hoy y no han pedido (233 posibles).
+- Ventas del casino hoy: 13 pedidos, $3.443.000. La meta del día es $3,5 M y quedó al 98 %.
+- Lo aprendido: los mensajes 1 y 2 venden 0,7 % y el 0 vende 0,5 %; los pesos de mañana quedan en 1,38 / 1,25 / 1,17. La tanda de las 7 a. m. es la que vende: 4 ventas de 550 mensajes.
