@@ -9,7 +9,11 @@ R = '/home/user/vision360-ui-kit/toro-verde/robot-despacho'
 # Ronald 8-12: en el grupo de Supli conversa el ROBOT DE DESPACHOS de CDR con la bodega: se presenta como el robot, «bien bacano»,
 # reacciona como una persona, con cerebro. Solo habla de despachos (nunca ventas, plata ni datos internos de la empresa).
 if p.get('modo') == 'supli':
-    import re
+    import re, subprocess
+    # Ronald 9-12: si en el grupo piden las guías sin despacho / el reporte, se manda el reporte real (pendientes sin guía + preparados), nunca «no tengo acceso».
+    if re.search(r'gu[ií]as?|sin despach|pendiente|preparad|reporte|listado|lista', p.get('pregunta') or '', re.I) and not re.search(r'\b(9\d{7}|1\d{8})\b', p.get('pregunta') or ''):
+        o = subprocess.run(['python3', '-I', R + '/despachos_supli.py', '--enviar', '--forzar'], capture_output=True, text=True, timeout=300, cwd='/tmp/dropi')
+        if 'enviado' in o.stdout: print('RESPONDIDO_SUPLI reporte de despachos'); sys.exit()
     ids = list(dict.fromkeys(re.findall(r'\b(9\d{7}|1\d{8})\b', (p.get('pregunta') or '') + ' ' + (p.get('contexto') or ''))))
     ped = {}
     for f in ('hoy30.json', 'hoy10.json', 'hoy.json'):
