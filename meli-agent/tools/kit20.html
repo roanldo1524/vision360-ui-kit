@@ -39,11 +39,11 @@ const net=K.reduce((a,k)=>a+k.net,0);
 document.getElementById("kpis").innerHTML=[["Publicaciones",K.length],["Ganancia neta promedio por venta",f(Math.round(net/K.length))],["Ventas al mes para 10 millones",Math.ceil(1e7/(net/K.length)).toLocaleString("es-CO")],["Ventas al día",Math.ceil(1e7/(net/K.length)/30)]].map(([a,b])=>`<div class="kpi"><span class="mut">${a}</span><b>${b}</b></div>`).join("");
 document.getElementById("ext").textContent=`Vamos a publicar en mercadolibre.com.co (botón Vender) los productos de esta página, uno por uno, en orden. Para cada uno:
 1. Antes de publicar, busca el producto en MercadoLibre y anota los 3 precios más bajos de vendedores con buena reputación. Si nuestro precio es más de 20% más caro que esos, NO lo publiques: anótalo y sigue con el siguiente.
-2. Usa EXACTAMENTE el título, la categoría más parecida a la sugerida, el precio, las variantes (con su SKU y stock) y la descripción de la tarjeta.
-3. Fotos: usa solo las fotos de la tarjeta (las del proveedor). Nunca copies fotos de otros vendedores. Si no puedes subirlas tú, avísame y las subo yo.
-4. Tipo de publicación: Clásica. Condición: Nuevo. Garantía del vendedor: 30 días. Sin publicidad (no actives Product Ads).
-5. Si la tarjeta tiene "Revisar antes de publicar", detente y pregúntame ese dato antes de seguir.
-6. Antes de dar clic en "Publicar" muéstrame el resumen y espera mi "publica".
+2. NUNCA bajes el precio de la tarjeta: es el mínimo para ganar 15% neto después de comisión, envío gratis, impuestos y devoluciones. Si la competencia está más barata, NO publiques ese producto: anótalo y sigue.\n3. Usa EXACTAMENTE el título, la categoría más parecida a la sugerida, el precio, las variantes (con su SKU y stock) y la descripción de la tarjeta.
+4. Fotos: usa solo las fotos de la tarjeta (las del proveedor). Nunca copies fotos de otros vendedores. Si no puedes subirlas tú, avísame y las subo yo.
+5. Tipo de publicación: Clásica. Condición: Nuevo. Garantía del vendedor: 30 días. Sin publicidad (no actives Product Ads).
+6. Si la tarjeta tiene "Revisar antes de publicar", detente y pregúntame ese dato antes de seguir.
+7. Antes de dar clic en "Publicar" muéstrame el resumen y espera mi "publica".
 Al final dame la lista: publicado (con link), saltado (con motivo) o pendiente.`;
 document.getElementById("list").innerHTML=K.map(k=>`<div class="card">
 <div class="top"><img src="${esc(k.pictures[0])}" alt="" loading="lazy"><div style="flex:1">
