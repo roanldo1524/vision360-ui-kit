@@ -105,8 +105,10 @@ function escuchar(){ if (!sock) return; sock.ev.on('messages.upsert', ({ message
     if (m.key.remoteJid.endsWith('@g.us') && (men.some(j => yo.includes(j.split('@')[0].split(':')[0])) || yo.some(n => tx.includes('@' + n)))) {
       const quien_num = (m.key.participantPn || m.key.participantAlt || m.key.participant || '').split('@')[0].split(':')[0];
       // Ronald 26-11: «solo si lo pregunta Ronaldo; a nadie más le puedes responder tú como bot cosas del sistema»
-      if (!(['573218940042', '94502349988013'].includes(quien_num) || /ronald/i.test(m.pushName || ''))) { log('MENCION_IGNORADA', m.pushName || '', quien_num); continue; }
-      const datos = JSON.stringify({ pregunta: tx.replace(/@\d+/g, '').trim(), quien: m.pushName || '', quien_num: /^57\d{10}$/.test(quien_num) ? quien_num : '', grupo: m.key.remoteJid, grupo_nombre: (grupos[m.key.remoteJid] || {}).subject || '' });
+      // Ronald 8-12: en el grupo de Supli el robot de despachos conversa con la bodega (solo de despachos), con quien lo mencione.
+      const esSupli = /SUPP?LI/i.test((grupos[m.key.remoteJid] || {}).subject || '');
+      if (!esSupli && !(['573218940042', '94502349988013'].includes(quien_num) || /ronald/i.test(m.pushName || ''))) { log('MENCION_IGNORADA', m.pushName || '', quien_num); continue; }
+      const datos = JSON.stringify({ pregunta: tx.replace(/@\d+/g, '').trim(), quien: m.pushName || '', quien_num: /^57\d{10}$/.test(quien_num) ? quien_num : '', grupo: m.key.remoteJid, grupo_nombre: (grupos[m.key.remoteJid] || {}).subject || '', modo: esSupli ? 'supli' : '' });
       const ch = require('child_process').spawn('python3', ['-I', path.join(BASE, 'responder.py')], { cwd: BASE }); ch.stdin.end(datos);
       ch.stdout.on('data', d => log('RESPONDER', String(d).trim().slice(0, 120))); log('MENCION', m.pushName || '', tx.slice(0, 60)); continue;
     } } catch (e) { log('MENCION_ERROR', e.message); }
@@ -119,8 +121,9 @@ function escuchar(){ if (!sock) return; sock.ev.on('messages.upsert', ({ message
     const qn = (m.key.participantPn || m.key.participantAlt || m.key.participant || m.key.remoteJid || '').split('@')[0].split(':')[0];
     const esRonald = ['573218940042', '94502349988013'].includes(qn) || /ronald/i.test(m.pushName || '');
     const tx2 = msg.conversation || (msg.extendedTextMessage || {}).text || '';
-    if (citaAlBot && !esComprobante && esRonald && tx2) {
-      const datos = JSON.stringify({ pregunta: tx2.replace(/@\d+/g, '').trim(), contexto: qt.slice(0, 1500), quien: m.pushName || 'Ronald', quien_num: '', grupo: m.key.remoteJid, grupo_nombre: (grupos[m.key.remoteJid] || {}).subject || 'chat privado' });
+    const enSupli = /SUPP?LI/i.test((grupos[m.key.remoteJid] || {}).subject || '');
+    if (citaAlBot && !esComprobante && (esRonald || enSupli) && tx2) {
+      const datos = JSON.stringify({ pregunta: tx2.replace(/@\d+/g, '').trim(), contexto: qt.slice(0, 1500), quien: m.pushName || 'Ronald', quien_num: /^57\d{10}$/.test(qn) ? qn : '', grupo: m.key.remoteJid, grupo_nombre: (grupos[m.key.remoteJid] || {}).subject || 'chat privado', modo: (enSupli && !esRonald) ? 'supli' : '' });
       const ch = require('child_process').spawn('python3', ['-I', path.join(BASE, 'responder.py')], { cwd: BASE }); ch.stdin.end(datos);
       ch.stdout.on('data', d => log('RESPONDER', String(d).trim().slice(0, 120))); log('HILO', m.pushName || '', tx2.slice(0, 60)); continue; } }
   let ref = ctx.stanzaId && leerIds()[ctx.stanzaId];

@@ -44,14 +44,14 @@ def fila(hh, o):
     return f"• Pedido {o['id']} · {(o.get('name') or '').split(' ')[0].title()} · {(o.get('city') or '').title()} · {est} · {dias} día{'s' if dias > 1 else ''} hábil{'es' if dias > 1 else ''}"
 pend = sum(1 for _, o in quietos if o['status'] == 'PENDIENTE'); prep = len(quietos) - pend
 saludo = 'Buenas tardes' if ahora.hour >= 12 else 'Buenos días'
-texto = (f"{saludo}, equipo de Supli. Les saluda el área de despachos de Comercializadora del Rey (Toro Verde). "
-         f"Estamos haciendo el seguimiento diario de los pedidos y vemos {len(quietos)} que llevan más de un día hábil sin salir de bodega"
+texto = (f"¡{saludo}, equipo Supli! 👋 Les habla el Robot de Despachos de CDR 🤖📦, el que le hace seguimiento a cada pedido de Toro Verde. "
+         f"Hoy en mi revisión veo {len(quietos)} pedidos que llevan más de un día hábil sin salir de bodega"
          f" ({pend} en Pendiente, sin guía, y {prep} en Preparado para transportadora):\n\n"
          + '\n'.join(fila(h, o) for h, o in quietos[:40])
          + (f"\n… y {len(quietos) - 40} más." if len(quietos) > 40 else '')
-         + "\n\n¿Nos ayudan, por favor, a revisarlos y a confirmarnos cuándo quedan despachados? Si alguno tiene una novedad (stock, dirección o transportadora), "
-         "nos cuentan y lo resolvemos de inmediato. Muchas gracias por el apoyo.")
-if OSCAR: texto += f"\n\nOscar, quedamos atentos a tu confirmación."
+         + "\n\n¿Me ayudan a revisarlos y me cuentan cuándo quedan despachados? Si alguno tiene una novedad (stock, dirección o transportadora), "
+         "me dicen por aquí y lo resolvemos de una. ¡Mil gracias por el apoyo, equipo! 💪")
+if OSCAR: texto += f"\n\nOscar, quedo atento a tu confirmación 🙌 Y si me responden este mensaje, les contesto por aquí mismo."
 print(texto)
 grupos = json.load(open(f'{W}/grupos.json')) if os.path.exists(f'{W}/grupos.json') else []
 if not any(re.search(GRUPO, g.get('nombre', ''), re.I) for g in grupos):

@@ -6,6 +6,39 @@
 import json, os, sys, time, urllib.request, collections
 p = json.load(sys.stdin)
 R = '/home/user/vision360-ui-kit/toro-verde/robot-despacho'
+# Ronald 8-12: en el grupo de Supli conversa el ROBOT DE DESPACHOS de CDR con la bodega: se presenta como el robot, «bien bacano»,
+# reacciona como una persona, con cerebro. Solo habla de despachos (nunca ventas, plata ni datos internos de la empresa).
+if p.get('modo') == 'supli':
+    import re
+    ids = list(dict.fromkeys(re.findall(r'\b(9\d{7}|1\d{8})\b', (p.get('pregunta') or '') + ' ' + (p.get('contexto') or ''))))
+    ped = {}
+    for f in ('hoy30.json', 'hoy10.json', 'hoy.json'):
+        try:
+            for o in json.load(open(f'/tmp/dropi/{f}')): ped[str(o['id'])] = o
+        except Exception: pass
+    info = '\n'.join(f"Pedido {i}: estado {ped[i]['status']}, cliente {(ped[i].get('name') or '').split(' ')[0]}, {ped[i].get('city')}, creado {ped[i]['created'][:10]}"
+                     if i in ped else f'Pedido {i}: no lo tengo en la lectura de hoy' for i in ids[:15])
+    try:
+        sys.path.insert(0, R); import cerebro_comun as _c; base = _c.system_prompt('despachos')
+    except Exception: _c = None; base = ''
+    sis = (base + "\n\nAhora estás en el grupo de WhatsApp con la bodega Supli. Eres «el Robot de Despachos de CDR» 🤖📦: así te presentas, con orgullo y buen humor, "
+           "bien bacano pero profesional. Hablas como una persona del equipo que reacciona a lo que le dicen: agradeces, celebras cuando despachan, "
+           "preguntas con amabilidad, y si algo no cuadra lo dices con respeto. Máximo 4 líneas, español colombiano natural, 1 o 2 emojis como mucho. "
+           "SOLO hablas de despachos: estado de pedidos, guías, novedades de bodega. Nunca das ventas, plata, clientes completos ni datos internos. "
+           "Si te piden algo que no sabes, dices que lo revisas con el equipo de CDR y avisas aquí.")
+    usr = ((f"Te están respondiendo a este mensaje tuyo:\n«{p['contexto'][:800]}»\n\n" if p.get('contexto') else '')
+           + f"{p.get('quien') or 'Alguien de Supli'} escribe: {p.get('pregunta', '')}" + (f"\n\nDATOS DE LOS PEDIDOS QUE MENCIONA:\n{info}" if info else ''))
+    try:
+        req = urllib.request.Request('https://api.openai.com/v1/chat/completions', method='POST', headers={'Authorization': 'Bearer x', 'Content-Type': 'application/json'},
+            data=json.dumps({'model': 'gpt-4o-mini', 'temperature': 0.6, 'max_tokens': 220, 'messages': [{'role': 'system', 'content': sis}, {'role': 'user', 'content': usr}]}).encode())
+        r = json.loads(urllib.request.urlopen(req, timeout=60).read())['choices'][0]['message']['content'].strip()
+    except Exception:
+        r = '¡Gracias por la respuesta! 🙌 Lo reviso con el equipo de CDR y les confirmo por aquí.'
+    if _c: r = _c.filtrar(r)
+    os.makedirs('/tmp/wa/salida', exist_ok=True)
+    json.dump({'grupo': p.get('grupo'), 'texto': r, 'mencionar': [p['quien_num']] if p.get('quien_num') else []},
+              open(f'/tmp/wa/salida/{int(time.time()*1000)}_supli_resp.json', 'w'), ensure_ascii=False)
+    print('RESPONDIDO_SUPLI', r[:120]); sys.exit()
 def leer(f, d=None):
     try: return json.load(open(f))
     except Exception: return d
