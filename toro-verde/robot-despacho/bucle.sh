@@ -18,16 +18,22 @@ while true; do
   # Ronald 26-11: «el CAS es prioridad, automático, sin consumo agresivo de tokens»: agente del CAS en código cada 2 h de 8 a. m. a 6 p. m.
   # Ronald 30-11: «CAS conversar con transportadoras debe ser constante para responderles», pero sin frenar al confirmador:
   # Ronald 30-11: «unas veces al día y que no tarde tanto»: 9 a. m., 1 p. m. y 5 p. m., máx. 15 casos y 15 min, EN SEGUNDO PLANO (el bucle sigue confirmando) y nunca dos a la vez (flock).
-  if { [ "$H" -eq 9 ] || [ "$H" -eq 13 ] || [ "$H" -eq 17 ]; } && [ "$(cat /tmp/dropi/cas_auto.hora 2>/dev/null)" != "$(date +%F)-$H" ]; then
+  if [ "$(TZ=America/Bogota date +%u)" != 7 ] && { [ "$H" -eq 9 ] || [ "$H" -eq 13 ] || [ "$H" -eq 17 ]; } && [ "$(cat /tmp/dropi/cas_auto.hora 2>/dev/null)" != "$(date +%F)-$H" ]; then
     echo "$(date +%F)-$H" > /tmp/dropi/cas_auto.hora
     (setsid flock -n /tmp/dropi/cas.lock bash -c "cd /tmp/dropi && cp $R/cas_auto.py $R/cas_hilos.js . && timeout 600 node cas_bandeja.js >/dev/null 2>&1 && python3 -I $R/cas_conversar.py >/dev/null 2>&1 && timeout 900 python3 -I cas_auto.py --enviar --max 15 >> /tmp/robot/cas_auto.log 2>&1" </dev/null >/dev/null 2>&1 &)
   fi
   # Rastreo humanizado al cliente (sin IA)
   # Ronald 26-11: Lucid ya avisa por estado; rastreo.py solo INSISTE (2 y 4 días en oficina sin que el cliente responda).
-  if [ "$H" -ge 7 ] && [ "$H" -lt 20 ]; then (cd /tmp/dropi && cp $R/dropi/oficina_desde.js . && timeout 1500 python3 -I $R/rastreo.py --enviar >> /tmp/robot/rastreo.log 2>&1); fi
+  if [ "$(TZ=America/Bogota date +%u)" != 7 ] && [ "$H" -ge 7 ] && [ "$H" -lt 20 ]; then (cd /tmp/dropi && cp $R/dropi/oficina_desde.js . && timeout 1500 python3 -I $R/rastreo.py --enviar >> /tmp/robot/rastreo.log 2>&1); fi
   # Ronald 26-11: WhatsApp del equipo (310 846 7560, grupo «Comprobantes de Pago CDR»): si el servidor se reinició, se vuelve a encender solo
   cp $R/abonos.py /tmp/wa/ 2>/dev/null
   # Ronald 26-11: todo comprobante sin confirmar va al grupo; el equipo aprueba y el robot despacha (abonos.py)
+  # Ronald 8-12: cliente con muchas devoluciones que rechaza el anticipo → se cancela 6 h después; sin nada positivo → 48 h (la IA lee el chat).
+  if [ "$H" -ge 6 ] && [ "$H" -lt 21 ]; then (cd /tmp/dropi && cp $R/cancelar_devol.js . && timeout 900 python3 -I $R/cancelar_anticipo.py --enviar >> /tmp/robot/cancelar_anticipo.log 2>&1); fi
+  # Ronald 8-12: a las 4:30 p. m. (lun-vie) reporte formal al grupo de Supli con los pedidos quietos en bodega.
+  if [ "$H" -eq 16 ] && [ "$(TZ=America/Bogota date +%M)" -ge 30 ] && [ "$(cat /tmp/dropi/supli.dia 2>/dev/null)" != "$(date +%F)" ]; then
+    (cd /tmp/dropi && timeout 300 python3 -I $R/despachos_supli.py --enviar >> /tmp/robot/despachos_supli.log 2>&1); date +%F > /tmp/dropi/supli.dia
+  fi
   if [ "$H" -ge 6 ] && [ "$H" -lt 21 ] && [ -f /tmp/wa/auth/creds.json ]; then timeout 600 python3 -I $R/comprobantes_pend.py --enviar >> /tmp/robot/comprobantes.log 2>&1; (cd /tmp/wa && timeout 300 python3 -I abonos.py --enviar >> /tmp/robot/comprobantes.log 2>&1); fi
   if [ -f /tmp/wa/auth/creds.json ] && ! kill -0 $(cat /tmp/wa/vigilante.pid 2>/dev/null) 2>/dev/null; then (cp $R/whatsapp/wa_grupo.js $R/whatsapp/wa_vigilante.sh /tmp/wa/ && setsid nohup bash /tmp/wa/wa_vigilante.sh >/dev/null 2>&1 < /dev/null &); fi
   python3 -I $R/salud.py >/dev/null 2>&1

@@ -6,6 +6,8 @@ Antes de trabajar, lee:
 - `toro-verde/ESTADO.md`: dónde vamos y qué sigue.
 - `toro-verde/docs/maquina-creativa-ugc.md`: plan completo de la Máquina Creativa (11 módulos, 7 fases).
 - `toro-verde/docs/recompra-lucid-bot.md`: ADN de marca y flujo de recompra en Lucid Bot (días 0 a 90).
+- `toro-verde/docs/cerebro-agente.md`: cómo piensa todo agente (razonar paso a paso, memoria, criterio y empatía, herramientas). Ronald 8-12.
+- Robot de confirmación: skill `robot-confirmacion-toro-verde` (cómo volver a montarlo si se daña el sistema).
 
 Reglas de marca que nunca se rompen:
 - Nunca usar "orgánico", "ecológico", "natural", "sin veneno", "no tóxico", ni mencionar ICA o precios en anuncios.
