@@ -363,3 +363,5 @@ Taloneras 9 % (11) · Paraguas 0 % (11) · Chaleco 0 % (7).
 - «Beneficio adicional» aparece en 93 chats: viene de otros flujos de Lucid (inactividad o remarketing), que no se pueden editar por la API.
 - 2026-12-08 10:07 a. m.: envío A/B de 235 (casino 117, fuente 118), 0 fallos. Ayer (7-dic): fuente 4 pedidos ($430.900), casino 3 ($305.700). Acumulado sin duplicados: fuente 22 ($2.482.120), casino 21 ($2.343.030); total 43 pedidos y $4.825.150.
 - 2026-12-08 4:07 p. m.: envío A/B de 88 (casino 44, fuente 44), 0 fallos. Hoy: casino 2 pedidos ($199.800), fuente 2 ($185.800). Acumulado sin duplicados: fuente 24 ($2.667.920), casino 23 ($2.542.830); total 47 pedidos y $5.210.750.
+
+- 9-dic 10:07 a. m. (Bogotá): envío mitad. 233 enviados (fuente 117, casino 116), 0 fallos, 47 excluidos por haber comprado. Acumulado A/B desde 1-dic: casino 1.918 recibieron, 23 pidieron (6 con premio); fuente 1.926, 25 pidieron (7 con premio). Plata sin duplicados: fuente 24 pedidos $2.667.920, casino 24 pedidos $2.671.830. Empate.
