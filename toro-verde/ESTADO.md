@@ -1435,3 +1435,7 @@ Carpeta Flujos / Recompra, 20 flujos, todos con Estado y Bandeja de Entrada ence
   - Nelson Mejía (Puerto Boyacá, 1 litro, $99.000)
   - Guillermo Cardona (Casabianca, 2 litros, $169.000)
 - Hoy van 6 pedidos con el mismo error («discount_percentage» vacío). Hay que arreglar el flujo en Lucid Sales.
+
+### 9-12 · Casino 10 a. m.
+- Se envió a 14 personas sin fallos y quedaron etiquetadas. Se saltaron 27 en proceso de compra.
+- Ventas del casino hoy: 10 pedidos, $1.570.000, de la meta de $3,5 M (45 %).
