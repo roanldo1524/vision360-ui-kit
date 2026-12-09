@@ -3,7 +3,7 @@ import json, os, time, urllib.request, urllib.parse, datetime
 FLUJO_ACLARAR, CAMPO_DATO2 = '1795794788926', '608743'  # plantilla aclarar_dato_pedido_tv (Ronald 27-11) y campo «Robot dato 2»
 os.chdir(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 K = open('lucidbot.key').read().strip(); REG = '/tmp/dropi/aclaraciones.json'
-reg = json.load(open(REG)) if os.path.exists(REG) else {}
+reg = json.load(open(REG)) if os.path.exists(REG) and os.path.getsize(REG) else {}  # 9-12: archivo vacío desde el 7-12 rompía la vuelta
 h = datetime.datetime.now(datetime.timezone(datetime.timedelta(hours=-5))).hour
 if not 7 <= h < 21: print('ACLARAR fuera de horario'); raise SystemExit
 det = {d['id']: d for d in json.load(open('/tmp/dropi/detalle.json')) if d.get('id')}
