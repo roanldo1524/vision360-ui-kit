@@ -28,10 +28,10 @@ type L = { sku: string; pack?: number; fixed?: number; title: string; category: 
 
 const EXPLO = "Accesorios para Vehículos > Iluminación > Exploradoras";
 const L: L[] = [
-  { sku: "DROPI-2369870-", pack: 2, fixed: 99900, title: "Par Pepinos Tipo Sol 12v 24v Led Camión Furgón Tractomula",
+  { sku: "DROPI-2369870-", pack: 2, fixed: 99900, title: "Par Pepinos Tipo Sol Proyector Piso 12v 24v Camión Furgón",
     category: "Accesorios para Vehículos > Iluminación > Luces laterales", variantLabel: "Color de la luz",
-    hook: "Dale a tu camión o furgón ese look que se ve desde lejos: par de pepinos tipo sol que funcionan en 12 y 24 voltios.",
-    bullets: ["Sirven para 12v y 24v: camión, furgón, tractomula, bus o camioneta", "Vienen en PAR: 2 unidades del mismo color", "8 colores: azul, hielo, morado, rosado, rojo, blanco, naranja y verde", "Más visibilidad y presencia en carretera de noche"],
+    hook: "Haz que tu camión brille donde pase: estos pepinos tipo sol proyectan en el piso un sol de rayos de luz que se ve espectacular de noche.",
+    bullets: ["Proyectan en el piso un sol de rayos de luz", "Se instalan debajo del chasis o la defensa, apuntando hacia el piso", "Funcionan en 12v y 24v: camión, furgón, tractomula, bus o camioneta", "Vienen en PAR: 2 unidades del mismo color", "8 colores: azul, hielo, morado, rosado, rojo, blanco, naranja y verde"],
     includes: "2 pepinos tipo sol del color que elijas.", photo: {} },
   { sku: "DROPI-2097363-2026091", title: "Par Exploradoras Led Slim 4 Lupas Con Regulador Moto Carro",
     category: EXPLO, hook: "Ilumina el camino como debe ser: par de exploradoras slim de alta gama, 4 lupas, con regulador de intensidad.",
@@ -54,7 +54,7 @@ const L: L[] = [
     category: "Accesorios para Motos > Seguridad > Alarmas",
     hook: "Duerme tranquilo: alarma para moto con encendido a distancia.",
     bullets: ["Enciende tu moto a distancia", "Sirena incluida", "2 controles remotos", "Kit completo con cableado"],
-    includes: "Central, sirena, 2 controles y cableado (según foto).", check: "Confirmar contenido exacto y voltaje.", photo: {} },
+    includes: "Central, sirena, 2 controles y cableado.", check: "Confirmar contenido exacto y voltaje.", photo: {} },
   { sku: "DROPI-2168949", title: "Kit Exploradoras Led Con Ojo De Diablo Para Moto U50",
     category: EXPLO, hook: "Luz blanca potente y ojo de diablo rojo: el look más agresivo para tu moto.",
     bullets: ["Kit de exploradoras con ojo de diablo", "Abrazaderas para montar en la moto", "Viene en PAR"],
@@ -94,7 +94,7 @@ const L: L[] = [
     category: "Accesorios para Motos > Seguridad > Alarmas",
     hook: "Tu control vibra si alguien toca tu moto: alarma de doble vía con encendido a distancia.",
     bullets: ["Doble vía: el control te avisa", "Encendido a distancia", "Modo búsqueda y modo silencioso", "Se apaga si intentan robarla", "Hasta 200 metros de señal"],
-    includes: "Central, sirena, controles y cableado (según foto).", photo: {} },
+    includes: "Central, sirena, controles y cableado.", photo: {} },
   { sku: "DROPI-666665", title: "Exploradoras Calavera Led Dual Color Para Moto Custom",
     category: EXPLO, hook: "Exploradoras en forma de calavera: imposible no mirar tu moto.",
     bullets: ["Diseño calavera", "Dual color", "Para moto"],
@@ -107,12 +107,12 @@ const L: L[] = [
     category: "Accesorios para Vehículos > Audio > Radios",
     hook: "Música para cada viaje: radio 1 DIN con USB y control remoto.",
     bullets: ["1 DIN", "Radio FM, USB y MP3", "Bluetooth", "Incluye control remoto y arnés"],
-    includes: "Radio, control remoto, cables y manual (según foto).", check: "Confirmar Bluetooth.", photo: {} },
+    includes: "Radio, control remoto, cables y manual.", check: "Confirmar Bluetooth.", photo: {} },
   { sku: "DROPI-1948669", title: "Kit 3 Cornetas De Aire Con Compresor Camión Carro Moto",
     category: "Accesorios para Vehículos > Pitos y bocinas",
     hook: "Que te escuchen en carretera: 3 cornetas de aire con su compresor.",
     bullets: ["3 cornetas", "Compresor incluido", "Con manguera, relé y tornillería"],
-    includes: "3 cornetas, compresor, manguera, relé y accesorios (según foto).", check: "Confirmar voltaje (12v/24v).", photo: {} },
+    includes: "3 cornetas, compresor, manguera, relé y accesorios.", check: "Confirmar voltaje (12v/24v).", photo: {} },
   { sku: "DROPI-1065501", title: "Par Exploradoras Led 4 Lupas Aluminio Blanca Ámbar Moto",
     category: EXPLO, hook: "Cuerpo de aluminio y 4 lupas: exploradoras hechas para trabajar duro.",
     bullets: ["4 lupas por exploradora", "Carcasa de aluminio", "Luz blanca y ámbar", "Viene en PAR"],
@@ -125,8 +125,7 @@ const L: L[] = [
 
 // Solo productos con stock alto Y ventas comprobadas en Dropi (Dropkiller, 8-dic-2026): unidades vendidas en total / últimos 30 días.
 const DEMAND: Record<string, [number, number]> = {
-  "DROPI-2369870-": [42, 42], "DROPI-2097363-2026091": [1206, 0], "DROPI-2097363-2026089": [1206, 0],
-  "DROPI-1619353": [3525, 15], "DROPI-2029974": [1587, 113], "DROPI-2138449": [1103, 750],
+  "DROPI-2369870-": [42, 42],   "DROPI-1619353": [3525, 15], "DROPI-2029974": [1587, 113], "DROPI-2138449": [1103, 750],
   "DROPI-1772055": [838, 55], "DROPI-1065367": [585, 0], "DROPI-2168949": [482, 30], "DROPI-2091611": [241, 0],
 };
 const ACTIVE = L.filter((l) => l.sku in DEMAND);

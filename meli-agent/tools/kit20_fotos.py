@@ -14,6 +14,7 @@ OUT = "fotos-kit20"
 F = "/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf"
 FB = "/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf"
 ACC = (45, 91, 215)
+AMB = (255, 176, 32)
 os.makedirs(OUT, exist_ok=True)
 for f in os.listdir(OUT):
     os.remove(os.path.join(OUT, f))
@@ -49,31 +50,32 @@ def wrap(d, text, font, width):
     return lines + [cur]
 
 
-def card(photo, title, items, foot=None):
-    c = Image.new("RGB", (1200, 1200), "white")
+def card(bg, title, items, foot=None):
+    """Ficha oscura: escena de fondo arriba, degradado a negro, texto blanco grande."""
+    c = bg.convert("RGB").resize((1200, 1200), Image.LANCZOS)
+    grad = Image.new("L", (1200, 1200))
+    gd = ImageDraw.Draw(grad)
+    for y in range(1200):
+        gd.line([(0, y), (1200, y)], fill=int(max(0, min(235, (y - 330) * 0.62))))
+    c = Image.composite(Image.new("RGB", (1200, 1200), (8, 8, 10)), c, grad)
     d = ImageDraw.Draw(c)
-    p = photo.copy()
-    p.thumbnail((1100, 520))
-    c.paste(p, ((1200 - p.width) // 2, 40))
-    y = 600
-    ft, fi = ImageFont.truetype(FB, 52), ImageFont.truetype(F, 40)
-    for line in wrap(d, title, ft, 1080):
-        d.text((60, y), line, font=ft, fill=(20, 20, 20))
-        y += 64
-    y += 14
+    ft, fi = ImageFont.truetype(FB, 58), ImageFont.truetype(F, 42)
+    lines_t = wrap(d, title, ft, 1080)
+    y = 1200 - 110 - 30 - len(lines_t) * 70 - sum(len(wrap(d, it, fi, 1000)) * 54 + 14 for it in items) - 30
+    for line in lines_t:
+        d.text((60, y), line, font=ft, fill="white")
+        y += 70
+    y += 24
     for it in items:
-        lines = wrap(d, it, fi, 1000)
-        d.ellipse((62, y + 14, 84, y + 36), fill=ACC)
-        for ln in lines:
-            if y > 1080:
-                break
-            d.text((110, y), ln, font=fi, fill=(40, 40, 40))
-            y += 52
-        y += 10
-    if foot:
-        d.rectangle((0, 1110, 1200, 1200), fill=ACC)
-        ff = ImageFont.truetype(FB, 44)
-        d.text(((1200 - d.textlength(foot, font=ff)) / 2, 1130), foot, font=ff, fill="white")
+        d.text((60, y), "✔", font=ImageFont.truetype(FB, 42), fill=AMB)
+        for ln in wrap(d, it, fi, 1000):
+            d.text((115, y), ln, font=fi, fill=(235, 235, 235))
+            y += 54
+        y += 14
+    foot = foot or "ENVÍO GRATIS  ·  GARANTÍA 30 DÍAS"
+    d.rectangle((0, 1090, 1200, 1200), fill=AMB)
+    ff = ImageFont.truetype(FB, 46)
+    d.text(((1200 - d.textlength(foot, font=ff)) / 2, 1118), foot, font=ff, fill=(15, 15, 15))
     return c
 
 
@@ -86,19 +88,32 @@ for k in K:
     crops = [raw.crop(box(raw, c)) for c in ph.get("crop", [])] or [raw]
     main = crops[0]
     shots = [square(main)]
-    W, H = main.size
-    shots.append(square(main.crop((int(W * .2), int(H * .2), int(W * .8), int(H * .8))), pad=0))
     for extra in crops[1:]:
         shots.append(square(extra))
-    bullets = [l[2:] for l in k["description"].split("\n") if l.startswith("• ")]
-    shots.append(card(main, k["title"], bullets[:5]))
-    inc = next(l for l in k["description"].split("\n") if l.startswith("📦"))[len("📦 INCLUYE: "):]
-    shots.append(card(main, "¿Qué recibes?", [inc, "Envío gratis a toda Colombia", "Garantía de 30 días por defectos de fábrica", "Respondemos tus preguntas rápido"], "ENVÍO GRATIS"))
     names = []
     for i, s in enumerate(shots[:6]):
         fn = f"{k['n']:02d}-{i + 1}.jpg"
         s.save(os.path.join(OUT, fn), quality=88)
         names.append(fn)
-    k["photos"] = names
+    sku = k["variants"][0]["sku"]
+    sku = sku if k["variants"][0]["label"] == "Único" else "-".join(sku.split("-")[:2])
+    gpt = sorted(f for f in os.listdir("fotos-gpt") if f.startswith(sku + "-"))
+    for g in gpt:
+        fn = f"{k['n']:02d}-g{g[-5]}.jpg"
+        Image.open(os.path.join("fotos-gpt", g)).save(os.path.join(OUT, fn), quality=90)
+    gnames = [f"{k['n']:02d}-g{g[-5]}.jpg" for g in gpt]
+    sceneA = Image.open(os.path.join("fotos-gpt", gpt[0])) if gpt else square(main)
+    bg2 = Image.open(os.path.join("fotos-gpt", gpt[-1])) if gpt else square(main)
+    bullets = [l[2:] for l in k["description"].split("\n") if l.startswith("• ")]
+    inc = next(l for l in k["description"].split("\n") if l.startswith("📦"))[len("📦 INCLUYE: "):]
+    for j, cimg in enumerate([card(sceneA, k["title"], bullets[:4]), card(bg2, "¿Qué recibes?", [inc, "Envío gratis a toda Colombia", "Garantía de 30 días por defectos de fábrica"])]):
+        fn = f"{k['n']:02d}-f{j + 1}.jpg"
+        cimg.save(os.path.join(OUT, fn), quality=88)
+        names.append(fn)
+    if k["n"] == 1:  # pepino: la portada es el sol proyectado en el piso
+        names = gnames + names
+    else:
+        names = names[:1] + gnames + names[1:]
+    k["photos"] = names[:8]
     print(k["n"], len(names), file=sys.stderr)
 json.dump(K, open("data/kit20.json", "w"), ensure_ascii=False, indent=1)
