@@ -1411,3 +1411,8 @@ Carpeta Flujos / Recompra, 20 flujos, todos con Estado y Bandeja de Entrada ence
 - Se envió a 297 personas sin fallos. Se saltaron 37 en proceso de compra y 93 que ya compraron. Las 297 quedaron con la etiqueta CASINO ENVIADO.
 - Ventas del casino hoy: 3 pedidos, $467.000, frente a la meta de $3,5 M.
 - El 8-12 cerró en 15 pedidos y $3.811.000 (pasó la meta).
+
+### 9-12 · Vigía de pedidos 7:41 a. m.
+- Martín Enríquez Tulcán (El Tablón de Gómez, galón, $269.000): falló por un campo de descuento vacío. Se corrigió, se subió a Sales y ya está en Dropi (100174437).
+- Hipólito Murcia (Florencia, 2 litros, $169.000): falló porque el bot puso un «Producto 2» que no existe. No estaba en Dropi; se reenvió a mano y quedó ok:true en Sales.
+- Las reglas del bot siguen bien.
