@@ -59,16 +59,27 @@ def lista(items, con_guia):
     return '\n'.join(f"{n}. {o['id']}" + (f" · guía {gu}" if con_guia and gu else '') + (f" ({dc.title()})" if con_guia and dc else '') + f" · {int(hh // 24) or 1} d"
                       for n, (hh, o, gu, dc) in enumerate(items[:40], 1))
 saludo = 'Buenas tardes' if ahora.hour >= 12 else 'Buenos días'
-partes = [f"¡{saludo}, equipo Supli! 👋 Les habla el Robot de Despachos de CDR 🤖📦, el que le hace seguimiento a cada pedido de Toro Verde. "
-          f"Hoy tengo {len(quietos)} pedidos con más de un día hábil en bodega:"]
+# Ronald 9-12: «preséntate UNA sola vez, no en todo mensaje, y habla con ellos como humano». La presentación sale solo la primera vez.
+PRES = f'{W}/supli_presentado'
+presentado = os.path.exists(PRES) or os.path.exists(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'datos', 'supli_presentado'))
+import random
+if presentado:
+    intro = random.choice([f"{saludo}, equipo 👋 Les paso cómo vamos con los despachos de hoy, quedan {len(quietos)} pedidos quietos en bodega:",
+                           f"{saludo}, ¿cómo van? Les comparto los {len(quietos)} pedidos que siguen en bodega:",
+                           f"{saludo}, equipo. Estos son los {len(quietos)} pedidos que todavía no han salido:"])
+else:
+    intro = (f"¡{saludo}, equipo Supli! 👋 Les habla el Robot de Despachos de CDR 🤖📦, el que le hace seguimiento a cada pedido de Toro Verde. "
+             f"Hoy tengo {len(quietos)} pedidos con más de un día hábil en bodega:")
+partes = [intro]
 if grupos_est['PENDIENTE']:
     partes.append(f"\n*PENDIENTES, sin guía ({len(grupos_est['PENDIENTE'])}):*\n" + lista(grupos_est['PENDIENTE'], False))
 if grupos_est['PREPARADO PARA TRANSPORTADORA']:
     partes.append(f"\n*PREPARADOS PARA TRANSPORTADORA ({len(grupos_est['PREPARADO PARA TRANSPORTADORA'])}):*\n" + lista(grupos_est['PREPARADO PARA TRANSPORTADORA'], True))
-partes.append("\n(d = días hábiles en bodega)\n¿Me ayudan a revisarlos y me cuentan cuándo quedan despachados? Si alguno tiene una novedad (stock, dirección o transportadora), "
-              "me dicen por aquí y lo resolvemos de una. ¡Mil gracias, equipo! 💪")
+partes.append("\n(d = días hábiles en bodega)\n" + random.choice(["¿Me ayudan a revisarlos y me cuentan cuándo salen? Si alguno tiene novedad, me dicen y lo resolvemos. ¡Gracias! 💪",
+              "Si alguno tiene novedad (stock, dirección o transportadora) me avisan por aquí. Mil gracias 🙌",
+              "Me cuentan cuándo quedan despachados, porfa. ¡Gracias, equipo!"]))
 texto = '\n'.join(partes)
-if OSCAR: texto += f"\n\nOscar, quedo atento a tu confirmación 🙌 Y si me responden este mensaje, les contesto por aquí mismo."
+if OSCAR: texto += "\n\nOscar, quedo atento 🙌" + ("" if presentado else " Y si me responden este mensaje, les contesto por aquí mismo.")
 print(texto)
 grupos = json.load(open(f'{W}/grupos.json')) if os.path.exists(f'{W}/grupos.json') else []
 if not any(re.search(GRUPO, g.get('nombre', ''), re.I) for g in grupos):
@@ -76,4 +87,5 @@ if not any(re.search(GRUPO, g.get('nombre', ''), re.I) for g in grupos):
 if ENVIAR:
     os.makedirs(f'{W}/salida', exist_ok=True)
     json.dump({'grupo': GRUPO, 'texto': texto, 'mencionar': [OSCAR] if OSCAR else []}, open(f'{W}/salida/{int(time.time()*1000)}_supli.json', 'w'), ensure_ascii=False)
+    open(PRES, 'w').write(time.strftime('%F'))
     print('DESPACHOS_SUPLI enviado', len(quietos))
