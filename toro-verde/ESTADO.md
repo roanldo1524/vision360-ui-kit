@@ -1497,3 +1497,4 @@ Carpeta Flujos / Recompra, 20 flujos, todos con Estado y Bandeja de Entrada ence
 - Recordatorio con urgencia a 177 personas que recibieron el casino y no han pedido (0 fallas).
 - Día cerrado: 22 ventas, $4.205.000 (meta $3,5 M: 120 %).
 - Aprendizaje: el mensaje 2 vende 1,9 % frente a 0,7 % del mensaje 1, y ahora pesa 1,39 frente a 0,61. Por hora, la de las 7 a. m. trae más ventas (11 de 847 enviados, 1,3 %).
+- 9-12 8:20 p. m. MEDICIÓN: entraron 101; el robot confirmó 65 (64 % de lo que entró), persona 27, sin confirmar 1, cancelados 8. Entrega semana 49: robot 98 % (461/7), persona 97 % (231/6). Motivos que más frenan lo que luego aprobó una persona: «otro» 72, recibe poco 50, flete sobre el tope 26, sin «confirmar» 20, forma de pago 15. Bajó vs 8-12 (76 %) por el servidor apagado en la mañana y Karen confirmando a mano.
