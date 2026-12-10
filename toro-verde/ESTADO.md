@@ -1501,3 +1501,7 @@ Carpeta Flujos / Recompra, 20 flujos, todos con Estado y Bandeja de Entrada ence
 
 ### 9-12, 8:41 p. m. — Vigilancia de pedidos
 - Subieron a Lucid Sales: Dídimo Quinayas Jiménez (galón, Popayán) y Jhoana Mora (litro, Arauquita; no estaba en Dropi, subió al 3.er reenvío a mano). Las dos por el error del descuento. Reglas del bot OK.
+
+### 10-12, 7 a. m. — Casino
+- Enviado a 247 personas (0 fallas, todas con etiqueta CASINO ENVIADO). Se saltaron 37 en proceso de compra y 143 que ya compraron.
+- Ventas del casino hoy hasta las 7:30 a. m.: 2, $268.000 (meta del día $3,5 M).
