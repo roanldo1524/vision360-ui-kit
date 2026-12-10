@@ -1492,3 +1492,8 @@ Carpeta Flujos / Recompra, 20 flujos, todos con Estado y Bandeja de Entrada ence
 
 ### 9-12, 7:41 p. m. — Vigilancia de pedidos
 - Subieron a Lucid Sales 3 pedidos atascados por el error del descuento: José Carranza, Pablo Rivera y Jhon Fredi Ordóñez (1 litro cada uno). Reglas del bot OK.
+
+### 9-12, 8 p. m. — Casino
+- Recordatorio con urgencia a 177 personas que recibieron el casino y no han pedido (0 fallas).
+- Día cerrado: 22 ventas, $4.205.000 (meta $3,5 M: 120 %).
+- Aprendizaje: el mensaje 2 vende 1,9 % frente a 0,7 % del mensaje 1, y ahora pesa 1,39 frente a 0,61. Por hora, la de las 7 a. m. trae más ventas (11 de 847 enviados, 1,3 %).
