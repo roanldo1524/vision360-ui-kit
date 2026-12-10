@@ -19,3 +19,6 @@
 - 2026-12-09-3: la broca del café (entra por el ombligo, túneles y huevos, pasilla; machos que no vuelan ni salen del grano, ~10 hembras por macho; 3 soluciones: cosechar maduro/sobremaduro/seco, recoger los del suelo, revisar y pedir asesoría) · PLAGA + solución, REMOTION 4K
 - 2026-12-09-4: lo que hay debajo de una mata (centeno de Dittmer 1937: >600 km de raíces y >10.000 km de pelitos; 3 consejos: no apretar suelo mojado, no encharcar, trasplantar con pan de tierra) · suelo/planta, REMOTION 4K
 - 2026-12-09-5: 3 secretos del gallo (reloj interno, el jefe canta primero, se le tapa parte del oído al cantar) · fuera del nicho, REMOTION 4K
+- 2026-12-10-1: la gota de la papa no es un hongo (oomiceto *Phytophthora*, Irlanda 1845, frío + humedad, polvito blanco en el envés, pudre tubérculos; 3 soluciones: semilla sana y variedades resistentes, arrancar guachas y residuos + aporque, revisar en lluvias + asesoría) · ENFERMEDAD + solución, REMOTION 4K
+- 2026-12-10-2: la urea que se va al aire (ureasa → amonio → amoníaco; peor con calor, viento, suelo apenas húmedo y rastrojo; tápela, antes de lluvia suave o riego, no sobre rastrojo ni horas calientes) · suelo, REMOTION 4K
+- 2026-12-10-3: la vaca no tiene 4 estómagos (uno con 4 partes, rumen >100 L, microbios, rumia ~8 h, >100 L de saliva) · fuera del nicho, REMOTION 4K

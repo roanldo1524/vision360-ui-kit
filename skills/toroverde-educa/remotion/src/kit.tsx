@@ -341,3 +341,27 @@ export const Seguir: React.FC<{t0: number; t1: number}> = ({t0, t1}) => {
     </AbsoluteFill>
   );
 };
+
+/* ---------- «¡ESPERE!»: señal de PARE que interrumpe la creencia del gancho (aprendizaje 10-12: error común + interrupción) ---------- */
+export const Pare: React.FC<{tl: Timeline; y?: number; txt?: string}> = ({tl, y = 1120, txt = "¡ESPERE!"}) => {
+  const t = useT();
+  const w = tl.words.find((x) => /^¡?espere/i.test(x.w));
+  if (!w) return null;
+  const lt = t - w.t + .05;
+  if (lt < 0 || lt > 1.5) return null;
+  const s = sp(t, w.t - .05, 7, 260), out = P(lt, 1.15, 1.5), sh = Math.sin(lt * 70) * 10 * Math.exp(-lt * 5);
+  const oct = Array.from({length: 8}, (_, k) => {const a = Math.PI / 8 + k * Math.PI / 4; return `${Math.cos(a) * 250},${Math.sin(a) * 250}`;}).join(" ");
+  return (
+    <AbsoluteFill style={{pointerEvents: "none", background: `rgba(10,0,0,${.45 * (1 - out) * clamp01(lt * 6)})`}}>
+      <svg width={1080} height={1920} style={{position: "absolute"}}>
+        {Array.from({length: 16}, (_, k) => {const a = k / 16 * Math.PI * 2, u = clamp01(lt * 2.5);
+          return <line key={k} x1={540 + Math.cos(a) * (280 + u * 120)} y1={y + Math.sin(a) * (280 + u * 120)} x2={540 + Math.cos(a) * (300 + u * 360)} y2={y + Math.sin(a) * (300 + u * 360)}
+            stroke="#fff" strokeWidth={10} strokeLinecap="round" opacity={(1 - u) * .8} />;})}
+        <g transform={`translate(${540 + sh},${y}) scale(${s * (1 + out * .5)}) rotate(${(1 - s) * 25})`} opacity={1 - out}>
+          <polygon points={oct} fill="#E3202F" stroke="#fff" strokeWidth={22} style={{filter: "drop-shadow(0 20px 40px rgba(0,0,0,.6))"}} />
+          <text y={34} fontFamily={FONT} fontWeight={900} fontSize={96} fill="#fff" textAnchor="middle" letterSpacing={-2}>{txt}</text>
+        </g>
+      </svg>
+    </AbsoluteFill>
+  );
+};
