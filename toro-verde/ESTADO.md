@@ -1501,3 +1501,4 @@ Carpeta Flujos / Recompra, 20 flujos, todos con Estado y Bandeja de Entrada ence
 
 ### 9-12, 8:41 p. m. — Vigilancia de pedidos
 - Subieron a Lucid Sales: Dídimo Quinayas Jiménez (galón, Popayán) y Jhoana Mora (litro, Arauquita; no estaba en Dropi, subió al 3.er reenvío a mano). Las dos por el error del descuento. Reglas del bot OK.
+- 9-12 9:10 p. m.: Reporte de cierre enviado (125 pedidos aceptados $22,8 M; Dropi 101 $17,9 M; robot 69 de 101 = 68 %; equipo 54; cancelados 8; novedades abiertas 7; 25 quejas CAS). ALARMA: desde las 4:54 p. m. no entra NINGÚN pedido a Dropi; 28 pedidos que Lucid Sales dice «subido/actualizado correctamente» no llegan (igual que el 29-11: stock o conexión Lucid Sales → Dropi). Lo revisa Ronald en Lucid Sales / Dropi; si es stock, se migran con migrar_represados.py.

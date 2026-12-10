@@ -42,10 +42,10 @@
  "Líder de Tecnología": {
   "area": "Tecnología e innovación",
   "voz": "glassy",
-  "nuevo": "Lista diaria LLAMAR OFICINA para Karen: 54 paquetes con 6+ días en oficina ($9,98 M), con dirección y teléfono de la oficina.",
-  "mejoro": "El confirmador ya no deja pasar direcciones urbanas genéricas y las veredas van a oficina con aviso. El reporte nocturno muestra los paquetes en oficina sin reclamar (225 hoy).",
-  "problema": "225 paquetes en oficina sin reclamar ($43,7 M); el recordatorio automático sigue sin el sí de Ronald.",
-  "solucion": "Regla 80 «casa primero» lista para pegar en Lucid, y plantilla de recordatorio de oficina esperando el sí de Ronald.",
+  "nuevo": "Pedidos de Lucid trabados en «Error al subir»: ahora se reintentan hasta 7 días (antes 26 h) sin duplicar.",
+  "mejoro": "2 pedidos recuperados hoy ($438.000) que llevaban 4-5 días trabados.",
+  "problema": "6 pedidos fallan por un error nuevo de Lucid: descuento vacío ({{discount_percentage}}).",
+  "solucion": "Ronald cambia ese campo a 0 en el flujo de subida (guía en lucid-sales/error-descuento-subida.md); el robot los reintenta solo.",
   "fecha": "2026-12-07",
   "mejoró": "Antes nadie sabía a quién llamar primero; ahora 54 clientes ordenados por urgencia (45 con dirección exacta).",
   "solución": "Karen llama con la hoja de Drive y anota el resultado; falta el sí de Ronald a la plantilla de recordatorio."
