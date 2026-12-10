@@ -1517,3 +1517,4 @@ Carpeta Flujos / Recompra, 20 flujos, todos con Estado y Bandeja de Entrada ence
 ### 10-12, 8:41 a. m. — Vigilancia de pedidos
 - Subieron a Lucid Sales 3 pedidos atascados por el error del descuento: Juan Alberto Urrego (Urrao), Hilberto Álvarez (Palestina) y Faustino Rojas (Planadas), 1 litro cada uno. Reglas del bot OK.
 - La alerta de inventario de las 7:41 a. m. no se completó (se reinició el sistema).
+- 10-12 11:55 a. m.: La subida Lucid → Dropi volvió a funcionar hacia las 11:19 a. m. (estuvo caída desde el 9-12 4:54 p. m.; 89 pedidos represados). Confirmadas 7 dudas: Faustino Rojas, Rosa Gómez, Armando Valencia, José Ortega, Abelardo Gómez (Tame), Eliseo Mendoza, Fernando Parra (oficina Chigorodó).
