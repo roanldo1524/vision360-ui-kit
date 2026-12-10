@@ -1489,3 +1489,6 @@ Carpeta Flujos / Recompra, 20 flujos, todos con Estado y Bandeja de Entrada ence
 ### 9-12, 6:41 p. m. — Vigilancia de pedidos
 - Subieron a Lucid Sales 3 pedidos atascados por el error del descuento: Yeison Enrique Castillo Negrón (litro), Ignacio Velasco (litro) y Julián Mora (galón). Reglas del bot OK. El trafficker de las 6:12 p. m. no corrió (se reinició el sistema).
 - 9-12 6:05 p. m.: WhatsApp Supli: Ronald citó el reporte solo para mencionar a alguien y el robot contestó «la pregunta llegó cortada»; se borró. wa_grupo.js: en Supli el robot no responde cuando citan su mensaje solo con una mención, y nunca le contesta a Ronald en ese grupo (Ronald habla con la bodega).
+
+### 9-12, 7:41 p. m. — Vigilancia de pedidos
+- Subieron a Lucid Sales 3 pedidos atascados por el error del descuento: José Carranza, Pablo Rivera y Jhon Fredi Ordóñez (1 litro cada uno). Reglas del bot OK.
