@@ -1492,3 +1492,4 @@ Carpeta Flujos / Recompra, 20 flujos, todos con Estado y Bandeja de Entrada ence
 
 ### 9-12, 7:41 p. m. — Vigilancia de pedidos
 - Subieron a Lucid Sales 3 pedidos atascados por el error del descuento: José Carranza, Pablo Rivera y Jhon Fredi Ordóñez (1 litro cada uno). Reglas del bot OK.
+- 9-12 8:20 p. m. MEDICIÓN: entraron 101; el robot confirmó 65 (64 % de lo que entró), persona 27, sin confirmar 1, cancelados 8. Entrega semana 49: robot 98 % (461/7), persona 97 % (231/6). Motivos que más frenan lo que luego aprobó una persona: «otro» 72, recibe poco 50, flete sobre el tope 26, sin «confirmar» 20, forma de pago 15. Bajó vs 8-12 (76 %) por el servidor apagado en la mañana y Karen confirmando a mano.
