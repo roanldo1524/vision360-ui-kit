@@ -1512,3 +1512,4 @@ Carpeta Flujos / Recompra, 20 flujos, todos con Estado y Bandeja de Entrada ence
 
 ### 10-12, 7:41 a. m. — Vigilancia de pedidos
 - Subieron a Lucid Sales 8 pedidos atascados por el error del descuento: Martha Vargas (Segovia, reenviada a mano), Jaime Rodríguez (Yopal), Víctor Caballero (galón, Barranquilla), Luis Armando Valencia (Valparaíso), Miller Esteban Campo (Toribío), José Gabriel Martínez (Palmira), José Alcides Jaramillo (Aguadas) y Alcides Franco (Montebello). Reglas del bot OK.
+- 10-12 7:40 a. m.: Reunión del jueves (Valentina): cuello de botella = 0 pedidos entran a Dropi desde el 9-12 4:54 p. m. (62 represados ≈ $11 M); estrategia: todo el equipo destraba la subida. Acta en datos/reuniones/semana-2026-12-10.md.
