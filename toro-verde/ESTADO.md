@@ -2,6 +2,10 @@
 
 Última actualización: 11 de octubre de 2026.
 
+## 10-12 noche — Dos innovaciones de Tecnología para el 11-12 (Ronald: «algo poderoso»)
+- **Rescate de chats que no cerraron** (robot-despacho/rescate.py): clientes con resumen enviado y sin «sí» reciben un mensaje humano pensado por la IA (o plantilla si el chat cerró). Arranca solo a las 7 a. m. Prueba: 3 mensajes listos ($537.000) y 3 casos dejados al equipo.
+- **Tablero «Ecommerce automático»**: https://claude.ai/artifact/G53TZXGzr1XAy4w2FbHDnW. Hallazgo: 306 pedidos en oficinas = $56,2 M por cobrar; 529 clientes listos para recompra (falta el «sí» de Ronald).
+
 ## Dónde está cada cosa
 - Plan de la Máquina Creativa: `docs/maquina-creativa-ugc.md` (original en https://claude.ai/artifact/FyyrfnVF3S2K4Lzov4g2cX).
 - Plan de recompra en Lucid Bot: `docs/recompra-lucid-bot.md` (original en https://claude.ai/artifact/4Qu5RYU6hEe26RRBdJvZ7R).

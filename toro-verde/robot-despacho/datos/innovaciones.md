@@ -66,3 +66,15 @@
 3. Cambio (código, cero IA): la ventana pasa a 7 días (variable HORAS_ERR), el freno contra duplicados ahora mira Dropi de los últimos 8 días (hoy.json + hoy10.json) y se mantiene el tope de 3 intentos. Si el resumen ya estaba limpio y el error es «Producto 2», se vuelve a mandar solo.
 4. Prueba con datos reales: recuperados en esta vuelta 2 pedidos que llevaban 4-5 días trabados: 3128945247 ($169.000) y Abelardo Gómez, Tame ($269.000) = $438.000. Ninguno duplicado (los 2 que ya estaban en Dropi se saltaron: YA_EN_DROPI).
 5. Hallazgo para Ronald: 6 pedidos fallan ahora con un error NUEVO de Lucid: «discountPercent debe ser un número positivo» (el flujo de subida manda {{discount_percentage}} vacío). Eso no se arregla por la API: ver toro-verde/lucid-sales/error-descuento-subida.md.
+
+## Innovación 11-12 A (Tecnología): rescate de chats que no cerraron
+
+1. Dónde se pierde más: clientes que recibieron el resumen del pedido en Lucid y nunca dijeron «sí» (etapa «Pendiente por confirmar»). Hoy hay 12; uno ya había comprado por otro lado y se excluye solo.
+2. Causa de raíz: el bot de Lucid insiste una vez y se calla; si el cliente mandó datos sueltos (cédula, dirección) sin la palabra «sí», el pedido queda en el aire.
+3. Cambio: rescate.py lee el chat completo con la IA económica (Haiku), entiende por qué se frenó y escribe UN mensaje humano. Con el chat cerrado usa la plantilla aprobada «aclarar_dato_pedido_tv». Corre cada hora de 7 a. m. a 7 p. m. Sin descuentos ni precios nuevos, sin stock, nunca a quien ya compró ni a chats con una persona. Dudas técnicas (si quema un cultivo) y garantías abiertas NO se tocan: quedan para el equipo.
+4. Prueba en ensayo con datos reales: de 12 chats, 3 mensajes listos (Alcira 2 L Sogamoso $169.000, Libardo galón La Plata $269.000, Beatriz litro Pereira $99.000 = $537.000) y 3 descartes con motivo (duda técnica sobre mora, garantía abierta, datos incompletos). Arranca solo el 11-12 a las 7 a. m. El tablero mide cuántos rescatados terminan comprando.
+
+## Innovación 11-12 B (Tecnología): tablero «Ecommerce automático»
+
+1. Qué es: una sola página con las 9 estaciones del negocio, de la venta en el chat a la plata, con número del día y semáforo: https://claude.ai/artifact/G53TZXGzr1XAy4w2FbHDnW (panel/generar_ecommerce.py, sin IA, se actualiza en cada vuelta).
+2. Hallazgo del primer día: 306 pedidos esperan en oficinas de transportadora, $56,2 M por cobrar. Además: 39 pedidos trabados en Lucid («Error al subir»), 38 pedidos con 3 días o más en bodega, 529 clientes listos para recompra esperando el «sí» de Ronald, entrega 93 %, $532 M recaudados en 30 días.

@@ -25,6 +25,10 @@ while true; do
   # Rastreo humanizado al cliente (sin IA)
   # Ronald 26-11: Lucid ya avisa por estado; rastreo.py solo INSISTE (2 y 4 días en oficina sin que el cliente responda).
   if [ "$(TZ=America/Bogota date +%u)" != 7 ] && [ "$H" -ge 7 ] && [ "$H" -lt 20 ]; then (cd /tmp/dropi && cp $R/dropi/oficina_desde.js . && timeout 1500 python3 -I $R/rastreo.py --enviar >> /tmp/robot/rastreo.log 2>&1); fi
+  # Innovación 11-12: rescate de chats que recibieron el resumen y no dijeron «sí» (1 mensaje humano + 1 plantilla, máx. 1 vez por hora, 7 a. m.–7 p. m.)
+  if [ "$H" -ge 7 ] && [ "$H" -lt 20 ] && [ "$(cat /tmp/dropi/rescate.hora 2>/dev/null)" != "$(date +%F)-$H" ]; then
+    echo "$(date +%F)-$H" > /tmp/dropi/rescate.hora; timeout 900 python3 -I $R/rescate.py >> /tmp/robot/rescate.log 2>&1
+  fi
   # Ronald 26-11: WhatsApp del equipo (310 846 7560, grupo «Comprobantes de Pago CDR»): si el servidor se reinició, se vuelve a encender solo
   cp $R/abonos.py /tmp/wa/ 2>/dev/null
   # Ronald 26-11: todo comprobante sin confirmar va al grupo; el equipo aprueba y el robot despacha (abonos.py)
@@ -41,6 +45,8 @@ while true; do
   python3 -I $R/salud.py >/dev/null 2>&1
   mkdir -p $V && python3 -I $R/panel/generar_panel.py $V/robot-despacho.html >/dev/null 2>&1
   (cd $R/panel && python3 -I generar_torre.py $V/sede.html sede.html >/dev/null 2>&1)
+  # Innovación 11-12: tablero «Ecommerce automático» (https://claude.ai/artifact/G53TZXGzr1XAy4w2FbHDnW), se publica en la vuelta de los :19
+  python3 -I $R/panel/generar_ecommerce.py $V/ecommerce.html >/dev/null 2>&1
   echo "--- $(TZ=America/Bogota date '+%d-%m %H:%M') fin de vuelta" >> /tmp/robot/bucle.log
   # Ronald 26-11: «a las 9 a. m. todo confirmado»: cada 15 min de 5 a 9 a. m.; después, cada 30 min (Ronald 26-11 1 p. m.: «veo que estás confirmando pocas»)
   # Ronald 30-11: «en la mañana, antes de las 2, más intenso; después de las 2 por bloques»: hasta la 1:59 p. m. vuelta seguida (5 min de
