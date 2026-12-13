@@ -1569,3 +1569,4 @@ Carpeta Flujos / Recompra, 20 flujos, todos con Estado y Bandeja de Entrada ence
   - Subieron a Lucid Sales 4 pedidos con «Error al subir»: Hector Portilla 3215794052, 573113227903, Isabel Urriago 3222022064 y José Iván Arango 3233529879. Los de Isabel y José decían «2 litros» y se corrigieron a 2 x LITRO; el de José quedó con su precio de $149.000.
   - El robot confirmó 1 pedido; no hubo dudas.
   - Garantías: la hoja de Karen ya es de Google, «Registro de Garantias 2026» (1d3TMoFlfn3APGz8…), pestaña «CAPTADAS TORO VERDE». Falta escribir ahí las 5 garantías: el permiso para editar la hoja se cortó 3 veces por reinicios del servidor.
+- 13-12 2:20 p. m. vuelta completa: Wilmer Alexis Montoya 3014516181 (2 x LITRO, Betulia) destrabado y subido a Lucid Sales; 1 pedido confirmado por el robot; sin dudas ni abonos pendientes.
