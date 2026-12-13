@@ -34,7 +34,7 @@
 - Quedan 16: 15 viejos (enero a octubre, casi todos sin valor) que decide Ronald, y Rodrigo Zambrano 573187227881 (canceló; ya está en Sales: Karen no lo migra).
 
 ## 13-12 — Garantías
-- garantias.py: 198 casos (89 sin compra, 48 faltan datos, 26 llamar, 20 en camino, 12 plata, 3 dosis); 2 mensajes enviados. Excel: escritas 34 filas nuevas GRT-R354 a GRT-R387 (A355:N388).
+- garantias.py: 198 casos (89 sin compra, 48 faltan datos, 26 llamar, 20 en camino, 12 plata, 3 dosis); 2 mensajes enviados. Excel: quedaron 13 garantías REALES GRT-R354 a GRT-R366 (Ronald 13-12: solo clientes con compra entregada; nada de «sin compra» ni «en camino»). Todo caso lleva la etiqueta GARANTIA en Lucid para que logística lo revise.
 
 ## Dónde está cada cosa
 - Plan de la Máquina Creativa: `docs/maquina-creativa-ugc.md` (original en https://claude.ai/artifact/FyyrfnVF3S2K4Lzov4g2cX).
