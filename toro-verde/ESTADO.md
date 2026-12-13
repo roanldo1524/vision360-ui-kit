@@ -28,6 +28,11 @@
 - revisar.sh ahora usa siempre «Subir manual» y corre cada hora: el error de descuento se reintenta solo (a veces falla una vez y pasa al segundo intento).
 - OJO: 573187227881 (Rodrigo Zambrano, Sandoná) dijo «ya no lo voy a coger» y se subió a Sales por error del lote manual: Karen NO debe migrarlo. 573104437606 dudoso (dijo que arriesga la plata). Quedan con datos malos: 573192773952 (dos teléfonos), 573134276690 (ciudad Frías, Tolima), 573226040353 (variación «2 litros»), 573125413804 y 573202399738 (faltan campos).
 
+## 13-12, 8:30 a. m. — «Error al subir» limpio de esta semana
+- Corregidos y subidos a Sales: Jota Góez (dos teléfonos → uno), Luis Paes (Frías → Falan, Tolima), Wilson Castillo (2 litros → 2 x LITRO), Julio Leal (Melgar, Tolima, barrio La Colina). Resúmenes originales guardados en /tmp/robot/resumen_antes_<cel>.txt.
+- 11 tarjetas repetidas (ya en Dropi o en Sales) movidas a «Pedidos Subidos» con POST /pipelines/705299/opportunities/<id> {stage_id:5}.
+- Quedan 16: 15 viejos (enero a octubre, casi todos sin valor) que decide Ronald, y Rodrigo Zambrano 573187227881 (canceló; ya está en Sales: Karen no lo migra).
+
 ## Dónde está cada cosa
 - Plan de la Máquina Creativa: `docs/maquina-creativa-ugc.md` (original en https://claude.ai/artifact/FyyrfnVF3S2K4Lzov4g2cX).
 - Plan de recompra en Lucid Bot: `docs/recompra-lucid-bot.md` (original en https://claude.ai/artifact/4Qu5RYU6hEe26RRBdJvZ7R).
