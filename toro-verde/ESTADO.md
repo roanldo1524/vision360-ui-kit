@@ -13,6 +13,9 @@
 - El servidor estuvo apagado desde el 10-12 a las 9:43 p. m. hasta el 13-12 a las 3:50 a. m.: el robot, el WhatsApp y el rescate de chats no corrieron el viernes 11 ni el sábado 12. Se volvieron a encender y se renovó la sesión de Dropi.
 - Reporte de Supli enviado a pedido de Ronald (domingo, forzado): 18 pedidos sin salir; el más urgente es el 99244248 (Envía, 6 días hábiles).
 
+## 13-12 — Quejas a transportadoras (CAS)
+- 44 quejas puestas: 23 nuevas (Envía 14, Inter 9) y seguimientos (Envía 11, Inter 4, entre otros). 6 no hacían falta (sin caso abierto). Ahora entran también pedidos en estado DESPACHADA.
+
 ## Dónde está cada cosa
 - Plan de la Máquina Creativa: `docs/maquina-creativa-ugc.md` (original en https://claude.ai/artifact/FyyrfnVF3S2K4Lzov4g2cX).
 - Plan de recompra en Lucid Bot: `docs/recompra-lucid-bot.md` (original en https://claude.ai/artifact/4Qu5RYU6hEe26RRBdJvZ7R).
