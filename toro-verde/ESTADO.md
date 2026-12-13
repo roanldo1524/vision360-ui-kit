@@ -1565,3 +1565,7 @@ Carpeta Flujos / Recompra, 20 flujos, todos con Estado y Bandeja de Entrada ence
 - Ahorro de créditos:
   - «Robot despierto» pasa de 24 a 9 veces al día (cada 2 h, de 5 a. m. a 9 p. m.).
   - «Pedidos sin subir» pasa de 14 a 3 veces al día.
+- 13-12 12:20 vuelta completa:
+  - Subieron a Lucid Sales 4 pedidos con «Error al subir»: Hector Portilla 3215794052, 573113227903, Isabel Urriago 3222022064 y José Iván Arango 3233529879. Los de Isabel y José decían «2 litros» y se corrigieron a 2 x LITRO; el de José quedó con su precio de $149.000.
+  - El robot confirmó 1 pedido; no hubo dudas.
+  - Garantías: la hoja de Karen ya es de Google, «Registro de Garantias 2026» (1d3TMoFlfn3APGz8…), pestaña «CAPTADAS TORO VERDE». Falta escribir ahí las 5 garantías: el permiso para editar la hoja se cortó 3 veces por reinicios del servidor.
