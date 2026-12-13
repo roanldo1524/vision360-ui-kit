@@ -4,6 +4,7 @@
 import React from "react";
 import {AbsoluteFill, Easing, Img, interpolate, random, spring, staticFile, useCurrentFrame, useVideoConfig} from "remotion";
 import {loadFont} from "@remotion/fonts";
+import {Trail} from "@remotion/motion-blur";
 
 export const FONT = "Montserrat";
 for (const w of ["600", "800", "900"]) {
@@ -365,3 +366,10 @@ export const Pare: React.FC<{tl: Timeline; y?: number; txt?: string}> = ({tl, y 
     </AbsoluteFill>
   );
 };
+
+/* ---------- Estela de movimiento (aprendizaje 13-12: desenfoque de movimiento con <Trail> de @remotion/motion-blur).
+   Envuelve SOLO una capa con lo que se mueve rápido (esporas, granos que caen, cosas que saltan):
+   repite la capa unos fotogramas atrás, cada vez más transparente, y el ojo lo lee como movimiento real. ---------- */
+export const Estela: React.FC<{children: React.ReactNode; capas?: number; lag?: number; op?: number}> = ({children, capas = 6, lag = .4, op = .7}) => (
+  <Trail layers={capas} lagInFrames={lag} trailOpacity={op}>{children}</Trail>
+);
