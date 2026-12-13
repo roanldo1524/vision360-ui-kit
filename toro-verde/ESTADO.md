@@ -1570,3 +1570,4 @@ Carpeta Flujos / Recompra, 20 flujos, todos con Estado y Bandeja de Entrada ence
   - El robot confirmó 1 pedido; no hubo dudas.
   - Garantías: la hoja de Karen ya es de Google, «Registro de Garantias 2026» (1d3TMoFlfn3APGz8…), pestaña «CAPTADAS TORO VERDE». Falta escribir ahí las 5 garantías: el permiso para editar la hoja se cortó 3 veces por reinicios del servidor.
 - 13-12 2:20 p. m. vuelta completa: Wilmer Alexis Montoya 3014516181 (2 x LITRO, Betulia) destrabado y subido a Lucid Sales; 1 pedido confirmado por el robot; sin dudas ni abonos pendientes.
+- 13-12 5:23 p. m. CAS: 440 casos leídos; 42 por responder y 17 por escalar. El código respondió 25 en el CAS (los demás quedan para la próxima vuelta) y no hubo casos PARA_IA. 4 chats de clientes estaban cerrados.
