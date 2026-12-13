@@ -16,6 +16,9 @@
 ## 13-12 — Quejas a transportadoras (CAS)
 - 44 quejas puestas: 23 nuevas (Envía 14, Inter 9) y seguimientos (Envía 11, Inter 4, entre otros). 6 no hacían falta (sin caso abierto). Ahora entran también pedidos en estado DESPACHADA.
 
+## 13-12, 6:30 a. m. — Pedidos que no pasan a Sales
+- 61 pedidos en «Error al subir» desde el 9-12 (9-12: 3, 10-12: 15, 11-12: 25, 12-12: 16, 13-12: 2). 49 por «discountPercent debe ser un número positivo» (el flujo manda {{discount_percentage}} vacío; no es campo de contacto, la API no lo puede arreglar), 4 «Producto 1 no existe», 2 faltan campos, 1 ciudad, 1 teléfono, 1 variación. Ronald debe poner 0 en ese campo del flujo (lucid-sales/error-descuento-subida.md); después revisar.sh los reintenta solos (ventana de 7 días).
+
 ## Dónde está cada cosa
 - Plan de la Máquina Creativa: `docs/maquina-creativa-ugc.md` (original en https://claude.ai/artifact/FyyrfnVF3S2K4Lzov4g2cX).
 - Plan de recompra en Lucid Bot: `docs/recompra-lucid-bot.md` (original en https://claude.ai/artifact/4Qu5RYU6hEe26RRBdJvZ7R).
