@@ -1558,3 +1558,10 @@ Carpeta Flujos / Recompra, 20 flujos, todos con Estado y Bandeja de Entrada ence
 - 10-12 5:45 p. m.: CAS_AUTO: 55 casos (ESPERA 12, ESCALAR 9, OFICINA 8, ENTREGADO 3, DEVOLUCIÓN 3, ya cerrados 17), 21 acciones, 18 mensajes al CAS. 1 PARA_IA (98702863 Inter «viajando a destino») respondido y vuelto regla (ESPERA).
 - 10-12 6:25 p. m.: Lucid: Disney Ruiz Vargas 3125621271 (1 L) sigue con «Producto 1: no existe» tras 3 intentos → lo sube Ronald/Karen a mano. Sin dudas en Dropi; robot y WhatsApp encendidos (servidor recién reiniciado).
 - 10-12 8:20 p. m. MEDICIÓN: entraron 109; robot 72 (66 %), persona 27, sin confirmar 1, cancelados 9. Entrega sem. 50: robot 100 % (21/0), persona 90 %. Motivos que frenaron lo que aprobó una persona: otro 58, recibe poco 35, flete 22, sin «confirmar» 18. ALARMA: desde las 4:22 p. m. no entran pedidos a Dropi (14 en Lucid): Lucid Sales «Producto 1: el producto no existe».
+
+## 13-12 · Garantías con las columnas de Karen + ahorro de créditos
+- El Excel «Registro de Garantias 2026» (.xlsx, de cheaptronica921) no se deja editar desde aquí. Se creó en la misma carpeta la hoja de Google «Garantías ROBOT 2026 (para Karen)»: https://docs.google.com/spreadsheets/d/1wBDdFAo5WeSXrjBYQgfnJ96QniJPIcJkTNURe1HLYwY. Tiene las mismas columnas A:X que la de Karen, más Y:AC del robot (id pedido, transportadora, frase del cliente, evidencia, fecha). Lleva 5 garantías reales (GRT R01-R05: Gerson Caro, Jose Rubio, Leonardo Álvarez, Yerson Montano, Wilmar Sepúlveda).
+- La rutina de garantías ahora corre 1 vez al día (9:41 a. m.) y escribe en esa hoja.
+- Ahorro de créditos:
+  - «Robot despierto» pasa de 24 a 9 veces al día (cada 2 h, de 5 a. m. a 9 p. m.).
+  - «Pedidos sin subir» pasa de 14 a 3 veces al día.
