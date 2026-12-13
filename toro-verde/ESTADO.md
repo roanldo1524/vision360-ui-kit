@@ -9,6 +9,10 @@
 ## 10-12 noche — Devoluciones injustificadas
 - 3 guías reclamadas a Dropi, ticket #166385012 (Inter Yopal 99827715, Coordinadora Floridablanca 99539170, Inter Cisneros 96866198). Fletes: $70.563. Auditoría de 250 devoluciones: error nuestro 11 (4 %).
 
+## 13-12, 3:50 a. m. — Servidor apagado 2 días
+- El servidor estuvo apagado desde el 10-12 a las 9:43 p. m. hasta el 13-12 a las 3:50 a. m.: el robot, el WhatsApp y el rescate de chats no corrieron el viernes 11 ni el sábado 12. Se volvieron a encender y se renovó la sesión de Dropi.
+- Reporte de Supli enviado a pedido de Ronald (domingo, forzado): 18 pedidos sin salir; el más urgente es el 99244248 (Envía, 6 días hábiles).
+
 ## Dónde está cada cosa
 - Plan de la Máquina Creativa: `docs/maquina-creativa-ugc.md` (original en https://claude.ai/artifact/FyyrfnVF3S2K4Lzov4g2cX).
 - Plan de recompra en Lucid Bot: `docs/recompra-lucid-bot.md` (original en https://claude.ai/artifact/4Qu5RYU6hEe26RRBdJvZ7R).
