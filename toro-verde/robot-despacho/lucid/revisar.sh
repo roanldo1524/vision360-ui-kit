@@ -1,4 +1,5 @@
 cd "$(dirname "$0")";
+# REGLA 13-12 (Ronald): cuando vuelva el stock, los pedidos «sin envío» de Lucid Sales los migra Karen a mano. Este script NUNCA los toca (se duplicarían en Dropi y en Sales); solo corrige «Error al subir».
 # Santiago 9-12: antes solo miraba 26 h; si el servidor estaba apagado, el pedido quedaba trabado para siempre en «Error al subir»
 # (22 clientes así; 5 de 3 a 5 días con $905.000). Ahora mira 7 días (HORAS_ERR), con el mismo freno de 3 intentos y
 # revisando Dropi de los últimos 8 días para no duplicar.

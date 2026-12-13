@@ -19,6 +19,10 @@
 ## 13-12, 6:30 a. m. — Pedidos que no pasan a Sales
 - 61 pedidos en «Error al subir» desde el 9-12 (9-12: 3, 10-12: 15, 11-12: 25, 12-12: 16, 13-12: 2). 49 por «discountPercent debe ser un número positivo» (el flujo manda {{discount_percentage}} vacío; no es campo de contacto, la API no lo puede arreglar), 4 «Producto 1 no existe», 2 faltan campos, 1 ciudad, 1 teléfono, 1 variación. Ronald debe poner 0 en ese campo del flujo (lucid-sales/error-descuento-subida.md); después revisar.sh los reintenta solos (ventana de 7 días).
 
+## REGLA FIJA (Ronald 13-12) — pedidos «sin envío» cuando vuelve el stock
+- Cuando regresa el stock, los pedidos que están en Lucid Sales «sin envío» los migra KAREN (logística) uno por uno, a mano. El robot NUNCA los sube ni a Dropi ni a Lucid Sales: si lo hace, se duplican las órdenes en Dropi y en Sales.
+- El robot solo corrige los «Error al subir» (pedidos que NO llegaron a Sales). El error de descuento vacío se sube con el flujo «Subir manual - LucidSales» (1756835473943), solo a Sales; los errores de stock nunca se tocan.
+
 ## Dónde está cada cosa
 - Plan de la Máquina Creativa: `docs/maquina-creativa-ugc.md` (original en https://claude.ai/artifact/FyyrfnVF3S2K4Lzov4g2cX).
 - Plan de recompra en Lucid Bot: `docs/recompra-lucid-bot.md` (original en https://claude.ai/artifact/4Qu5RYU6hEe26RRBdJvZ7R).
