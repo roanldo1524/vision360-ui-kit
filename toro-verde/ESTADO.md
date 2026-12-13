@@ -23,6 +23,11 @@
 - Cuando regresa el stock, los pedidos que están en Lucid Sales «sin envío» los migra KAREN (logística) uno por uno, a mano. El robot NUNCA los sube ni a Dropi ni a Lucid Sales: si lo hace, se duplican las órdenes en Dropi y en Sales.
 - El robot solo corrige los «Error al subir» (pedidos que NO llegaron a Sales). El error de descuento vacío se sube con el flujo «Subir manual - LucidSales» (1756835473943), solo a Sales; los errores de stock nunca se tocan.
 
+## 13-12, 8 a. m. — «Error al subir» destrabados
+- Se descubrió que el flujo «Subir manual - LucidSales» (1756835473943) sí sube aunque «Subir nuevamente» falle por {{discount_percentage}}. Con él subieron a LUCID SALES (no a Dropi) unos 47 pedidos de la semana. «Error al subir» bajó de 79 a 32 (14 de esta semana, 18 viejos de enero a octubre que no se tocan sin orden de Ronald).
+- revisar.sh ahora usa siempre «Subir manual» y corre cada hora: el error de descuento se reintenta solo (a veces falla una vez y pasa al segundo intento).
+- OJO: 573187227881 (Rodrigo Zambrano, Sandoná) dijo «ya no lo voy a coger» y se subió a Sales por error del lote manual: Karen NO debe migrarlo. 573104437606 dudoso (dijo que arriesga la plata). Quedan con datos malos: 573192773952 (dos teléfonos), 573134276690 (ciudad Frías, Tolima), 573226040353 (variación «2 litros»), 573125413804 y 573202399738 (faltan campos).
+
 ## Dónde está cada cosa
 - Plan de la Máquina Creativa: `docs/maquina-creativa-ugc.md` (original en https://claude.ai/artifact/FyyrfnVF3S2K4Lzov4g2cX).
 - Plan de recompra en Lucid Bot: `docs/recompra-lucid-bot.md` (original en https://claude.ai/artifact/4Qu5RYU6hEe26RRBdJvZ7R).
