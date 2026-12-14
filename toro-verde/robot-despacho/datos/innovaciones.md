@@ -78,3 +78,11 @@
 
 1. Qué es: una sola página con las 9 estaciones del negocio, de la venta en el chat a la plata, con número del día y semáforo: https://claude.ai/artifact/G53TZXGzr1XAy4w2FbHDnW (panel/generar_ecommerce.py, sin IA, se actualiza en cada vuelta).
 2. Hallazgo del primer día: 306 pedidos esperan en oficinas de transportadora, $56,2 M por cobrar. Además: 39 pedidos trabados en Lucid («Error al subir»), 38 pedidos con 3 días o más en bodega, 529 clientes listos para recompra esperando el «sí» de Ronald, entrega 93 %, $532 M recaudados en 30 días.
+
+## Innovación 14-12 (Santiago): segunda pasada para destrabar pedidos de Lucid en la misma vuelta
+1. **Dónde se pierde:** entre el 13 y el 14-12, 15 pedidos cayeron en «Error al subir». Varios tenían 2 errores seguidos: primero el descuento vacío y, al reenviarlos, la presentación «2 litros», que Lucid Sales no reconoce. Cada uno esperaba otra vuelta (2 horas) para el segundo arreglo, y sin servidor despierto podía quedar trabado medio día.
+2. **Causa de raíz:** revisar.sh arreglaba un solo error por pedido en cada vuelta. El segundo error aparecía cuando ya había terminado.
+3. **Cambio:** revisar.sh ahora hace una segunda pasada en la misma vuelta. Si sigue el descuento, reintenta (normalmente pasa a la segunda). Si sale el error de presentación, corre fix2.py (que convierte «2 litros» en 2 x LITRO y deja el precio que aceptó el cliente) y vuelve a subir.
+4. **Prueba con datos reales (14-12, 2:20 p. m.):** el pedido 1368042716389540 tenía primero el error de descuento y después el de presentación. Quedó en Lucid Sales en la misma vuelta: «Tu pedido se ha actualizado en Lucid sales correctamente».
+5. **Resultado:** cada pedido con doble error sube 2 horas antes, sin persona. El equipo no tiene que hacer nada.
+6. **Lo que sigue trabado:** «ciudad o departamento no encontrados» (El Santuario, Antioquia). Lucid Sales no reconoce ese municipio y lo sube Karen a mano.

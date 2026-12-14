@@ -53,6 +53,21 @@ sys.exit(0 if any((x.get('phone') or '')[-10:]==t and (x.get('created') or '')>=
   [ -z "$v" ] && { curl -s -o /dev/null -X POST -H "X-ACCESS-TOKEN: $K" "https://panel.lucidbot.co/api/contacts/$c/send/1756835473943"; FIX="$FIX $c"; }
 done
 [ -n "$FIX" ] && sleep 55
+# INNOVACIÓN 14-12: segunda pasada en la misma vuelta. Antes, un pedido con 2 errores seguidos (primero el descuento vacío y
+# después la presentación «2 litros») esperaba 2 horas a la vuelta siguiente. Ahora se corrige y reenvía de una vez.
+F2=""
+for c in $FIX; do
+  v=$(curl -s -H "X-ACCESS-TOKEN: $K" "https://panel.lucidbot.co/api/contacts/$c/custom_fields/386920" | python3 -c 'import json,sys;d=json.load(sys.stdin);d=d.get("data",d);print(d.get("value",""))')
+  case "$v" in *'"ok":true'*) continue;; esac
+  case "$v" in
+    *discountPercent*) curl -s -o /dev/null -X POST -H "X-ACCESS-TOKEN: $K" "https://panel.lucidbot.co/api/contacts/$c/send/1756835473943"; F2="$F2 $c"; echo "PASADA2 $c reintento descuento";;
+    *'Producto '*|*variation*|*quantity*)
+      curl -s -H "X-ACCESS-TOKEN: $K" "https://panel.lucidbot.co/api/contacts/$c/custom_fields/880500" | python3 -c "import json,sys;d=json.load(sys.stdin);d=d.get('data',d);json.dump(d,open('regalo/$c.json','w'))"
+      if python3 -I regalo/fix2.py $c >/dev/null; then curl -s -o /dev/null -H "X-ACCESS-TOKEN: $K" --data-urlencode "value@regalo/${c}_nuevo.txt" "https://panel.lucidbot.co/api/contacts/$c/custom_fields/880500"; fi
+      curl -s -o /dev/null -X POST -H "X-ACCESS-TOKEN: $K" "https://panel.lucidbot.co/api/contacts/$c/send/1756835473943"; F2="$F2 $c"; echo "PASADA2 $c presentación corregida";;
+  esac
+done
+[ -n "$F2" ] && sleep 45
 for c in $FIX; do echo "$c" >> ya_subidos.txt; echo "OK? $c $(curl -s -H "X-ACCESS-TOKEN: $K" "https://panel.lucidbot.co/api/contacts/$c/custom_fields/386920" | python3 -c 'import json,sys;d=json.load(sys.stdin);d=d.get("data",d);print(d["value"][:120])')"; done
 echo FIN
 bash "$(dirname "$0")/promo_tag.sh"
