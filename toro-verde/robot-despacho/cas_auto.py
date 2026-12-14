@@ -57,7 +57,7 @@ REGLAS = [
     ('ENTREGADO', r'(fue|ha sido|qued[oó]|se encuentra) entregad|entrega (exitosa|efectiva)|estado:? *entregad'),
     ('EVIDENCIA', r'evidencia|soporte|adjunt|fotograf|foto |c[eé]dula|certificaci|pantallazo|captura'),
     ('DATOS', r'(confirmar|validar|suministr|indic|envi|compart)\w* .{0,50}(direcci|tel[eé]fono|celular|n[uú]mero de contacto|barrio|datos)'),
-    ('OFICINA', r'disponible para (ser )?reclam|reclamar? en (la )?oficina|en (la )?oficina|centro de servicio|punto de (venta|servicio)|para retiro'),
+    ('OFICINA', r'\bAGE/[A-ZÁÉÍÓÚÑ ]+/|disponible para (ser )?reclam|reclamar? en (la )?oficina|en (la )?oficina|centro de servicio|punto de (venta|servicio)|para retiro'),
     ('DEVOLUCION', r'devoluci[oó]n|devuelt|retorno a (origen|remitente)|en devoluci'),
     ('NOVEDAD_CLIENTE', r'no (contesta|responde|se encontr)|direcci[oó]n (errada|incorrecta|incompleta|no existe)|destinatario (ausente|no|desconocido)|validar con el cliente|rehus|cerrado'),
     ('CICLO', r'intentos? de entrega fallidos|no es posible programar|cumplido (su|el) ciclo|agot\w+ (los )?intentos'),

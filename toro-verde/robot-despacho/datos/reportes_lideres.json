@@ -21,10 +21,12 @@
  "Gestor de tickets y CAS": {
   "area": "Logística y CAS",
   "voz": "rounded",
-  "nuevo": "4-12: 56 casos revisados, 9 quejas enviadas o reabiertas, 2 para escalar.",
+  "nuevo": "14-12: regla nueva en el CAS; la respuesta de Interrapidísimo «AGE/MUNICIPIO/…» se reconoce como «paquete en oficina».",
   "mejoro": "De 139 guías con queja, 115 ya se movieron (83 %).",
-  "problema": "Coordinadora responde «en proceso de distribución, sin novedad» y el robot lo pasaba a IA cada vuelta.",
-  "solucion": "Regla nueva en cas_auto.py: esa respuesta se toma como ESPERA, sin IA."
+  "problema": "Las respuestas en formato raro de Interrapidísimo quedaban como «OTRO» y pedían IA.",
+  "solucion": "Regla nueva en cas_auto.py: esa respuesta se toma como ESPERA, sin IA.",
+  "mejoró": "Casos que necesitaban IA: de 2 a 0 en esta vuelta (57 casos leídos, 16 respuestas al CAS).",
+  "solución": "Regla AGE/ en cas_auto.py; avisa al cliente que reclame en oficina."
  },
  "Rastreador de oficinas": {
   "area": "Rastreo al cliente",
