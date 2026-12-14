@@ -1576,3 +1576,4 @@ Carpeta Flujos / Recompra, 20 flujos, todos con Estado y Bandeja de Entrada ence
   - Entrega: semana 49 robot 97 % y persona 95 %; semana 50 (en curso) robot 99 % y persona 95 % de lo resuelto.
   - Motivos que frenaron pedidos que luego aprobó una persona: «otro» 34, «recibe poco» 17, flete sobre el tope 13, sin «confirmar» 10, forma de pago 10.
   - Hoy domingo entró 1 pedido a Dropi; los demás se quedan en Lucid Sales por falta de stock.
+- 13-12 9 p. m. cierre enviado: 43 pedidos aceptados en el chat ($3,8 M); 1 llegó a Dropi y 42 siguen en Lucid sin pasar a Dropi (sin stock); 0 cancelados; 7 novedades abiertas; 44 quejas al CAS.
