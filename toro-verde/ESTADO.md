@@ -1577,3 +1577,4 @@ Carpeta Flujos / Recompra, 20 flujos, todos con Estado y Bandeja de Entrada ence
   - Motivos que frenaron pedidos que luego aprobó una persona: «otro» 34, «recibe poco» 17, flete sobre el tope 13, sin «confirmar» 10, forma de pago 10.
   - Hoy domingo entró 1 pedido a Dropi; los demás se quedan en Lucid Sales por falta de stock.
 - 13-12 9 p. m. cierre enviado: 43 pedidos aceptados en el chat ($3,8 M); 1 llegó a Dropi y 42 siguen en Lucid sin pasar a Dropi (sin stock); 0 cancelados; 7 novedades abiertas; 44 quejas al CAS.
+- 13-12 9:43 p. m. DEVOLUCIONES: 245 leídas, 2 posibles injustificadas. Se reclama 1: pedido 98992570, guía 240067263642, Interrapidísimo Fusagasugá, flete $34.145. Se descartó 99088723 (Ciudad Bolívar): le avisaron que reclamara en la oficina. El ticket NO se creó porque no carga el botón del chat de soporte de Dropi (Intercom); se reintenta mañana, plazo hasta 19-12.
