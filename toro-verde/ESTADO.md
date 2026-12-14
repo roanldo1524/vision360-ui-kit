@@ -1572,3 +1572,7 @@ Carpeta Flujos / Recompra, 20 flujos, todos con Estado y Bandeja de Entrada ence
 - 13-12 2:20 p. m. vuelta completa: Wilmer Alexis Montoya 3014516181 (2 x LITRO, Betulia) destrabado y subido a Lucid Sales; 1 pedido confirmado por el robot; sin dudas ni abonos pendientes.
 - 13-12 5:23 p. m. CAS: 440 casos leídos; 42 por responder y 17 por escalar. El código respondió 25 en el CAS (los demás quedan para la próxima vuelta) y no hubo casos PARA_IA. 4 chats de clientes estaban cerrados.
 - 13-12 6:20 p. m. vuelta completa: revisar.sh destrabó solo 3 pedidos con el error de descuento y ya están en Lucid Sales: José Quintero 3169791803, 573185735560 y José Ovidio Agudelo 3207421929 (galón). El robot confirmó 1 pedido; no hubo dudas ni abonos.
+- 13-12 8:20 p. m. MEDICIÓN (30 días):
+  - Entrega: semana 49 robot 97 % y persona 95 %; semana 50 (en curso) robot 99 % y persona 95 % de lo resuelto.
+  - Motivos que frenaron pedidos que luego aprobó una persona: «otro» 34, «recibe poco» 17, flete sobre el tope 13, sin «confirmar» 10, forma de pago 10.
+  - Hoy domingo entró 1 pedido a Dropi; los demás se quedan en Lucid Sales por falta de stock.
