@@ -65,5 +65,7 @@ try:
         d = _o.dir_oficina(md.group(1), ciu, '')
         if d: n = n.replace(mdir.group(0), 'Dirección: %s,' % d.replace(', RECLAMA', ' - RECLAMA'), 1)  # sin coma: Lucid corta el campo en la coma
 except Exception as e: print('OFICINA_ERR', str(e)[:60])
+# 7) 14-12: dos teléfonos pegados «+57321…;+57314…» → Lucid Sales rechaza (máx. 20 caracteres): se deja el primero
+n=re.sub(r'(Número de teléfono:\s*\+?\d{7,15})\s*[;/,y]\s*\+?\d{7,15}',r'\1',n)
 if n==v: print('SIN_CAMBIO'); sys.exit(1)
 open(f'regalo/{c}_nuevo.txt','w').write(n); print(c, n[:260])

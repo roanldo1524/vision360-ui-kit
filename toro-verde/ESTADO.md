@@ -1588,3 +1588,9 @@ Carpeta Flujos / Recompra, 20 flujos, todos con Estado y Bandeja de Entrada ence
 - 14-12 2:13 p. m. TECNOLOGÍA (1/3 de la semana): revisar.sh hace una segunda pasada y sube en la misma vuelta los pedidos con doble error (descuento + «2 litros»). Probado: 1368042716389540 subió a Sales.
 - 14-12 4:20 p. m. vuelta completa: 4 pedidos destrabados y en Sales en la misma vuelta (559691007987 con la segunda pasada nueva, 573154230459, 573156054963, 573194377943). El robot confirmó 1; sin dudas.
 - 14-12 5:23 p. m. CAS: 57 casos leídos (oficina 7, espera 13, escalar 15, evidencia 2, devolución 2, entregado 2), 20 mensajes al CAS. Regla nueva: «AGE/MUNICIPIO/…» de Interrapidísimo = paquete en oficina. Los 2 casos que pedían IA se resolvieron solos.
+- 14-12 8:20 p. m. MEDICIÓN:
+  - Hoy entraron 34 pedidos a Dropi. Confirmó el robot 5 (14 %), una persona 25, 3 cancelados y 1 sin confirmar.
+  - Entrega del robot: 93-97 % en las semanas 48-49.
+  - Lo que más frena: «recibe poco» 46 y «otro» 44.
+  - Arreglo nuevo: si el resumen trae dos teléfonos pegados, se deja el primero (Julián Hernández 3213266085, Vista Hermosa, ya en Sales).
+  - Destrabado también 573104445322.

@@ -11,12 +11,12 @@
  "Confirmador de pedidos": {
   "area": "Robot de confirmación",
   "voz": "glassy",
-  "nuevo": "13-12: 8 pedidos de «Error al subir» destrabados a Lucid Sales (error de descuento vacío y «2 litros» corregido a 2 x LITRO).",
+  "nuevo": "14-12: entraron 34 pedidos a Dropi (el stock volvió a moverse). El robot confirmó 5 y el equipo 25.",
   "mejoro": "Hoy entraron 118 y el robot confirmó 90 (76 % de lo que entró); 26 sin confirmar, 1 cancelado. Entrega semana 49: robot 98 % vs persona 96 %.",
-  "problema": "Domingo 13-12 entró solo 1 pedido a Dropi: sin stock, los pedidos se quedan en Lucid Sales.",
+  "problema": "Hoy el robot confirmó solo el 14 % de lo que entró; lo frenan sobre todo «recibe poco» (46) y «otro» (44).",
   "solucion": "Servidor propio (VPS); cambio de forma de pago por la pantalla de Dropi.",
-  "mejoró": "Entrega de lo que confirma el robot: 97 % en la semana 49 (persona 95 %); semana 50 va en 99 % de lo resuelto.",
-  "solución": "Seguir subiendo a Sales sin duplicar; Karen migra los «sin envío» cuando llegue el stock."
+  "mejoró": "Entrega robot semana 49: 97 %. «Error al subir» ahora se destraba en la misma vuelta (doble error y 2 teléfonos pegados).",
+  "solución": "Revisar mañana por qué el equipo confirmó 25 que el robot dejó: si son pedidos migrados a mano por Karen, no cuentan contra el robot."
  },
  "Gestor de tickets y CAS": {
   "area": "Logística y CAS",
