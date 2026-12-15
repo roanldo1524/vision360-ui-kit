@@ -1600,3 +1600,4 @@ Carpeta Flujos / Recompra, 20 flujos, todos con Estado y Bandeja de Entrada ence
 - 15-12 6:20 a. m. vuelta completa: 7 pedidos de «Error al subir» destrabados y en Lucid Sales (de la noche: 573045293262, 573102297016, 573102325739, 573108232864, 573122625819, 573146359794, 573164029509). El robot confirmó 1; sin dudas.
 - 15-12 9:41 a. m. GARANTÍAS: no hay garantías reales nuevas. Marco 3214369200 (Ramiriquí, entregado) está aplicando 200 ml y aún no reclama; Baronio 3203932544 no tiene compra entregada en Dropi.
 - 15-12 10:20 a. m. vuelta completa: el pedido 1826573158696940 tenía mal la presentación; se corrigió y ya está en Lucid Sales. Sin dudas ni abonos.
+- 15-12 12:20 p. m. vuelta completa: 3 pedidos de «Error al subir» destrabados y en Sales (573052912187, 573146922823, 573216563770). El robot confirmó 2; sin dudas.
