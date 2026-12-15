@@ -1596,3 +1596,4 @@ Carpeta Flujos / Recompra, 20 flujos, todos con Estado y Bandeja de Entrada ence
   - Destrabado también 573104445322.
 - 14-12 9 p. m. CIERRE enviado: 88 pedidos aceptados en el chat ($13,0 M). A Dropi llegaron 34 ($4,5 M); 18 siguen en Lucid sin pasar desde las 5:49 p. m. Confirmados 31 (robot 5, equipo 26), 3 cancelados (9 %), 2 novedades abiertas, 29 quejas al CAS.
 - 14-12 9:43 p. m. DEVOLUCIONES: 242 revisadas; siguen los mismos 2 casos de ayer. Solo se reclama la guía 240067263642 (Fusagasugá, $34.145); Ciudad Bolívar no aplica. El ticket sigue sin crearse: el chat de soporte de Dropi no abre. Karen debe crearlo a mano antes del 19-12.
+- 15-12 5 a. m. QUEJAS CAS: 15 puestas (Envía 8, Interrapidísimo 7). 6 fallas «no hace falta»: esas guías ya no tienen caso abierto.
