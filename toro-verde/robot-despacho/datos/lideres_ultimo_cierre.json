@@ -10,20 +10,22 @@
  "Confirmador de pedidos": {
   "area": "Robot de confirmación",
   "voz": "glassy",
-  "nuevo": "13-12: 8 pedidos de «Error al subir» destrabados a Lucid Sales (error de descuento vacío y «2 litros» corregido a 2 x LITRO).",
+  "nuevo": "14-12: entraron 34 pedidos a Dropi (el stock volvió a moverse). El robot confirmó 5 y el equipo 25.",
   "mejoro": "Hoy entraron 118 y el robot confirmó 90 (76 % de lo que entró); 26 sin confirmar, 1 cancelado. Entrega semana 49: robot 98 % vs persona 96 %.",
-  "problema": "Domingo 13-12 entró solo 1 pedido a Dropi: sin stock, los pedidos se quedan en Lucid Sales.",
+  "problema": "Hoy el robot confirmó solo el 14 % de lo que entró; lo frenan sobre todo «recibe poco» (46) y «otro» (44).",
   "solucion": "Servidor propio (VPS); cambio de forma de pago por la pantalla de Dropi.",
-  "mejoró": "Entrega de lo que confirma el robot: 97 % en la semana 49 (persona 95 %); semana 50 va en 99 % de lo resuelto.",
-  "solución": "Seguir subiendo a Sales sin duplicar; Karen migra los «sin envío» cuando llegue el stock."
+  "mejoró": "Entrega robot semana 49: 97 %. «Error al subir» ahora se destraba en la misma vuelta (doble error y 2 teléfonos pegados).",
+  "solución": "Revisar mañana por qué el equipo confirmó 25 que el robot dejó: si son pedidos migrados a mano por Karen, no cuentan contra el robot."
  },
  "Gestor de tickets y CAS": {
   "area": "Logística y CAS",
   "voz": "rounded",
-  "nuevo": "4-12: 56 casos revisados, 9 quejas enviadas o reabiertas, 2 para escalar.",
+  "nuevo": "14-12: regla nueva en el CAS; la respuesta de Interrapidísimo «AGE/MUNICIPIO/…» se reconoce como «paquete en oficina».",
   "mejoro": "De 139 guías con queja, 115 ya se movieron (83 %).",
-  "problema": "Coordinadora responde «en proceso de distribución, sin novedad» y el robot lo pasaba a IA cada vuelta.",
-  "solucion": "Regla nueva en cas_auto.py: esa respuesta se toma como ESPERA, sin IA."
+  "problema": "Las respuestas en formato raro de Interrapidísimo quedaban como «OTRO» y pedían IA.",
+  "solucion": "Regla nueva en cas_auto.py: esa respuesta se toma como ESPERA, sin IA.",
+  "mejoró": "Casos que necesitaban IA: de 2 a 0 en esta vuelta (57 casos leídos, 16 respuestas al CAS).",
+  "solución": "Regla AGE/ en cas_auto.py; avisa al cliente que reclame en oficina."
  },
  "Rastreador de oficinas": {
   "area": "Rastreo al cliente",
@@ -44,13 +46,13 @@
  "Líder de Tecnología": {
   "area": "Tecnología e innovación",
   "voz": "glassy",
-  "nuevo": "Pedidos de Lucid trabados en «Error al subir»: ahora se reintentan hasta 7 días (antes 26 h) sin duplicar.",
+  "nuevo": "14-12: segunda pasada en revisar.sh; los pedidos con doble error (descuento + «2 litros») suben a Sales en la misma vuelta.",
   "mejoro": "2 pedidos recuperados hoy ($438.000) que llevaban 4-5 días trabados.",
-  "problema": "6 pedidos fallan por un error nuevo de Lucid: descuento vacío ({{discount_percentage}}).",
+  "problema": "Lucid Sales no reconoce algunos municipios (El Santuario, Antioquia).",
   "solucion": "Ronald cambia ese campo a 0 en el flujo de subida (guía en lucid-sales/error-descuento-subida.md); el robot los reintenta solo.",
   "fecha": "2026-12-07",
-  "mejoró": "Antes nadie sabía a quién llamar primero; ahora 54 clientes ordenados por urgencia (45 con dirección exacta).",
-  "solución": "Karen llama con la hoja de Drive y anota el resultado; falta el sí de Ronald a la plantilla de recordatorio."
+  "mejoró": "Pedidos con doble error: de 2 horas de espera a la misma vuelta (probado con 1368042716389540).",
+  "solución": "Esos los sube Karen a mano; se buscará el nombre que acepta Lucid Sales."
  },
  "Casino y remarketing": {
   "area": "Marketing y remarketing",

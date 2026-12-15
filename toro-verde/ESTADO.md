@@ -1594,3 +1594,4 @@ Carpeta Flujos / Recompra, 20 flujos, todos con Estado y Bandeja de Entrada ence
   - Lo que más frena: «recibe poco» 46 y «otro» 44.
   - Arreglo nuevo: si el resumen trae dos teléfonos pegados, se deja el primero (Julián Hernández 3213266085, Vista Hermosa, ya en Sales).
   - Destrabado también 573104445322.
+- 14-12 9 p. m. CIERRE enviado: 88 pedidos aceptados en el chat ($13,0 M). A Dropi llegaron 34 ($4,5 M); 18 siguen en Lucid sin pasar desde las 5:49 p. m. Confirmados 31 (robot 5, equipo 26), 3 cancelados (9 %), 2 novedades abiertas, 29 quejas al CAS.
