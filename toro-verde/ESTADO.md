@@ -1602,3 +1602,4 @@ Carpeta Flujos / Recompra, 20 flujos, todos con Estado y Bandeja de Entrada ence
 - 15-12 10:20 a. m. vuelta completa: el pedido 1826573158696940 tenía mal la presentación; se corrigió y ya está en Lucid Sales. Sin dudas ni abonos.
 - 15-12 12:20 p. m. vuelta completa: 3 pedidos de «Error al subir» destrabados y en Sales (573052912187, 573146922823, 573216563770). El robot confirmó 2; sin dudas.
 - 15-12 2:20 p. m. vuelta completa: el pedido 573235603529 tenía mal la presentación; se corrigió y ya está en Sales. Sin dudas ni abonos.
+- 15-12 4:20 p. m. vuelta completa: 2 pedidos de «Error al subir» destrabados y en Sales (573118161702, 573202329480). El robot confirmó 1; sin dudas.
