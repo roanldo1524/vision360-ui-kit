@@ -21,10 +21,10 @@
  "Gestor de tickets y CAS": {
   "area": "Logística y CAS",
   "voz": "rounded",
-  "nuevo": "14-12: regla nueva en el CAS; la respuesta de Interrapidísimo «AGE/MUNICIPIO/…» se reconoce como «paquete en oficina».",
-  "mejoro": "De 139 guías con queja, 115 ya se movieron (83 %).",
-  "problema": "Las respuestas en formato raro de Interrapidísimo quedaban como «OTRO» y pedían IA.",
-  "solucion": "Regla nueva en cas_auto.py: esa respuesta se toma como ESPERA, sin IA.",
+  "nuevo": "16-12: 415 casos en la bandeja; 39 por responder (espera 11, oficina 8, devolución 3). El código los resolvió solo, sin casos para IA.",
+  "mejoro": "Las agencias de Interrapidísimo (AGE/…) ya se leen como oficina.",
+  "problema": "5 clientes con el paquete en oficina tienen el chat de WhatsApp cerrado y no se les puede avisar por texto.",
+  "solucion": "Karen los llama: José Rodrigo (98930631), Norberto (100362619), Maryluz (100129960), Carlos Ariel (99325307) y Abelino (99220110).",
   "mejoró": "Casos que necesitaban IA: de 2 a 0 en esta vuelta (57 casos leídos, 16 respuestas al CAS).",
   "solución": "Regla AGE/ en cas_auto.py; avisa al cliente que reclame en oficina."
  },
