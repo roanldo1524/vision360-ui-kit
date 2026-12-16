@@ -1551,9 +1551,7 @@ Carpeta Flujos / Recompra, 20 flujos, todos con Estado y Bandeja de Entrada ence
 ### 10-12, 8:41 a. m. — Vigilancia de pedidos
 - Subieron a Lucid Sales 3 pedidos atascados por el error del descuento: Juan Alberto Urrego (Urrao), Hilberto Álvarez (Palestina) y Faustino Rojas (Planadas), 1 litro cada uno. Reglas del bot OK.
 - La alerta de inventario de las 7:41 a. m. no se completó (se reinició el sistema).
-<<<<<<< HEAD
 - 16-12 10:00 a. m.: Dropi cambió al producto «Herbicida Lote 23» (id 2384633; variantes LITRO 2579572, GALON 2579573, POMA 2579574). Ronald ya vinculó el producto en Lucid Sales; falta unir cada presentación (LITRO/GALON/POMA) con su variante (prompt para la extensión de Chrome dado). Desde las 8 a. m.: 4 pedidos en «Error al subir» («variation_id es requerido», «Producto 2 no existe» = semilla, `{{discount_percentage}}`). Las reglas del bot (456432) habían vuelto a la versión vieja de 73 (sin regla 0 ni 78; el vigilante se perdió con el cambio de servidor): se volvió a poner la regla 0 (producto «Herbicida Regenerativo Toro Verde - Nombre_variable: Presentacion LITRO|GALON|POMA», sin semilla en Productos) = 74 reglas. Respaldo en scratchpad botf/456432_antes_regla0_1612.json.
-=======
 - 10-12 11:55 a. m.: La subida Lucid → Dropi volvió a funcionar hacia las 11:19 a. m. (estuvo caída desde el 9-12 4:54 p. m.; 89 pedidos represados). Confirmadas 7 dudas: Faustino Rojas, Rosa Gómez, Armando Valencia, José Ortega, Abelardo Gómez (Tame), Eliseo Mendoza, Fernando Parra (oficina Chigorodó).
 - 10-12 12:25 p. m.: Confirmado Julián Beltrán 100381104 (galón, Cabrera Cundinamarca): se le puso la dirección de la oficina Inter (KR 3 6 07). Subida a Dropi sigue normal.
 - 10-12 2:25 p. m.: revisar.sh recuperó 573133744979 (Lucid Sales OK). Siguen fallando: 1872173447312881 (descuento vacío, espera el arreglo de Ronald en el flujo) y Jorge Luis Escudero 3216342002 (galón, Carmen de Viboral) con «Producto 1: no existe» aunque el resumen está bien: posible cambio del producto/variante en Lucid Sales; el robot lo reintenta hasta 3 veces y luego queda para Ronald.
@@ -1613,4 +1611,3 @@ Carpeta Flujos / Recompra, 20 flujos, todos con Estado y Bandeja de Entrada ence
 - 15-12 9:43 p. m. DEVOLUCIONES: 246 revisadas, sin casos nuevos. Sigue pendiente la guía 240067263642 (Fusagasugá, $34.145): el chat de Dropi no abre y Karen debe crear el ticket a mano. Plazo: 19-12.
 - 16-12 5 a. m. QUEJAS CAS: 9 puestas (Envía 7, Interrapidísimo 2). 8 fallas «no hace falta»: esas guías ya no tienen caso abierto.
 - 16-12 6:20 a. m. vuelta completa: 5 pedidos de «Error al subir» destrabados y en Sales: 573013397564, 573118484322, 573206532636, Gustavo Camargo 3153636240 (Bogotá-Suba) y Rafael Castaño 3204663910 (Belalcázar, Cauca). En los dos últimos se corrigió el nombre de la ciudad, y fix2.py ya aprende esos nombres. El robot confirmó 1; sin dudas.
->>>>>>> ac15a2ffb530248773eab686539031d3c399d40a
