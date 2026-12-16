@@ -114,7 +114,9 @@ def revisar(d):
         pr[k] = pr.get(k, 0) + int(q) * (int(m2.group(1)) if (m2 and k == 'LITRO') else 1)
     pd = {}
     for it in d.get('items') or []: k = n(it.get('pres')); pd[k] = pd.get(k, 0) + int(float(it.get('q') or 0))
-    if pr and pd and pr != pd: return 'DUDA', f'producto/cantidad del resumen {pr} ≠ Dropi {pd}'
+    # 16-12: «4 litros» en el resumen = 1 GALÓN en Dropi (y 20 L = POMA): se comparan los litros totales
+    _L = lambda dd: sum(v * {'LITRO': 1, 'GALON': 4, 'POMA': 20}.get(k, 0) for k, v in dd.items())
+    if pr and pd and pr != pd and _L(pr) != _L(pd): return 'DUDA', f'producto/cantidad del resumen {pr} ≠ Dropi {pd}'
     # Ronald 27-11 (reemplaza la regla del 25-11): en Dropi va el número DESDE EL QUE COMPRÓ (su WhatsApp en Lucid) y el número que
     # escribió en el chat queda en las notas. Lo hace telefonos.py (por el pedido de Lucid Sales, luego por nombre); aquí ya no se cambia.
     return 'SEGURO', f'aceptó el resumen («{acepta[1][:25]}») y todo cuadra'
