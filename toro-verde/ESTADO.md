@@ -1605,3 +1605,4 @@ Carpeta Flujos / Recompra, 20 flujos, todos con Estado y Bandeja de Entrada ence
 - 15-12 4:20 p. m. vuelta completa: 2 pedidos de «Error al subir» destrabados y en Sales (573118161702, 573202329480). El robot confirmó 1; sin dudas.
 - 15-12 5:23 p. m. CAS: 50 casos (espera 14, oficina 8, evidencia 3, devolución 3, escalar 3, entregado 2), 13 mensajes al CAS. Ninguno necesitó IA.
 - 15-12 6:20 p. m. vuelta completa: 573136412621 traía un segundo producto que no existe en la tienda (seguramente la semilla de regalo); se quitó y ya está en Sales.
+- 15-12 8:20 p. m. MEDICIÓN: entraron 28 pedidos a Dropi (robot 2, persona 23, 1 cancelado). 18 llegaron en lote entre 10:33 y 10:38 a. m.: es la migración de Karen y ella misma los confirmó, por eso el % del robot sale bajo (7 %). Entrega del robot 92-95 %.
