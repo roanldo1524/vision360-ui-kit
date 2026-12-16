@@ -3,6 +3,8 @@
 # las reglas confirman lo seguro y lo dudoso pasa a Karen a las 2 h si la IA no lo revisa. Uso: setsid nohup bash robot/bucle.sh &
 S="$(cd "$(dirname "$0")/.." && pwd)"; echo $$ > /tmp/robot/bucle.pid
 while true; do
+  # 16-12: vigilante de «Error al subir» cada 10 min (vigia_error.sh)
+  pgrep -f vigia_error.sh >/dev/null || (setsid nohup bash "$S/robot/vigia_error.sh" >/dev/null 2>&1 < /dev/null &)
   bash "$S/robot/vuelta_liviana.sh" >> /tmp/robot/bucle.log 2>&1
   # Equipo de tecnología: salud del sistema y pantallas al día en cada vuelta (las páginas se publican en la vuelta de los :19)
   R=/home/user/vision360-ui-kit/toro-verde/robot-despacho; V=/tmp/claude-0/-home-user-vision360-ui-kit/e5356e22-aa29-59c6-b4c4-4ff8cf2bcd7f/scratchpad/visual
@@ -13,7 +15,7 @@ while true; do
   # Ronald 30-11 (aprendizaje): 50 pedidos se quedaron 7 h en Lucid por «Producto 2 no existe» y nadie corrió el revisor. Ahora, si la alarma
   # suena (4-12: ahora SIEMPRE, cada hora de 6 a. m. a 9 p. m., para que ningún pedido quede trabado por el regalo), el bucle corre revisar.sh solo (arregla y reenvía; los errores de STOCK NO los toca: esos los sube Ronald a mano). Máx. 1 vez por hora.
   if [ "$H" -ge 6 ] && [ "$H" -lt 21 ] && [ "$(cat /tmp/dropi/revisar.hora 2>/dev/null)" != "$(date +%F)-$H" ]; then
-    echo "$(date +%F)-$H" > /tmp/dropi/revisar.hora; timeout 1500 bash "$S/revisar.sh" >> /tmp/robot/revisar_auto.log 2>&1
+    echo "$(date +%F)-$H" > /tmp/dropi/revisar.hora; flock -n /tmp/dropi/revisar.lock timeout 1500 bash "$S/revisar.sh" >> /tmp/robot/revisar_auto.log 2>&1
   fi
   # Ronald 26-11: «el CAS es prioridad, automático, sin consumo agresivo de tokens»: agente del CAS en código cada 2 h de 8 a. m. a 6 p. m.
   # Ronald 30-11: «CAS conversar con transportadoras debe ser constante para responderles», pero sin frenar al confirmador:
