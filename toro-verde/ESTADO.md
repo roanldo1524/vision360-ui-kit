@@ -2,6 +2,40 @@
 
 Última actualización: 11 de octubre de 2026.
 
+## 10-12 noche — Dos innovaciones de Tecnología para el 11-12 (Ronald: «algo poderoso»)
+- **Rescate de chats que no cerraron** (robot-despacho/rescate.py): clientes con resumen enviado y sin «sí» reciben un mensaje humano pensado por la IA (o plantilla si el chat cerró). Arranca solo a las 7 a. m. Prueba: 3 mensajes listos ($537.000) y 3 casos dejados al equipo.
+- **Tablero «Ecommerce automático»**: https://claude.ai/artifact/G53TZXGzr1XAy4w2FbHDnW. Hallazgo: 306 pedidos en oficinas = $56,2 M por cobrar; 529 clientes listos para recompra (falta el «sí» de Ronald).
+
+## 10-12 noche — Devoluciones injustificadas
+- 3 guías reclamadas a Dropi, ticket #166385012 (Inter Yopal 99827715, Coordinadora Floridablanca 99539170, Inter Cisneros 96866198). Fletes: $70.563. Auditoría de 250 devoluciones: error nuestro 11 (4 %).
+
+## 13-12, 3:50 a. m. — Servidor apagado 2 días
+- El servidor estuvo apagado desde el 10-12 a las 9:43 p. m. hasta el 13-12 a las 3:50 a. m.: el robot, el WhatsApp y el rescate de chats no corrieron el viernes 11 ni el sábado 12. Se volvieron a encender y se renovó la sesión de Dropi.
+- Reporte de Supli enviado a pedido de Ronald (domingo, forzado): 18 pedidos sin salir; el más urgente es el 99244248 (Envía, 6 días hábiles).
+
+## 13-12 — Quejas a transportadoras (CAS)
+- 44 quejas puestas: 23 nuevas (Envía 14, Inter 9) y seguimientos (Envía 11, Inter 4, entre otros). 6 no hacían falta (sin caso abierto). Ahora entran también pedidos en estado DESPACHADA.
+
+## 13-12, 6:30 a. m. — Pedidos que no pasan a Sales
+- 61 pedidos en «Error al subir» desde el 9-12 (9-12: 3, 10-12: 15, 11-12: 25, 12-12: 16, 13-12: 2). 49 por «discountPercent debe ser un número positivo» (el flujo manda {{discount_percentage}} vacío; no es campo de contacto, la API no lo puede arreglar), 4 «Producto 1 no existe», 2 faltan campos, 1 ciudad, 1 teléfono, 1 variación. Ronald debe poner 0 en ese campo del flujo (lucid-sales/error-descuento-subida.md); después revisar.sh los reintenta solos (ventana de 7 días).
+
+## REGLA FIJA (Ronald 13-12) — pedidos «sin envío» cuando vuelve el stock
+- Cuando regresa el stock, los pedidos que están en Lucid Sales «sin envío» los migra KAREN (logística) uno por uno, a mano. El robot NUNCA los sube ni a Dropi ni a Lucid Sales: si lo hace, se duplican las órdenes en Dropi y en Sales.
+- El robot solo corrige los «Error al subir» (pedidos que NO llegaron a Sales). El error de descuento vacío se sube con el flujo «Subir manual - LucidSales» (1756835473943), solo a Sales; los errores de stock nunca se tocan.
+
+## 13-12, 8 a. m. — «Error al subir» destrabados
+- Se descubrió que el flujo «Subir manual - LucidSales» (1756835473943) sí sube aunque «Subir nuevamente» falle por {{discount_percentage}}. Con él subieron a LUCID SALES (no a Dropi) unos 47 pedidos de la semana. «Error al subir» bajó de 79 a 32 (14 de esta semana, 18 viejos de enero a octubre que no se tocan sin orden de Ronald).
+- revisar.sh ahora usa siempre «Subir manual» y corre cada hora: el error de descuento se reintenta solo (a veces falla una vez y pasa al segundo intento).
+- OJO: 573187227881 (Rodrigo Zambrano, Sandoná) dijo «ya no lo voy a coger» y se subió a Sales por error del lote manual: Karen NO debe migrarlo. 573104437606 dudoso (dijo que arriesga la plata). Quedan con datos malos: 573192773952 (dos teléfonos), 573134276690 (ciudad Frías, Tolima), 573226040353 (variación «2 litros»), 573125413804 y 573202399738 (faltan campos).
+
+## 13-12, 8:30 a. m. — «Error al subir» limpio de esta semana
+- Corregidos y subidos a Sales: Jota Góez (dos teléfonos → uno), Luis Paes (Frías → Falan, Tolima), Wilson Castillo (2 litros → 2 x LITRO), Julio Leal (Melgar, Tolima, barrio La Colina). Resúmenes originales guardados en /tmp/robot/resumen_antes_<cel>.txt.
+- 11 tarjetas repetidas (ya en Dropi o en Sales) movidas a «Pedidos Subidos» con POST /pipelines/705299/opportunities/<id> {stage_id:5}.
+- Quedan 16: 15 viejos (enero a octubre, casi todos sin valor) que decide Ronald, y Rodrigo Zambrano 573187227881 (canceló; ya está en Sales: Karen no lo migra).
+
+## 13-12 — Garantías
+- garantias.py: 198 casos (89 sin compra, 48 faltan datos, 26 llamar, 20 en camino, 12 plata, 3 dosis); 2 mensajes enviados. Excel: quedaron 13 garantías REALES GRT-R354 a GRT-R366 (Ronald 13-12: solo clientes con compra entregada; nada de «sin compra» ni «en camino»). Todo caso lleva la etiqueta GARANTIA en Lucid para que logística lo revise.
+
 ## Dónde está cada cosa
 - Plan de la Máquina Creativa: `docs/maquina-creativa-ugc.md` (original en https://claude.ai/artifact/FyyrfnVF3S2K4Lzov4g2cX).
 - Plan de recompra en Lucid Bot: `docs/recompra-lucid-bot.md` (original en https://claude.ai/artifact/4Qu5RYU6hEe26RRBdJvZ7R).
@@ -1517,4 +1551,66 @@ Carpeta Flujos / Recompra, 20 flujos, todos con Estado y Bandeja de Entrada ence
 ### 10-12, 8:41 a. m. — Vigilancia de pedidos
 - Subieron a Lucid Sales 3 pedidos atascados por el error del descuento: Juan Alberto Urrego (Urrao), Hilberto Álvarez (Palestina) y Faustino Rojas (Planadas), 1 litro cada uno. Reglas del bot OK.
 - La alerta de inventario de las 7:41 a. m. no se completó (se reinició el sistema).
+<<<<<<< HEAD
 - 16-12 10:00 a. m.: Dropi cambió al producto «Herbicida Lote 23» (id 2384633; variantes LITRO 2579572, GALON 2579573, POMA 2579574). Ronald ya vinculó el producto en Lucid Sales; falta unir cada presentación (LITRO/GALON/POMA) con su variante (prompt para la extensión de Chrome dado). Desde las 8 a. m.: 4 pedidos en «Error al subir» («variation_id es requerido», «Producto 2 no existe» = semilla, `{{discount_percentage}}`). Las reglas del bot (456432) habían vuelto a la versión vieja de 73 (sin regla 0 ni 78; el vigilante se perdió con el cambio de servidor): se volvió a poner la regla 0 (producto «Herbicida Regenerativo Toro Verde - Nombre_variable: Presentacion LITRO|GALON|POMA», sin semilla en Productos) = 74 reglas. Respaldo en scratchpad botf/456432_antes_regla0_1612.json.
+=======
+- 10-12 11:55 a. m.: La subida Lucid → Dropi volvió a funcionar hacia las 11:19 a. m. (estuvo caída desde el 9-12 4:54 p. m.; 89 pedidos represados). Confirmadas 7 dudas: Faustino Rojas, Rosa Gómez, Armando Valencia, José Ortega, Abelardo Gómez (Tame), Eliseo Mendoza, Fernando Parra (oficina Chigorodó).
+- 10-12 12:25 p. m.: Confirmado Julián Beltrán 100381104 (galón, Cabrera Cundinamarca): se le puso la dirección de la oficina Inter (KR 3 6 07). Subida a Dropi sigue normal.
+- 10-12 2:25 p. m.: revisar.sh recuperó 573133744979 (Lucid Sales OK). Siguen fallando: 1872173447312881 (descuento vacío, espera el arreglo de Ronald en el flujo) y Jorge Luis Escudero 3216342002 (galón, Carmen de Viboral) con «Producto 1: no existe» aunque el resumen está bien: posible cambio del producto/variante en Lucid Sales; el robot lo reintenta hasta 3 veces y luego queda para Ronald.
+- 10-12 4:25 p. m.: Error nuevo en Lucid Sales «Producto 1: el producto no existe o no pertenece a esta tienda» en 3 pedidos (3106715629, 3125621271, 3216342002) con el mismo resumen que antes sí subía: cambió algo del producto en Lucid Sales (¿stock o producto desvinculado?). 2 más por descuento vacío. Necesitan a Ronald.
+- 10-12 5:45 p. m.: CAS_AUTO: 55 casos (ESPERA 12, ESCALAR 9, OFICINA 8, ENTREGADO 3, DEVOLUCIÓN 3, ya cerrados 17), 21 acciones, 18 mensajes al CAS. 1 PARA_IA (98702863 Inter «viajando a destino») respondido y vuelto regla (ESPERA).
+- 10-12 6:25 p. m.: Lucid: Disney Ruiz Vargas 3125621271 (1 L) sigue con «Producto 1: no existe» tras 3 intentos → lo sube Ronald/Karen a mano. Sin dudas en Dropi; robot y WhatsApp encendidos (servidor recién reiniciado).
+- 10-12 8:20 p. m. MEDICIÓN: entraron 109; robot 72 (66 %), persona 27, sin confirmar 1, cancelados 9. Entrega sem. 50: robot 100 % (21/0), persona 90 %. Motivos que frenaron lo que aprobó una persona: otro 58, recibe poco 35, flete 22, sin «confirmar» 18. ALARMA: desde las 4:22 p. m. no entran pedidos a Dropi (14 en Lucid): Lucid Sales «Producto 1: el producto no existe».
+
+## 13-12 · Garantías con las columnas de Karen + ahorro de créditos
+- El Excel «Registro de Garantias 2026» (.xlsx, de cheaptronica921) no se deja editar desde aquí. Se creó en la misma carpeta la hoja de Google «Garantías ROBOT 2026 (para Karen)»: https://docs.google.com/spreadsheets/d/1wBDdFAo5WeSXrjBYQgfnJ96QniJPIcJkTNURe1HLYwY. Tiene las mismas columnas A:X que la de Karen, más Y:AC del robot (id pedido, transportadora, frase del cliente, evidencia, fecha). Lleva 5 garantías reales (GRT R01-R05: Gerson Caro, Jose Rubio, Leonardo Álvarez, Yerson Montano, Wilmar Sepúlveda).
+- La rutina de garantías ahora corre 1 vez al día (9:41 a. m.) y escribe en esa hoja.
+- Ahorro de créditos:
+  - «Robot despierto» pasa de 24 a 9 veces al día (cada 2 h, de 5 a. m. a 9 p. m.).
+  - «Pedidos sin subir» pasa de 14 a 3 veces al día.
+- 13-12 12:20 vuelta completa:
+  - Subieron a Lucid Sales 4 pedidos con «Error al subir»: Hector Portilla 3215794052, 573113227903, Isabel Urriago 3222022064 y José Iván Arango 3233529879. Los de Isabel y José decían «2 litros» y se corrigieron a 2 x LITRO; el de José quedó con su precio de $149.000.
+  - El robot confirmó 1 pedido; no hubo dudas.
+  - Garantías: la hoja de Karen ya es de Google, «Registro de Garantias 2026» (1d3TMoFlfn3APGz8…), pestaña «CAPTADAS TORO VERDE». Falta escribir ahí las 5 garantías: el permiso para editar la hoja se cortó 3 veces por reinicios del servidor.
+- 13-12 2:20 p. m. vuelta completa: Wilmer Alexis Montoya 3014516181 (2 x LITRO, Betulia) destrabado y subido a Lucid Sales; 1 pedido confirmado por el robot; sin dudas ni abonos pendientes.
+- 13-12 5:23 p. m. CAS: 440 casos leídos; 42 por responder y 17 por escalar. El código respondió 25 en el CAS (los demás quedan para la próxima vuelta) y no hubo casos PARA_IA. 4 chats de clientes estaban cerrados.
+- 13-12 6:20 p. m. vuelta completa: revisar.sh destrabó solo 3 pedidos con el error de descuento y ya están en Lucid Sales: José Quintero 3169791803, 573185735560 y José Ovidio Agudelo 3207421929 (galón). El robot confirmó 1 pedido; no hubo dudas ni abonos.
+- 13-12 8:20 p. m. MEDICIÓN (30 días):
+  - Entrega: semana 49 robot 97 % y persona 95 %; semana 50 (en curso) robot 99 % y persona 95 % de lo resuelto.
+  - Motivos que frenaron pedidos que luego aprobó una persona: «otro» 34, «recibe poco» 17, flete sobre el tope 13, sin «confirmar» 10, forma de pago 10.
+  - Hoy domingo entró 1 pedido a Dropi; los demás se quedan en Lucid Sales por falta de stock.
+- 13-12 9 p. m. cierre enviado: 43 pedidos aceptados en el chat ($3,8 M); 1 llegó a Dropi y 42 siguen en Lucid sin pasar a Dropi (sin stock); 0 cancelados; 7 novedades abiertas; 44 quejas al CAS.
+- 13-12 9:43 p. m. DEVOLUCIONES: 245 leídas, 2 posibles injustificadas. Se reclama 1: pedido 98992570, guía 240067263642, Interrapidísimo Fusagasugá, flete $34.145. Se descartó 99088723 (Ciudad Bolívar): le avisaron que reclamara en la oficina. El ticket NO se creó porque no carga el botón del chat de soporte de Dropi (Intercom); se reintenta mañana, plazo hasta 19-12.
+- 14-12 5 a. m. QUEJAS CAS: 29 puestas (Envía 20, Interrapidísimo 9), entre nuevas y seguimientos. 7 fallas de tipo «no hace falta» porque esas guías ya no tienen caso abierto.
+- 14-12 6:20 a. m. vuelta completa: se actualizaron las oficinas de Interrapidísimo (1382). El pedido de 573147501594 estaba en «Error al subir»: se corrigió la presentación y ya está en Sales. El robot confirmó 1. El ticket de devolución (guía 240067263642, $34.145) sigue sin crearse porque el chat de soporte de Dropi (Intercom) carga pero no abre; hay que crearlo a mano o esperar a que Dropi lo arregle (plazo 19-12).
+- 14-12 7:37 a. m. REUNIÓN (acta datos/reuniones/semana-2026-12-14.md): el cuello de botella es el stock (42 pedidos represados en Lucid) y luego 89 paquetes en oficina. Compromisos: Ronald fecha del stock, Karen llamadas a oficina y ticket de devolución.
+- 14-12 8:20 a. m. vuelta completa: 2 pedidos destrabados y en Lucid Sales. Uno por el error de descuento; el otro es Ligia Lozano 3147431130 (Cali): «2 litros» corregido a 2 x LITRO, con su precio de $149.000. El robot confirmó 1 pedido; sin dudas.
+- 14-12 9:41 a. m. GARANTÍAS: no hay garantías reales nuevas. Los 2 casos nuevos no aplican: no tienen compra entregada (un comentario y un «CONFIRMAR PEDIDO»). Las 5 de GRT R01-R05 siguen pendientes de pasar a «CAPTADAS TORO VERDE» cuando Ronald apruebe.
+- 14-12 10:20 a. m. vuelta completa: 2 pedidos de «Error al subir» destrabados y en Lucid Sales (573146011347 por el descuento; 573147863878 con la presentación corregida). El robot confirmó 1; sin dudas.
+- 14-12 12:20 p. m. vuelta completa: 2 pedidos destrabados y en Sales (573116016132 por el descuento; 573225162059 con la presentación corregida). TRABADO: Raúl Eduardo Ramírez 3226598702, El Santuario (Antioquia), $99.000. Lucid Sales dice «ciudad o departamento no encontrados» aunque Dropi sí tiene EL SANTUARIO. Lo debe subir Karen a mano.
+- 14-12 2:13 p. m. TECNOLOGÍA (1/3 de la semana): revisar.sh hace una segunda pasada y sube en la misma vuelta los pedidos con doble error (descuento + «2 litros»). Probado: 1368042716389540 subió a Sales.
+- 14-12 4:20 p. m. vuelta completa: 4 pedidos destrabados y en Sales en la misma vuelta (559691007987 con la segunda pasada nueva, 573154230459, 573156054963, 573194377943). El robot confirmó 1; sin dudas.
+- 14-12 5:23 p. m. CAS: 57 casos leídos (oficina 7, espera 13, escalar 15, evidencia 2, devolución 2, entregado 2), 20 mensajes al CAS. Regla nueva: «AGE/MUNICIPIO/…» de Interrapidísimo = paquete en oficina. Los 2 casos que pedían IA se resolvieron solos.
+- 14-12 8:20 p. m. MEDICIÓN:
+  - Hoy entraron 34 pedidos a Dropi. Confirmó el robot 5 (14 %), una persona 25, 3 cancelados y 1 sin confirmar.
+  - Entrega del robot: 93-97 % en las semanas 48-49.
+  - Lo que más frena: «recibe poco» 46 y «otro» 44.
+  - Arreglo nuevo: si el resumen trae dos teléfonos pegados, se deja el primero (Julián Hernández 3213266085, Vista Hermosa, ya en Sales).
+  - Destrabado también 573104445322.
+- 14-12 9 p. m. CIERRE enviado: 88 pedidos aceptados en el chat ($13,0 M). A Dropi llegaron 34 ($4,5 M); 18 siguen en Lucid sin pasar desde las 5:49 p. m. Confirmados 31 (robot 5, equipo 26), 3 cancelados (9 %), 2 novedades abiertas, 29 quejas al CAS.
+- 14-12 9:43 p. m. DEVOLUCIONES: 242 revisadas; siguen los mismos 2 casos de ayer. Solo se reclama la guía 240067263642 (Fusagasugá, $34.145); Ciudad Bolívar no aplica. El ticket sigue sin crearse: el chat de soporte de Dropi no abre. Karen debe crearlo a mano antes del 19-12.
+- 15-12 5 a. m. QUEJAS CAS: 15 puestas (Envía 8, Interrapidísimo 7). 6 fallas «no hace falta»: esas guías ya no tienen caso abierto.
+- 15-12 6:20 a. m. vuelta completa: 7 pedidos de «Error al subir» destrabados y en Lucid Sales (de la noche: 573045293262, 573102297016, 573102325739, 573108232864, 573122625819, 573146359794, 573164029509). El robot confirmó 1; sin dudas.
+- 15-12 9:41 a. m. GARANTÍAS: no hay garantías reales nuevas. Marco 3214369200 (Ramiriquí, entregado) está aplicando 200 ml y aún no reclama; Baronio 3203932544 no tiene compra entregada en Dropi.
+- 15-12 10:20 a. m. vuelta completa: el pedido 1826573158696940 tenía mal la presentación; se corrigió y ya está en Lucid Sales. Sin dudas ni abonos.
+- 15-12 12:20 p. m. vuelta completa: 3 pedidos de «Error al subir» destrabados y en Sales (573052912187, 573146922823, 573216563770). El robot confirmó 2; sin dudas.
+- 15-12 2:20 p. m. vuelta completa: el pedido 573235603529 tenía mal la presentación; se corrigió y ya está en Sales. Sin dudas ni abonos.
+- 15-12 4:20 p. m. vuelta completa: 2 pedidos de «Error al subir» destrabados y en Sales (573118161702, 573202329480). El robot confirmó 1; sin dudas.
+- 15-12 5:23 p. m. CAS: 50 casos (espera 14, oficina 8, evidencia 3, devolución 3, escalar 3, entregado 2), 13 mensajes al CAS. Ninguno necesitó IA.
+- 15-12 6:20 p. m. vuelta completa: 573136412621 traía un segundo producto que no existe en la tienda (seguramente la semilla de regalo); se quitó y ya está en Sales.
+- 15-12 8:20 p. m. MEDICIÓN: entraron 28 pedidos a Dropi (robot 2, persona 23, 1 cancelado). 18 llegaron en lote entre 10:33 y 10:38 a. m.: es la migración de Karen y ella misma los confirmó, por eso el % del robot sale bajo (7 %). Entrega del robot 92-95 %.
+- 15-12 9 p. m. CIERRE enviado: 77 aceptados en el chat ($10,5 M). A Dropi llegaron 28 ($4,9 M); 36 siguen en Lucid sin pasar desde las 12:21 p. m. Confirmados 25 (robot 3, equipo 22), 1 cancelado (4 %), 0 novedades abiertas, 15 quejas al CAS.
+- 15-12 9:43 p. m. DEVOLUCIONES: 246 revisadas, sin casos nuevos. Sigue pendiente la guía 240067263642 (Fusagasugá, $34.145): el chat de Dropi no abre y Karen debe crear el ticket a mano. Plazo: 19-12.
+- 16-12 5 a. m. QUEJAS CAS: 9 puestas (Envía 7, Interrapidísimo 2). 8 fallas «no hace falta»: esas guías ya no tienen caso abierto.
+- 16-12 6:20 a. m. vuelta completa: 5 pedidos de «Error al subir» destrabados y en Sales: 573013397564, 573118484322, 573206532636, Gustavo Camargo 3153636240 (Bogotá-Suba) y Rafael Castaño 3204663910 (Belalcázar, Cauca). En los dos últimos se corrigió el nombre de la ciudad, y fix2.py ya aprende esos nombres. El robot confirmó 1; sin dudas.
+>>>>>>> ac15a2ffb530248773eab686539031d3c399d40a

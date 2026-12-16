@@ -1,4 +1,5 @@
 cd "$(dirname "$0")";
+# REGLA 13-12 (Ronald): cuando vuelva el stock, los pedidos «sin envío» de Lucid Sales los migra Karen a mano. Este script NUNCA los toca (se duplicarían en Dropi y en Sales); solo corrige «Error al subir».
 # Santiago 9-12: antes solo miraba 26 h; si el servidor estaba apagado, el pedido quedaba trabado para siempre en «Error al subir»
 # (22 clientes así; 5 de 3 a 5 días con $905.000). Ahora mira 7 días (HORAS_ERR), con el mismo freno de 3 intentos y
 # revisando Dropi de los últimos 8 días para no duplicar.
@@ -44,10 +45,29 @@ sys.exit(0 if any((x.get('phone') or '')[-10:]==t and (x.get('created') or '')>=
   case "$(echo "$v" | tr 'A-Z' 'a-z')" in *stock*|*inventario*|*agotad*|*existencia*) echo "SIN_STOCK $c (lo sube Ronald a mano)"; continue;; esac
   echo "ERR $c $v"; python3 -c "import json;print('RES', json.load(open('regalo/$c.json'))['value'])"
   if python3 -c "import json,re,sys;v=re.sub(r'(?i)(gal[oó]n|poma) *\((4|20) litros\)','X',json.load(open('regalo/$c.json'))['value']);sys.exit(0 if re.search(r'1 x [^)]*(Poma|Gal[oó]n|[2-9]0? [Ll]itros)',v) else 1)"; then echo "OJO_CANTIDAD $c (se pasa a N unidades)"; fi
-  case "$v" in *'Producto '*|*'Faltan campos'*|*'Ciudad o departamento'*|*'quantity'*|*'variation'*|*'Invalid JSON'*) if python3 -I regalo/fix2.py $c >/dev/null; then curl -s -o /dev/null -H "X-ACCESS-TOKEN: $K" --data-urlencode "value@regalo/${c}_nuevo.txt" "https://panel.lucidbot.co/api/contacts/$c/custom_fields/880500"; curl -s -o /dev/null -X POST -H "X-ACCESS-TOKEN: $K" "https://panel.lucidbot.co/api/contacts/$c/send/1773882547097"; FIX="$FIX $c"; elif [ "$n_int" -lt 3 ] && case "$v" in *"Producto "*|*discount*) true;; *) false;; esac && ! grep -qi "obsequio" "regalo/$c.json"; then curl -s -o /dev/null -X POST -H "X-ACCESS-TOKEN: $K" "https://panel.lucidbot.co/api/contacts/$c/send/1773882547097"; FIX="$FIX $c"; echo "REENVIO $c (el resumen ya estaba corregido: solo se vuelve a mandar)"; fi;; esac
-  [ -z "$v" ] && { curl -s -o /dev/null -X POST -H "X-ACCESS-TOKEN: $K" "https://panel.lucidbot.co/api/contacts/$c/send/1773882547097"; FIX="$FIX $c"; }
+  # Ronald 13-12: «si hay pedidos con error al subir hay que corregirlos, que nunca queden atrapados». El flujo «Subir nuevamente»
+  # manda {{discount_percentage}} vacío y Lucid Sales lo rechaza; el flujo «Subir manual - LucidSales» (1756835473943) sí sube
+  # (probado 13-12 con 573126158826). Solo sube a LUCID SALES, nunca a Dropi; el freno de duplicados de arriba ya corrió.
+  case "$v" in *discountPercent*) curl -s -o /dev/null -X POST -H "X-ACCESS-TOKEN: $K" "https://panel.lucidbot.co/api/contacts/$c/send/1756835473943"; FIX="$FIX $c"; echo "SUBIR_MANUAL $c (error de descuento vacío)"; continue;; esac
+  case "$v" in *'Producto '*|*'phone debe'*|*'Ciudad o departamento'*|*'Faltan campos'*|*'Ciudad o departamento'*|*'quantity'*|*'variation'*|*'Invalid JSON'*) if python3 -I regalo/fix2.py $c >/dev/null; then curl -s -o /dev/null -H "X-ACCESS-TOKEN: $K" --data-urlencode "value@regalo/${c}_nuevo.txt" "https://panel.lucidbot.co/api/contacts/$c/custom_fields/880500"; curl -s -o /dev/null -X POST -H "X-ACCESS-TOKEN: $K" "https://panel.lucidbot.co/api/contacts/$c/send/1756835473943"; FIX="$FIX $c"; elif [ "$n_int" -lt 3 ] && case "$v" in *"Producto "*|*discount*) true;; *) false;; esac && ! grep -qi "obsequio" "regalo/$c.json"; then curl -s -o /dev/null -X POST -H "X-ACCESS-TOKEN: $K" "https://panel.lucidbot.co/api/contacts/$c/send/1756835473943"; FIX="$FIX $c"; echo "REENVIO $c (el resumen ya estaba corregido: solo se vuelve a mandar)"; fi;; esac
+  [ -z "$v" ] && { curl -s -o /dev/null -X POST -H "X-ACCESS-TOKEN: $K" "https://panel.lucidbot.co/api/contacts/$c/send/1756835473943"; FIX="$FIX $c"; }
 done
 [ -n "$FIX" ] && sleep 55
+# INNOVACIÓN 14-12: segunda pasada en la misma vuelta. Antes, un pedido con 2 errores seguidos (primero el descuento vacío y
+# después la presentación «2 litros») esperaba 2 horas a la vuelta siguiente. Ahora se corrige y reenvía de una vez.
+F2=""
+for c in $FIX; do
+  v=$(curl -s -H "X-ACCESS-TOKEN: $K" "https://panel.lucidbot.co/api/contacts/$c/custom_fields/386920" | python3 -c 'import json,sys;d=json.load(sys.stdin);d=d.get("data",d);print(d.get("value",""))')
+  case "$v" in *'"ok":true'*) continue;; esac
+  case "$v" in
+    *discountPercent*) curl -s -o /dev/null -X POST -H "X-ACCESS-TOKEN: $K" "https://panel.lucidbot.co/api/contacts/$c/send/1756835473943"; F2="$F2 $c"; echo "PASADA2 $c reintento descuento";;
+    *'Producto '*|*variation*|*quantity*)
+      curl -s -H "X-ACCESS-TOKEN: $K" "https://panel.lucidbot.co/api/contacts/$c/custom_fields/880500" | python3 -c "import json,sys;d=json.load(sys.stdin);d=d.get('data',d);json.dump(d,open('regalo/$c.json','w'))"
+      if python3 -I regalo/fix2.py $c >/dev/null; then curl -s -o /dev/null -H "X-ACCESS-TOKEN: $K" --data-urlencode "value@regalo/${c}_nuevo.txt" "https://panel.lucidbot.co/api/contacts/$c/custom_fields/880500"; fi
+      curl -s -o /dev/null -X POST -H "X-ACCESS-TOKEN: $K" "https://panel.lucidbot.co/api/contacts/$c/send/1756835473943"; F2="$F2 $c"; echo "PASADA2 $c presentación corregida";;
+  esac
+done
+[ -n "$F2" ] && sleep 45
 for c in $FIX; do echo "$c" >> ya_subidos.txt; echo "OK? $c $(curl -s -H "X-ACCESS-TOKEN: $K" "https://panel.lucidbot.co/api/contacts/$c/custom_fields/386920" | python3 -c 'import json,sys;d=json.load(sys.stdin);d=d.get("data",d);print(d["value"][:120])')"; done
 echo FIN
 bash "$(dirname "$0")/promo_tag.sh"

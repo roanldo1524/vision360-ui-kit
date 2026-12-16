@@ -57,11 +57,11 @@ REGLAS = [
     ('ENTREGADO', r'(fue|ha sido|qued[oó]|se encuentra) entregad|entrega (exitosa|efectiva)|estado:? *entregad'),
     ('EVIDENCIA', r'evidencia|soporte|adjunt|fotograf|foto |c[eé]dula|certificaci|pantallazo|captura'),
     ('DATOS', r'(confirmar|validar|suministr|indic|envi|compart)\w* .{0,50}(direcci|tel[eé]fono|celular|n[uú]mero de contacto|barrio|datos)'),
-    ('OFICINA', r'disponible para (ser )?reclam|reclamar? en (la )?oficina|en (la )?oficina|centro de servicio|punto de (venta|servicio)|para retiro'),
+    ('OFICINA', r'\bAGE/[A-ZÁÉÍÓÚÑ ]+/|disponible para (ser )?reclam|reclamar? en (la )?oficina|en (la )?oficina|centro de servicio|punto de (venta|servicio)|para retiro'),
     ('DEVOLUCION', r'devoluci[oó]n|devuelt|retorno a (origen|remitente)|en devoluci'),
     ('NOVEDAD_CLIENTE', r'no (contesta|responde|se encontr)|direcci[oó]n (errada|incorrecta|incompleta|no existe)|destinatario (ausente|no|desconocido)|validar con el cliente|rehus|cerrado'),
     ('CICLO', r'intentos? de entrega fallidos|no es posible programar|cumplido (su|el) ciclo|agot\w+ (los )?intentos'),
-    ('ESPERA', r'se validar[aá] con la agencia|presentamos disculpas por la incidencia|solucionada para volver a ofrecer|volver a ofrecer'),  # 9-12: Envía «SOLUCIONADA PARA VOLVER A OFRECER» = la reintenta: esperar
+    ('ESPERA', r'se validar[aá] con la agencia|presentamos disculpas por la incidencia|solucionada para volver a ofrecer|volver a ofrecer|viajando a destino'),  # 9-12: Envía «SOLUCIONADA PARA VOLVER A OFRECER» = la reintenta: esperar
     ('ESPERA', r'(en )?proceso de distribuci[oó]n|no presenta (ninguna )?novedad'),  # 4-12: Coordinadora «en proceso de distribución, sin novedad» → esperar  # 1-12: respuestas de espera/cierre sin pedido nuevo
     ('ESPERA', r'reexpedi|reparto|despachad|programad|en ruta|novedad operativa|inconvenientes operativos|regional|escala|en tr[aá]nsito|pr[oó]xim\w* d[ií]as|recomend|nuevo intento|intentos? de entrega|tardar|d[ií]as h[aá]biles|ingresad\w* a bodega|atento al movimiento'),
 ]
