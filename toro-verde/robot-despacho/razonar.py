@@ -207,6 +207,7 @@ for d in det:
     if f and not motivos and 'cantidad' not in editar:
         try: vc = float(re.sub(r'[^\d.]', '', f['valor']) or 0)
         except Exception: vc = 0
+        if 0 < vc < 1000: vc *= 1000   # 16-12: «99.000» o «99» en el chat = $99.000 (el punto de miles se leía como decimal)
         vc = BF_ERRATAS.get(round(vc), vc) if BLACK else vc
         if BLACK and (d.get('phone') or '')[-10:] in REPRESADOS: vc = A_BF.get(round(vc), vc)
         if vc and abs(vc - d['total']) > 1:
