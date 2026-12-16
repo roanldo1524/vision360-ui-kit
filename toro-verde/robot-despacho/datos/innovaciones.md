@@ -86,3 +86,10 @@
 4. **Prueba con datos reales (14-12, 2:20 p. m.):** el pedido 1368042716389540 tenía primero el error de descuento y después el de presentación. Quedó en Lucid Sales en la misma vuelta: «Tu pedido se ha actualizado en Lucid sales correctamente».
 5. **Resultado:** cada pedido con doble error sube 2 horas antes, sin persona. El equipo no tiene que hacer nada.
 6. **Lo que sigue trabado:** «ciudad o departamento no encontrados» (El Santuario, Antioquia). Lucid Sales no reconoce ese municipio y lo sube Karen a mano.
+
+## Innovación 16-12 (Santiago): el robot entiende «4 litros» = 1 galón (2/3 de la semana)
+1. **Dónde se pierde:** el día que llegó el stock (16-12) el robot frenó 11 pedidos de galón ($269.000 c/u, unos $2,96 M) con el motivo «en el chat 1 L, en Dropi 4 L». Otros 24 quedaron como duda en revision_auto por la misma razón ({'LITRO':4} contra {'GALON':1}).
+2. **Causa de raíz:** el resumen del chat dice «Presentacion 4 litros». El robot buscaba la palabra «LITRO» y contaba 1 litro, sin mirar el número de adelante. En revision_auto se comparaban nombres de presentación y no litros totales.
+3. **Cambio:** razonar.py lee el número antes de «litros» (4 litros = 4, 20 litros = 20, «LITRO» solo = 1, «GALON» = 4). revision_auto.py compara los litros totales (1 GALON = 4 x LITRO = 4 L). Una diferencia real de cantidad (4 L contra 2 L) sigue frenando.
+4. **Prueba con datos reales:** «1 x Presentacion 4 litros» = 4, «GALON» = 4, «2 x 2 Litros» = 4, «LITRO» = 1, «20 litros» = 20. En la vuelta siguiente, 9 de los 11 pedidos frenados quedaron confirmados (PENDIENTE en Dropi). Los otros 2 siguen por otro motivo.
+5. **Resultado:** unos $2,4 M en galones confirmados sin que Karen los revise uno por uno, el mismo día del stock. Cero falsos positivos: el caso real de 4 L contra 2 L (Delfín 101260647) siguió frenado.
