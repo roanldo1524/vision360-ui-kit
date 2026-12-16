@@ -66,7 +66,9 @@ subidos = [r for r in ops if r['created_at'] >= DESDE and r['stage']['name'] == 
 if '--contactos' in sys.argv:  # solo estos contactos (p. ej. los pendientes de confirmar en Dropi), con todos sus pedidos de 7 días
     quiero = set(open(sys.argv[sys.argv.index('--contactos') + 1]).read().split())
     if os.path.exists('/tmp/dropi/extra_contactos.txt'): quiero |= set(open('/tmp/dropi/extra_contactos.txt').read().split())
-    hace7 = (datetime.datetime.utcnow() - datetime.timedelta(days=7)).strftime('%Y-%m-%d %H:%M')
+    # 16-12: llegó el stock y Karen migra pedidos «sin envío» de hace semanas: hasta el 19-12 se busca la venta de Lucid hasta 30 días atrás
+    _dias = 30 if datetime.datetime.utcnow() < datetime.datetime(2026, 12, 20, 5) else 7
+    hace7 = (datetime.datetime.utcnow() - datetime.timedelta(days=_dias)).strftime('%Y-%m-%d %H:%M')
     subidos = [r for r in ops if str(r['contact_id']) in quiero and r['created_at'] >= hace7]
 por_contacto = {}
 for r in sorted(subidos, key=lambda r: r['created_at']):

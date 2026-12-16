@@ -8,7 +8,7 @@
 ## Cómo se mide (tablero semanal, cada domingo)
 | Número | Hoy (28-11) | Meta |
 |---|---|---|
-| Pedidos confirmados por el robot sin persona | 80 % (76 de 94) | 95 % |
+| Pedidos confirmados por el robot sin persona | 80 % (76 de 94); 16-12, llegada de stock: más de 210 confirmados en el día, galones ya no se frenan por error | 95 % |
 | Entrega de lo confirmado por el robot | 97 % (semana 48) | ≥ 95 % |
 | Recompra a 45 días | 8,1 % | 15 % |
 | Comprobantes procesados sin escribir el valor | lector nuevo (28-11) | 100 % |

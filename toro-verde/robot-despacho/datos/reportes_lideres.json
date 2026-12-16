@@ -47,10 +47,10 @@
  "Líder de Tecnología": {
   "area": "Tecnología e innovación",
   "voz": "glassy",
-  "nuevo": "14-12: segunda pasada en revisar.sh; los pedidos con doble error (descuento + «2 litros») suben a Sales en la misma vuelta.",
-  "mejoro": "2 pedidos recuperados hoy ($438.000) que llevaban 4-5 días trabados.",
-  "problema": "Lucid Sales no reconoce algunos municipios (El Santuario, Antioquia).",
-  "solucion": "Ronald cambia ese campo a 0 en el flujo de subida (guía en lucid-sales/error-descuento-subida.md); el robot los reintenta solo.",
+  "nuevo": "16-12: el robot entiende que «4 litros» es 1 galón. 9 de 11 galones frenados se confirmaron solos el día del stock (unos $2,4 M).",
+  "mejoro": "Menos pedidos de galón en revisión humana; la comparación ahora es por litros totales.",
+  "problema": "Quedan pedidos frenados por dirección incompleta, pedidos de la página sin «sí» y posibles pedidos dobles.",
+  "solucion": "Ya les llegó el mensaje de aclarar; cuando el cliente responde, se confirman solos.",
   "fecha": "2026-12-07",
   "mejoró": "Pedidos con doble error: de 2 horas de espera a la misma vuelta (probado con 1368042716389540).",
   "solución": "Esos los sube Karen a mano; se buscará el nombre que acepta Lucid Sales."
