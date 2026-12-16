@@ -10,12 +10,12 @@
  "Confirmador de pedidos": {
   "area": "Robot de confirmación",
   "voz": "glassy",
-  "nuevo": "14-12: entraron 34 pedidos a Dropi (el stock volvió a moverse). El robot confirmó 5 y el equipo 25.",
+  "nuevo": "15-12: entraron 28 pedidos a Dropi; 18 llegaron juntos entre 10:33 y 10:38 a. m. (la migración de Karen desde Lucid Sales) y ella los confirmó de una vez.",
   "mejoro": "Hoy entraron 118 y el robot confirmó 90 (76 % de lo que entró); 26 sin confirmar, 1 cancelado. Entrega semana 49: robot 98 % vs persona 96 %.",
-  "problema": "Hoy el robot confirmó solo el 14 % de lo que entró; lo frenan sobre todo «recibe poco» (46) y «otro» (44).",
+  "problema": "El % del robot sale bajo (7 %) porque la medición cuenta como «persona» los pedidos que Karen migra y confirma en lote.",
   "solucion": "Servidor propio (VPS); cambio de forma de pago por la pantalla de Dropi.",
-  "mejoró": "Entrega robot semana 49: 97 %. «Error al subir» ahora se destraba en la misma vuelta (doble error y 2 teléfonos pegados).",
-  "solución": "Revisar mañana por qué el equipo confirmó 25 que el robot dejó: si son pedidos migrados a mano por Karen, no cuentan contra el robot."
+  "mejoró": "Entrega del robot: 92-95 % (semanas 47-48). «Error al subir» se destraba solo en cada vuelta.",
+  "solución": "Cuando termine la migración, el robot vuelve a confirmar lo nuevo; medir aparte los pedidos migrados."
  },
  "Gestor de tickets y CAS": {
   "area": "Logística y CAS",
