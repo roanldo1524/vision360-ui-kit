@@ -30,6 +30,10 @@ def chat(c):
 SI = re.compile(r'^\W*((es|est[aá]n?|son|todo|ok|si|s[ií],?)\s+(muy\s+)?correct|ah,?\s+listo|(muchas\s+)?gracias\W*$|s[ií]+|sip|sii|si se[ñn]or|correct|corect|corredt|correto|perfect|confirm|listo|ok|okey|de acuerdo|dale|claro|as[ií]\s*es|exacto|todo (est[aá] )?(bien|correcto)|est[aá]n? bien|bien|👍|(los\s+|mis\s+)?datos\s+((est[aá]n|son)\s+)?(correctos|bien|ok)|excelente|esos\s+son\s+(los|mis)\s+datos|en\s+orden|de\s+una|h[aá]gale|pago\s+contra\s*entrega|ahora\s+s[ií]\s+(est[aá]\s+)?(bien|correct))', re.I)  # 4-12: frases reales de clientes que aceptaron y el robot no reconocía
 RIESGO = re.compile(r'cambi|corrij|correg|otra direc|otra ciudad|mejor (a|en|para|lo)|no lo quiero|ya no|cancel|anul|ma[ñn]ana (te|le) (pago|confirmo)|pago (ma[ñn]ana|despu|luego)|nequi|netflix|daviplata|transfer|consign|addi|cuota|tarjeta|devolu|esper(e|a) (un|que)|despu[eé]s (le|te) (digo|confirmo)|no (estoy|voy a estar)|viaj', re.I)
 HOY_MIN = 48  # horas: la aceptación tiene que ser reciente (nada de «CONFIRMAR PEDIDO» de un pedido viejo)
+# Ronald 16-12 («confirmar»): llegó el stock y Karen pasa a Dropi los pedidos que esperaban. Hasta el 19-12 vale una aceptación
+# de hasta 20 días, si después el cliente no escribió nada para cancelar, cambiar o pagar distinto (RIESGO sigue revisándose).
+import datetime as _dt
+if _dt.datetime.utcnow() < _dt.datetime(2026, 12, 20, 5): HOY_MIN = 20 * 24
 
 def revisar(d):
     """devuelve (SEGURO|DUDA, motivo)"""
