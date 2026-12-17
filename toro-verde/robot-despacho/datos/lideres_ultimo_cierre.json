@@ -10,20 +10,20 @@
  "Confirmador de pedidos": {
   "area": "Robot de confirmación",
   "voz": "glassy",
-  "nuevo": "15-12: entraron 28 pedidos a Dropi; 18 llegaron juntos entre 10:33 y 10:38 a. m. (la migración de Karen desde Lucid Sales) y ella los confirmó de una vez.",
-  "mejoro": "Hoy entraron 118 y el robot confirmó 90 (76 % de lo que entró); 26 sin confirmar, 1 cancelado. Entrega semana 49: robot 98 % vs persona 96 %.",
-  "problema": "El % del robot sale bajo (7 %) porque la medición cuenta como «persona» los pedidos que Karen migra y confirma en lote.",
-  "solucion": "Servidor propio (VPS); cambio de forma de pago por la pantalla de Dropi.",
+  "nuevo": "16-12 (llegó el stock): 516 pedidos entraron; el robot confirmó 304 (58 %) y al cierre quedaron solo 6 sin confirmar.",
+  "mejoro": "Entrega del robot 94,2 % contra 90,8 % de persona desde el 21-11. Arreglos: «4 litros» = galón, búsqueda de 30 días para pedidos migrados, precio con punto de miles, vigilante de «Error al subir» cada 10 min.",
+  "problema": "Las devoluciones del robot son sobre todo oficina sin reclamar (42 %) y ciudades grandes a domicilio (Cali 22 %, Pereira 16 %, Bogotá 11 %).",
+  "solucion": "Propuesta para Ronald: confirmar oficina solo si el cliente escribió que la reclama, y pedir referencia en Cali, Pereira y Bogotá.",
   "mejoró": "Entrega del robot: 92-95 % (semanas 47-48). «Error al subir» se destraba solo en cada vuelta.",
   "solución": "Cuando termine la migración, el robot vuelve a confirmar lo nuevo; medir aparte los pedidos migrados."
  },
  "Gestor de tickets y CAS": {
   "area": "Logística y CAS",
   "voz": "rounded",
-  "nuevo": "14-12: regla nueva en el CAS; la respuesta de Interrapidísimo «AGE/MUNICIPIO/…» se reconoce como «paquete en oficina».",
-  "mejoro": "De 139 guías con queja, 115 ya se movieron (83 %).",
-  "problema": "Las respuestas en formato raro de Interrapidísimo quedaban como «OTRO» y pedían IA.",
-  "solucion": "Regla nueva en cas_auto.py: esa respuesta se toma como ESPERA, sin IA.",
+  "nuevo": "16-12: 415 casos en la bandeja; 39 por responder (espera 11, oficina 8, devolución 3). El código los resolvió solo, sin casos para IA.",
+  "mejoro": "Las agencias de Interrapidísimo (AGE/…) ya se leen como oficina.",
+  "problema": "5 clientes con el paquete en oficina tienen el chat de WhatsApp cerrado y no se les puede avisar por texto.",
+  "solucion": "Karen los llama: José Rodrigo (98930631), Norberto (100362619), Maryluz (100129960), Carlos Ariel (99325307) y Abelino (99220110).",
   "mejoró": "Casos que necesitaban IA: de 2 a 0 en esta vuelta (57 casos leídos, 16 respuestas al CAS).",
   "solución": "Regla AGE/ en cas_auto.py; avisa al cliente que reclame en oficina."
  },
@@ -46,10 +46,10 @@
  "Líder de Tecnología": {
   "area": "Tecnología e innovación",
   "voz": "glassy",
-  "nuevo": "14-12: segunda pasada en revisar.sh; los pedidos con doble error (descuento + «2 litros») suben a Sales en la misma vuelta.",
-  "mejoro": "2 pedidos recuperados hoy ($438.000) que llevaban 4-5 días trabados.",
-  "problema": "Lucid Sales no reconoce algunos municipios (El Santuario, Antioquia).",
-  "solucion": "Ronald cambia ese campo a 0 en el flujo de subida (guía en lucid-sales/error-descuento-subida.md); el robot los reintenta solo.",
+  "nuevo": "16-12: el robot entiende que «4 litros» es 1 galón. 9 de 11 galones frenados se confirmaron solos el día del stock (unos $2,4 M).",
+  "mejoro": "Menos pedidos de galón en revisión humana; la comparación ahora es por litros totales.",
+  "problema": "Quedan pedidos frenados por dirección incompleta, pedidos de la página sin «sí» y posibles pedidos dobles.",
+  "solucion": "Ya les llegó el mensaje de aclarar; cuando el cliente responde, se confirman solos.",
   "fecha": "2026-12-07",
   "mejoró": "Pedidos con doble error: de 2 horas de espera a la misma vuelta (probado con 1368042716389540).",
   "solución": "Esos los sube Karen a mano; se buscará el nombre que acepta Lucid Sales."
