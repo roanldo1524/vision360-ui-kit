@@ -55,7 +55,7 @@ v_ok = v_n - v_et.get('Pendiente por confirmar', 0)
 dropi = json.load(open('/tmp/dropi/hoy.json')) if os.path.exists('/tmp/dropi/hoy.json') else []
 dd = [o for o in dropi if desde.strftime('%Y-%m-%dT%H:%M') <= (o.get('created') or '')[:16] < hasta.strftime('%Y-%m-%dT%H:%M')]
 d_val = sum(float(o.get('total') or 0) for o in dd if o.get('status') != 'CANCELADO'); d_can = sum(1 for o in dd if o.get('status') == 'CANCELADO')
-try: rep = json.load(open('/tmp/dropi/alarma_subida.json'))
+try: rep = json.load(open('/tmp/dropi/alarma_subida.json')) if time.time() - os.path.getmtime('/tmp/dropi/alarma_subida.json') < 2 * 3600 else {}  # 16-12: una alarma de hace horas ya no vale (salió «68 sin llegar a Dropi» falso)
 except Exception: rep = {}
 mill = lambda x: f"${x/1e6:.1f} M"
 t = (f"{'☀️ Buenos días' if modo == 'manana' else '🌙 Cierre del día'} · Toro Verde\n"
