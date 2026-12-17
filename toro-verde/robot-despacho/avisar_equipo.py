@@ -21,7 +21,7 @@ novedad = False  # el resumen de la vuelta ya no se envía (ver arriba)
 if not novedad and not any(v.get('pendiente') for v in reg.values()): print('AVISO sin novedades'); raise SystemExit
 hora = (datetime.datetime.utcnow() - datetime.timedelta(hours=5)).strftime('%I:%M %p').lstrip('0').lower()
 t = f"🤖 Robot de despacho · {hora}\n✅ Confirmados: {len(conf)}"
-if conf: t += ' (' + ', '.join(x['n'].split(' ')[0].title() for x in conf[:12]) + ('…' if len(conf) > 12 else '') + ')'
+if conf: t += ' (' + ', '.join((x.get('n') or '?').split(' ')[0].title() for x in conf[:12]) + ('…' if len(conf) > 12 else '') + ')'
 if vet: t += f"\n✋ Frenados por revisión del agente: {len(vet)}"
 if nuevos:
     t += f"\n⚠️ Nuevos para REVISAR HUMANO: {len(nuevos)}"
