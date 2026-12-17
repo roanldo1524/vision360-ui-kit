@@ -10,7 +10,9 @@ PROMPT = ("Eres un lector de comprobantes de pago colombianos (Nequi, Bancolombi
           "DAVIPLATA, DAVIVIENDA, CORRESPONSAL u OTRO), cuenta_destino (solo dígitos de la cuenta o celular a donde se envió; '' si no se ve), "
           "titular_destino (nombre a quien se envió; '' si no se ve), monto (número entero en pesos, sin puntos), fecha (como aparece), "
           "referencia (número de comprobante o referencia; '' si no hay), fecha_iso (la fecha del pago como AAAA-MM-DD; '' si no se ve), estado (EXITOSO, PENDIENTE, RECHAZADO o NO_SE_VE), "
-          "dudas (texto corto si algo se ve editado, borroso, recortado o raro; '' si nada). No inventes: si un dato no se ve, déjalo vacío.")
+          "dudas (texto corto si algo se ve editado, borroso, recortado o raro; '' si nada). No inventes: si un dato no se ve, déjalo vacío. "
+          "Pistas para el banco: la app Bancolombia dice «Transferencia exitosa» o «¡Transferencia exitosa!» con fondo blanco y amarillo/negro; Nequi es morada/rosada; "
+          "un recibo de papel de tienda o Bancolombia a la mano es CORRESPONSAL.")
 def leer(ruta, modelo='gpt-4o-mini'):
     # Ronald 9-12: «usa los modelos más económicos». Primero el mini (unas 16 veces más barato); si no ve monto ni referencia, se relee con gpt-4o.
     img = base64.b64encode(open(ruta, 'rb').read()).decode()
@@ -24,6 +26,8 @@ def leer(ruta, modelo='gpt-4o-mini'):
     except Exception: d['monto'] = 0
     cta = re.sub(r'\D', '', str(d.get('cuenta_destino') or ''))
     d['cuenta_nuestra'] = next((n for c, n in NUESTRAS.items() if cta and (c.endswith(cta[-4:]) if len(cta) < len(c) else cta.endswith(c))), '')
+    # 17-12 (Ronald: «sé más experto reconociendo comprobantes»): si no se ve la cuenta pero el titular es nuestro, también cuenta como nuestra
+    if not d['cuenta_nuestra'] and re.search(r'COMERCIALIZADORA\s+DEL\s+REY', str(d.get('titular_destino') or ''), re.I): d['cuenta_nuestra'] = 'Bancolombia Ahorros Comercializadora Del Rey (por el titular)'
     if modelo != 'gpt-4o' and d.get('es_comprobante') and not (d.get('monto') and (d.get('referencia') or d.get('cuenta_destino'))): return leer(ruta, 'gpt-4o')
     d['modelo'] = modelo
     return d
