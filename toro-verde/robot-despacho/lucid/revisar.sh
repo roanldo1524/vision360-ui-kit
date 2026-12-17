@@ -36,7 +36,14 @@ for f in ('/tmp/dropi/hoy.json','/tmp/dropi/hoy10.json'):
   try: o+=json.load(open(f))
   except Exception: pass
 if not o: sys.exit(0)
-sys.exit(0 if any((x.get('phone') or '')[-10:]==t and (x.get('created') or '')>=h and 'CANCEL' not in (x.get('status') or '') for x in o) else 1)" "$c"; then echo "YA_EN_DROPI $c (no se reintenta)"; continue; fi
+sys.exit(0 if any((x.get('phone') or '')[-10:]==t and (x.get('created') or '')>=h and 'CANCEL' not in (x.get('status') or '') for x in o) else 1)" "$c"; then echo "YA_EN_DROPI $c (no se reintenta)"
+    # 16-12 (Ronald: «estos no deben estar aquí»): si ya está en Dropi, la tarjeta pasa a «Pedidos Subidos» (etapa 5) para que el CRM quede limpio
+    for op in $(python3 -I -W ignore -c "import json,glob,sys
+for f in glob.glob('oh/*.json'):
+  for x in json.load(open(f)).get('data',[]):
+    if str(x['contact_id'])==sys.argv[1] and x['stage']['id']==3: print(x['id'])" "$c"); do
+      curl -s -X POST -H "X-ACCESS-TOKEN: $K" -H "Content-Type: application/json" -d '{"stage_id":5}' "https://panel.lucidbot.co/api/pipelines/705299/opportunities/$op" >/dev/null && echo "TARJETA_A_SUBIDOS $c $op"; done
+    continue; fi
   if [ "$n_int" -ge 3 ]; then echo "OJO_YA_SUBIDO $c (3 intentos y sigue fallando: revisarlo a mano)"; continue; fi
   q=$(curl -s -H "X-ACCESS-TOKEN: $K" "https://panel.lucidbot.co/api/contacts/$c/messages" | python3 -I -W ignore cancela.py)
   case "$q" in CANCELA*) echo "CANCELA $c $q"; continue;; esac
