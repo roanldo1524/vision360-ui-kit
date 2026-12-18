@@ -1666,3 +1666,4 @@ Carpeta Flujos / Recompra, 20 flujos, todos con Estado y Bandeja de Entrada ence
 - 2026-12-18 9:43 a. m. · Vigilancia: subido Oswaldo Benitez Corcho (semilla como producto 2). Gilberto Villar Jiménez y Aurelio Aguirre Sánchez trabados por el descuento vacío ({{discount_percentage}}): subir a mano en Sales. Reglas del bot OK.
 - 18-12 9:45 a. m. Garantías: 179 casos abiertos (verificar 31, faltan datos 13, sin compra 22, en camino 9, llamar 6, plata 3, dosis 1). Sin reclamos nuevos; plata sigue Gerson, Jose y Rubiela.
 - 2026-12-18 10:30 a. m. · Casino: 2 enviados (casi todos ya lo recibieron a las 7; 17 en proceso, 15 con pedido en el chat). Tibios bajando: 329 (ayer a esta hora 598). Casino hoy: 2 pedidos, $188.100.
+- 18-12 10:30 a. m. Duda confirmada: María Elena Silva 3014015034 (Guatapé, litro, oficina Inter, paga al reclamar). Error al subir 3002134853 (regalo) subido a Sales.
