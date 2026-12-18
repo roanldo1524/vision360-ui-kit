@@ -11,10 +11,10 @@
  "Confirmador de pedidos": {
   "area": "Robot de confirmación",
   "voz": "glassy",
-  "nuevo": "16-12 (llegó el stock): 516 pedidos entraron; el robot confirmó 304 (58 %) y al cierre quedaron solo 6 sin confirmar.",
-  "mejoro": "Entrega del robot 94,2 % contra 90,8 % de persona desde el 21-11. Arreglos: «4 litros» = galón, búsqueda de 30 días para pedidos migrados, precio con punto de miles, vigilante de «Error al subir» cada 10 min.",
-  "problema": "Las devoluciones del robot son sobre todo oficina sin reclamar (42 %) y ciudades grandes a domicilio (Cali 22 %, Pereira 16 %, Bogotá 11 %).",
-  "solucion": "Propuesta para Ronald: confirmar oficina solo si el cliente escribió que la reclama, y pedir referencia en Cali, Pereira y Bogotá.",
+  "nuevo": "17-12: entraron 86; robot 35 (40 %), persona 34. Confirmó también 5 dudas revisadas a mano.",
+  "mejoro": "Entrega robot sigue sobre persona: S49 91 % vs 87 %. Errores al subir se destraban en 10 min (vigilante).",
+  "problema": "El servidor se reinicia cada ~30 min y corta las vueltas del robot a la mitad: hoy confirmó menos.",
+  "solucion": "Cada despertada relanza el robot; la solución de fondo es un servidor propio siempre prendido (decisión de Ronald).",
   "mejoró": "Entrega del robot: 92-95 % (semanas 47-48). «Error al subir» se destraba solo en cada vuelta.",
   "solución": "Cuando termine la migración, el robot vuelve a confirmar lo nuevo; medir aparte los pedidos migrados."
  },

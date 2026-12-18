@@ -68,7 +68,7 @@ except Exception as e: print('OFICINA_ERR', str(e)[:60])
 # 7) 14-12: dos teléfonos pegados «+57321…;+57314…» → Lucid Sales rechaza (máx. 20 caracteres): se deja el primero
 n=re.sub(r'(Número de teléfono:\s*\+?\d{7,15})\s*[;/,y]\s*\+?\d{7,15}',r'\1',n)
 # 8) 16-12: nombres de ciudad que Lucid Sales no reconoce
-for a,b in [('Departamento: Bogotá D.C., Ciudad: Bogotá - Suba','Departamento: Cundinamarca, Ciudad: Bogotá'),('Departamento: Bogotá D.C.,','Departamento: Cundinamarca,'),('Ciudad: Belalcázar,','Ciudad: Belalcazar (CA),')]:
+for a,b in [('Departamento: Bogotá D.C., Ciudad: Bogotá - Suba','Departamento: Cundinamarca, Ciudad: Bogotá'),('Departamento: Bogotá D.C.,','Departamento: Cundinamarca,'),('Ciudad: Belalcázar,','Ciudad: Belalcazar (CA),'),('Departamento: Tolima, Ciudad: Veracruz,','Departamento: Tolima, Ciudad: Alvarado,')]:
     n=n.replace(a,b)
 n=re.sub(r'Ciudad: Bogot[aá]\s*-\s*[^,]+,','Ciudad: Bogotá,',n)
 if n==v: print('SIN_CAMBIO'); sys.exit(1)
