@@ -1665,3 +1665,4 @@ Carpeta Flujos / Recompra, 20 flujos, todos con Estado y Bandeja de Entrada ence
 - 18-12 5:30 a. m. Quejas CAS: 12 puestas (9 nuevas: Envía 8, Inter 1; 3 seguimientos: Envía 2, Inter 1). 7 seguimientos sin hacer falta (caso cerrado), 1 error de carga de Dropi (100949188 Neiva, se reintenta mañana).
 - 2026-12-18 9:43 a. m. · Vigilancia: subido Oswaldo Benitez Corcho (semilla como producto 2). Gilberto Villar Jiménez y Aurelio Aguirre Sánchez trabados por el descuento vacío ({{discount_percentage}}): subir a mano en Sales. Reglas del bot OK.
 - 18-12 9:45 a. m. Garantías: 179 casos abiertos (verificar 31, faltan datos 13, sin compra 22, en camino 9, llamar 6, plata 3, dosis 1). Sin reclamos nuevos; plata sigue Gerson, Jose y Rubiela.
+- 2026-12-18 10:30 a. m. · Casino: 2 enviados (casi todos ya lo recibieron a las 7; 17 en proceso, 15 con pedido en el chat). Tibios bajando: 329 (ayer a esta hora 598). Casino hoy: 2 pedidos, $188.100.
