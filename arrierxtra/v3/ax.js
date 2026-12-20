@@ -15,6 +15,7 @@
     ]
   };
   var IMG = window.AX_IMG || 'https://cdn.shopify.com/s/files/1/0687/6096/1211/files/';
+  var VID = window.AX_VID || (IMG + 'ax3-bolsa.mp4');
   /* ================================================================== */
 
   var root = document.getElementById('ax');
@@ -142,6 +143,12 @@
     ].map(function (t) { return '<div style="display:grid;grid-template-columns:auto 1fr;gap:4px 10px;align-items:start;padding:14px;border-radius:16px;border:1px solid var(--line);background:rgba(255,255,255,.02)">' + ico(t[0]) + '<b style="font-size:15px;line-height:1.25">' + t[1] + '</b><span style="grid-column:2;font-size:13.5px;line-height:1.4;color:var(--lichen)">' + t[2] + '</span></div>'; }).join('') +
   '</div></div></section>' +
 
+  /* VIDEO */
+  '<section class="vid" style="padding:34px 0 8px"><div class="w" style="display:grid;gap:14px;justify-items:center;text-align:center">' +
+    '<h2>Así es la bolsa, de cerca</h2><p class="sub" style="max-width:34ch">Esta es la bolsa que le llega: 250 g de cebo granulado, de 13 × 22 cm.</p>' +
+    '<video id="axVid" muted loop playsinline preload="none" poster="' + IMG + 'ax3-bolsa-poster.webp" style="width:min(100%,360px);aspect-ratio:464/824;object-fit:cover;border-radius:24px;border:1px solid var(--line);background:#0b1f14;box-shadow:0 30px 60px -30px rgba(0,0,0,.7)"><source src="' + VID + '" type="video/mp4"></video>' +
+  '</div></section>' +
+
   /* OFERTA */
   '<section class="offer" id="comprar"><div class="w">' +
     '<div class="head"><h2>Escoja cuántas bolsas</h2><p class="sub">Entre más lleva, menos paga por bolsa y paga un solo envío. Precio de preventa solo para el primer lote; desde el 15 de enero la bolsa vuelve a ' + cop(CONFIG.precioNormal) + '.</p></div>' +
@@ -192,6 +199,12 @@
   '<div class="sticky" id="axSticky"><div><s>' + cop(CONFIG.precioNormal) + '</s><b>' + cop(base.precio) + '</b><small style="display:block;font:500 11px var(--m);color:var(--lichen);margin-top:3px">+ envío al recibir</small></div><a class="btn" href="' + buy(base) + '">Pagar ' + cop(base.precio) + '</a></div>';
 
   root.classList.add('js');
+
+  /* video: se reproduce solo cuando se ve */
+  var axv = root.querySelector('#axVid');
+  if (axv && 'IntersectionObserver' in window) {
+    new IntersectionObserver(function (en) { en.forEach(function (x) { if (x.isIntersecting) { var pr = axv.play(); if (pr && pr.catch) pr.catch(function () {}); } else axv.pause(); }); }, { threshold: 0.35 }).observe(axv);
+  }
 
   /* cuenta regresiva */
   var T = new Date(CONFIG.despacho).getTime();
@@ -259,15 +272,6 @@
     if (err) { if (vf.animate && !reduced) vf.animate([{ transform: 'translateX(0)' }, { transform: 'translateX(-6px)' }, { transform: 'translateX(6px)' }, { transform: 'translateX(0)' }], { duration: 300 }); return; }
     var lead = { nombre: name, whatsapp: phone, municipio: city, lista: 'VIP ARRIERXTRA', fecha: new Date().toISOString(), origen: location.href };
     try { var l = JSON.parse(localStorage.getItem('arrierxtra_vip') || '[]'); l.push(lead); localStorage.setItem('arrierxtra_vip', JSON.stringify(l)); } catch (_) {}
-    try {
-      var fd = new URLSearchParams();
-      fd.set('form_type', 'customer'); fd.set('utf8', '\u2713');
-      fd.set('contact[email]', 'wa57' + phone + '@lista-vip.toroverde.co');
-      fd.set('contact[first_name]', name);
-      fd.set('contact[phone]', '+57' + phone);
-      fd.set('contact[tags]', ['VIP ARRIERXTRA', 'cliente potencial', 'wa:' + phone, 'municipio:' + city].join(','));
-      fetch('/contact', { method: 'POST', credentials: 'same-origin', keepalive: true, headers: { 'Content-Type': 'application/x-www-form-urlencoded' }, body: fd.toString() });
-    } catch (_) {}
     if (CONFIG.endpoint) { try { fetch(CONFIG.endpoint, { method: 'POST', mode: 'no-cors', keepalive: true, headers: { 'Content-Type': 'text/plain' }, body: JSON.stringify(lead) }); } catch (_) {} }
     try { window.fbq && fbq('track', 'Lead', { content_name: 'ARRIERXTRA lista VIP' }); window.gtag && gtag('event', 'generate_lead'); } catch (_) {}
     var first = name.split(' ')[0];
@@ -275,10 +279,41 @@
     vf.querySelector('.waBtn').href = wa(msg);
     vf.querySelector('.doneP').textContent = first + ', toque el botón para enviarnos su confirmación por WhatsApp. Con ese mensaje queda su cupo VIP a ' + cop(CONFIG.precioVip) + ' y el 15 de enero le escribimos al ' + phone + '.';
     var g = vf.querySelector('.grpBtn'), wb = vf.querySelector('.waBtn');
-    if (CONFIG.grupoVip) { g.href = CONFIG.grupoVip; g.hidden = false; wb.classList.add('ghost'); vf.querySelector('.doneT').textContent = '¡Bienvenido a la lista VIP!'; vf.querySelector('.doneP').textContent = first + ', lo estamos llevando al grupo VIP de WhatsApp. Ahí avisamos primero el 15 de enero con su precio de ' + cop(CONFIG.precioVip) + '. Si no se abre, toque el botón verde.'; setTimeout(function () { location.href = CONFIG.grupoVip; }, 1600); }
+    if (CONFIG.grupoVip) { g.href = CONFIG.grupoVip; g.hidden = false; wb.classList.add('ghost'); vf.querySelector('.doneT').textContent = '¡Bienvenido a la lista VIP!'; vf.querySelector('.doneP').textContent = first + ', lo estamos llevando al grupo VIP de WhatsApp. Ahí avisamos primero el 15 de enero con su precio de ' + cop(CONFIG.precioVip) + '. Si no se abre, toque el botón verde.'; }
     vf.classList.add('sent');
     vf.querySelector('.done').scrollIntoView({ behavior: reduced ? 'auto' : 'smooth', block: 'center' });
+    try { sessionStorage.setItem('ax_vip_pend', JSON.stringify({ n: first })); } catch (_) {}
+    setTimeout(function () { enviarShopify(name, phone, city); }, 350);
   });
+
+  /* guarda el registro como cliente en Shopify (mismo camino que el formulario de suscripción) */
+  function enviarShopify(name, phone, city) {
+    var f = document.createElement('form');
+    f.method = 'post'; f.action = '/contact#lista-vip'; f.acceptCharset = 'UTF-8'; f.style.display = 'none';
+    var add = function (n, v) { var i = document.createElement('input'); i.type = 'hidden'; i.name = n; i.value = v; f.appendChild(i); };
+    add('form_type', 'customer'); add('utf8', '\u2713');
+    add('contact[email]', 'wa57' + phone + '@lista-vip.toroverde.co');
+    add('contact[first_name]', name);
+    add('contact[tags]', ['VIP ARRIERXTRA', 'cliente potencial', 'wa:' + phone, 'municipio:' + city].join(','));
+    document.body.appendChild(f);
+    if (location.protocol === 'file:' || /localhost/.test(location.host)) { irAlGrupo(); return; }
+    f.submit();
+  }
+  function irAlGrupo() { if (CONFIG.grupoVip) location.href = CONFIG.grupoVip; }
+
+  /* al volver de Shopify: confirmar y llevar al grupo */
+  (function () {
+    var pend = null;
+    try { pend = JSON.parse(sessionStorage.getItem('ax_vip_pend') || 'null'); sessionStorage.removeItem('ax_vip_pend'); } catch (_) {}
+    if (!pend && !/customer_posted=true/.test(location.search)) return;
+    vf.classList.add('sent');
+    var g = vf.querySelector('.grpBtn');
+    if (CONFIG.grupoVip) { g.href = CONFIG.grupoVip; g.hidden = false; }
+    vf.querySelector('.doneT').textContent = '¡Bienvenido a la lista VIP!';
+    vf.querySelector('.doneP').textContent = ((pend && pend.n) ? pend.n + ', l' : 'L') + 'o estamos llevando al grupo VIP de WhatsApp. Si no se abre, toque el botón verde.';
+    setTimeout(function () { vf.querySelector('.done').scrollIntoView({ block: 'center' }); }, 50);
+    setTimeout(irAlGrupo, 1400);
+  })();
 
   /* medición */
   root.addEventListener('click', function (e) {
