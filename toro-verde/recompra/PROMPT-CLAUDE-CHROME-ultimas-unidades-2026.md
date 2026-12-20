@@ -20,22 +20,35 @@ Abre la lista de plantillas de WhatsApp y mira el estado de `ultimas_unidades_20
 ## PASO 2 — Esperar 25 minutos
 Apenas el flujo existe, un robot aparte le envía primero a una lista pequeña de leads ya revisados y les pone la etiqueta «OFERTA ULTIMAS UNIDADES 2026». Espera **25 minutos** desde que publicaste el flujo antes de seguir, para que la difusión no les repita el mensaje.
 
-## PASO 3 — Difusión grande (solo personas que NUNCA han comprado)
+## PASO 3 — Difusión 1: personas que NUNCA han comprado (de cualquier fecha)
 Crea una difusión con el flujo «Oferta Ultimas Unidades 2026» y estos filtros:
-- **Última interacción**: Mayor que `2026-08-01 00:00` y Menor que `2026-12-19 00:00`.
+- **Última interacción**: Menor que `2026-12-19 00:00` (sin fecha mínima: también los de bien atrás).
 - Etiquetas con la condición **«No es»**, cada una en su propia fila:
   Entrega realizada · Compra Realizada Lucid Sales · Pedido subido LucidSales · CLIENTE_TORO · Shopify · VENTA BLACK FRIDAY ·
   PEDIDO_EN_CURSO · Guia generada · Reparto · Oficina · Novedad · Devolucion realizada · Subido a Google Sheet · CLIENTE CONFIRMO ·
   Confirmacion landing · Proceso de subida landing · Fallo al subir pedido LucidSales ·
-  OPT_OUT · Cliente no interesado · NO CASINO · NO ENVIAR BF LEADS · EVENTO_ADVERSO · RESCATE · ALTO_RIESGO_DEVOLUCION · SUBDOSIS ·
+  OPT_OUT · Cliente no interesado · NO CASINO · NO ENVIAR BF LEADS · EVENTO_ADVERSO · RESCATE · ALTO_RIESGO_DEVOLUCION · SUBDOSIS · GARANTIA ABIERTA ·
   CASINO ENVIADO · OFERTA ULTIMAS UNIDADES 2026 · VENTAS NAVIDAD
 
 Mira el **número de receptores**:
-- Si está entre **1.000 y 40.000** y la hora es entre **7:00 a. m. y 5:30 p. m.**: **envía la difusión ahora**.
-- Si da menos de 1.000, más de 40.000, o ya pasaron las 5:30 p. m.: **no envíes**; déjala guardada y avísale a Ronald el número.
+- Si está entre **1.000 y 45.000** y la hora es entre **7:00 a. m. y 5:30 p. m.**: **envía la difusión ahora**.
+- Si da otro número o ya pasaron las 5:30 p. m.: **no envíes**; déjala guardada y avísale a Ronald el número.
+
+## PASO 3B — Difusión 2: clientes que ya recibieron su pedido hace 30 días o más
+Crea otra difusión con el mismo flujo y estos filtros:
+- Etiqueta **«Es»**: `Entrega realizada`.
+- **Última interacción**: Menor que `2026-11-20 00:00` (no han escrito en 30 días: no tienen pedido reciente).
+- Etiquetas con la condición **«No es»**, cada una en su propia fila:
+  PEDIDO_EN_CURSO · Guia generada · Reparto · Oficina · Novedad · Devolucion realizada · Pendiente UpSell · Fallo al subir pedido LucidSales ·
+  OPT_OUT · Cliente no interesado · NO CASINO · EVENTO_ADVERSO · RESCATE · ALTO_RIESGO_DEVOLUCION · SUBDOSIS · GARANTIA ABIERTA ·
+  CASINO ENVIADO · OFERTA ULTIMAS UNIDADES 2026 · VENTAS NAVIDAD
+
+Mira el **número de receptores**:
+- Si está entre **300 y 15.000** y la hora es entre **7:00 a. m. y 5:30 p. m.**: **envía la difusión ahora**.
+- Si da otro número o ya pasaron las 5:30 p. m.: **no envíes**; déjala guardada y avísale a Ronald el número.
 
 ## PASO 4 — Reporte
-Escribe a Ronald: estado de la plantilla, hora en que publicaste el flujo, número de receptores, hora de envío y cualquier etiqueta o filtro que no encontraste con ese nombre exacto.
+Escribe a Ronald: estado de la plantilla, hora en que publicaste el flujo, número de receptores de CADA difusión, hora de envío de cada una y cualquier etiqueta o filtro que no encontraste con ese nombre exacto.
 
 ## Reglas
 - Nunca a alguien que ya compró, que tenga pedido en curso, garantía o reclamo.
