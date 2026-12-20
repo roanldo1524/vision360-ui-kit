@@ -1158,3 +1158,10 @@ Carpeta Flujos / Recompra, 20 flujos, todos con Estado y Bandeja de Entrada ence
 - **Instrucción para el panel (plantilla + flujo + difusión):** `recompra/PROMPT-CLAUDE-CHROME-ultimas-unidades-2026.md`.
 - **Robot de control:** `recompra/ul_vigilar.py [--etiquetar] [--avisar]` lleva el stock desde `ul_stock.json` (180 L / 96 galones / 25 pomas, estimado), pone VENTA a quien compra con la etiqueta de oferta y PENDIENTE STOCK + aviso por chat a quien pide cuando ya no hay.
 - **Bloqueo:** la API de Lucid no tiene plantillas ni difusiones (probado: 404) y no hay computador conectado a esta sesión; la plantilla, el flujo y la difusión los debe hacer Ronald (o Claude en Chrome) en el panel. Avisado el chat LUCID BOT para la regla de precios del bot (lo confirma con Ronald).
+
+### 20-12, 9:30 a. m. · «Últimas unidades 2026»: reglas de etiquetas y agenda de enero (NADA enviado aún)
+- Ronald decidió hacer él la plantilla, el flujo y la difusión en el panel con la extensión de Claude (se le dio la instrucción completa). Falta: aprobación de Meta, número de receptores y su «enviar».
+- **Órdenes nuevas de Ronald:** apagar el casino hoy; etiquetar las ventas reales como «VENTAS NAVIDAD»; si se agota el stock, agendar esos pedidos con sus datos para enviar en enero, avisarles que llega producto y que se les conserva el precio.
+- Hecho: etiquetas nuevas **VENTAS NAVIDAD (960174)** y **PENDIENTE ENVIAR ENERO (115753)**; `ul_vigilar.py` ya las usa, cambia el aviso («en enero nos llega producto… le conservamos el mismo precio») y guarda cada pedido sin stock en `ul_agenda_enero.json` (no va a git).
+- Hoja de Drive creada para esa agenda: «Toro Verde – Pedidos pendientes para enviar en ENERO (últimas unidades 2026)»; se llena en cada corte.
+- Pasado al chat LUCID BOT (dueño del casino y de las reglas del bot): apagar casino hoy, precios de campaña y que el bot tome el pedido aunque se agote una presentación.

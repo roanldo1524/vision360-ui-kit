@@ -2,13 +2,16 @@
 # Cuenta los pedidos confirmados desde INICIO en el embudo 705299, lleva el stock que queda por presentación y:
 #   - a quien compró viniendo de la campaña (etiqueta OFERTA ULTIMAS UNIDADES 2026) le pone VENTA ULTIMAS UNIDADES 2026;
 #   - si un pedido entra cuando ya no hay stock de esa presentación, le pone PENDIENTE STOCK 2026 y le avisa UNA vez por chat
-#     que su pedido queda separado y se despacha apenas llegue producto (solo con --avisar y entre 7 a. m. y 8 p. m.).
+#     que su pedido queda separado, que en enero llega producto y que se le conserva el precio (solo con --avisar y entre 7 a. m. y 8 p. m.);
+#     además lo deja agendado con sus datos en ul_agenda_enero.json (no va a git) para pasarlo a la hoja de Drive.
 # El stock de partida está en ul_stock.json (editable): {"inicio": "AAAA-MM-DD HH:MM" en UTC, "LITRO": n, "GALON": n, "POMA": n}.
 # Uso: python3 -I ul_vigilar.py [--etiquetar] [--avisar]
 import json, os, re, sys, time, ast, datetime, collections, urllib.request, urllib.error
 os.chdir(os.path.dirname(os.path.abspath(__file__)))
 API = 'https://panel.lucidbot.co/api'; H = {'X-ACCESS-TOKEN': 'x', 'Content-Type': 'application/json'}
-T_OFERTA, T_VENTA, T_PEND = 'OFERTA ULTIMAS UNIDADES 2026', '820720', '808919'
+T_OFERTA = 'OFERTA ULTIMAS UNIDADES 2026'
+T_VENTA = ('960174', '820720')      # VENTAS NAVIDAD (Ronald 20-12) + VENTA ULTIMAS UNIDADES 2026
+T_PEND = ('115753', '808919')       # PENDIENTE ENVIAR ENERO + PENDIENTE STOCK 2026
 def call(p, body=None):
     for t in range(6):
         try:
@@ -22,6 +25,7 @@ def call(p, body=None):
 S = json.load(open('ul_stock.json')); INICIO = S['inicio']
 leer = lambda f: set(open(f).read().split()) if os.path.exists(f) else set()
 vendidos, avisados = leer('ul_vendidos.txt'), leer('ul_pendientes_stock.txt')
+agenda = json.load(open('ul_agenda_enero.json')) if os.path.exists('ul_agenda_enero.json') else {}
 etapa = lambda r: (r['stage']['name'] if isinstance(r['stage'], dict) else ast.literal_eval(r['stage'])['name'])
 def pres(r):
     val = int(float(r.get('value') or 0)); t = (r.get('title') or '').upper()
@@ -50,17 +54,29 @@ for c, r in sorted(por.items(), key=lambda x: x[1]['created_at']):
     if es_camp:
         camp[p] += q; plata += float(r.get('value') or 0)
         if '--etiquetar' in sys.argv and c not in vendidos:
-            call(f'/contacts/{c}/tags/{T_VENTA}', {}); open('ul_vendidos.txt', 'a').write(c + '\n'); vendidos.add(c)
+            for t in T_VENTA: call(f'/contacts/{c}/tags/{t}', {})
+            open('ul_vendidos.txt', 'a').write(c + '\n'); vendidos.add(c)
     if falta:
         sin_stock.append((c[-4:], p, q, 'campaña' if es_camp else 'pauta'))
-        if '--etiquetar' in sys.argv: call(f'/contacts/{c}/tags/{T_PEND}', {})
+        if '--etiquetar' in sys.argv:
+            for t in T_PEND: call(f'/contacts/{c}/tags/{t}', {})
+        if c not in agenda:   # Ronald 20-12: los que pidan sin stock quedan agendados con sus datos para enviar en enero
+            f = call(f'/contacts/{c}/custom_fields'); f = f.get('data', f) if isinstance(f, dict) else f
+            f = {x.get('name'): x.get('value') for x in (f if isinstance(f, list) else []) if isinstance(x, dict)}
+            i = call(f'/contacts/{c}'); i = i.get('data', i) if isinstance(i, dict) else {}
+            agenda[c] = {'fecha': r['created_at'], 'nombre': i.get('full_name') or '', 'telefono': '+' + c, 'presentacion': p, 'cantidad': q,
+                         'valor': int(float(r.get('value') or 0)), 'producto': (f.get('Producto_Ordenados') or '')[:120], 'ciudad': f.get('Ciudad') or '',
+                         'departamento': f.get('Provincia') or '', 'direccion': f.get('Direccion_1') or '', 'pago': f.get('Metodos de pago') or '',
+                         'origen': 'campaña' if es_camp else 'pauta', 'pedido_sales': f.get('Id_lucidsales') or '', 'avisado': c in avisados}
+            json.dump(agenda, open('ul_agenda_enero.json', 'w'), ensure_ascii=False, indent=1)
         if '--avisar' in sys.argv and c not in avisados and 7 <= ahora.hour < 20:
             nom = {'LITRO': 'litro', 'GALON': 'galón', 'POMA': 'poma'}[p]
-            txt = (f"Una novedad sobre su pedido 🙏 El último lote del año se agotó más rápido de lo esperado y su {nom} quedó SEPARADO a su nombre, "
-                   "con el mismo precio. Se lo despachamos apenas nos llegue producto y le avisamos por este chat con la guía. "
+            txt = (f"Una novedad sobre su pedido 🙏 El último lote del año se agotó más rápido de lo esperado. Su {nom} queda SEPARADO a su nombre "
+                   "y le conservamos el mismo precio de hoy. En enero nos llega producto nuevo: apenas llegue se lo despachamos y le avisamos por este chat con la guía. "
                    "No paga nada antes: paga cuando lo reciba. Si prefiere no esperar, dígamelo y se lo cancelamos sin problema.")
             call(f'/contacts/{c}/send_content', {'messages': [{'message': {'text': txt}}]})
             open('ul_pendientes_stock.txt', 'a').write(c + '\n'); avisados.add(c); nuevos_av += 1; time.sleep(0.4)
+            if c in agenda: agenda[c]['avisado'] = True; json.dump(agenda, open('ul_agenda_enero.json', 'w'), ensure_ascii=False, indent=1)
 print('ULTIMAS UNIDADES', ahora.strftime('%d-%m %H:%M'), '| pedidos confirmados desde el inicio:', len(por))
 print('stock que queda:', queda)
 print('ventas de la campaña (unidades):', dict(camp), '| valor $', int(plata), '| clientes:', len(vendidos) if '--etiquetar' in sys.argv else sum(1 for _ in camp.elements()))
