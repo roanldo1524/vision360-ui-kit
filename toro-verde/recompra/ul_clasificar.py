@@ -31,7 +31,7 @@ ads = {campo(x, 'Anuncio Facebook') for x in pool.values()} - {None, '', 'organi
 with cf.ThreadPoolExecutor(4) as ex: list(ex.map(junta, [('728462', a) for a in ads]))
 COMPRO = {'Confirmacion landing', 'Proceso de subida landing', 'Subida landing', 'Fallo mensaje de confirmacion landing', 'FALLO CONFIRMACION LANDIGN', 'Pedido Devuelto', 'Devuelto', 'Pendiente UpSell', 'Pedido modificado LucidSales', 'Entrega realizada', 'Compra Realizada Lucid Sales', 'Pedido subido LucidSales', 'CLIENTE_TORO', 'Shopify', 'VENTA BLACK FRIDAY', 'Devolucion realizada',
           'Guia generada', 'Reparto', 'Oficina', 'PEDIDO_EN_CURSO', 'Pedido por subir', 'Subido a Google Sheet', 'CLIENTE CONFIRMO', 'Agregado a Pedidos', 'VENTAS NAVIDAD'}
-NO = {'OPT_OUT', 'Cliente no interesado', 'NO CASINO', 'NO ENVIAR BF LEADS', 'EVENTO_ADVERSO', 'RESCATE', 'ALTO_RIESGO_DEVOLUCION', 'Novedad', 'SUBDOSIS',
+NO = {'GARANTIA ABIERTA', 'NO ENVIAR PEDIDO RECIENTE', 'OPT_OUT', 'Cliente no interesado', 'NO CASINO', 'NO ENVIAR BF LEADS', 'EVENTO_ADVERSO', 'RESCATE', 'ALTO_RIESGO_DEVOLUCION', 'Novedad', 'SUBDOSIS',
       'CASINO ENVIADO', 'OFERTA ULTIMAS UNIDADES 2026', 'Fallo al subir pedido LucidSales'}
 gar = set(json.load(open('bf_garantias.json'))) if os.path.exists('bf_garantias.json') else set()
 # Ronald 20-12: «ojo, que realmente no tengan pedido; los que ya compraron o recibieron estos días se enojan».

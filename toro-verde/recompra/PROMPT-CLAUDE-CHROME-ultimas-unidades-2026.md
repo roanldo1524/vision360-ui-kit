@@ -27,7 +27,7 @@ Crea una difusión con el flujo «Oferta Ultimas Unidades 2026» y estos filtros
   Entrega realizada · Compra Realizada Lucid Sales · Pedido subido LucidSales · CLIENTE_TORO · Shopify · VENTA BLACK FRIDAY ·
   PEDIDO_EN_CURSO · Guia generada · Reparto · Oficina · Novedad · Devolucion realizada · Subido a Google Sheet · CLIENTE CONFIRMO ·
   Confirmacion landing · Proceso de subida landing · Fallo al subir pedido LucidSales ·
-  OPT_OUT · Cliente no interesado · NO CASINO · NO ENVIAR BF LEADS · EVENTO_ADVERSO · RESCATE · ALTO_RIESGO_DEVOLUCION · SUBDOSIS · GARANTIA ABIERTA ·
+  OPT_OUT · Cliente no interesado · NO CASINO · NO ENVIAR BF LEADS · EVENTO_ADVERSO · RESCATE · ALTO_RIESGO_DEVOLUCION · SUBDOSIS · GARANTIA ABIERTA · NO ENVIAR PEDIDO RECIENTE ·
   CASINO ENVIADO · OFERTA ULTIMAS UNIDADES 2026 · VENTAS NAVIDAD
 
 Mira el **número de receptores**:
@@ -39,8 +39,8 @@ Crea otra difusión con el mismo flujo y estos filtros:
 - Etiqueta **«Es»**: `Entrega realizada`.
 - **Última interacción**: Menor que `2026-11-20 00:00` (no han escrito en 30 días: no tienen pedido reciente).
 - Etiquetas con la condición **«No es»**, cada una en su propia fila:
-  PEDIDO_EN_CURSO · Guia generada · Reparto · Oficina · Novedad · Devolucion realizada · Pendiente UpSell · Fallo al subir pedido LucidSales ·
-  OPT_OUT · Cliente no interesado · NO CASINO · EVENTO_ADVERSO · RESCATE · ALTO_RIESGO_DEVOLUCION · SUBDOSIS · GARANTIA ABIERTA ·
+  PEDIDO_EN_CURSO · Guia generada · Reparto · Oficina · Novedad · Devolucion realizada · Pendiente UpSell · Fallo al subir pedido LucidSales · Pedido por subir · Subido a Google Sheet ·
+  OPT_OUT · Cliente no interesado · NO CASINO · EVENTO_ADVERSO · RESCATE · ALTO_RIESGO_DEVOLUCION · SUBDOSIS · GARANTIA ABIERTA · NO ENVIAR PEDIDO RECIENTE ·
   CASINO ENVIADO · OFERTA ULTIMAS UNIDADES 2026 · VENTAS NAVIDAD
 
 Mira el **número de receptores**:
@@ -51,5 +51,6 @@ Mira el **número de receptores**:
 Escribe a Ronald: estado de la plantilla, hora en que publicaste el flujo, número de receptores de CADA difusión, hora de envío de cada una y cualquier etiqueta o filtro que no encontraste con ese nombre exacto.
 
 ## Reglas
+- **Nada a clientes con pedido en tránsito.** La etiqueta `NO ENVIAR PEDIDO RECIENTE` marca a todo el que tiene pedido desde el 15-11; no la quites de los filtros.
 - Nunca a alguien que ya compró, que tenga pedido en curso, garantía o reclamo.
 - No cambies nada más en el panel (ni el bot, ni otros flujos, ni otras difusiones).

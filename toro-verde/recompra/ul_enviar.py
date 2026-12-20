@@ -21,7 +21,7 @@ def call(p, post=False):
             return {'_err': e.code}
         except Exception: time.sleep(3)
     return {'_err': 'red'}
-NO = {'OPT_OUT', 'NO CASINO', 'Cliente no interesado', 'EVENTO_ADVERSO', 'RESCATE', 'ALTO_RIESGO_DEVOLUCION', 'Novedad', 'SUBDOSIS', 'NO ENVIAR BF LEADS',
+NO = {'GARANTIA ABIERTA', 'NO ENVIAR PEDIDO RECIENTE', 'OPT_OUT', 'NO CASINO', 'Cliente no interesado', 'EVENTO_ADVERSO', 'RESCATE', 'ALTO_RIESGO_DEVOLUCION', 'Novedad', 'SUBDOSIS', 'NO ENVIAR BF LEADS',
       'CASINO ENVIADO', 'OFERTA ULTIMAS UNIDADES 2026', 'VENTAS NAVIDAD', 'PENDIENTE ENVIAR ENERO',
       # cualquier señal de compra o de pedido, pasado o en curso
       'Entrega realizada', 'Compra Realizada Lucid Sales', 'Pedido subido LucidSales', 'CLIENTE_TORO', 'Shopify', 'VENTA BLACK FRIDAY', 'Devolucion realizada',
