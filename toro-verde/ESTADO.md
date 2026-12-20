@@ -1207,3 +1207,8 @@ Carpeta Flujos / Recompra, 20 flujos, todos con Estado y Bandeja de Entrada ence
 - Remarketing: 6 clientes compraron (5 de 2 L + 3 galones). Valor en sistema $1.244.000 (a precio de campaña es menos; 5 pedidos quedaron con precio de catálogo y se corrigieron por chat: …4977, …7319, …5812, …4973, …1875). Falta corregir el valor en Dropi antes de despachar.
 - Pedidos confirmados desde las 8:50 a. m.: 23. Stock: 158 L / 83 galones / 24 pomas. Nada agotado.
 - La difusión grande del panel sigue sin salir (0 de 30 contactos viejos con mensaje hoy).
+
+### 20-12 · Corte 2:30 p. m. — Últimas unidades 2026
+- Remarketing sin ventas nuevas desde la 1:00 p. m.: sigue en 6 clientes (5 de 2 L + 3 galones).
+- Pedidos confirmados desde las 8:50 a. m.: 28. Stock: 155 L / 81 galones / 23 pomas. Nada agotado.
+- Siguen pendientes de corregir en Dropi los 5 pedidos con precio de catálogo.
