@@ -1165,3 +1165,9 @@ Carpeta Flujos / Recompra, 20 flujos, todos con Estado y Bandeja de Entrada ence
 - Hecho: etiquetas nuevas **VENTAS NAVIDAD (960174)** y **PENDIENTE ENVIAR ENERO (115753)**; `ul_vigilar.py` ya las usa, cambia el aviso («en enero nos llega producto… le conservamos el mismo precio») y guarda cada pedido sin stock en `ul_agenda_enero.json` (no va a git).
 - Hoja de Drive creada para esa agenda: «Toro Verde – Pedidos pendientes para enviar en ENERO (últimas unidades 2026)»; se llena en cada corte (id `1ZQZxzZDkEIAMIsDoCdbEArR34z-T4E7NhamaD0Ua3OM`).
 - Pasado al chat LUCID BOT (dueño del casino y de las reglas del bot): apagar casino hoy, precios de campaña y que el bot tome el pedido aunque se agote una presentación.
+
+### 20-12, 9:50 a. m. · Leads clasificados para «Últimas unidades 2026» (NADA enviado)
+- Ronald subió la plantilla a Meta (pendiente de aprobación) y debe salir; pide lanzar como sea.
+- `recompra/ul_clasificar.py` reunió 6.138 contactos por la búsqueda de campos de Lucid (100 más recientes por valor de Interacciones, Calificación, Total a pagar y 120 anuncios) y dejó **1.907 leads que nunca compraron**, sin pedido, sin reclamo, sin CASINO ENVIADO, con última interacción entre 24 h y 75 días: **A 9** (llegaron a resumen de pedido), **B 481** (calificados/recientes), **C 1.417**. Lista en `ul_leads.json` (no va a git).
+- Descartados: 2.733 ya compraron o tienen pedido, 611 no molestar/casino/reclamo, 476 con más de 75 días, 270 no son WhatsApp de Colombia, 89 escribieron en las últimas 24 h.
+- Para enviar por API falta: (1) plantilla aprobada, (2) que exista el flujo «Oferta Ultimas Unidades 2026» en el panel, (3) el «dale» de Ronald. La base grande (decenas de miles) solo sale por la Difusión del panel.
