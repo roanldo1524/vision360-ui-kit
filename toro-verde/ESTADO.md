@@ -1682,3 +1682,5 @@ Carpeta Flujos / Recompra, 20 flujos, todos con Estado y Bandeja de Entrada ence
 - 20-12 4:19 p. m.: Ana Graciela Pito (310 355 3627) pasada a revisión humana: reclama en oficina Inter de MONDOMO pero Dropi tiene ciudad SANTANDER DE QUILICHAO; hay que cambiar la ciudad en Dropi y confirmar.
 
 - 20-12 5:23 p. m. CAS: 18 casos (oficina 4, espera 4, ya cerrados 6, devolución 2, entregado 1, otro 1); 4 mensajes al CAS (incluye respuesta a Coordinadora del pedido 100001269 pidiendo nueva fecha); 0 clientes avisados (chats cerrados).
+
+- 20-12 6:19 p. m.: 2 pedidos con «Error al subir» corregidos y subidos a Lucid Sales (573175238251 y 573234193729). Sin fichas con duda.
