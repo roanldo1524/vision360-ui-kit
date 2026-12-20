@@ -84,6 +84,7 @@
     ['¿Cuándo me llega?', 'Despachamos desde el 15 de enero, en el orden en que se pagaron los pedidos. El tiempo de entrega depende de la transportadora y de su municipio.'],
     ['¿Cuánto cuesta el envío?', 'Hoy solo paga la bolsa. El envío cuesta entre $10.000 y $18.000 según su municipio y lo paga usted al recibir, directo a la transportadora. Si lleva 2 o 3 bolsas, paga un solo envío. Al despachar le enviamos la guía.'],
     ['¿Cómo pago?', 'En línea con Wompi al tocar Pagar: tarjeta, PSE o Nequi. Su bolsa queda separada en cuanto se aprueba el pago. El envío no se paga aquí: lo paga al recibir.'],
+    ['¿Es seguro pagar aquí?', 'Sí. El pago lo procesa Wompi, la pasarela de pagos de Bancolombia, dentro del checkout de Shopify. Toro Verde no ve los datos de su tarjeta ni de su cuenta. Apenas se aprueba, le llega la confirmación del pedido a su correo.'],
     ['¿Puedo pagar contra entrega?', 'La bolsa no. Se paga por anticipado para asegurar su cupo del primer lote. Lo único que paga al recibir es el envío.'],
     ['¿Qué tan grande es la bolsa?', 'Es una bolsa de 250 g que mide 13 × 22 cm, más o menos el largo de una mano. Trae el cebo granulado listo para aplicar.'],
     ['¿Qué pasa si se acaba el primer lote?', 'El lote es de ' + CONFIG.lote.toLocaleString('es-CO') + ' bolsas. Cuando se vendan, la preventa se cierra y el precio sube.'],
@@ -138,17 +139,14 @@
       '<div class="trust"><span>' + ico('card') + 'Bolsa: pago anticipado</span><span>' + ico('truck') + 'Envío: paga al recibir</span><span>' + ico('truck') + 'Despacho desde el 15 de enero</span><span>' + ico('ruler') + 'Bolsa de 250 g · 13 × 22 cm</span></div>' +
     '</div></div></section>' +
 
-  /* LOTE + DOS CAMINOS */
-  '<section class="choose"><div class="w">' +
-    '<div data-r><h2>Dos formas de tenerla antes que nadie</h2><p class="sub" style="margin-top:12px">Solo hay ' + CONFIG.lote.toLocaleString('es-CO') + ' bolsas en el primer lote. Escoja cómo quiere asegurar la suya.</p></div>' +
-    '<div class="paths" data-r>' +
-      '<div class="path main spot"><span class="tag">Preventa · paga hoy</span><h3>Precio más bajo y primer despacho</h3><span class="p">' + cop(base.precio) + '</span>' +
-        '<ul><li>' + ico('check') + 'Paga hoy y su bolsa queda separada del primer lote.</li><li>' + ico('check') + 'Sale en el primer despacho, desde el 15 de enero.</li><li>' + ico('check') + 'Ahorra ' + cop(CONFIG.precioNormal - base.precio) + ' frente al precio normal de ' + cop(CONFIG.precioNormal) + '.</li><li>' + ico('check') + 'El envío ($10.000 a $18.000) lo paga al recibir, a la transportadora.</li></ul>' +
-        '<a class="btn full" href="' + buy(base) + '">Pagar ' + cop(base.precio) + ' ahora' + ico('arrow') + '</a><a class="lnk" href="#comprar" style="justify-self:center">Ver ofertas x2 y x3</a></div>' +
-      '<div class="path vip spot" id="vip"><span class="tag">Lista VIP · gratis</span><h3>Aparta sin pagar y compra el día del lanzamiento</h3><span class="p">' + cop(CONFIG.precioVip) + '</span>' +
-        '<ul><li>' + ico('check') + 'No paga nada hoy.</li><li>' + ico('check') + 'El 15 de enero le escribimos por WhatsApp con su precio VIP.</li><li>' + ico('check') + 'Compra si todavía quedan bolsas del lote.</li></ul>' +
-        '<a class="btn ghost full" href="#lista-vip">Unirse a la lista VIP' + ico('arrow') + '</a></div>' +
-    '</div></div></section>' +
+  /* CONFIANZA */
+  '<section class="trustbar" style="padding:26px 0 6px"><div class="w"><div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:8px">' +
+    [['lock', 'Pago seguro', 'Con Wompi, la pasarela de Bancolombia. Toro Verde no ve los datos de su tarjeta.'],
+     ['check', 'Confirmación al instante', 'Apenas paga, le llega el pedido a su correo.'],
+     ['truck', 'Despacho desde el 15 de enero', 'En el orden en que se pagaron los pedidos. Le enviamos la guía.'],
+     ['card', 'Envío al recibir', 'Entre $10.000 y $18.000 según su municipio, pagado a la transportadora.']
+    ].map(function (t) { return '<div style="display:grid;grid-template-columns:auto 1fr;gap:4px 10px;align-items:start;padding:14px;border-radius:16px;border:1px solid var(--line);background:rgba(255,255,255,.02)">' + ico(t[0]) + '<b style="font-size:15px;line-height:1.25">' + t[1] + '</b><span style="grid-column:2;font-size:13.5px;line-height:1.4;color:var(--lichen)">' + t[2] + '</span></div>'; }).join('') +
+  '</div></div></section>' +
 
   /* DOLOR */
   '<section class="pain"><div class="w stack">' +
@@ -172,6 +170,18 @@
       '<div class="step spot"><span class="n">Paso 3</span><b>Lo comparte</b><span>Pasa de hormiga en hormiga y llega al hongo.</span></div>' +
       '<div class="step spot"><span class="n">Paso 4</span><b>Cae la colonia</b><span>Sin hongo y sin reina, el nido deja de sacar obreras.</span></div>' +
     '</div><p class="hint">' + ico('swipe') + 'Deslice para ver los 4 pasos</p></div></section>' +
+
+  /* OFERTA */
+  '<section class="offer" id="comprar"><div class="w">' +
+    '<div class="head"><h2>Escoja cuántas bolsas</h2><p class="sub">Entre más lleva, menos paga por bolsa y paga un solo envío. Precio de preventa solo para el primer lote; desde el 15 de enero la bolsa vuelve a ' + cop(CONFIG.precioNormal) + '.</p></div>' +
+    '<figure class="photo clip" style="max-width:1040px;margin:0 auto 18px;aspect-ratio:16/9">' + pic('mano', 'Mano de un campesino sosteniendo la bolsa de ARRIERXTRA de 13 × 22 cm', 1536, 1024, false, '(min-width: 1040px) 1040px, 100vw') + '<figcaption>Tamaño real: 250 g · 13 × 22 cm</figcaption></figure>' +
+    '<div class="plans" data-r>' + plans + '</div>' +
+    '<div style="display:flex;justify-content:center;margin:4px 0 18px">' + payRow() + '</div>' +
+      '<div class="terms">' +
+      '<div>' + ico('card') + '<span><b>Pago anticipado.</b> En línea con Wompi: Nequi, Bancolombia, PSE o tarjeta. La bolsa no se paga contra entrega.</span></div>' +
+      '<div>' + ico('truck') + '<span><b>Envío al recibir.</b> Entre $10.000 y $18.000 según su municipio. Lo paga a la transportadora cuando le llega.</span></div>' +
+      '<div>' + ico('lock') + '<span><b>Primer lote de ' + CONFIG.lote.toLocaleString('es-CO') + ' bolsas.</b> Cuando se acaben, se cierra la preventa.</span></div>' +
+    '</div></div></section>' +
 
   /* CAMPESINO */
   '<section class="tierra"><div class="w stack">' +
@@ -200,16 +210,16 @@
       '<div><span class="when">Días después</span><b>Llega a su finca</b><span>Según la transportadora y su municipio.</span></div>' +
     '</div></div></section>' +
 
-  /* OFERTA */
-  '<section class="offer" id="comprar"><div class="w">' +
-    '<div class="head"><h2>Escoja cuántas bolsas</h2><p class="sub">Entre más lleva, menos paga por bolsa y paga un solo envío. Precio de preventa solo para el primer lote; desde el 15 de enero la bolsa vuelve a ' + cop(CONFIG.precioNormal) + '.</p></div>' +
-    '<figure class="photo clip" style="max-width:1040px;margin:0 auto 18px;aspect-ratio:16/9">' + pic('mano', 'Mano de un campesino sosteniendo la bolsa de ARRIERXTRA de 13 × 22 cm', 1536, 1024, false, '(min-width: 1040px) 1040px, 100vw') + '<figcaption>Tamaño real: 250 g · 13 × 22 cm</figcaption></figure>' +
-    '<div class="plans" data-r>' + plans + '</div>' +
-    '<div style="display:flex;justify-content:center;margin:4px 0 18px">' + payRow() + '</div>' +
-      '<div class="terms">' +
-      '<div>' + ico('card') + '<span><b>Pago anticipado.</b> En línea con Wompi: Nequi, Bancolombia, PSE o tarjeta. La bolsa no se paga contra entrega.</span></div>' +
-      '<div>' + ico('truck') + '<span><b>Envío al recibir.</b> Entre $10.000 y $18.000 según su municipio. Lo paga a la transportadora cuando le llega.</span></div>' +
-      '<div>' + ico('lock') + '<span><b>Primer lote de ' + CONFIG.lote.toLocaleString('es-CO') + ' bolsas.</b> Cuando se acaben, se cierra la preventa.</span></div>' +
+  /* LOTE + DOS CAMINOS */
+  '<section class="choose"><div class="w">' +
+    '<div data-r><h2>Dos formas de tenerla antes que nadie</h2><p class="sub" style="margin-top:12px">Solo hay ' + CONFIG.lote.toLocaleString('es-CO') + ' bolsas en el primer lote. Escoja cómo quiere asegurar la suya.</p></div>' +
+    '<div class="paths" data-r>' +
+      '<div class="path main spot"><span class="tag">Preventa · paga hoy</span><h3>Precio más bajo y primer despacho</h3><span class="p">' + cop(base.precio) + '</span>' +
+        '<ul><li>' + ico('check') + 'Paga hoy y su bolsa queda separada del primer lote.</li><li>' + ico('check') + 'Sale en el primer despacho, desde el 15 de enero.</li><li>' + ico('check') + 'Ahorra ' + cop(CONFIG.precioNormal - base.precio) + ' frente al precio normal de ' + cop(CONFIG.precioNormal) + '.</li><li>' + ico('check') + 'El envío ($10.000 a $18.000) lo paga al recibir, a la transportadora.</li></ul>' +
+        '<a class="btn full" href="' + buy(base) + '">Pagar ' + cop(base.precio) + ' ahora' + ico('arrow') + '</a><a class="lnk" href="#comprar" style="justify-self:center">Ver ofertas x2 y x3</a></div>' +
+      '<div class="path vip spot" id="vip"><span class="tag">Lista VIP · gratis</span><h3>Aparta sin pagar y compra el día del lanzamiento</h3><span class="p">' + cop(CONFIG.precioVip) + '</span>' +
+        '<ul><li>' + ico('check') + 'No paga nada hoy.</li><li>' + ico('check') + 'El 15 de enero le escribimos por WhatsApp con su precio VIP.</li><li>' + ico('check') + 'Compra si todavía quedan bolsas del lote.</li></ul>' +
+        '<a class="btn ghost full" href="#lista-vip">Unirse a la lista VIP' + ico('arrow') + '</a></div>' +
     '</div></div></section>' +
 
   /* LISTA VIP */
