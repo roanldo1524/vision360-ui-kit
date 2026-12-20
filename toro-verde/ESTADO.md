@@ -1678,3 +1678,7 @@ Carpeta Flujos / Recompra, 20 flujos, todos con Estado y Bandeja de Entrada ence
 - 20-12 10:40 a. m. Regla 00I ampliada: la oferta «Últimas unidades 2026» se respeta a TODO el que recibió el mensaje (también clientes que ya compraron, porque Ronald amplió el público y la plantilla ya les prometió el precio; salió a 1.090 leads + 1.663 clientes). Excepción hecha a la regla de «descuentos solo a quien nunca compró», pedida por Ronald vía agente de recompra. Respaldo botf/456432_antes_mod00I.json. Stock 10:30: 167 L, 89 galones, 25 pomas. Vigilancia 9:41 no corrió: Lucid respondió 429 (demasiadas consultas) durante el envío masivo.
 - 20-12 1:43 p. m. Vigilancia: 155 pedidos en 48 h, 10 con error. Sin subir por descuento vacío: 573002845593 y 573114587265. Ciudad/departamento no encontrados: 573045736932 (a mano en Sales). Reglas del bot OK (83).
 - 20-12 5:43 p. m. Vigilancia: subido 573147553970 (semilla como producto 2). Siguen a mano: 573002845593 (descuento vacío), 573045736932 (ciudad), 573135627395 (faltan campos). Reglas OK.
+
+- 20-12 4:19 p. m.: Ana Graciela Pito (310 355 3627) pasada a revisión humana: reclama en oficina Inter de MONDOMO pero Dropi tiene ciudad SANTANDER DE QUILICHAO; hay que cambiar la ciudad en Dropi y confirmar.
+
+- 20-12 5:23 p. m. CAS: 18 casos (oficina 4, espera 4, ya cerrados 6, devolución 2, entregado 1, otro 1); 4 mensajes al CAS (incluye respuesta a Coordinadora del pedido 100001269 pidiendo nueva fecha); 0 clientes avisados (chats cerrados).
