@@ -282,38 +282,11 @@
     if (CONFIG.grupoVip) { g.href = CONFIG.grupoVip; g.hidden = false; wb.classList.add('ghost'); vf.querySelector('.doneT').textContent = '¡Bienvenido a la lista VIP!'; vf.querySelector('.doneP').textContent = first + ', lo estamos llevando al grupo VIP de WhatsApp. Ahí avisamos primero el 15 de enero con su precio de ' + cop(CONFIG.precioVip) + '. Si no se abre, toque el botón verde.'; }
     vf.classList.add('sent');
     vf.querySelector('.done').scrollIntoView({ behavior: reduced ? 'auto' : 'smooth', block: 'center' });
-    try { sessionStorage.setItem('ax_vip_pend', JSON.stringify({ n: first })); } catch (_) {}
-    setTimeout(function () { enviarShopify(name, phone, city); }, 350);
+    setTimeout(irAlGrupo, 1600);
   });
 
-  /* guarda el registro como cliente en Shopify (mismo camino que el formulario de suscripción) */
-  function enviarShopify(name, phone, city) {
-    var f = document.createElement('form');
-    f.method = 'post'; f.action = '/contact#lista-vip'; f.acceptCharset = 'UTF-8'; f.style.display = 'none';
-    var add = function (n, v) { var i = document.createElement('input'); i.type = 'hidden'; i.name = n; i.value = v; f.appendChild(i); };
-    add('form_type', 'customer'); add('utf8', '\u2713');
-    add('contact[email]', 'wa57' + phone + '@lista-vip.toroverde.co');
-    add('contact[first_name]', name);
-    add('contact[tags]', ['VIP ARRIERXTRA', 'cliente potencial', 'wa:' + phone, 'municipio:' + city].join(','));
-    document.body.appendChild(f);
-    if (location.protocol === 'file:' || /localhost/.test(location.host)) { irAlGrupo(); return; }
-    f.submit();
-  }
   function irAlGrupo() { if (CONFIG.grupoVip) location.href = CONFIG.grupoVip; }
 
-  /* al volver de Shopify: confirmar y llevar al grupo */
-  (function () {
-    var pend = null;
-    try { pend = JSON.parse(sessionStorage.getItem('ax_vip_pend') || 'null'); sessionStorage.removeItem('ax_vip_pend'); } catch (_) {}
-    if (!pend && !/customer_posted=true/.test(location.search)) return;
-    vf.classList.add('sent');
-    var g = vf.querySelector('.grpBtn');
-    if (CONFIG.grupoVip) { g.href = CONFIG.grupoVip; g.hidden = false; }
-    vf.querySelector('.doneT').textContent = '¡Bienvenido a la lista VIP!';
-    vf.querySelector('.doneP').textContent = ((pend && pend.n) ? pend.n + ', l' : 'L') + 'o estamos llevando al grupo VIP de WhatsApp. Si no se abre, toque el botón verde.';
-    setTimeout(function () { vf.querySelector('.done').scrollIntoView({ block: 'center' }); }, 50);
-    setTimeout(irAlGrupo, 1400);
-  })();
 
   /* medición */
   root.addEventListener('click', function (e) {
