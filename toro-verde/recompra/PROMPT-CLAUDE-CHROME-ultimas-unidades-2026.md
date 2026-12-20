@@ -2,23 +2,20 @@
 
 Trabaja en el panel de Lucid Bot (https://panel.lucidbot.co), cuenta de Toro Verde. Ronald autorizó lanzar sin volver a preguntar. Sigue los pasos en orden.
 
-## PASO 0 — Esperar la aprobación
+## PASO 0 — Mientras Meta aprueba, deja todo montado
 Abre la lista de plantillas de WhatsApp y mira el estado de `ultimas_unidades_2026`.
-- Si dice **Aprobada**: sigue al paso 1.
-- Si dice **Pendiente / En revisión**: espera 5 minutos, recarga y vuelve a mirar. Repite hasta que esté aprobada.
 - Si dice **Rechazada**: detente y avísale a Ronald el motivo. No hagas nada más.
+- Si dice **Pendiente / En revisión**: NO te quedes esperando. Adelanta los pasos 1, 3 y 3B hasta donde el panel deje (flujo creado, difusiones armadas con sus filtros y guardadas sin enviar). Luego recarga el estado de la plantilla cada 3 minutos.
+- Apenas diga **Aprobada**: termina lo que falte y **envía de inmediato** las dos difusiones (pasos 3 y 3B), sin esperar más y sin preguntar.
 
 ## PASO 1 — Flujo
 - Duplica el flujo **«Oferta Black Friday»** y nómbralo exactamente **«Oferta Ultimas Unidades 2026»**. (Si ese flujo ya no existe, crea uno nuevo que envíe la plantilla con sus dos botones.)
-- Cambia la plantilla del flujo por `ultimas_unidades_2026`.
+- Pon la plantilla `ultimas_unidades_2026`. Si el panel no deja escogerla mientras está pendiente, deja el flujo creado y vuelve a este punto cuando esté aprobada.
 - En los dos botones: quita la etiqueta «OFERTA BLACK FRIDAY» y pon **«OFERTA ULTIMAS UNIDADES 2026»** (ya existe).
 - Respuesta del botón «Quiero el mío»:
   `¡Listo! 🙌 Últimas unidades 2026: 2 litros $149.900 · galón de 4 litros $239.900 · poma de 20 litros $899.900, con semilla de maíz criollo de regalo. Paga al recibir. ¿Cuál le separo y para qué municipio?`
 - Respuesta del botón «Tengo una pregunta»: `Claro que sí, cuénteme su pregunta y se la resuelvo de una vez 🌱`
-- Publica el flujo y anota la hora.
-
-## PASO 2 — Esperar 25 minutos
-Apenas el flujo existe, un robot aparte le envía primero a una lista pequeña de leads ya revisados y les pone la etiqueta «OFERTA ULTIMAS UNIDADES 2026». Espera **25 minutos** desde que publicaste el flujo antes de seguir, para que la difusión no les repita el mensaje.
+- Publica el flujo.
 
 ## PASO 3 — Difusión 1: personas que NUNCA han comprado (de cualquier fecha)
 Crea una difusión con el flujo «Oferta Ultimas Unidades 2026» y estos filtros:
@@ -52,5 +49,5 @@ Escribe a Ronald: estado de la plantilla, hora en que publicaste el flujo, núme
 
 ## Reglas
 - **Nada a clientes con pedido en tránsito.** La etiqueta `NO ENVIAR PEDIDO RECIENTE` marca a todo el que tiene pedido desde el 15-11; no la quites de los filtros.
-- Nunca a alguien que ya compró, que tenga pedido en curso, garantía o reclamo.
+- Nunca a alguien con pedido en curso, garantía o reclamo, ni a quien compró o recibió en los últimos 30 días.
 - No cambies nada más en el panel (ni el bot, ni otros flujos, ni otras difusiones).

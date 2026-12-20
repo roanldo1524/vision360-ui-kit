@@ -29,9 +29,12 @@ n_embudo = len(ids)
 for f in ('dropi_ordenes_recientes.txt', 'dropi_pendientes.txt'):
     if os.path.exists(f): ids |= {'57' + re.sub(r'\D', '', l.split('|')[0])[-10:] for l in open(f) if l.strip()}
 hechos = set(open('ul_marcados.txt').read().split()) if os.path.exists('ul_marcados.txt') else set()
-ok = 0
-for c in sorted(ids - hechos):
+import concurrent.futures as cf, threading
+cand = sorted(ids - hechos); lock = threading.Lock(); ok = 0
+def marca(c):
+    global ok
     r = req(f'/contacts/{c}/tags/{tid}', post=True)
-    if not (isinstance(r, dict) and r.get('_err')): ok += 1; open('ul_marcados.txt', 'a').write(c + '\n')
-    time.sleep(0.1)
+    if not (isinstance(r, dict) and r.get('_err')):
+        with lock: ok += 1; open('ul_marcados.txt', 'a').write(c + '\n')
+with cf.ThreadPoolExecutor(6) as ex: list(ex.map(marca, cand))
 print('etiqueta NO ENVIAR PEDIDO RECIENTE', tid, '| del embudo desde 15-11:', n_embudo, '| total con Dropi:', len(ids), '| marcados ahora:', ok)
