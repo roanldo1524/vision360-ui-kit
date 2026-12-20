@@ -2,6 +2,7 @@
 import json,os,sys,time,random,urllib.parse,re
 os.chdir(os.path.dirname(os.path.abspath(__file__))); sys.path.insert(0,'.')
 from comun import *
+if os.path.exists('casino/PAUSA') and '--enviar' in sys.argv+['--enviar'] : print('CASINO_EN_PAUSA', open('casino/PAUSA').read().strip()); sys.exit(0)
 PRUEBA='--prueba' in sys.argv
 if not PRUEBA and not (19<=ahora().hour<21): print('FUERA_DE_HORARIO'); sys.exit(0)
 reg=json.load(open('casino/enviados.json')) if os.path.exists('casino/enviados.json') else {}

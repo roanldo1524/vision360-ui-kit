@@ -4,6 +4,7 @@
 import json,os,sys,random,time,datetime,urllib.parse,re
 os.chdir(os.path.dirname(os.path.abspath(__file__))); sys.path.insert(0,'.')
 from comun import *
+if os.path.exists('casino/PAUSA') and '--enviar' in sys.argv+['--enviar'] : print('CASINO_EN_PAUSA', open('casino/PAUSA').read().strip()); sys.exit(0)
 ENVIAR='--enviar' in sys.argv
 MAX=int(sys.argv[sys.argv.index('--max')+1]) if '--max' in sys.argv else 400
 h=ahora().hour
@@ -47,6 +48,7 @@ for c,nom in lista:
         if PEDIDO_RE.search(t): pedido+=1; continue
         if any(PROCESO_USR.search(p.split(':',1)[-1]) for p in us) or any(PROCESO_YO.search(p) for p in yo[-4:]): proceso+=1; continue
         if any('Casino Toro Verde' in p and (fecha_msg(p) or ahora())>=ahora()-datetime.timedelta(days=7) for p in yo): continue
+        if any(re.search(r'[uú]ltimas unidades|[uU]LTIMAS UNIDADES',p) for p in yo): continue
     except Exception: continue
     n=re.sub(r'[^A-Za-zÁÉÍÓÚáéíóúÑñ ]','',nom).strip().split(' ')[0].capitalize() if nom else ''
     k=random.choices(range(len(MSJ)),weights=W)[0]
