@@ -27,7 +27,7 @@ def parse(res):
 NO = re.compile(r'\b(no tengo (ahora|plata|dinero)|ya no (lo )?(quiero|necesito)|cancel(a|e|ar|en) (el|mi) pedido|no lo (quiero|voy a recibir)|anul(a|e|ar)|no me lo (manden|envien|envíen)|mejor no|despu[eé]s le (escribo|aviso)|no estoy interesad)', re.I)
 # Solo cuenta lo que confirma el CLIENTE (nunca el aviso de Lucid «Tu pedido se ha subido», que en landing sale antes de que confirme)
 SI = re.compile(r'(gracias por confirmar tu pedido|procederemos a gestionar y subir tu pedido)', re.I)
-SI_CLIENTE = re.compile(r'^Usuario \([^)]*\):\s*(confirmar pedido|s[ií]\b|si,? es correcto|es correcto|correcto|confirmo|listo|ok\b|dale|de una|m[aá]nd(e|al)o)', re.I | re.M)
+SI_CLIENTE = re.compile(r'^Usuario \([^)]*\):\s*(confirmar pedido|s[ií]\b|si,? es correcto|es correcto|correct[oa]s?|est[aá]n\.? correct[oa]s|confirmo|listo|ok\b|dale|de una|m[aá]nd(e|al)o)', re.I | re.M)
 
 
 # Ronald 21-11 (no negociable): transportadora que pide el cliente, pedidos de Shopify y carritos recuperados.
@@ -53,7 +53,7 @@ def shop_si(t, c=None):
     k = max(t.rfind('Tu pedido ya está en proceso para ser despachado'), t.rfind('Tu pedido ya está listo para salir'))
     if c in PLANT: k = max(k, t.rfind('[Complex Message]'))
     if k < 0: return False
-    return any(len(l.split('):', 1)[-1].strip()) < 80 and re.search(r'\b(s[ií]+|ok|listo|dale|de una|confirm\w*|correct[oa]|perfecto|claro|bueno|gracias|est[aá] bien|am[eé]n|bendiciones)\b', l.split('):', 1)[-1], re.I)
+    return any(len(l.split('):', 1)[-1].strip()) < 80 and re.search(r'\b(s[ií]+|ok|listo|dale|de una|confirm\w*|correct[oa]s?|perfecto|claro|bueno|gracias|est[aá] bien|am[eé]n|bendiciones)\b', l.split('):', 1)[-1], re.I)
                for l in re.split(r'\n(?=(?:Yo|Usuario) \()', t[k:]) if l.startswith('Usuario'))
 def confirmo_boton(t, c=None): return bool(re.search(r'^Usuario \([^)]*\):\s*confirmar pedido', t, re.I | re.M) or SI.search(t) or shop_si(t, c))
 
@@ -96,7 +96,7 @@ for c, lst in por_contacto.items():
     if not oficina and len(p['Dirección']) < 6: motivos.append('sin dirección')
     # Confirmación: mensaje de «gracias por confirmar», o el cliente dice sí/listo/ok… después del último resumen.
     tras = t[t.rfind('Resumen de tu pedido'):] if 'Resumen de tu pedido' in t else ''
-    dijo_si = any((len(l.split('):',1)[-1].strip()) < 80 and re.search(r'\b(s[ií]+|ok|listo|dale|de una|confirm\w*|correct[oa]|as[ií] est[aá]|m[aá]nd\w*|env[ií]\w*|perfecto|claro|bueno|est[aá] bien)\b', l.split('):',1)[-1], re.I))
+    dijo_si = any((len(l.split('):',1)[-1].strip()) < 80 and re.search(r'\b(s[ií]+|ok|listo|dale|de una|confirm\w*|correct[oa]s?|as[ií] est[aá]|m[aá]nd\w*|env[ií]\w*|perfecto|claro|bueno|est[aá] bien)\b', l.split('):',1)[-1], re.I))
                   for l in re.split(r'\n(?=(?:Yo|Usuario) \()', tras) if l.startswith('Usuario'))
     if not (SI.search(t) or dijo_si or SI_CLIENTE.search(tras or '') or shop_si(t)): motivos.append('no veo la confirmación del cliente en el chat')
     if re.search(r'confirmacion_landing|CONFIRMAR PEDIDO', t) and not re.search(r'^Usuario \([^)]*\):\s*confirmar pedido', t, re.I | re.M) and not SI.search(t) and not shop_si(t, c): motivos.append('pedido de la página: el cliente no ha tocado «CONFIRMAR PEDIDO»')
@@ -132,7 +132,7 @@ if '--contactos' in sys.argv:
         motivos = []
         if NO.search(usuario): motivos.append('el cliente dijo que no: «' + NO.search(usuario).group(0) + '»')
         if re.search(r'addi|cuotas|transferencia|consignaci|comprobante|nequi|daviplata|no (lo )?pago (en )?contra ?entrega', usuario + ' ' + tras, re.I): motivos.append('pide pagar por Addi, cuotas o transferencia: se confirma a mano')
-        confirmo = re.search(r'^Usuario \([^)]*\):\s*(confirmar pedido|s[ií]\b|si,? es correcto|es correcto|correcto|confirmo)', t, re.I | re.M) or SI.search(t) or shop_si(t, c)
+        confirmo = re.search(r'^Usuario \([^)]*\):\s*(confirmar pedido|s[ií]\b|si,? es correcto|es correcto|correct[oa]s?|est[aá]n\.? correct[oa]s|confirmo)', t, re.I | re.M) or SI.search(t) or shop_si(t, c)
         if not confirmo: motivos.append('pedido de la página: el cliente aún no confirma en el chat (no tocó «CONFIRMAR PEDIDO» ni dijo sí)')
         if re.search(r'reclam|recog|me (mandan|env[ií]an) (el )?c[oó]digo|en la oficina', usuario, re.I): motivos.append('en el chat habla de reclamar en oficina: revisar la dirección')
         if info.get('live_chat') and motivos and datetime.datetime.utcnow() < datetime.datetime(2026, 12, 20, 5, 0): motivos.append('una persona del equipo está atendiendo este chat (modo humano en Lucid): no lo toco')  # Ronald 27-11: sin otro motivo, se confirma aunque esté en humano
