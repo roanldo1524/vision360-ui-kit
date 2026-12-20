@@ -10,6 +10,7 @@ API = 'https://panel.lucidbot.co/api'; H = {'X-ACCESS-TOKEN': 'x', 'Content-Type
 arg = lambda n, d=None: sys.argv[sys.argv.index(n) + 1] if n in sys.argv else d
 ENVIAR = '--enviar' in sys.argv; FLUJO = arg('--flujo'); GRUPOS = arg('--grupos', 'A,B').split(','); MAX = int(arg('--max', '300'))
 PARTE, DE = [int(x) for x in arg('--parte', '0/1').split('/')]
+CLIENTES = '--clientes' in sys.argv   # Ronald 20-12: también a clientes que ya recibieron hace 30 días o más (nunca con pedido en tránsito)
 T_OFERTA = '518478'   # OFERTA ULTIMAS UNIDADES 2026
 def call(p, post=False):
     for t in range(6):
@@ -41,11 +42,12 @@ leer = lambda f: {re.sub(r'\D', '', l.split('|')[0])[-10:] for l in open(f) if l
 dropi = leer('dropi_ordenes_recientes.txt') | leer('dropi_pendientes.txt') | leer('dropi_no_clasifican.txt') | leer('shopify_recientes.txt')
 gar = set(json.load(open('bf_garantias.json'))) if os.path.exists('bf_garantias.json') else set()
 ya = {l.split('|')[0] for l in open('ul_enviados.txt')} if os.path.exists('ul_enviados.txt') else set()
-embudo = set(); o = 0
+embudo = set(); embudo_rec = set(); o = 0
 while True:
     d = call(f'/pipelines/705299/opportunities?limit=100&offset={o}'); d = d.get('data', d) if isinstance(d, dict) else d
     if not isinstance(d, list) or not d: break
     embudo |= {str(r.get('contact_id')) for r in d}
+    embudo_rec |= {str(r.get('contact_id')) for r in d if (r.get('created_at') or '') >= '2026-11-15'}
     if len(d) < 100: break
     o += 100
 ahora = lambda: datetime.datetime.now(datetime.timezone.utc).replace(tzinfo=None)
@@ -65,13 +67,28 @@ def motivo(c):
     if ls >= medianoche: return 'ya recibió un mensaje nuestro hoy'
     tg = call(f'/contacts/{c}/tags'); tags = {t.get('name') for t in tg if isinstance(t, dict)} if isinstance(tg, list) else None
     if tags is None: return 'no se pudieron leer las etiquetas'
-    if tags & NO: return 'etiqueta: ' + sorted(tags & NO)[0]
-    f = call(f'/contacts/{c}/custom_fields'); f = f.get('data', f) if isinstance(f, dict) else f
-    if not isinstance(f, list): return 'no se pudieron leer los campos'
-    f = {x.get('name'): x.get('value') for x in f if isinstance(x, dict)}
-    if any(f.get(k) not in (None, '') for k in CAMPOS_PEDIDO): return 'campo de pedido'
-    if c in embudo: return 'en el embudo de pedidos'
-    if c[-10:] in dropi: return 'pedido en Dropi/Shopify'
+    if CLIENTES:
+        EN_CURSO = {'PEDIDO_EN_CURSO', 'Guia generada', 'Reparto', 'Oficina', 'Novedad', 'Pedido por subir', 'Subido a Google Sheet', 'Devolucion realizada', 'Pedido Devuelto', 'Devuelto',
+                    'Pendiente UpSell', 'Fallo al subir pedido LucidSales', 'Confirmacion landing', 'Proceso de subida landing', 'CLIENTE CONFIRMO', 'VENTA BLACK FRIDAY',
+                    'GARANTIA ABIERTA', 'NO ENVIAR PEDIDO RECIENTE', 'OPT_OUT', 'NO CASINO', 'Cliente no interesado', 'EVENTO_ADVERSO', 'RESCATE', 'ALTO_RIESGO_DEVOLUCION', 'SUBDOSIS',
+                    'CASINO ENVIADO', 'OFERTA ULTIMAS UNIDADES 2026', 'VENTAS NAVIDAD', 'PENDIENTE ENVIAR ENERO', 'GARANTIA'}
+        if 'Entrega realizada' not in tags: return 'cliente sin entrega confirmada'
+        if tags & EN_CURSO: return 'etiqueta: ' + sorted(tags & EN_CURSO)[0]
+        if not li or time.time() - li < 30 * 86400: return 'cliente con actividad en los últimos 30 días'
+        f = call(f'/contacts/{c}/custom_fields'); f = f.get('data', f) if isinstance(f, dict) else f
+        if not isinstance(f, list): return 'no se pudieron leer los campos'
+        f = {x.get('name'): x.get('value') for x in f if isinstance(x, dict)}
+        if (f.get('Estado_pedido') or 'ENTREGADO').upper() not in ('ENTREGADO',): return 'pedido no entregado: ' + str(f.get('Estado_pedido'))[:20]
+        if c in embudo_rec: return 'pedido en el embudo desde el 15-11'
+        if c[-10:] in dropi: return 'pedido en Dropi/Shopify'
+    else:
+        if tags & NO: return 'etiqueta: ' + sorted(tags & NO)[0]
+        f = call(f'/contacts/{c}/custom_fields'); f = f.get('data', f) if isinstance(f, dict) else f
+        if not isinstance(f, list): return 'no se pudieron leer los campos'
+        f = {x.get('name'): x.get('value') for x in f if isinstance(x, dict)}
+        if any(f.get(k) not in (None, '') for k in CAMPOS_PEDIDO): return 'campo de pedido'
+        if c in embudo: return 'en el embudo de pedidos'
+        if c[-10:] in dropi: return 'pedido en Dropi/Shopify'
     if c in gar: return 'garantía'
     d = call(f'/contacts/{c}/messages?limit=40'); d = d.get('data', d) if isinstance(d, dict) else d
     if isinstance(d, dict) and d.get('_err'): return 'chat no se pudo leer'
@@ -84,7 +101,7 @@ def motivo(c):
     rec = [l for l in partes if (m := re.match(r'(?:Yo|Usuario) \((\d{4}-\d{1,2}-\d{1,2})', l)) and '-'.join(x.zfill(2) for x in m.group(1).split('-')) >= lim]
     if any((PEDIDO_BOT if l.startswith('Yo') else PEDIDO_CLI).search(l) for l in rec): return 'pedido o compra mencionados en el chat'
     return ''
-L = json.load(open('ul_leads.json')); ok = sal = err = 0; por = {}
+L = json.load(open('ul_clientes.json' if CLIENTES else 'ul_leads.json')); ok = sal = err = 0; por = {}
 for g in GRUPOS:
     for r in L.get(g, []):
         c = r['c']
