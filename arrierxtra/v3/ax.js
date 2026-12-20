@@ -10,7 +10,7 @@
     endpoint: '',              // URL que recibe los registros VIP (Google Apps Script, Zapier, Make). Opcional
     planes: [
       { variante: '68913843175611', nombre: '1 bolsa', bolsas: 1, precio: 59900, items: ['250 g de cebo granulado', 'Para 1 o 2 hormigueros caseros'] },
-      { variante: '68913843208379', nombre: 'Pack finca · 3 bolsas', bolsas: 3, precio: 149900, badge: 'El que más se lleva', items: ['750 g de cebo granulado', 'Para varios hormigueros o una finca pequeña', 'Le ayudamos a calcular la dosis por WhatsApp'] },
+      { variante: '68913843208379', nombre: 'Pack finca · 3 bolsas', bolsas: 3, precio: 149900, badge: 'El que más se lleva', items: ['750 g de cebo granulado', 'Para varios hormigueros o una finca pequeña', 'Dosis y modo de uso en la etiqueta'] },
       { variante: '68913843241147', nombre: 'Pack productor · 6 bolsas', bolsas: 6, precio: 269900, items: ['1,5 kg de cebo granulado', 'Para cultivos, potreros y fincas grandes', 'Primeros en el despacho'] }
     ]
   };
@@ -56,7 +56,7 @@
     '<symbol id="i-star" viewBox="0 0 24 24"><path d="M12 4l2.4 5 5.4.6-4 3.7 1.1 5.3L12 16l-4.9 2.6 1.1-5.3-4-3.7 5.4-.6z"/></symbol>' +
     '</svg>';
 
-  var tickItems = ['Preventa exclusiva', 'Primer lote de ' + CONFIG.lote.toLocaleString('es-CO') + ' bolsas', cop(base.precio) + ' pagando hoy', 'Despacho desde el 15 de enero', 'Precio normal ' + cop(CONFIG.precioNormal)];
+  var tickItems = ['Preventa exclusiva', 'Primer lote de ' + CONFIG.lote.toLocaleString('es-CO') + ' bolsas', cop(base.precio) + ' pagando hoy', 'Despacho desde el 15 de enero', 'Envío: lo paga al recibir', 'Precio normal 1 bolsa ' + cop(CONFIG.precioNormal)];
   var tick = tickItems.map(function (t) { return '<span><i></i>' + t + '</span>'; }).join('');
 
   var plans = CONFIG.planes.map(function (p) {
@@ -68,14 +68,14 @@
       '<span class="s">Ahorra ' + cop(antes - p.precio) + '</span>' +
       '<ul>' + p.items.map(function (i) { return '<li>' + ico('check') + i + '</li>'; }).join('') + '</ul>' +
       '<a class="btn full" href="' + buy(p) + '">Pagar ' + cop(p.precio) + ' en línea' + ico('arrow') + '</a>' +
-      '<a class="lnk consig" href="' + wa('Hola Toro Verde, quiero pagar por consignación la preventa de ARRIERXTRA: ' + p.nombre + ' (' + cop(p.precio) + '). ¿Me envían los datos de la cuenta?') + '" target="_blank" rel="noopener">' + ico('wa') + 'Prefiero consignar: pedir datos</a></div>';
+      '<p style="text-align:center;font-size:14px;color:var(--lichen);margin:2px 0 0">' + ico('truck') + ' Envío no incluido: lo paga al recibir</p></div>';
   }).join('');
 
   var faq = [
     ['¿Por qué pagar hoy si llega en enero?', 'Porque el precio de ' + cop(base.precio) + ' es solo para quien paga en la preventa. El 15 de enero la bolsa pasa a ' + cop(CONFIG.precioVip) + ' para la lista VIP y luego a ' + cop(CONFIG.precioNormal) + '. Además, los pedidos pagados salen en el primer despacho.'],
     ['¿Cuándo me llega?', 'Despachamos desde el 15 de enero, en el orden en que se pagaron los pedidos. El tiempo de entrega depende de la transportadora y de su municipio.'],
     ['¿Cuánto cuesta el envío?', 'Hoy solo paga la bolsa. El envío lo paga usted al recibir, directo a la transportadora, según lo que cueste a su municipio. Al despachar le enviamos la guía.'],
-    ['¿Cómo pago?', 'En línea con Wompi al tocar Pagar, o por consignación: toque Prefiero consignar y le enviamos los datos de la cuenta por WhatsApp. Su bolsa queda separada cuando confirmamos el pago.'],
+    ['¿Cómo pago?', 'En línea con Wompi al tocar Pagar: tarjeta, PSE o Nequi. Su bolsa queda separada en cuanto se aprueba el pago. El envío no se paga aquí: lo paga al recibir.'],
     ['¿Puedo pagar contra entrega?', 'La bolsa no. Se paga por anticipado para asegurar su cupo del primer lote. Lo único que paga al recibir es el envío.'],
     ['¿Qué tan grande es la bolsa?', 'Es una bolsa de 250 g que mide 13 × 22 cm, más o menos el largo de una mano. Trae el cebo granulado listo para aplicar.'],
     ['¿Qué pasa si se acaba el primer lote?', 'El lote es de ' + CONFIG.lote.toLocaleString('es-CO') + ' bolsas. Cuando se vendan, la preventa se cierra y el precio sube.'],
@@ -123,10 +123,11 @@
       '<span class="chip"><i></i>Preventa exclusiva · primer lote</span>' +
       '<h1>La arriera se lo lleva. La colonia entera cae.</h1>' +
       '<p class="sub">ARRIERXTRA es un cebo granulado de Toro Verde. Usted lo pone al lado del camino y las mismas hormigas lo cargan hasta la reina.</p>' +
-      '<div class="price"><span class="now">' + cop(base.precio) + '</span><span class="meta"><s>' + cop(CONFIG.precioNormal) + '</s><span class="off">-' + off + '%</span></span></div>' +
+      '<div class="price"><span class="now">' + cop(base.precio) + '</span><span class="meta"><span style="display:block;font:500 12px var(--m);color:var(--lichen)">Precio normal 1 bolsa</span><s>' + cop(CONFIG.precioNormal) + '</s><span class="off">-' + off + '%</span></span></div>' +
+      '<p style="order:3;width:100%;margin:10px 0 0;font-size:15px;color:var(--lichen)">' + ico('truck') + ' <b style="color:#fff">Envío no incluido:</b> lo paga al recibir, a la transportadora.</p>' +
       cd('El precio de preventa se acaba en') +
       '<div class="acts"><a class="btn" href="' + buy(base) + '">Pagar hoy ' + cop(base.precio) + ico('arrow') + '</a><a class="btn ghost" href="#lista-vip">Lista VIP gratis</a></div>' +
-      '<div class="trust"><span>' + ico('card') + 'Pago anticipado</span><span>' + ico('truck') + 'Despacho desde el 15 de enero</span><span>' + ico('ruler') + 'Bolsa de 250 g · 13 × 22 cm</span></div>' +
+      '<div class="trust"><span>' + ico('card') + 'Bolsa: pago anticipado</span><span>' + ico('truck') + 'Envío: paga al recibir</span><span>' + ico('truck') + 'Despacho desde el 15 de enero</span><span>' + ico('ruler') + 'Bolsa de 250 g · 13 × 22 cm</span></div>' +
     '</div></div></section>' +
 
   /* LOTE + DOS CAMINOS */
@@ -134,7 +135,7 @@
     '<div data-r><h2>Dos formas de tenerla antes que nadie</h2><p class="sub" style="margin-top:12px">Solo hay ' + CONFIG.lote.toLocaleString('es-CO') + ' bolsas en el primer lote. Escoja cómo quiere asegurar la suya.</p></div>' +
     '<div class="paths" data-r>' +
       '<div class="path main spot"><span class="tag">Preventa · paga hoy</span><h3>Precio más bajo y primer despacho</h3><span class="p">' + cop(base.precio) + '</span>' +
-        '<ul><li>' + ico('check') + 'Paga hoy y su bolsa queda separada del primer lote.</li><li>' + ico('check') + 'Sale en el primer despacho, desde el 15 de enero.</li><li>' + ico('check') + 'Ahorra ' + cop(CONFIG.precioNormal - base.precio) + ' frente al precio normal.</li></ul>' +
+        '<ul><li>' + ico('check') + 'Paga hoy y su bolsa queda separada del primer lote.</li><li>' + ico('check') + 'Sale en el primer despacho, desde el 15 de enero.</li><li>' + ico('check') + 'Ahorra ' + cop(CONFIG.precioNormal - base.precio) + ' frente al precio normal de ' + cop(CONFIG.precioNormal) + '.</li><li>' + ico('check') + 'El envío lo paga al recibir, a la transportadora.</li></ul>' +
         '<a class="btn full" href="' + buy(base) + '">Pagar ' + cop(base.precio) + ' ahora' + ico('arrow') + '</a><a class="lnk" href="#comprar" style="justify-self:center">Ver paquetes de 3 y 6 bolsas</a></div>' +
       '<div class="path vip spot" id="vip"><span class="tag">Lista VIP · gratis</span><h3>Aparta sin pagar y compra el día del lanzamiento</h3><span class="p">' + cop(CONFIG.precioVip) + '</span>' +
         '<ul><li>' + ico('check') + 'No paga nada hoy.</li><li>' + ico('check') + 'El 15 de enero le escribimos por WhatsApp con su precio VIP.</li><li>' + ico('check') + 'Compra si todavía quedan bolsas del lote.</li></ul>' +
@@ -197,7 +198,7 @@
     '<figure class="photo clip" style="max-width:1040px;margin:0 auto 18px;aspect-ratio:16/9">' + pic('mano', 'Mano de un campesino sosteniendo la bolsa de ARRIERXTRA de 13 × 22 cm', 1536, 1024, false, '(min-width: 1040px) 1040px, 100vw') + '<figcaption>Tamaño real: 250 g · 13 × 22 cm</figcaption></figure>' +
     '<div class="plans" data-r>' + plans + '</div>' +
     '<div class="terms">' +
-      '<div>' + ico('card') + '<span><b>Pago anticipado.</b> En línea con Wompi (tarjeta, PSE, Nequi) o por consignación. La bolsa no se paga contra entrega.</span></div>' +
+      '<div>' + ico('card') + '<span><b>Pago anticipado.</b> En línea con Wompi (tarjeta, PSE, Nequi). La bolsa no se paga contra entrega.</span></div>' +
       '<div>' + ico('truck') + '<span><b>Envío al recibir.</b> Lo paga a la transportadora cuando le llega, según su municipio.</span></div>' +
       '<div>' + ico('lock') + '<span><b>Primer lote de ' + CONFIG.lote.toLocaleString('es-CO') + ' bolsas.</b> Cuando se acaben, se cierra la preventa.</span></div>' +
     '</div></div></section>' +
@@ -220,7 +221,7 @@
     '</form></div></div></section>' +
 
   /* FAQ */
-  '<section class="faq" id="preguntas"><div class="w faqg"><div><h2>Preguntas frecuentes</h2><p class="sub" style="margin-top:12px">¿No está su pregunta? <a class="lnk" href="' + waDuda + '" target="_blank" rel="noopener">' + ico('wa') + 'Escríbanos por WhatsApp</a></p></div><div>' + faq + '</div></div></section>' +
+  '<section class="faq" id="preguntas"><div class="w faqg"><div><h2>Preguntas frecuentes</h2></div><div>' + faq + '</div></div></section>' +
 
   /* SEGURIDAD */
   '<section class="safe" id="precauciones"><div class="w"><h2>Uso responsable</h2><span class="bandg">Categoría toxicológica IV · Precaución</span><ul>' + safe + '</ul></div></section>' +
@@ -231,8 +232,7 @@
     '<a class="btn" href="' + buy(base) + '">Pagar ' + cop(base.precio) + ' ahora' + ico('arrow') + '</a>' +
     '<a class="wa lnk" href="#lista-vip" style="justify-content:center;display:flex;margin-top:16px">O entre gratis a la lista VIP</a></div></section>' +
 
-  '<a class="wafab" href="' + waDuda + '" target="_blank" rel="noopener" aria-label="Escribir a Toro Verde por WhatsApp"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-wa"/></svg></a>' +
-  '<div class="sticky" id="axSticky"><div><s>' + cop(CONFIG.precioNormal) + '</s><b>' + cop(base.precio) + '</b></div><a class="btn" href="' + buy(base) + '">Pagar ' + cop(base.precio) + '</a></div>';
+  '<div class="sticky" id="axSticky"><div><s>' + cop(CONFIG.precioNormal) + '</s><b>' + cop(base.precio) + '</b><small style="display:block;font:500 11px var(--m);color:var(--lichen);margin-top:3px">+ envío al recibir</small></div><a class="btn" href="' + buy(base) + '">Pagar ' + cop(base.precio) + '</a></div>';
 
   root.classList.add('js');
 
