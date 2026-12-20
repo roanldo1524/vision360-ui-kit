@@ -1150,3 +1150,11 @@ Carpeta Flujos / Recompra, 20 flujos, todos con Estado y Bandeja de Entrada ence
 - La API no permite contar esos leads (find_by_custom_field solo devuelve 100 y sin etiquetas): el conteo sale en el panel.
 - Ojo: el embudo 705299 hoy solo guarda 2.949 registros; a los compradores viejos se les excluye por etiquetas, no por el embudo.
 - Pendiente de Ronald: aprobar texto de plantilla `ultimas_unidades_2026` (precio normal recomendado: galón $269.000, poma $995.000), crearla en Lucid/Meta y armar la difusión. Casino v2 activo desde el 16-12 (solo nunca-compradores): coordinar con el chat LUCID BOT antes de enviar.
+
+### 20-12, 9:05 a. m. · «Últimas unidades 2026»: todo preparado, falta el panel (NADA enviado)
+- **Decisiones de Ronald hoy:** oferta agresiva igual a Black Friday (2 L $149.900, galón $239.900, poma $899.900, semilla de regalo, «hasta agotar existencias»); solo leads calificados que nunca compraron; etiquetar las ventas y, si se vende más del stock, etiquetar aparte y avisar al cliente.
+- **Etiquetas creadas en Lucid:** OFERTA ULTIMAS UNIDADES 2026 (518478), VENTA ULTIMAS UNIDADES 2026 (820720), PENDIENTE STOCK 2026 (808919).
+- **Imagen:** `recompra/ultimas_unidades_2026.jpg` (cuadrada 1024).
+- **Instrucción para el panel (plantilla + flujo + difusión):** `recompra/PROMPT-CLAUDE-CHROME-ultimas-unidades-2026.md`.
+- **Robot de control:** `recompra/ul_vigilar.py [--etiquetar] [--avisar]` lleva el stock desde `ul_stock.json` (180 L / 96 galones / 25 pomas, estimado), pone VENTA a quien compra con la etiqueta de oferta y PENDIENTE STOCK + aviso por chat a quien pide cuando ya no hay.
+- **Bloqueo:** la API de Lucid no tiene plantillas ni difusiones (probado: 404) y no hay computador conectado a esta sesión; la plantilla, el flujo y la difusión los debe hacer Ronald (o Claude en Chrome) en el panel. Avisado el chat LUCID BOT para la regla de precios del bot (lo confirma con Ronald).
