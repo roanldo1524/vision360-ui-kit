@@ -29,9 +29,11 @@ NO = {'OPT_OUT', 'NO CASINO', 'Cliente no interesado', 'EVENTO_ADVERSO', 'RESCAT
       'Confirmacion landing', 'Proceso de subida landing', 'Subida landing', 'Fallo mensaje de confirmacion landing', 'FALLO CONFIRMACION LANDIGN',
       'Fallo al subir pedido LucidSales', 'Pedido Devuelto', 'Devuelto', 'Pendiente UpSell', 'Pedido modificado LucidSales'}
 CAMPOS_PEDIDO = ('Id_lucidsales', 'dropi_order_id', 'Id_pedido', 'Estado_pedido', 'guia_transportadora', 'Cantidad de entregas', 'ID_Pedido_LucidBot', 'json_lucid_sales', 'Metodos de pago')
-PEDIDO = re.compile(r'resumen de tu pedido|resumen del pedido|total pedido|total a pagar|confirmar pedido|pedido confirmado|tu pedido (ha sido|fue|qued)|gracias por (confirmar|tu compra|su compra)|'
-                    r'n[uú]mero de gu[ií]a|\bgu[ií]a\b|ya (lo |la )?(ped[ií]|compr[eé]|recib[ií]|tengo)|ya hice el pedido|mi pedido|cu[aá]ndo (me )?llega|ya me lleg[oó]|me lleg[oó]|lo estoy esperando|'
-                    r'ya (les )?compr|transportadora|interrapid|en camino|despach', re.I)
+# Señales de pedido: lo que dice el BOT cuando hay pedido de verdad, y lo que dice el CLIENTE cuando ya pidió, compró o recibió.
+PEDIDO_BOT = re.compile(r'resumen de tu pedido|resumen del pedido|total pedido|gracias por confirmar|pedido confirmado|tu pedido (ha sido|fue|qued|est[aá]|ya)|'
+                        r'n[uú]mero de gu[ií]a|gu[ií]a (generada|de env[ií]o)|comprobante|ya est[aá] en camino|fue despachad', re.I)
+PEDIDO_CLI = re.compile(r'ya (lo |la |les |le )?(ped[ií]|compr[eé]|recib[ií]|tengo|hab[ií]a comprado)|ya hice (el|un) pedido|mi pedido|cu[aá]ndo (me )?llega|ya me lleg[oó]|me lleg[oó]|'
+                        r'lo estoy esperando|\bgu[ií]a\b|ya pagu[eé]|ya consign|ya transfer|yo (les |le )?compr[eé]|compr[eé] (un|el|dos|2|1)', re.I)
 RABIA = re.compile(r'ladr[oó]n|ladrones|estaf|robo|robaron|fraude|enga[ñn]|mentiros|embuste|denunci|demand|abogado|superintendencia|\bsic\b|nunca (me )?lleg|no (me )?lleg[oó]|no sirv|no (me )?funcion|'
                    r'no hizo nada|no mat[oó]|reclamo|garant[ií]a|devolu|devu[eé]lv|reembolso|plata de vuelta|p[eé]sim|basura|no vuelvo a comprar|no compro m[aá]s|'
                    r'no (me )?(interesa|mand|escrib|molest)|no m[aá]s mensajes|\bstop\b|\bsalir\b|spam|bloque|no gracias', re.I)
@@ -74,7 +76,7 @@ def motivo(c):
     if any(RABIA.search(l) for l in partes if l.startswith('Usuario')): return 'reclamo o NO en el chat'
     lim = (ahora() - datetime.timedelta(days=60)).strftime('%Y-%m-%d')
     rec = [l for l in partes if (m := re.match(r'(?:Yo|Usuario) \((\d{4}-\d{1,2}-\d{1,2})', l)) and '-'.join(x.zfill(2) for x in m.group(1).split('-')) >= lim]
-    if any(PEDIDO.search(l) for l in rec): return 'pedido o compra mencionados en el chat'
+    if any((PEDIDO_BOT if l.startswith('Yo') else PEDIDO_CLI).search(l) for l in rec): return 'pedido o compra mencionados en el chat'
     return ''
 L = json.load(open('ul_leads.json')); ok = sal = err = 0; por = {}
 for g in GRUPOS:
