@@ -259,6 +259,15 @@
     if (err) { if (vf.animate && !reduced) vf.animate([{ transform: 'translateX(0)' }, { transform: 'translateX(-6px)' }, { transform: 'translateX(6px)' }, { transform: 'translateX(0)' }], { duration: 300 }); return; }
     var lead = { nombre: name, whatsapp: phone, municipio: city, lista: 'VIP ARRIERXTRA', fecha: new Date().toISOString(), origen: location.href };
     try { var l = JSON.parse(localStorage.getItem('arrierxtra_vip') || '[]'); l.push(lead); localStorage.setItem('arrierxtra_vip', JSON.stringify(l)); } catch (_) {}
+    try {
+      var fd = new URLSearchParams();
+      fd.set('form_type', 'customer'); fd.set('utf8', '\u2713');
+      fd.set('contact[email]', 'wa57' + phone + '@lista-vip.toroverde.co');
+      fd.set('contact[first_name]', name);
+      fd.set('contact[phone]', '+57' + phone);
+      fd.set('contact[tags]', ['VIP ARRIERXTRA', 'cliente potencial', 'wa:' + phone, 'municipio:' + city].join(','));
+      fetch('/contact', { method: 'POST', credentials: 'same-origin', keepalive: true, headers: { 'Content-Type': 'application/x-www-form-urlencoded' }, body: fd.toString() });
+    } catch (_) {}
     if (CONFIG.endpoint) { try { fetch(CONFIG.endpoint, { method: 'POST', mode: 'no-cors', keepalive: true, headers: { 'Content-Type': 'text/plain' }, body: JSON.stringify(lead) }); } catch (_) {} }
     try { window.fbq && fbq('track', 'Lead', { content_name: 'ARRIERXTRA lista VIP' }); window.gtag && gtag('event', 'generate_lead'); } catch (_) {}
     var first = name.split(' ')[0];
