@@ -1163,5 +1163,5 @@ Carpeta Flujos / Recompra, 20 flujos, todos con Estado y Bandeja de Entrada ence
 - Ronald decidió hacer él la plantilla, el flujo y la difusión en el panel con la extensión de Claude (se le dio la instrucción completa). Falta: aprobación de Meta, número de receptores y su «enviar».
 - **Órdenes nuevas de Ronald:** apagar el casino hoy; etiquetar las ventas reales como «VENTAS NAVIDAD»; si se agota el stock, agendar esos pedidos con sus datos para enviar en enero, avisarles que llega producto y que se les conserva el precio.
 - Hecho: etiquetas nuevas **VENTAS NAVIDAD (960174)** y **PENDIENTE ENVIAR ENERO (115753)**; `ul_vigilar.py` ya las usa, cambia el aviso («en enero nos llega producto… le conservamos el mismo precio») y guarda cada pedido sin stock en `ul_agenda_enero.json` (no va a git).
-- Hoja de Drive creada para esa agenda: «Toro Verde – Pedidos pendientes para enviar en ENERO (últimas unidades 2026)»; se llena en cada corte.
+- Hoja de Drive creada para esa agenda: «Toro Verde – Pedidos pendientes para enviar en ENERO (últimas unidades 2026)»; se llena en cada corte (id `1ZQZxzZDkEIAMIsDoCdbEArR34z-T4E7NhamaD0Ua3OM`).
 - Pasado al chat LUCID BOT (dueño del casino y de las reglas del bot): apagar casino hoy, precios de campaña y que el bot tome el pedido aunque se agote una presentación.
