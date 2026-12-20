@@ -74,9 +74,9 @@
   var faq = [
     ['¿Por qué pagar hoy si llega en enero?', 'Porque el precio de ' + cop(base.precio) + ' es solo para quien paga en la preventa. El 15 de enero la bolsa pasa a ' + cop(CONFIG.precioVip) + ' para la lista VIP y luego a ' + cop(CONFIG.precioNormal) + '. Además, los pedidos pagados salen en el primer despacho.'],
     ['¿Cuándo me llega?', 'Despachamos desde el 15 de enero, en el orden en que se pagaron los pedidos. El tiempo de entrega depende de la transportadora y de su municipio.'],
-    ['¿Cuánto cuesta el envío?', 'El envío no está incluido. Se calcula en el pago según su municipio y lo ve antes de confirmar.'],
+    ['¿Cuánto cuesta el envío?', 'Hoy solo paga la bolsa. El envío lo paga usted al recibir, directo a la transportadora, según lo que cueste a su municipio. Al despachar le enviamos la guía.'],
     ['¿Cómo pago?', 'En línea con Wompi al tocar Pagar, o por consignación: toque Prefiero consignar y le enviamos los datos de la cuenta por WhatsApp. Su bolsa queda separada cuando confirmamos el pago.'],
-    ['¿Puedo pagar contra entrega?', 'No. Esta preventa es solo con pago anticipado, para asegurar su bolsa del primer lote.'],
+    ['¿Puedo pagar contra entrega?', 'La bolsa no. Se paga por anticipado para asegurar su cupo del primer lote. Lo único que paga al recibir es el envío.'],
     ['¿Qué tan grande es la bolsa?', 'Es una bolsa de 250 g que mide 13 × 22 cm, más o menos el largo de una mano. Trae el cebo granulado listo para aplicar.'],
     ['¿Qué pasa si se acaba el primer lote?', 'El lote es de ' + CONFIG.lote.toLocaleString('es-CO') + ' bolsas. Cuando se vendan, la preventa se cierra y el precio sube.'],
     ['¿Por qué no se mete dentro del hueco?', 'Porque la colonia saca todo lo que entra a la fuerza. Funciona cuando las obreras lo recogen del camino y lo llevan adentro.'],
@@ -197,8 +197,8 @@
     '<figure class="photo clip" style="max-width:1040px;margin:0 auto 18px;aspect-ratio:16/9">' + pic('mano', 'Mano de un campesino sosteniendo la bolsa de ARRIERXTRA de 13 × 22 cm', 1536, 1024, false, '(min-width: 1040px) 1040px, 100vw') + '<figcaption>Tamaño real: 250 g · 13 × 22 cm</figcaption></figure>' +
     '<div class="plans" data-r>' + plans + '</div>' +
     '<div class="terms">' +
-      '<div>' + ico('card') + '<span><b>Pago anticipado.</b> En línea con Wompi (tarjeta, PSE, Nequi) o por consignación. No manejamos contra entrega.</span></div>' +
-      '<div>' + ico('truck') + '<span><b>Envío no incluido.</b> Se calcula en el pago según su municipio.</span></div>' +
+      '<div>' + ico('card') + '<span><b>Pago anticipado.</b> En línea con Wompi (tarjeta, PSE, Nequi) o por consignación. La bolsa no se paga contra entrega.</span></div>' +
+      '<div>' + ico('truck') + '<span><b>Envío al recibir.</b> Lo paga a la transportadora cuando le llega, según su municipio.</span></div>' +
       '<div>' + ico('lock') + '<span><b>Primer lote de ' + CONFIG.lote.toLocaleString('es-CO') + ' bolsas.</b> Cuando se acaben, se cierra la preventa.</span></div>' +
     '</div></div></section>' +
 
