@@ -1212,3 +1212,8 @@ Carpeta Flujos / Recompra, 20 flujos, todos con Estado y Bandeja de Entrada ence
 - Remarketing sin ventas nuevas desde la 1:00 p. m.: sigue en 6 clientes (5 de 2 L + 3 galones).
 - Pedidos confirmados desde las 8:50 a. m.: 28. Stock: 155 L / 81 galones / 23 pomas. Nada agotado.
 - Siguen pendientes de corregir en Dropi los 5 pedidos con precio de catálogo.
+
+### 20-12 · Corte 4:00 p. m. — Últimas unidades 2026
+- Remarketing sin ventas nuevas desde la 1:00 p. m.: 6 clientes (5 de 2 L + 3 galones).
+- Pedidos confirmados desde las 8:50 a. m.: 30. Stock: 152 L / 81 galones / 23 pomas. Nada agotado.
+- Pendiente: corregir en Dropi los 5 pedidos con precio de catálogo; reactivar el casino cuando Ronald lo diga.
