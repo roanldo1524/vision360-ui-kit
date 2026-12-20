@@ -3,7 +3,7 @@
   var CONFIG = {
     despacho: '2027-01-15T00:00:00-05:00',  // día en que sale el primer despacho y cierra la preventa
     precioNormal: 119000,
-    precioVip: 79900,          // precio que paga la lista VIP el día del lanzamiento
+    precioVip: 95000,          // precio que paga la lista VIP el día del lanzamiento
     lote: 1000,                // bolsas del primer lote
     whatsapp: '573137938680',  // número de Toro Verde con indicativo, sin +
     grupoVip: '',              // enlace de invitación al grupo o canal VIP de WhatsApp (opcional)
