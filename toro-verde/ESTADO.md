@@ -1667,3 +1667,4 @@ Carpeta Flujos / Recompra, 20 flujos, todos con Estado y Bandeja de Entrada ence
 - 18-12 9:45 a. m. Garantías: 179 casos abiertos (verificar 31, faltan datos 13, sin compra 22, en camino 9, llamar 6, plata 3, dosis 1). Sin reclamos nuevos; plata sigue Gerson, Jose y Rubiela.
 - 2026-12-18 10:30 a. m. · Casino: 2 enviados (casi todos ya lo recibieron a las 7; 17 en proceso, 15 con pedido en el chat). Tibios bajando: 329 (ayer a esta hora 598). Casino hoy: 2 pedidos, $188.100.
 - 20-12 7:29 a. m. Casino: 199 enviados (247 candidatos; se saltaron 83 que ya compraron, 23 en proceso de compra, 17 con pedido en el chat; 1 falló). Ventas casino hoy: 0 por ahora. Quedaron sin correr (sesión quieta 18-12 tarde a 20-12): casino, vigilancia, inventario y trafficker.
+- 18-12 10:30 a. m. Duda confirmada: María Elena Silva 3014015034 (Guatapé, litro, oficina Inter, paga al reclamar). Error al subir 3002134853 (regalo) subido a Sales.
