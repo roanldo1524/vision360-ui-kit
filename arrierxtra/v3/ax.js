@@ -6,7 +6,7 @@
     precioVip: 95000,          // precio que paga la lista VIP el día del lanzamiento
     lote: 1000,                // bolsas del primer lote
     whatsapp: '573137938680',  // número de Toro Verde con indicativo, sin +
-    grupoVip: '',              // enlace de invitación al grupo o canal VIP de WhatsApp (opcional)
+    grupoVip: 'https://chat.whatsapp.com/FNRbSIBAlEKB5xgb107nSp',              // enlace de invitación al grupo o canal VIP de WhatsApp (opcional)
     endpoint: '',              // URL que recibe los registros VIP (Google Apps Script, Zapier, Make). Opcional
     planes: [
       { variante: '68913843175611', nombre: 'x1 · 1 bolsa', bolsas: 1, precio: 59900, items: ['250 g de cebo granulado', 'Para 1 o 2 hormigueros'] },
@@ -235,8 +235,8 @@
       '<p class="err" role="alert"></p>' +
       '<button class="btn full" type="submit">Unirse a la lista VIP' + ico('arrow') + '</button>' +
       '<div class="done" aria-live="polite"><span class="ok">' + ico('check') + '</span><h3 class="doneT">Su cupo está casi listo</h3>' +
-        '<p class="sub doneP"></p><a class="btn full waBtn" target="_blank" rel="noopener">Confirmar mi cupo por WhatsApp' + ico('wa') + '</a>' +
-        '<a class="btn full grpBtn wagrp" target="_blank" rel="noopener" hidden>' + ico('wa') + 'Unirme al grupo VIP de WhatsApp</a></div>' +
+        '<p class="sub doneP"></p><a class="btn full grpBtn wagrp" target="_blank" rel="noopener" hidden>' + ico('wa') + 'Unirme al grupo VIP de WhatsApp</a>' +
+        '<a class="btn full waBtn" target="_blank" rel="noopener">Confirmar mi cupo por WhatsApp' + ico('wa') + '</a></div>' +
     '</form></div></div></section>' +
 
   /* FAQ */
