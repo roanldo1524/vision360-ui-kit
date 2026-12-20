@@ -73,6 +73,8 @@ def motivo(c):
     if isinstance(d, dict) and d.get('_err'): return 'chat no se pudo leer'
     t = d if isinstance(d, str) else json.dumps(d, ensure_ascii=False)
     partes = re.split(r'\n(?=(?:Yo|Usuario) \()', t)
+    hoy = (ahora() - datetime.timedelta(hours=5)).strftime('%Y-%m-%d')
+    if any(l.startswith('Yo (' + hoy) and 'Complex Message' in l for l in partes): return 'ya recibió una plantilla hoy'   # la difusión del panel ya le llegó: no repetir
     if any(RABIA.search(l) for l in partes if l.startswith('Usuario')): return 'reclamo o NO en el chat'
     lim = (ahora() - datetime.timedelta(days=60)).strftime('%Y-%m-%d')
     rec = [l for l in partes if (m := re.match(r'(?:Yo|Usuario) \((\d{4}-\d{1,2}-\d{1,2})', l)) and '-'.join(x.zfill(2) for x in m.group(1).split('-')) >= lim]
