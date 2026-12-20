@@ -80,16 +80,11 @@
   }).join('');
 
   var faq = [
-    ['¿Por qué pagar hoy si llega en enero?', 'Porque el precio de ' + cop(base.precio) + ' es solo para quien paga en la preventa. El 15 de enero la bolsa pasa a ' + cop(CONFIG.precioVip) + ' para la lista VIP y luego a ' + cop(CONFIG.precioNormal) + '. Además, los pedidos pagados salen en el primer despacho.'],
     ['¿Cuándo me llega?', 'Despachamos desde el 15 de enero, en el orden en que se pagaron los pedidos. El tiempo de entrega depende de la transportadora y de su municipio.'],
     ['¿Cuánto cuesta el envío?', 'Hoy solo paga la bolsa. El envío cuesta entre $10.000 y $18.000 según su municipio y lo paga usted al recibir, directo a la transportadora. Si lleva 2 o 3 bolsas, paga un solo envío. Al despachar le enviamos la guía.'],
-    ['¿Cómo pago?', 'En línea con Wompi al tocar Pagar: tarjeta, PSE o Nequi. Su bolsa queda separada en cuanto se aprueba el pago. El envío no se paga aquí: lo paga al recibir.'],
     ['¿Es seguro pagar aquí?', 'Sí. El pago lo procesa Wompi, la pasarela de pagos de Bancolombia, dentro del checkout de Shopify. Toro Verde no ve los datos de su tarjeta ni de su cuenta. Apenas se aprueba, le llega la confirmación del pedido a su correo.'],
-    ['¿Puedo pagar contra entrega?', 'La bolsa no. Se paga por anticipado para asegurar su cupo del primer lote. Lo único que paga al recibir es el envío.'],
     ['¿Qué tan grande es la bolsa?', 'Es una bolsa de 250 g que mide 13 × 22 cm, más o menos el largo de una mano. Trae el cebo granulado listo para aplicar.'],
     ['¿Qué pasa si se acaba el primer lote?', 'El lote es de ' + CONFIG.lote.toLocaleString('es-CO') + ' bolsas. Cuando se vendan, la preventa se cierra y el precio sube.'],
-    ['¿Por qué no se mete dentro del hueco?', 'Porque la colonia saca todo lo que entra a la fuerza. Funciona cuando las obreras lo recogen del camino y lo llevan adentro.'],
-    ['¿Sirve para cualquier hormiga?', 'Está hecho para la hormiga arriera o cortadora de hojas (Atta cephalotes, Atta sexdens y Acromyrmex).'],
     ['¿Es seguro con mis animales y mis hijos?', 'Es categoría toxicológica IV. Como todo producto para plagas, se guarda lejos de niños y animales y se aplica solo en el suelo, en los caminos de la hormiga.']
   ].map(function (q) { return '<details><summary>' + q[0] + ico('plus') + '</summary><p>' + q[1] + '</p></details>'; }).join('');
 
@@ -136,7 +131,6 @@
       '<p style="order:3;width:100%;margin:10px 0 0;font-size:15px;color:var(--lichen)">' + ico('truck') + ' <b style="color:#fff">Envío no incluido:</b> entre $10.000 y $18.000 según su municipio. Lo paga al recibir, a la transportadora.</p>' +
       cd('El precio de preventa se acaba en') +
       '<div class="acts"><a class="btn" href="' + buy(base) + '">Pagar hoy ' + cop(base.precio) + ico('arrow') + '</a><a class="btn ghost" href="#lista-vip">Unirse a la lista VIP</a></div>' + payRow(4) +
-      '<div class="trust"><span>' + ico('card') + 'Bolsa: pago anticipado</span><span>' + ico('truck') + 'Envío: paga al recibir</span><span>' + ico('truck') + 'Despacho desde el 15 de enero</span><span>' + ico('ruler') + 'Bolsa de 250 g · 13 × 22 cm</span></div>' +
     '</div></div></section>' +
 
   /* CONFIANZA */
@@ -147,29 +141,6 @@
      ['card', 'Envío al recibir', 'Entre $10.000 y $18.000 según su municipio, pagado a la transportadora.']
     ].map(function (t) { return '<div style="display:grid;grid-template-columns:auto 1fr;gap:4px 10px;align-items:start;padding:14px;border-radius:16px;border:1px solid var(--line);background:rgba(255,255,255,.02)">' + ico(t[0]) + '<b style="font-size:15px;line-height:1.25">' + t[1] + '</b><span style="grid-column:2;font-size:13.5px;line-height:1.4;color:var(--lichen)">' + t[2] + '</span></div>'; }).join('') +
   '</div></div></section>' +
-
-  /* DOLOR */
-  '<section class="pain"><div class="w stack">' +
-    '<figure class="photo clip">' + pic('dano', 'Palo de naranja pelado por la hormiga arriera, con el montículo de tierra al pie', 1024, 1536) + '<figcaption>Así amanece un palo después de una noche de arriera</figcaption></figure>' +
-    '<div data-r><h2>Le deja el palo pelado en una noche. Y a la noche siguiente vuelve.</h2>' +
-      '<p class="sub" style="margin-top:16px">La arriera no se come la hoja: la corta para alimentar un hongo que cultiva bajo tierra. Usted mata cien en el camino y el nido sigue igual, porque la reina está metros abajo sacando obreras nuevas.</p>' +
-      '<div class="signs" style="margin-top:22px">' +
-        '<div class="sign">' + ico('leaf') + '<div><b>Naranjos, café y pasto pelados</b><span>El trabajo de meses se va en una noche.</span></div></div>' +
-        '<div class="sign">' + ico('mound') + '<div><b>Montículos de tierra suelta que crecen</b><span>Bocas nuevas y caminos limpios entre la maleza.</span></div></div>' +
-        '<div class="sign">' + ico('drain') + '<div><b>Gasolina, agua hirviendo y polvos que no llegan</b><span>La colonia abre otra salida unos metros más allá.</span></div></div>' +
-      '</div></div></div></section>' +
-
-  /* MECANISMO */
-  '<section class="mech" id="como-funciona"><div class="w">' +
-    '<div class="stack rev"><figure class="photo clip">' + pic('cargan', 'Hormigas arrieras cargando el cebo granulado hacia la boca del hormiguero', 1536, 1024) + '</figure>' +
-    '<div data-r><h2>Ellas mismas lo llevan hasta la reina</h2><p class="sub" style="margin-top:14px">El granulado tiene un atrayente que la arriera recoge como si fuera comida. Actúa despacio a propósito: la obrera no da la alarma, lo mete al nido y lo reparte entre las demás.</p></div></div>' +
-    '<div class="colony">' + colony + '</div>' +
-    '<div class="rail" data-r>' +
-      '<div class="step spot"><span class="n">Paso 1</span><b>La obrera lo encuentra</b><span>Lo huele al lado de su camino y lo recoge.</span></div>' +
-      '<div class="step spot"><span class="n">Paso 2</span><b>Lo mete al nido</b><span>Como actúa despacio, entra completo.</span></div>' +
-      '<div class="step spot"><span class="n">Paso 3</span><b>Lo comparte</b><span>Pasa de hormiga en hormiga y llega al hongo.</span></div>' +
-      '<div class="step spot"><span class="n">Paso 4</span><b>Cae la colonia</b><span>Sin hongo y sin reina, el nido deja de sacar obreras.</span></div>' +
-    '</div><p class="hint">' + ico('swipe') + 'Deslice para ver los 4 pasos</p></div></section>' +
 
   /* OFERTA */
   '<section class="offer" id="comprar"><div class="w">' +
@@ -183,44 +154,17 @@
       '<div>' + ico('lock') + '<span><b>Primer lote de ' + CONFIG.lote.toLocaleString('es-CO') + ' bolsas.</b> Cuando se acaben, se cierra la preventa.</span></div>' +
     '</div></div></section>' +
 
-  /* CAMPESINO */
-  '<section class="tierra"><div class="w stack">' +
-    '<figure class="photo clip">' + pic('campesino', 'Campesino colombiano en su finca al atardecer con una bolsa de ARRIERXTRA en la mano', 1536, 1024) + '</figure>' +
-    '<div data-r><p class="quote">Hecho para el que vive de la tierra.</p>' +
-      '<p class="sub" style="margin-top:16px">Usted sabe lo que cuesta levantar un palo de naranja o un lote de café. Por eso ARRIERXTRA viene listo para usar: sin bomba, sin mezclar y sin cavar. Se pone en dos minutos, al atardecer, con guantes.</p>' +
-      '<div class="facts"><div><b>250 g</b><span>bolsa de 13 × 22 cm</span></div><div><b>20–50 cm</b><span>del camino, nunca en el hueco</span></div><div><b>Atardecer</b><span>cuando la arriera sale</span></div><div><b>Tox. IV</b><span>categoría toxicológica</span></div></div>' +
-    '</div></div></section>' +
-
-  /* APLICACION */
-  '<section class="how" id="aplicacion"><div class="w stack rev">' +
-    '<figure class="photo clip">' + pic('aplicacion', 'Manos con guantes aplicando el cebo granulado en franja al lado del camino de la arriera', 1536, 1024) + '</figure>' +
-    '<div><h2>Se aplica en dos minutos</h2><div class="rules" data-r>' +
-      '<div class="rule">' + ico('sunset') + '<div><b>1. Al atardecer y con el suelo seco</b><span>Es cuando la arriera sale a buscar comida. No lo aplique si va a llover.</span></div></div>' +
-      '<div class="rule">' + ico('trail') + '<div><b>2. En franjas al lado del camino</b><span>A 20–50 cm de las bocas activas, con la dosis de la etiqueta.</span></div></div>' +
-      '<div class="rule">' + ico('glove') + '<div><b>3. Siempre con guantes</b><span>El olor del sudor o de la gasolina hace que la colonia rechace el cebo.</span></div></div>' +
-      '<div class="rule no">' + ico('nohole') + '<div><b>4. Nunca dentro del hueco</b><span>Si lo empuja adentro, lo sacan como basura. Deje que ellas lo carguen.</span></div></div>' +
-    '</div></div></div></section>' +
-
-  /* COMO FUNCIONA LA PREVENTA */
-  '<section class="flow"><div class="w"><h2>Así funciona la preventa</h2>' +
-    '<div class="tline" id="tl">' +
-      '<div><span class="when">Hoy</span><b>Paga su pedido</b><span>Con pago anticipado, a precio de preventa.</span></div>' +
-      '<div><span class="when">Después del pago</span><b>Le confirmamos</b><span>Recibe la confirmación de su pedido.</span></div>' +
-      '<div><span class="when">Desde el 15 de enero</span><b>Despachamos</b><span>En el orden en que se pagaron los pedidos.</span></div>' +
-      '<div><span class="when">Días después</span><b>Llega a su finca</b><span>Según la transportadora y su municipio.</span></div>' +
-    '</div></div></section>' +
-
-  /* LOTE + DOS CAMINOS */
-  '<section class="choose"><div class="w">' +
-    '<div data-r><h2>Dos formas de tenerla antes que nadie</h2><p class="sub" style="margin-top:12px">Solo hay ' + CONFIG.lote.toLocaleString('es-CO') + ' bolsas en el primer lote. Escoja cómo quiere asegurar la suya.</p></div>' +
-    '<div class="paths" data-r>' +
-      '<div class="path main spot"><span class="tag">Preventa · paga hoy</span><h3>Precio más bajo y primer despacho</h3><span class="p">' + cop(base.precio) + '</span>' +
-        '<ul><li>' + ico('check') + 'Paga hoy y su bolsa queda separada del primer lote.</li><li>' + ico('check') + 'Sale en el primer despacho, desde el 15 de enero.</li><li>' + ico('check') + 'Ahorra ' + cop(CONFIG.precioNormal - base.precio) + ' frente al precio normal de ' + cop(CONFIG.precioNormal) + '.</li><li>' + ico('check') + 'El envío ($10.000 a $18.000) lo paga al recibir, a la transportadora.</li></ul>' +
-        '<a class="btn full" href="' + buy(base) + '">Pagar ' + cop(base.precio) + ' ahora' + ico('arrow') + '</a><a class="lnk" href="#comprar" style="justify-self:center">Ver ofertas x2 y x3</a></div>' +
-      '<div class="path vip spot" id="vip"><span class="tag">Lista VIP · gratis</span><h3>Aparta sin pagar y compra el día del lanzamiento</h3><span class="p">' + cop(CONFIG.precioVip) + '</span>' +
-        '<ul><li>' + ico('check') + 'No paga nada hoy.</li><li>' + ico('check') + 'El 15 de enero le escribimos por WhatsApp con su precio VIP.</li><li>' + ico('check') + 'Compra si todavía quedan bolsas del lote.</li></ul>' +
-        '<a class="btn ghost full" href="#lista-vip">Unirse a la lista VIP' + ico('arrow') + '</a></div>' +
-    '</div></div></section>' +
+  /* MECANISMO */
+  '<section class="mech" id="como-funciona"><div class="w">' +
+    '<div class="stack rev"><figure class="photo clip">' + pic('cargan', 'Hormigas arrieras cargando el cebo granulado hacia la boca del hormiguero', 1536, 1024) + '</figure>' +
+    '<div data-r><h2>Ellas mismas lo llevan hasta la reina</h2><p class="sub" style="margin-top:14px">El granulado tiene un atrayente que la arriera recoge como si fuera comida. Actúa despacio a propósito: la obrera no da la alarma, lo mete al nido y lo reparte entre las demás.</p></div></div>' +
+    '<div class="colony">' + colony + '</div>' +
+    '<div class="rail" data-r>' +
+      '<div class="step spot"><span class="n">Paso 1</span><b>La obrera lo encuentra</b><span>Lo huele al lado de su camino y lo recoge.</span></div>' +
+      '<div class="step spot"><span class="n">Paso 2</span><b>Lo mete al nido</b><span>Como actúa despacio, entra completo.</span></div>' +
+      '<div class="step spot"><span class="n">Paso 3</span><b>Lo comparte</b><span>Pasa de hormiga en hormiga y llega al hongo.</span></div>' +
+      '<div class="step spot"><span class="n">Paso 4</span><b>Cae la colonia</b><span>Sin hongo y sin reina, el nido deja de sacar obreras.</span></div>' +
+    '</div><p class="hint">' + ico('swipe') + 'Deslice para ver los 4 pasos</p></div></section>' +
 
   /* LISTA VIP */
   '<section class="vip-s" id="lista-vip"><div class="w stack">' +
@@ -236,7 +180,7 @@
       '<button class="btn full" type="submit">Unirse a la lista VIP' + ico('arrow') + '</button>' +
       '<div class="done" aria-live="polite"><span class="ok">' + ico('check') + '</span><h3 class="doneT">Su cupo está casi listo</h3>' +
         '<p class="sub doneP"></p><a class="btn full grpBtn wagrp" target="_blank" rel="noopener" hidden>' + ico('wa') + 'Unirme al grupo VIP de WhatsApp</a>' +
-        '<a class="btn full waBtn" target="_blank" rel="noopener">Confirmar mi cupo por WhatsApp' + ico('wa') + '</a></div>' +
+        '<a class="waBtn" hidden></a></div>' +
     '</form></div></div></section>' +
 
   /* FAQ */
@@ -244,12 +188,6 @@
 
   /* SEGURIDAD */
   '<section class="safe" id="precauciones"><div class="w"><h2>Uso responsable</h2><span class="bandg">Categoría toxicológica IV · Precaución</span><ul>' + safe + '</ul></div></section>' +
-
-  /* FINAL */
-  '<section class="final"><div class="bg">' + pic('finca', 'Finca cafetera y de naranjos sana al amanecer en las montañas de Colombia', 1536, 1024, false, '100vw') + '</div>' +
-    '<div class="w"><h2>El 15 de enero la arriera sigue cortando. Usted ya va a tener con qué.</h2>' + cd('') +
-    '<a class="btn" href="' + buy(base) + '">Pagar ' + cop(base.precio) + ' ahora' + ico('arrow') + '</a>' +
-    '<a class="wa lnk" href="#lista-vip" style="justify-content:center;display:flex;margin-top:16px">O únase gratis a la lista VIP</a></div></section>' +
 
   '<div class="sticky" id="axSticky"><div><s>' + cop(CONFIG.precioNormal) + '</s><b>' + cop(base.precio) + '</b><small style="display:block;font:500 11px var(--m);color:var(--lichen);margin-top:3px">+ envío al recibir</small></div><a class="btn" href="' + buy(base) + '">Pagar ' + cop(base.precio) + '</a></div>';
 
@@ -328,7 +266,7 @@
     vf.querySelector('.waBtn').href = wa(msg);
     vf.querySelector('.doneP').textContent = first + ', toque el botón para enviarnos su confirmación por WhatsApp. Con ese mensaje queda su cupo VIP a ' + cop(CONFIG.precioVip) + ' y el 15 de enero le escribimos al ' + phone + '.';
     var g = vf.querySelector('.grpBtn'), wb = vf.querySelector('.waBtn');
-    if (CONFIG.grupoVip) { g.href = CONFIG.grupoVip; g.hidden = false; wb.classList.add('ghost'); vf.querySelector('.doneT').textContent = '¡Bienvenido a la lista VIP!'; vf.querySelector('.doneP').textContent = first + ', entre al grupo VIP de WhatsApp: ahí avisamos primero el 15 de enero con su precio de ' + cop(CONFIG.precioVip) + '.'; }
+    if (CONFIG.grupoVip) { g.href = CONFIG.grupoVip; g.hidden = false; wb.classList.add('ghost'); vf.querySelector('.doneT').textContent = '¡Bienvenido a la lista VIP!'; vf.querySelector('.doneP').textContent = first + ', lo estamos llevando al grupo VIP de WhatsApp. Ahí avisamos primero el 15 de enero con su precio de ' + cop(CONFIG.precioVip) + '. Si no se abre, toque el botón verde.'; setTimeout(function () { location.href = CONFIG.grupoVip; }, 1600); }
     vf.classList.add('sent');
     vf.querySelector('.done').scrollIntoView({ behavior: reduced ? 'auto' : 'smooth', block: 'center' });
   });
