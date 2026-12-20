@@ -1187,3 +1187,10 @@ Carpeta Flujos / Recompra, 20 flujos, todos con Estado y Bandeja de Entrada ence
 - **Stock REAL de Dropi (Lote 23) a las 8:50 a. m.: 179 litros, 90 galones, 25 pomas.** Queda en `ul_stock.json` como punto de partida del control.
 - Respaldo `ul_respaldo.py` corriendo (Ronald: «si no sale en 20 minutos lanza tú»): desde las 9:10 revisa si existe el flujo y si la difusión ya salió; si no salió y la plantilla ya sirve, envía por API a los leads clasificados, saltándose a quien ya recibió una plantilla hoy.
 - Ronald pide que los precios migren bien a Dropi y etiquetar esos pedidos también en Dropi: pedido al robot de despacho.
+
+### 20-12, 8:54 a. m. · «ÚLTIMAS UNIDADES 2026» SALIENDO (envío por API a leads clasificados)
+- El flujo «Oferta Ultimas Unidades 2026» apareció en Lucid (id **1797774649437**) a las 8:51 y la plantilla ya está aprobada: la prueba quedó entregada. Ronald: «listo, empieza full».
+- Envío en curso con `ul_enviar.py` (A y B por el respaldo; C en dos tandas paralelas). Cada contacto se revisa antes: sin compra ni pedido, sin reclamo, sin casino, y se salta a quien ya recibió un mensaje nuestro hoy (para no chocar con la difusión del panel). Registro: `ul_enviados.txt` (no va a git).
+- **El bot ya tiene la regla 00I «ÚLTIMAS UNIDADES 2026»** (precios de campaña, hasta agotar existencias; si se agota, toma el pedido y dice que en enero llega producto y se conserva el precio). La puso el chat LUCID BOT.
+- Ojo técnico: el historial de mensajes de la API no muestra la plantilla recién enviada; la entrega se comprueba con `last_delivered` del contacto.
+- Ronald: «si no sale a las 9:15, manda tú todo rápido». A las 9:15 se revisa si la difusión del panel salió; si no, se amplía el envío por API a clientes con entrega hace 30 días o más.

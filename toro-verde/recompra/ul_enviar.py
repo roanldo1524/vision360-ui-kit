@@ -59,6 +59,10 @@ def motivo(c):
     if str(i.get('live_chat')) in ('True', '1', 'true') or str(i.get('blocked')) in ('True', '1', 'true') or str(i.get('subscribed')) == '0': return 'con asesora o dado de baja'
     li = int(i['last_interaction']) / 1000 if str(i.get('last_interaction') or '').isdigit() else 0
     if li and time.time() - li < 24 * 3600: return 'escribió hace menos de 24 h'
+    # Ya le salió un mensaje nuestro HOY sin que él hubiera escrito: es la plantilla de la difusión del panel (o este mismo envío). No repetir.
+    ls = int(i['last_sent']) / 1000 if str(i.get('last_sent') or '').isdigit() else 0
+    medianoche = datetime.datetime.combine((ahora() - datetime.timedelta(hours=5)).date(), datetime.time()).replace(tzinfo=datetime.timezone.utc).timestamp() + 5 * 3600
+    if ls >= medianoche: return 'ya recibió un mensaje nuestro hoy'
     tg = call(f'/contacts/{c}/tags'); tags = {t.get('name') for t in tg if isinstance(t, dict)} if isinstance(tg, list) else None
     if tags is None: return 'no se pudieron leer las etiquetas'
     if tags & NO: return 'etiqueta: ' + sorted(tags & NO)[0]
