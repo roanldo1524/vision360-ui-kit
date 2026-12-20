@@ -1217,3 +1217,9 @@ Carpeta Flujos / Recompra, 20 flujos, todos con Estado y Bandeja de Entrada ence
 - Remarketing sin ventas nuevas desde la 1:00 p. m.: 6 clientes (5 de 2 L + 3 galones).
 - Pedidos confirmados desde las 8:50 a. m.: 30. Stock: 152 L / 81 galones / 23 pomas. Nada agotado.
 - Pendiente: corregir en Dropi los 5 pedidos con precio de catálogo; reactivar el casino cuando Ronald lo diga.
+
+### 20-12 · Cierre 6:00 p. m. — Últimas unidades 2026
+- Remarketing: 6 clientes (2 pedidos de 2 L + 1 litro suelto + 3 galones) ≈ $1.118.500 a precio de campaña. Conversión 0,21 %; costo por venta ≈ $27.800. (Corrección: en cortes anteriores se dijo «5 de 2 L»; eran 5 litros en total.)
+- Total confirmado desde las 8:50 a. m.: 37 pedidos. Stock final: 145 L / 80 galones / 23 pomas. No se agotó; hoja de enero vacía.
+- La difusión del panel no salió. Aprendizajes en `docs/aprendizajes-ultimas-unidades-2026.md`.
+- Pendiente: corregir en Dropi …4977, …7319, …5812, …4973, …1875; reactivar casino (trig_01QeN6wWYF3BwxCqQSHJd1yd) cuando Ronald lo diga; decidir si se repite con difusión del panel.
