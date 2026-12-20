@@ -25,6 +25,9 @@ def call(p, body=None):
 S = json.load(open('ul_stock.json')); INICIO = S['inicio']
 leer = lambda f: set(open(f).read().split()) if os.path.exists(f) else set()
 vendidos, avisados = leer('ul_vendidos.txt'), leer('ul_pendientes_stock.txt')
+corregidos = leer('ul_corregidos.txt')
+FIX = {169000: ('2 litros', '$149.900'), 269000: ('galón', '$239.900'), 995000: ('poma', '$899.900')}   # precio de catálogo → precio de la campaña
+mal = []; nuevos_fix = 0
 agenda = json.load(open('ul_agenda_enero.json')) if os.path.exists('ul_agenda_enero.json') else {}
 etapa = lambda r: (r['stage']['name'] if isinstance(r['stage'], dict) else ast.literal_eval(r['stage'])['name'])
 def pres(r):
@@ -53,6 +56,13 @@ for c, r in sorted(por.items(), key=lambda x: x[1]['created_at']):
     es_camp = T_OFERTA in tags
     if es_camp:
         camp[p] += q; plata += float(r.get('value') or 0)
+        val = int(float(r.get('value') or 0))
+        if val in FIX:   # el bot le cotizó precio normal a alguien que recibió la oferta: se le corrige UNA vez por chat (como en Black Friday)
+            mal.append((c[-4:], val))
+            if '--avisar' in sys.argv and c not in corregidos and 7 <= ahora.hour < 20:
+                pres_, pre_ = FIX[val]
+                call(f'/contacts/{c}/send_content', {'messages': [{'message': {'text': f"Buenas noticias 🙌 Su pedido de {pres_} queda con el precio ÚLTIMAS UNIDADES 2026: {pre_}. Se lo corregimos antes de despachar, así que al recibir paga {pre_}. Lleva la semilla de maíz criollo de regalo 🌽"}}]})
+                open('ul_corregidos.txt', 'a').write(c + '\n'); corregidos.add(c); nuevos_fix += 1; time.sleep(0.4)
         if '--etiquetar' in sys.argv and c not in vendidos:
             for t in T_VENTA: call(f'/contacts/{c}/tags/{t}', {})
             open('ul_vendidos.txt', 'a').write(c + '\n'); vendidos.add(c)
@@ -81,3 +91,4 @@ print('ULTIMAS UNIDADES', ahora.strftime('%d-%m %H:%M'), '| pedidos confirmados 
 print('stock que queda:', queda)
 print('ventas de la campaña (unidades):', dict(camp), '| valor $', int(plata), '| clientes:', len(vendidos) if '--etiquetar' in sys.argv else sum(1 for _ in camp.elements()))
 print('pedidos sin stock:', sin_stock, '| avisados ahora:', nuevos_av)
+print('con precio de catálogo en la campaña:', mal, '| corregidos por chat ahora:', nuevos_fix)
