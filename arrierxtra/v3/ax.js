@@ -3,15 +3,15 @@
   var CONFIG = {
     despacho: '2027-01-15T00:00:00-05:00',  // día en que sale el primer despacho y cierra la preventa
     precioNormal: 119000,
-    precioVip: 69900,          // precio que paga la lista VIP el día del lanzamiento
+    precioVip: 79900,          // precio que paga la lista VIP el día del lanzamiento
     lote: 1000,                // bolsas del primer lote
     whatsapp: '573137938680',  // número de Toro Verde con indicativo, sin +
     grupoVip: '',              // enlace de invitación al grupo o canal VIP de WhatsApp (opcional)
     endpoint: '',              // URL que recibe los registros VIP (Google Apps Script, Zapier, Make). Opcional
     planes: [
       { variante: '68913843175611', nombre: '1 bolsa', bolsas: 1, precio: 59900, items: ['250 g de cebo granulado', 'Para 1 o 2 hormigueros caseros'] },
-      { variante: '68913843208379', nombre: 'Pack finca · 3 bolsas', bolsas: 3, precio: 139900, badge: 'El que más se lleva', items: ['750 g de cebo granulado', 'Para varios hormigueros o una finca pequeña', 'Le ayudamos a calcular la dosis por WhatsApp'] },
-      { variante: '68913843241147', nombre: 'Pack productor · 6 bolsas', bolsas: 6, precio: 259900, items: ['1,5 kg de cebo granulado', 'Para cultivos, potreros y fincas grandes', 'Primeros en el despacho'] }
+      { variante: '68913843208379', nombre: 'Pack finca · 3 bolsas', bolsas: 3, precio: 149900, badge: 'El que más se lleva', items: ['750 g de cebo granulado', 'Para varios hormigueros o una finca pequeña', 'Le ayudamos a calcular la dosis por WhatsApp'] },
+      { variante: '68913843241147', nombre: 'Pack productor · 6 bolsas', bolsas: 6, precio: 269900, items: ['1,5 kg de cebo granulado', 'Para cultivos, potreros y fincas grandes', 'Primeros en el despacho'] }
     ]
   };
   var IMG = window.AX_IMG || 'https://cdn.shopify.com/s/files/1/0687/6096/1211/files/';
