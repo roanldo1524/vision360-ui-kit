@@ -15,10 +15,33 @@
     ]
   };
   var IMG = window.AX_IMG || 'https://cdn.shopify.com/s/files/1/0687/6096/1211/files/';
-  var VID = window.AX_VID || (IMG + 'ax3-bolsa.mp4');
+  var VID = window.AX_VID || (IMG + 'ax3-bolsa-s.mp4');
   /* ================================================================== */
 
   var root = document.getElementById('ax');
+  /* Ocultar el sello de la app Instant solo en esta página, y dejar el pago encima de todo */
+  (function () {
+    var st = document.createElement('style');
+    st.textContent = 'a[href*="instant.so"],[class*="instant-badge"],[id*="instant-badge"],[class*="InstantBadge"]{display:none!important}' +
+      '.ax .sticky{z-index:2147483000}' +
+      '.ax .sticky .axPay{flex-direction:column;line-height:1.05;max-width:260px;min-height:60px;font-size:20px;animation:axGlow 2.6s ease-in-out infinite}' +
+      '@keyframes axGlow{0%,100%{box-shadow:0 0 0 0 rgba(200,255,61,.55)}50%{box-shadow:0 0 0 8px rgba(200,255,61,0)}}' +
+      '@media (prefers-reduced-motion:reduce){.ax .sticky .axPay{animation:none}}';
+    document.head.appendChild(st);
+    function esSello(e) { var t = (e.textContent || '').replace(/\s+/g, ' ').trim(); return t.length < 40 && /instant/i.test(t) && /(built|made|hecho|creado|powered)/i.test(t); }
+    function limpiar() {
+      var els = document.querySelectorAll('body > *:not(#ax):not(script):not(style):not(link), a');
+      for (var i = 0; i < els.length; i++) {
+        var e = els[i];
+        if (e.id === 'ax' || (e.closest && e.closest('#ax'))) continue;
+        if (esSello(e)) { var f = e; while (f.parentElement && f.parentElement !== document.body && esSello(f.parentElement)) f = f.parentElement; f.style.setProperty('display', 'none', 'important'); }
+        else if (e.parentElement === document.body && e.shadowRoot && /instant/i.test(e.shadowRoot.textContent || '')) e.style.setProperty('display', 'none', 'important');
+      }
+    }
+    limpiar();
+    if ('MutationObserver' in window) { var n = 0, tm; var mo = new MutationObserver(function () { clearTimeout(tm); tm = setTimeout(limpiar, 150); if (++n > 300) mo.disconnect(); }); mo.observe(document.body, { childList: true }); }
+    setTimeout(limpiar, 1500); setTimeout(limpiar, 4000);
+  })();
   if (!root) return;
   var cop = function (n) { return '$' + n.toLocaleString('es-CO'); };
   var ico = function (id) { return '<svg class="ico' + (id === 'wa' ? ' wa' : '') + '" aria-hidden="true"><use href="#i-' + id + '"/></svg>'; };
@@ -146,7 +169,10 @@
   /* VIDEO */
   '<section class="vid" style="padding:34px 0 8px"><div class="w" style="display:grid;gap:14px;justify-items:center;text-align:center">' +
     '<h2>Así es la bolsa, de cerca</h2><p class="sub" style="max-width:34ch">Esta es la bolsa que le llega: 250 g de cebo granulado, de 13 × 22 cm.</p>' +
-    '<video id="axVid" muted loop playsinline preload="none" poster="' + IMG + 'ax3-bolsa-poster.webp" style="width:min(100%,360px);aspect-ratio:464/824;object-fit:cover;border-radius:24px;border:1px solid var(--line);background:#0b1f14;box-shadow:0 30px 60px -30px rgba(0,0,0,.7)"><source src="' + VID + '" type="video/mp4"></video>' +
+    '<div style="position:relative;width:min(100%,360px)">' +
+    '<video id="axVid" muted loop playsinline preload="metadata" poster="' + IMG + 'ax3-bolsa-poster.webp" style="display:block;width:100%;aspect-ratio:432/768;object-fit:cover;border-radius:24px;border:1px solid var(--line);background:#0b1f14;box-shadow:0 30px 60px -30px rgba(0,0,0,.7)"><source src="' + VID + '" type="video/mp4"></video>' +
+    '<button type="button" id="axSnd" aria-label="Activar el sonido del video" style="position:absolute;left:50%;bottom:16px;transform:translateX(-50%);display:flex;align-items:center;gap:8px;min-height:44px;padding:0 18px;border-radius:999px;border:0;background:var(--lime);color:#06140c;font:800 15px Barlow,sans-serif;cursor:pointer;box-shadow:0 10px 24px -8px rgba(0,0,0,.6)"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H2v6h4l5 4V5z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M19 5a10 10 0 0 1 0 14"/></svg><span>Toque para escuchar</span></button>' +
+    '</div>' +
   '</div></section>' +
 
   /* OFERTA */
@@ -196,12 +222,18 @@
   /* SEGURIDAD */
   '<section class="safe" id="precauciones"><div class="w"><h2>Uso responsable</h2><span class="bandg">Categoría toxicológica IV · Precaución</span><ul>' + safe + '</ul></div></section>' +
 
-  '<div class="sticky" id="axSticky"><div><s>' + cop(CONFIG.precioNormal) + '</s><b>' + cop(base.precio) + '</b><small style="display:block;font:500 11px var(--m);color:var(--lichen);margin-top:3px">+ envío al recibir</small></div><a class="btn" href="' + buy(base) + '">Pagar ' + cop(base.precio) + '</a></div>';
+  '<div class="sticky" id="axSticky"><div><s>' + cop(CONFIG.precioNormal) + '</s><b>' + cop(base.precio) + '</b><small style="display:block;font:500 11px var(--m);color:var(--lichen);margin-top:3px">+ envío al recibir</small></div><a class="btn axPay" href="' + buy(base) + '"><span style="display:flex;align-items:center;gap:8px"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>Pagar ahora</span><small style="display:block;font:600 normal 11.5px Barlow,sans-serif;white-space:nowrap;opacity:.85;margin-top:3px;letter-spacing:0">Nequi · PSE · Tarjeta</small></a></div>';
 
   root.classList.add('js');
 
   /* video: se reproduce solo cuando se ve */
-  var axv = root.querySelector('#axVid');
+  var axv = root.querySelector('#axVid'), snd = root.querySelector('#axSnd');
+  if (axv && snd) {
+    snd.addEventListener('click', function () {
+      if (axv.muted) { axv.muted = false; axv.currentTime = 0; var pp = axv.play(); if (pp && pp.catch) pp.catch(function () {}); snd.querySelector('span').textContent = 'Silenciar'; snd.setAttribute('aria-label', 'Silenciar el video'); }
+      else { axv.muted = true; snd.querySelector('span').textContent = 'Toque para escuchar'; snd.setAttribute('aria-label', 'Activar el sonido del video'); }
+    });
+  }
   if (axv && 'IntersectionObserver' in window) {
     new IntersectionObserver(function (en) { en.forEach(function (x) { if (x.isIntersecting) { var pr = axv.play(); if (pr && pr.catch) pr.catch(function () {}); } else axv.pause(); }); }, { threshold: 0.35 }).observe(axv);
   }
