@@ -5,7 +5,7 @@ import json, os, re, subprocess, unicodedata, urllib.request
 K = (open('/tmp/robot/lucidbot.key').read().strip() if os.path.exists('/tmp/robot/lucidbot.key') else 'x') or 'x'
 def limpio(s): return re.sub(r'\s+', ' ', unicodedata.normalize('NFKD', s or '').encode('ascii', 'ignore').decode().replace('"', '')).strip().upper()
 def vacio(s): return not (s or '').strip() or (s or '').strip().lower() in ('none', 'null', '""')
-ids = [str(x['id']) for x in json.load(open('/tmp/dropi/hoy.json')) if x.get('status') in ('PENDIENTE', 'PENDIENTE CONFIRMACION') and not x.get('guia')]
+ids = [str(x['id']) for x in json.load(open(os.environ.get('HOY', '/tmp/dropi/hoy.json'))) if x.get('status') in ('PENDIENTE', 'PENDIENTE CONFIRMACION') and not x.get('guia')]
 if not ids: print('NOMBRE_AUTO 0'); raise SystemExit
 out = subprocess.run(['node', 'ver_det.js', *ids], cwd='/tmp/dropi', capture_output=True, text=True, timeout=900).stdout
 lineas = []

@@ -1702,3 +1702,4 @@ Carpeta Flujos / Recompra, 20 flujos, todos con Estado y Bandeja de Entrada ence
 - 21-12 11 a. m.: con permiso de Ronald («suba esos») se recrearon en Dropi los 4 pedidos que el robot canceló por error: Diego Palacios 101890088 ($169.000, Envía), Alexander Medina 101890118 ($99.000, Envía), Ismael Villegas 101890138 ($99.000, Envía oficina), Iván Aristizabal 101890230 ($269.000, Inter). Quedan en PENDIENTE CONFIRMACION para que el robot los confirme con su chat. Patricia y Brayan (06-12) no se recrearon.
 
 - 21-12: 13 pedidos confirmados no generaban guía (Inter/Envía: «NombreDestinatario obligatorio»): Lucid Sales los subió con el nombre vacío. Corregidos con nombre/apellido del resumen de Lucid (sin tildes). Nuevo nombre_auto.py en cada vuelta de robot.sh lo arregla solo.
+- 21-12: Ronald «no quiero más estos errores»: el vigía (vigia_error.sh) ahora revisa cada 10 min, de 5 a. m. a 9 p. m., los pedidos sin guía con nombre vacío y los corrige solo.
