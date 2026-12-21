@@ -43,20 +43,34 @@
       '.ax .note{display:flex;gap:8px;max-width:620px;margin:14px auto 0;font-size:14px;line-height:1.4;color:var(--lichen)}.ax .note .ico{flex:none;width:18px;height:18px;color:var(--lime);margin-top:1px}' +
       '.ax .vip2 .w{max-width:620px}.ax .vip2 .sub{margin:0 0 14px;font-size:16px}.ax .vipf{margin-top:0}' +
       '.ax .tr{order:5;width:100%;list-style:none;margin:14px 0 0;padding:12px 14px;display:grid;gap:8px;border:1px solid var(--line);border-radius:14px;background:rgba(255,255,255,.03)}.ax .tr li{display:flex;gap:8px;font-size:13.5px;line-height:1.35;color:var(--lichen)}.ax .tr b{color:var(--bone)}.ax .tr .ico{flex:none;width:17px;height:17px;color:var(--lime);margin-top:1px}' +
+      '.ax .hero .cd{order:3;margin:6px 0 10px;gap:6px}.ax .hero .cd div{padding:7px 4px 5px}.ax .hero .cd b{font-size:clamp(22px,6vw,30px)}.ax .hero .cd .lb{font-size:13px;margin:0}' +
+      '.ax .chip.pre{background:var(--lime);color:#06140c;border-color:var(--lime);font-size:15px;padding:8px 14px}.ax .chip.pre i{background:#06140c}' +
+      '.ax .prl{order:3;margin:2px 0 4px;font:800 15px Barlow,sans-serif;color:var(--lime)}' +
+      '.ax .hit{order:0;display:flex;flex-wrap:wrap;gap:6px;margin:-4px 0 14px}.ax .hit span{display:inline-flex;align-items:center;gap:5px;padding:6px 11px;border-radius:10px;background:rgba(200,243,29,.12);border:1px solid rgba(200,243,29,.35);font-weight:800;font-size:14.5px;color:var(--bone)}.ax .hit .ico{width:16px;height:16px;color:var(--lime)}' +
+      '.ax .vipl{text-align:center;font-size:14.5px;color:var(--lichen);text-decoration:none;padding:4px 0}.ax .vipl b{color:var(--lime);text-decoration:underline;text-underline-offset:3px}' +
+      '.ax button.pl{width:100%;font:inherit;text-align:left;cursor:pointer;appearance:none}' +
+      '.ax .pl .rd{flex:none;width:22px;height:22px;border-radius:50%;border:2px solid var(--lichen);margin-right:2px}.ax .pl.on{border-color:var(--lime);box-shadow:0 0 0 2px var(--lime) inset}.ax .pl.on .rd{border-color:var(--lime);background:radial-gradient(circle,var(--lime) 0 45%,transparent 50%)}' +
+      '.ax .pl-l{flex:1}.ax .qty{display:flex;align-items:center;justify-content:space-between;gap:10px;max-width:620px;margin:12px auto 0;font-size:14.5px;color:var(--lichen)}' +
+      '.ax .stp{display:flex;align-items:center;border:1.5px solid var(--line);border-radius:12px;overflow:hidden;flex:none}.ax .stp button{width:44px;height:44px;border:0;background:var(--moss);color:var(--bone);font:700 22px Barlow,sans-serif;cursor:pointer}.ax .stp output{min-width:40px;text-align:center;font:800 18px Barlow,sans-serif}' +
+      '.ax .sum{max-width:620px;margin:14px auto 0;padding:14px;border-radius:18px;background:var(--moss);border:1.5px solid var(--lime);display:grid;gap:12px}.ax .sum>div{display:grid;gap:2px}.ax .sum small{font-size:13.5px;color:var(--lichen)}.ax .sum b{font:900 italic 40px/1 var(--d);color:var(--lime)}' +
+      '.ax .ok-t{margin:8px 0 0;font-size:12px;line-height:1.4;color:var(--lichen);text-align:center}' +
       '.ax .faq .w{max-width:720px}.ax .faq details p{font-size:15px}.ax .legal{margin:18px 0 0;font-size:12.5px;line-height:1.45;color:var(--lichen);opacity:.85}';
     document.head.appendChild(st);
     function esSello(e) { var t = (e.textContent || '').replace(/\s+/g, ' ').trim(); return t.length < 40 && /instant/i.test(t) && /(built|made|hecho|creado|powered)/i.test(t); }
+    var hechas = {};
+    /* No se toca el sello (Instant lo vuelve a poner si cambia): se oculta con una regla de estilo que lo describe por sus atributos */
+    function regla(e) {
+      var sel = 'body > ' + e.tagName.toLowerCase();
+      for (var k = 0; k < e.attributes.length; k++) { var a = e.attributes[k]; if (a.name !== 'style') sel += '[' + a.name + '="' + String(a.value).replace(/["\\]/g, '\\$&') + '"]'; }
+      if (hechas[sel]) return; hechas[sel] = 1;
+      try { st.sheet.insertRule(sel + '{display:none!important;visibility:hidden!important;opacity:0!important;pointer-events:none!important}', st.sheet.cssRules.length); } catch (_) {}
+    }
     function limpiar() {
-      var els = document.querySelectorAll('body > *:not(#ax):not(script):not(style):not(link), a');
-      for (var i = 0; i < els.length; i++) {
-        var e = els[i];
-        if (e.id === 'ax' || (e.closest && e.closest('#ax'))) continue;
-        if (esSello(e)) { var f = e; while (f.parentElement && f.parentElement !== document.body && esSello(f.parentElement)) f = f.parentElement; f.style.setProperty('display', 'none', 'important'); }
-        else if (e.parentElement === document.body && e.shadowRoot && /instant/i.test(e.shadowRoot.textContent || '')) e.style.setProperty('display', 'none', 'important');
-      }
+      var els = document.body.children;
+      for (var i = 0; i < els.length; i++) { var e = els[i]; if (e.id !== 'ax' && !/^(SCRIPT|STYLE|LINK)$/.test(e.tagName) && esSello(e)) regla(e); }
     }
     limpiar();
-    if ('MutationObserver' in window) { var n = 0, tm; var mo = new MutationObserver(function () { clearTimeout(tm); tm = setTimeout(limpiar, 150); if (++n > 300) mo.disconnect(); }); mo.observe(document.body, { childList: true }); }
+    if ('MutationObserver' in window) { var mo = new MutationObserver(limpiar); mo.observe(document.body, { childList: true }); }
     setTimeout(limpiar, 1500); setTimeout(limpiar, 4000);
   })();
   if (!root) return;
@@ -69,6 +83,14 @@
   var base = CONFIG.planes[0];
   var off = Math.round((1 - base.precio / CONFIG.precioNormal) * 100);
   var buy = function (p) { return '/cart/' + p.variante + ':1'; };
+  /* N bolsas = paquetes de 3 + uno de 2 o de 1, siempre al mejor precio */
+  var combo = function (n) {
+    var P = CONFIG.planes, t = Math.floor(n / 3), r = n % 3, parts = [], total = t * P[2].precio;
+    if (t) parts.push(P[2].variante + ':' + t);
+    if (r === 2) { parts.push(P[1].variante + ':1'); total += P[1].precio; }
+    if (r === 1) { parts.push(P[0].variante + ':1'); total += P[0].precio; }
+    return { url: '/cart/' + parts.join(','), total: total };
+  };
   var wa = function (msg) { return 'https://wa.me/' + CONFIG.whatsapp + '?text=' + encodeURIComponent(msg); };
   var waDuda = wa('Hola Toro Verde, tengo una pregunta sobre la preventa de ARRIERXTRA: ');
   var cd = function (label) {
@@ -97,7 +119,7 @@
     '<symbol id="i-star" viewBox="0 0 24 24"><path d="M12 4l2.4 5 5.4.6-4 3.7 1.1 5.3L12 16l-4.9 2.6 1.1-5.3-4-3.7 5.4-.6z"/></symbol>' +
     '</svg>';
 
-  var tickItems = ['Preventa exclusiva', 'Primer lote de ' + CONFIG.lote.toLocaleString('es-CO') + ' bolsas', cop(base.precio) + ' pagando hoy', 'Despacho desde el 15 de enero', 'Envío: lo paga al recibir', 'Precio normal 1 bolsa ' + cop(CONFIG.precioNormal)];
+  var tickItems = ['Prelanzamiento ARRIERXTRA', 'Primer lote de ' + CONFIG.lote.toLocaleString('es-CO') + ' bolsas', cop(base.precio) + ' pagando hoy', 'Despacho desde el 15 de enero', 'Envío: lo paga al recibir', 'Precio normal 1 bolsa ' + cop(CONFIG.precioNormal)];
   var tick = tickItems.map(function (t) { return '<span><i></i>' + t + '</span>'; }).join('');
 
   var chip = function (t, bg, fg, extra) { return '<span style="display:inline-flex;align-items:center;gap:6px;height:30px;padding:0 11px;border-radius:8px;background:' + bg + ';color:' + fg + ';font:800 13px/1 Barlow,system-ui,sans-serif;letter-spacing:.01em;' + (extra || '') + '">' + t + '</span>'; };
@@ -108,18 +130,19 @@
     chip('VISA', '#1a1f71', '#fff', 'font-style:italic') +
     chip('<i style="display:inline-block;width:12px;height:12px;border-radius:50%;background:#eb001b"></i><i style="display:inline-block;width:12px;height:12px;border-radius:50%;background:#f79e1b;margin-left:-10px;mix-blend-mode:multiply"></i>Mastercard', '#fff', '#111') +
     '</div>'; };
-  var plans = CONFIG.planes.map(function (p) {
+  var plans = CONFIG.planes.map(function (p, k) {
     var antes = CONFIG.precioNormal * p.bolsas;
     var det = p.bolsas > 1 ? cop(Math.round(p.precio / p.bolsas)) + ' c/u · un solo envío' : 'Antes ' + cop(antes);
-    return '<a class="pl' + (p.badge ? ' big' : '') + '" href="' + buy(p) + '">' +
+    return '<button type="button" class="pl' + (p.badge ? ' big' : '') + (k === 0 ? ' on' : '') + '" data-n="' + p.bolsas + '" aria-pressed="' + (k === 0) + '">' +
+      '<span class="rd" aria-hidden="true"></span>' +
       '<span class="pl-l">' + (p.badge ? '<em>' + p.badge + '</em>' : '') + '<b>' + p.bolsas + (p.bolsas > 1 ? ' bolsas' : ' bolsa') + '</b><small>' + det + '</small><small class="sv">Ahorra ' + cop(antes - p.precio) + '</small></span>' +
-      '<span class="pl-r"><strong>' + cop(p.precio) + '</strong><span class="go">Pagar' + ico('arrow') + '</span></span></a>';
+      '<span class="pl-r"><strong>' + cop(p.precio) + '</strong></span></button>';
   }).join('');
 
   var faq = [
     ['¿Cuándo me llega?', 'Despachamos desde el 15 de enero, en el orden en que se pagaron los pedidos. El tiempo de entrega depende de la transportadora y de su municipio.'],
     ['¿Cuánto cuesta el envío?', 'Hoy solo paga la bolsa. El envío cuesta entre $10.000 y $18.000 según su municipio y lo paga usted al recibir, directo a la transportadora. Si lleva 2 o 3 bolsas, paga un solo envío. Al despachar le enviamos la guía.'],
-    ['¿Es seguro pagar aquí?', 'Sí. El pago lo procesa Wompi, la pasarela de pagos de Bancolombia, dentro del checkout de Shopify. Toro Verde no ve los datos de su tarjeta ni de su cuenta. Apenas se aprueba, le llega la confirmación del pedido a su correo.'],
+    ['¿Es seguro pagar aquí?', 'Sí. El pago lo procesa Wompi, la pasarela de pagos de Bancolombia. Toro Verde no ve los datos de su tarjeta ni de su cuenta. Apenas se aprueba, le llega la confirmación del pedido a su correo.'],
     ['¿Es seguro con mis animales y mis hijos?', 'Es categoría toxicológica IV. Como todo producto para plagas, se guarda lejos de niños y animales y se aplica solo en el suelo, en los caminos de la hormiga.']
   ].map(function (q) { return '<details><summary>' + q[0] + ico('plus') + '</summary><p>' + q[1] + '</p></details>'; }).join('');
 
@@ -130,14 +153,17 @@
   /* HERO */
   '<section class="hero" id="inicio"><div class="bg">' + pic('lanzamiento', 'Bolsa de ARRIERXTRA de 250 g sobre un tronco en una finca al atardecer', 1024, 1536, true, '(min-width: 900px) 55vw, 100vw') + '</div>' +
     '<div class="w"><div>' +
-      '<span class="chip"><i></i>Preventa · primer lote</span>' +
+      '<span class="chip pre"><i></i>Prelanzamiento · primer lote</span>' +
       '<h1>Acabe con el hormiguero de arriera.</h1>' +
-      '<p class="sub">Cebo granulado de 250 g. Las hormigas lo cargan hasta la reina.</p>' +
+      '<p class="sub">Cebo granulado de 250 g. Las mismas hormigas lo cargan adentro y cae toda la colonia:</p>' +
+      '<div class="hit"><span>' + ico('check') + 'El hongo</span><span>' + ico('check') + 'La reina</span><span>' + ico('check') + 'Las crías</span></div>' +
+      '<p class="prl">Precio de prelanzamiento</p>' +
       '<div class="price"><span class="now">' + cop(base.precio) + '</span><span class="meta"><span style="display:block;font:500 12px var(--m);color:var(--lichen)">Precio normal</span><s>' + cop(CONFIG.precioNormal) + '</s><span class="off">-' + off + '%</span></span></div>' +
+      cd('Faltan para el lanzamiento') +
       '<p class="hl">' + ico('truck') + '<span>Despacho desde el <b>15 de enero</b>. Envío de $10.000 a $18.000, lo paga al recibir.</span></p>' +
-      '<div class="acts"><a class="btn" href="' + buy(base) + '">Pagar ' + cop(base.precio) + ico('arrow') + '</a></div>' + payRow(4) +
+      '<div class="acts"><a class="btn" href="#comprar">Comprar ahora' + ico('arrow') + '</a><a class="vipl" href="#lista-vip">¿Prefiere esperar? <b>Entre gratis al grupo VIP</b></a></div>' + payRow(4) +
       '<ul class="tr">' +
-        '<li>' + ico('lock') + '<span>Paga en el checkout de Shopify con <b>Wompi de Bancolombia</b>. No vemos los datos de su tarjeta.</span></li>' +
+        '<li>' + ico('lock') + '<span>Pago 100% protegido por <b>Wompi de Bancolombia</b>. No vemos los datos de su tarjeta.</span></li>' +
         '<li>' + ico('check') + '<span>Apenas paga, le llega la <b>confirmación del pedido a su correo</b>, con su número de orden.</span></li>' +
         '<li>' + ico('truck') + '<span>Al despachar le enviamos la <b>guía de la transportadora</b> para que siga su paquete.</span></li>' +
       '</ul>' +
@@ -154,22 +180,25 @@
 
   /* OFERTA */
   '<section class="offer" id="comprar"><div class="w">' +
-    '<h2 style="text-align:center">Lleve más, pague menos</h2>' +
+    '<h2 style="text-align:center">Precios de prelanzamiento</h2><p class="sub" style="text-align:center;margin:-6px 0 14px">Solo para el primer lote. El 15 de enero la bolsa sube a ' + cop(CONFIG.precioNormal) + '.</p>' +
     '<div class="pls">' + plans + '</div>' +
+    '<div class="qty"><span>¿Necesita más? Escoja la cantidad:</span><div class="stp"><button type="button" data-d="-1" aria-label="Una bolsa menos">−</button><output id="axN">1</output><button type="button" data-d="1" aria-label="Una bolsa más">+</button></div></div>' +
+    '<div class="sum"><div><small id="axSumL">1 bolsa</small><b id="axSumT">' + cop(base.precio) + '</b><small id="axSumS">Antes ' + cop(CONFIG.precioNormal) + '</small></div>' +
+    '<a class="btn full" id="axGo" href="' + buy(base) + '">' + ico('lock') + 'Ir a pagar</a></div>' +
+    '<div style="display:flex;justify-content:center">' + payRow() + '</div>' +
     '<p class="note">' + ico('lock') + '<span>Pago seguro con Wompi (Bancolombia). El envío se paga aparte, al recibir. Primer lote de ' + CONFIG.lote.toLocaleString('es-CO') + ' bolsas.</span></p>' +
   '</div></section>' +
 
   /* LISTA VIP */
   '<section class="vip2" id="lista-vip"><div class="w">' +
-    '<h2>¿No quiere pagar todavía?</h2>' +
-    '<p class="sub">Aparte su cupo gratis en la lista VIP. El 15 de enero le ofrecemos la bolsa a ' + cop(CONFIG.precioVip) + ' en vez de ' + cop(CONFIG.precioNormal) + '. Hoy no paga nada.</p>' +
+    '<span class="chip"><i></i>Grupo exclusivo · entrada gratis</span><h2 style="margin-top:12px">Entre al grupo VIP de WhatsApp</h2>' +
+    '<p class="sub">¿No quiere pagar todavía? Entre gratis. En el grupo avisamos primero y el 15 de enero le damos la bolsa a ' + cop(CONFIG.precioVip) + ' en vez de ' + cop(CONFIG.precioNormal) + '.</p>' +
     '<form class="vipf" id="vipForm" novalidate>' +
       '<label>Nombre completo<input name="nombre" autocomplete="name" placeholder="Ej. Carlos Gómez" required></label>' +
       '<label>WhatsApp<input name="whatsapp" type="tel" inputmode="numeric" autocomplete="tel" placeholder="Ej. 300 123 4567" required></label>' +
-      '<label>Municipio<input name="municipio" autocomplete="address-level2" placeholder="Ej. Rionegro, Antioquia" required></label>' +
-      '<label class="chk"><input type="checkbox" name="ok" required><span>Acepto que Toro Verde me escriba por WhatsApp sobre ARRIERXTRA y use mis datos solo para eso.</span></label>' +
       '<p class="err" role="alert"></p>' +
-      '<button class="btn full" type="submit">Unirse a la lista VIP' + ico('arrow') + '</button>' +
+      '<button class="btn full" type="submit">' + ico('wa') + 'Entrar al grupo VIP</button>' +
+      '<p class="ok-t">Al entrar acepta que Toro Verde le escriba por WhatsApp sobre ARRIERXTRA. Sus datos se usan solo para eso.</p>' +
       '<div class="done" aria-live="polite"><span class="ok">' + ico('check') + '</span><h3 class="doneT">Su cupo está casi listo</h3>' +
         '<p class="sub doneP"></p><a class="btn full grpBtn wagrp" target="_blank" rel="noopener" hidden>' + ico('wa') + 'Unirme al grupo VIP de WhatsApp</a>' +
         '<a class="waBtn" hidden></a></div>' +
@@ -179,9 +208,28 @@
   /* FAQ */
   '<section class="faq" id="preguntas"><div class="w"><h2>Preguntas</h2>' + faq + '<p class="legal">Categoría toxicológica IV. Lea la etiqueta antes de usar. Manténgase fuera del alcance de niños y animales. Aplique solo en el suelo.</p></div></section>' +
 
-  '<div class="sticky" id="axSticky"><div><s>' + cop(CONFIG.precioNormal) + '</s><b>' + cop(base.precio) + '</b><small style="display:block;font:500 11px var(--m);color:var(--lichen);margin-top:3px">+ envío al recibir</small></div><a class="btn axPay" href="' + buy(base) + '"><span style="display:flex;align-items:center;gap:8px"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>Pagar ahora</span><small style="display:block;font:600 normal 11.5px Barlow,sans-serif;white-space:nowrap;opacity:.85;margin-top:3px;letter-spacing:0">Nequi · PSE · Tarjeta</small></a></div>';
+  '<div class="sticky" id="axSticky"><div><s>' + cop(CONFIG.precioNormal) + '</s><b>' + cop(base.precio) + '</b><small style="display:block;font:500 11px var(--m);color:var(--lichen);margin-top:3px">+ envío al recibir</small></div><a class="btn axPay" href="#comprar"><span style="display:flex;align-items:center;gap:8px"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>Comprar ahora</span><small style="display:block;font:600 normal 11.5px Barlow,sans-serif;white-space:nowrap;opacity:.85;margin-top:3px;letter-spacing:0">Nequi · PSE · Tarjeta</small></a></div>';
 
   root.classList.add('js');
+
+  /* selector de cantidad */
+  (function () {
+    var cards = root.querySelectorAll('.pl'), out = root.querySelector('#axN'), go = root.querySelector('#axGo');
+    var L = root.querySelector('#axSumL'), T = root.querySelector('#axSumT'), S = root.querySelector('#axSumS'), n = 1;
+    function set(v) {
+      n = Math.max(1, Math.min(50, v)); var c = combo(n), antes = CONFIG.precioNormal * n;
+      out.textContent = n; go.href = c.url;
+      L.textContent = n + (n > 1 ? ' bolsas' : ' bolsa') + (n > 1 ? ' · un solo envío' : '');
+      T.textContent = cop(c.total);
+      S.textContent = (n > 1 ? cop(Math.round(c.total / n)) + ' c/u · ' : '') + 'Ahorra ' + cop(antes - c.total) + ' · antes ' + cop(antes);
+      go.innerHTML = ico('lock') + 'Ir a pagar ' + cop(c.total);
+      cards.forEach(function (b) { var on = +b.getAttribute('data-n') === n; b.classList.toggle('on', on); b.setAttribute('aria-pressed', on); });
+    }
+    cards.forEach(function (b) { b.addEventListener('click', function () { set(+b.getAttribute('data-n')); }); });
+    root.querySelectorAll('.stp button').forEach(function (b) { b.addEventListener('click', function () { set(n + +b.getAttribute('data-d')); }); });
+    go.addEventListener('click', function () { try { window.fbq && fbq('track', 'InitiateCheckout', { num_items: n, value: combo(n).total, currency: 'COP' }); } catch (_) {} });
+    set(1);
+  })();
 
   /* video: se reproduce solo cuando se ve */
   var axv = root.querySelector('#axVid'), snd = root.querySelector('#axSnd');
@@ -253,10 +301,10 @@
   vf.addEventListener('submit', function (e) {
     e.preventDefault();
     var f = vf.elements;
-    var name = f.nombre.value.trim(), city = f.municipio.value.trim();
+    var name = f.nombre.value.trim(), city = '';
     var phone = f.whatsapp.value.replace(/[^0-9]/g, '');
     if (phone.length === 12 && phone.indexOf('57') === 0) phone = phone.slice(2);
-    var err = !name ? 'Escriba su nombre.' : !/^3[0-9]{9}$/.test(phone) ? 'Escriba un celular colombiano de 10 dígitos que empiece por 3.' : !city ? 'Escriba su municipio.' : !f.ok.checked ? 'Marque la autorización para poder escribirle.' : '';
+    var err = !name ? 'Escriba su nombre.' : !/^3[0-9]{9}$/.test(phone) ? 'Escriba un celular colombiano de 10 dígitos que empiece por 3.' : '';
     vf.querySelector('.err').textContent = err;
     if (err) { if (vf.animate && !reduced) vf.animate([{ transform: 'translateX(0)' }, { transform: 'translateX(-6px)' }, { transform: 'translateX(6px)' }, { transform: 'translateX(0)' }], { duration: 300 }); return; }
     var lead = { nombre: name, whatsapp: phone, municipio: city, lista: 'VIP ARRIERXTRA', fecha: new Date().toISOString(), origen: location.href };
@@ -264,11 +312,11 @@
     if (CONFIG.endpoint) { try { fetch(CONFIG.endpoint, { method: 'POST', mode: 'no-cors', keepalive: true, headers: { 'Content-Type': 'text/plain' }, body: JSON.stringify(lead) }); } catch (_) {} }
     try { window.fbq && fbq('track', 'Lead', { content_name: 'ARRIERXTRA lista VIP' }); window.gtag && gtag('event', 'generate_lead'); } catch (_) {}
     var first = name.split(' ')[0];
-    var msg = 'Hola Toro Verde, quiero confirmar mi cupo en la lista VIP de ARRIERXTRA.\nNombre: ' + name + '\nWhatsApp: ' + phone + '\nMunicipio: ' + city;
+    var msg = 'Hola Toro Verde, quiero confirmar mi cupo en la lista VIP de ARRIERXTRA.\nNombre: ' + name + '\nWhatsApp: ' + phone + ''; 
     vf.querySelector('.waBtn').href = wa(msg);
     vf.querySelector('.doneP').textContent = first + ', toque el botón para enviarnos su confirmación por WhatsApp. Con ese mensaje queda su cupo VIP a ' + cop(CONFIG.precioVip) + ' y el 15 de enero le escribimos al ' + phone + '.';
     var g = vf.querySelector('.grpBtn'), wb = vf.querySelector('.waBtn');
-    if (CONFIG.grupoVip) { g.href = CONFIG.grupoVip; g.hidden = false; wb.classList.add('ghost'); vf.querySelector('.doneT').textContent = '¡Bienvenido a la lista VIP!'; vf.querySelector('.doneP').textContent = first + ', lo estamos llevando al grupo VIP de WhatsApp. Ahí avisamos primero el 15 de enero con su precio de ' + cop(CONFIG.precioVip) + '. Si no se abre, toque el botón verde.'; }
+    if (CONFIG.grupoVip) { g.href = CONFIG.grupoVip; g.hidden = false; wb.classList.add('ghost'); vf.querySelector('.doneT').textContent = '¡Bienvenido al grupo VIP!'; vf.querySelector('.doneP').textContent = first + ', lo estamos llevando al grupo VIP de WhatsApp. Ahí avisamos primero el 15 de enero con su precio de ' + cop(CONFIG.precioVip) + '. Si no se abre, toque el botón verde.'; }
     vf.classList.add('sent');
     vf.querySelector('.done').scrollIntoView({ behavior: reduced ? 'auto' : 'smooth', block: 'center' });
     setTimeout(irAlGrupo, 1600);
