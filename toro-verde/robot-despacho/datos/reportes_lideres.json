@@ -48,11 +48,11 @@
  "Líder de Tecnología": {
   "area": "Tecnología e innovación",
   "voz": "glassy",
-  "nuevo": "16-12: el robot entiende que «4 litros» es 1 galón. 9 de 11 galones frenados se confirmaron solos el día del stock (unos $2,4 M).",
-  "mejoro": "Menos pedidos de galón en revisión humana; la comparación ahora es por litros totales.",
-  "problema": "Quedan pedidos frenados por dirección incompleta, pedidos de la página sin «sí» y posibles pedidos dobles.",
-  "solucion": "Ya les llegó el mensaje de aclarar; cuando el cliente responde, se confirman solos.",
-  "fecha": "2026-12-07",
+  "nuevo": "Corrector automático de pedidos sin nombre (cada 10 min): 14 pedidos ($3,27 M) destrabados para generar guía.",
+  "mejoro": "Pedidos trancados por «NombreDestinatario» bajaron de 14 a 0; cancelaciones erróneas de «repetidos» = 0 (función apagada).",
+  "problema": "Lucid Sales sube algunos pedidos a Dropi con el nombre vacío; servidor se reinicia y WhatsApp sigue desvinculado.",
+  "solucion": "Corrector automático sin IA; reportar la falla a Lucid con ejemplos 101888963 y 101880734; servidor propio (VPS).",
+  "fecha": "2026-12-21",
   "mejoró": "Pedidos con doble error: de 2 horas de espera a la misma vuelta (probado con 1368042716389540).",
   "solución": "Esos los sube Karen a mano; se buscará el nombre que acepta Lucid Sales."
  },

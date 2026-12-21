@@ -93,3 +93,11 @@
 3. **Cambio:** razonar.py lee el número antes de «litros» (4 litros = 4, 20 litros = 20, «LITRO» solo = 1, «GALON» = 4). revision_auto.py compara los litros totales (1 GALON = 4 x LITRO = 4 L). Una diferencia real de cantidad (4 L contra 2 L) sigue frenando.
 4. **Prueba con datos reales:** «1 x Presentacion 4 litros» = 4, «GALON» = 4, «2 x 2 Litros» = 4, «LITRO» = 1, «20 litros» = 20. En la vuelta siguiente, 9 de los 11 pedidos frenados quedaron confirmados (PENDIENTE en Dropi). Los otros 2 siguen por otro motivo.
 5. **Resultado:** unos $2,4 M en galones confirmados sin que Karen los revise uno por uno, el mismo día del stock. Cero falsos positivos: el caso real de 4 L contra 2 L (Delfín 101260647) siguió frenado.
+
+## Innovación 21-12 (Santiago): pedidos sin nombre que no generaban guía se corrigen solos (1/3 de la semana 21-27 dic)
+1. **Dónde se pierde**: 14 pedidos confirmados ($3,27 M) estaban trancados sin guía. Interrapidísimo y Envía respondían «NombreDestinatario obligatorio».
+2. **Causa de raíz**: Lucid Sales sube algunos pedidos a Dropi con el nombre vacío; el nombre completo queda en el apellido. En Lucid el contacto y el resumen sí tienen nombre. La falla está en la integración Lucid Sales → Dropi, no en el robot.
+3. **Arreglo (código, sin IA)**: `nombre_auto.py` + `nombre_lote.js`. Cada 10 min (vigía) y en cada vuelta, busca pedidos sin guía con nombre o apellido vacío y los llena con el Nombre/Apellido del resumen de Lucid, sin tildes ni ñ.
+4. **Prueba**: 13 corregidos a mano con la herramienta; el mismo día el vigía corrigió solo el pedido 101903958 (Octavio Andrés Chaparro). 0 falsos positivos.
+5. **Resultado**: $3,27 M en pedidos destrabados y ya no se trancan más por esto.
+6. **Ese mismo día**: se apagó la cancelación automática de «repetidos» (cancelaba la orden nueva de un pedido editado). Se recrearon 4 ventas perdidas ($636.000) con permiso de Ronald.

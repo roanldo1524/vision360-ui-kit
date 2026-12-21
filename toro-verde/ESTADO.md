@@ -1703,3 +1703,4 @@ Carpeta Flujos / Recompra, 20 flujos, todos con Estado y Bandeja de Entrada ence
 
 - 21-12: 13 pedidos confirmados no generaban guía (Inter/Envía: «NombreDestinatario obligatorio»): Lucid Sales los subió con el nombre vacío. Corregidos con nombre/apellido del resumen de Lucid (sin tildes). Nuevo nombre_auto.py en cada vuelta de robot.sh lo arregla solo.
 - 21-12: Ronald «no quiero más estos errores»: el vigía (vigia_error.sh) ahora revisa cada 10 min, de 5 a. m. a 9 p. m., los pedidos sin guía con nombre vacío y los corrige solo.
+- 21-12 Tecnología: innovación 1/3 de la semana = corrector automático de pedidos sin nombre ($3,27 M destrabados). Ver datos/innovaciones.md.
