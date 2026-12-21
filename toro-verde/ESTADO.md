@@ -1686,3 +1686,5 @@ Carpeta Flujos / Recompra, 20 flujos, todos con Estado y Bandeja de Entrada ence
 - 20-12 6:19 p. m.: 2 pedidos con «Error al subir» corregidos y subidos a Lucid Sales (573175238251 y 573234193729). Sin fichas con duda.
 
 - 20-12 8 p. m. MEDICIÓN: entraron 67, robot confirmó 45 (67 %), persona 0, sin confirmar 22, cancelados 0. Entrega resueltos: S50 robot 93 % / persona 93 %; S51 robot 99 % / persona 97 %. Frenos que luego aprobó una persona: «otro» 34, sin «confirmar» en chat 16, flete 9, forma de pago 9, recibe poco 8.
+
+- 20-12 9 p. m. REPORTE NOCHE (no salió por WhatsApp: sesión desvinculada): ventas chat 68 ($12,0 M), a Dropi 68 ($12,4 M), confirmados 71 (robot 64 de 68 = 94 %, equipo 7), novedades abiertas 3, REVISAR HUMANO 20 de 27 pendientes.
