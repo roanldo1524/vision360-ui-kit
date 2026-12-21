@@ -1684,3 +1684,5 @@ Carpeta Flujos / Recompra, 20 flujos, todos con Estado y Bandeja de Entrada ence
 - 20-12 5:23 p. m. CAS: 18 casos (oficina 4, espera 4, ya cerrados 6, devolución 2, entregado 1, otro 1); 4 mensajes al CAS (incluye respuesta a Coordinadora del pedido 100001269 pidiendo nueva fecha); 0 clientes avisados (chats cerrados).
 
 - 20-12 6:19 p. m.: 2 pedidos con «Error al subir» corregidos y subidos a Lucid Sales (573175238251 y 573234193729). Sin fichas con duda.
+
+- 20-12 8 p. m. MEDICIÓN: entraron 67, robot confirmó 45 (67 %), persona 0, sin confirmar 22, cancelados 0. Entrega resueltos: S50 robot 93 % / persona 93 %; S51 robot 99 % / persona 97 %. Frenos que luego aprobó una persona: «otro» 34, sin «confirmar» en chat 16, flete 9, forma de pago 9, recibe poco 8.

@@ -11,12 +11,13 @@
  "Confirmador de pedidos": {
   "area": "Robot de confirmación",
   "voz": "glassy",
-  "nuevo": "17-12: entraron 86; robot 35 (40 %), persona 34. Confirmó también 5 dudas revisadas a mano.",
-  "mejoro": "Entrega robot sigue sobre persona: S49 91 % vs 87 %. Errores al subir se destraban en 10 min (vigilante).",
-  "problema": "El servidor se reinicia cada ~30 min y corta las vueltas del robot a la mitad: hoy confirmó menos.",
-  "solucion": "Cada despertada relanza el robot; la solución de fondo es un servidor propio siempre prendido (decisión de Ronald).",
+  "nuevo": "Domingo 20-12 sin equipo: el robot confirmó 45 de 67 pedidos (67 %), ninguna persona confirmó. Ahora entiende «correctos» en plural.",
+  "mejoro": "Entrega semana 51: robot 99 % vs persona 97 % (resueltos); semana 50: 93 % ambos.",
+  "problema": "El servidor se reinicia en cada vuelta y el WhatsApp del equipo está desvinculado desde las 5 a. m.; 22 pedidos quedaron sin confirmar.",
+  "solucion": "Vigía cada vuelta; Ronald debe vincular el WhatsApp con código; la solución de raíz es el servidor propio (VPS).",
   "mejoró": "Entrega del robot: 92-95 % (semanas 47-48). «Error al subir» se destraba solo en cada vuelta.",
-  "solución": "Cuando termine la migración, el robot vuelve a confirmar lo nuevo; medir aparte los pedidos migrados."
+  "solución": "Cuando termine la migración, el robot vuelve a confirmar lo nuevo; medir aparte los pedidos migrados.",
+  "fecha": "2026-12-20"
  },
  "Gestor de tickets y CAS": {
   "area": "Logística y CAS",
