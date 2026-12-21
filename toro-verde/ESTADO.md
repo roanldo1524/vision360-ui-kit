@@ -1690,3 +1690,5 @@ Carpeta Flujos / Recompra, 20 flujos, todos con Estado y Bandeja de Entrada ence
 - 20-12 9 p. m. REPORTE NOCHE (no salió por WhatsApp: sesión desvinculada): ventas chat 68 ($12,0 M), a Dropi 68 ($12,4 M), confirmados 71 (robot 64 de 68 = 94 %, equipo 7), novedades abiertas 3, REVISAR HUMANO 20 de 27 pendientes.
 
 - 20-12 9:43 p. m. DEVOLUCIONES: 2 injustificadas válidas (Inter, sin intento ni novedad): Tesalia 99589590 guía 240067648891 $34.145 (plazo 24-12) y Buenos Aires 99220110 guía 240067350187 $18.915 (plazo 23-12) = $53.060. Sabanalarga 99785068 descartada (oficina, cliente no reclamó). Ticket NO creado: el chat de soporte de Dropi no abre; Karen debe crearlo a mano.
+
+- 21-12 QUEJAS: 82 puestas y 18 fallas (la mayoría «no hace falta»: caso ya cerrado o sin caso). En lo registrado del log: Envía 26 nuevas + 1 seguimiento, Interrapidísimo 7 nuevas + 2 seguimientos, Coordinadora 1. De 486 guías reclamadas antes, 396 ya no están quietas.
