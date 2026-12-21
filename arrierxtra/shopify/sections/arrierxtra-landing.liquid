@@ -1,0 +1,827 @@
+{% comment %}Landing de preventa ARRIERXTRA. Paquetes, preguntas y testimonios se editan en CONFIG dentro del script.{% endcomment %}
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@1,800;1,900&family=Barlow:wght@400;600;700&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<style>
+.ax{
+
+&{color-scheme:dark;--bg:#06140c;--moss:#10291a;--moss2:#0b2014;--line:#1f4a2e;--bone:#eef7e6;--lichen:#a9c4ae;--lime:#c8f31d;--soil:#2a190e;--soil2:#4a2f1c;--alert:#ff3b30;--band:#16a34a;--ez:cubic-bezier(.16,1,.3,1);--spring:cubic-bezier(.34,1.56,.64,1);--d:"Barlow Condensed",Impact,sans-serif;--m:"JetBrains Mono",ui-monospace,monospace}
+*,*::before,*::after{box-sizing:border-box;min-width:0}
+
+&{background:var(--bg);color:var(--bone);position:relative;font:17px/1.6 Barlow,system-ui,sans-serif;overflow-x:clip;-webkit-tap-highlight-color:transparent}
+&::before{content:"";position:absolute;inset:0;z-index:60;pointer-events:none;opacity:.06;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+img{max-width:100%;display:block;height:auto}
+h1,h2,h3{font-family:var(--d);font-style:italic;font-weight:900;line-height:1.02;margin:0;letter-spacing:-.3px}
+h1{font-size:clamp(42px,5.6vw,76px)}
+h2{font-size:clamp(34px,4.4vw,58px)}
+h3{font-size:clamp(24px,2.2vw,30px);font-weight:800}
+p{margin:0}
+a{color:inherit}
+.mono{font-family:var(--m);font-weight:500;font-size:.88em;letter-spacing:-.2px}
+.w{max-width:1240px;margin:0 auto;padding-inline:max(5vw,16px)}
+section{padding-block:clamp(64px,9vw,120px)}
+.sub{color:var(--lichen);font-size:clamp(17px,1.5vw,19px);max-width:36em}
+.ico{width:28px;height:28px;flex:none;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+
+/* botones con física */
+.btn{--y:0px;--s:1;position:relative;display:inline-flex;align-items:center;justify-content:center;gap:12px;min-height:58px;padding:0 30px;border:0;border-radius:16px;background:var(--lime);color:#0a1a05;font:900 italic 22px/1 var(--d);text-decoration:none;cursor:pointer;transform:translateY(var(--y)) scale(var(--s));transition:transform .45s var(--spring),box-shadow .45s var(--ez),background .2s;box-shadow:0 1px 0 rgba(255,255,255,.5) inset,0 12px 28px -12px rgba(200,243,29,.8)}
+.btn .ico{width:22px;height:22px;stroke-width:2;transition:transform .45s var(--spring)}
+@media(hover:hover){.btn:hover{--y:-3px;box-shadow:0 1px 0 rgba(255,255,255,.5) inset,0 20px 36px -12px rgba(200,243,29,.9)}.btn:hover .ico{transform:translateX(4px)}}
+.btn:active{--s:.96;--y:1px;transition-duration:.1s}
+.btn:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible,.plan:focus-visible{outline:3px solid var(--bone);outline-offset:3px}
+.btn.ghost{background:transparent;color:var(--bone);box-shadow:inset 0 0 0 1.5px var(--line)}
+.btn.sm{min-height:44px;font-size:18px;padding:0 18px;border-radius:12px}
+.btn[disabled]{opacity:.6;cursor:wait}
+
+/* reveal escalonado y spotlight */
+&.js [data-r]>*{opacity:0;transform:translateY(28px);transition:opacity .9s var(--ez),transform .9s var(--ez)}
+&.js [data-r].in>*{opacity:1;transform:none}
+&.js [data-r].in>:nth-child(2){transition-delay:.07s}&.js [data-r].in>:nth-child(3){transition-delay:.14s}&.js [data-r].in>:nth-child(4){transition-delay:.21s}&.js [data-r].in>:nth-child(5){transition-delay:.28s}&.js [data-r].in>:nth-child(n+6){transition-delay:.35s}
+.spot{position:relative;isolation:isolate;overflow:hidden}
+.spot::before{content:"";position:absolute;inset:0;z-index:-1;opacity:0;transition:opacity .5s var(--ez);background:radial-gradient(380px circle at var(--x,50%) var(--y,50%),rgba(200,243,29,.14),transparent 60%)}
+.spot::after{content:"";position:absolute;inset:0;border-radius:inherit;padding:1px;pointer-events:none;opacity:0;transition:opacity .5s var(--ez);background:radial-gradient(260px circle at var(--x,50%) var(--y,50%),rgba(200,243,29,.7),transparent 60%);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude}
+@media(hover:hover){.spot:hover::before,.spot:hover::after{opacity:1}}
+
+/* franja y barra */
+.strip{background:var(--lime);color:#0a1a05;text-align:center;padding:8px 16px;font-weight:700;font-size:15px}
+.top{position:sticky;top:0;z-index:40;background:rgba(6,20,12,.88);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.top .w{display:flex;align-items:center;justify-content:space-between;gap:16px;height:66px}
+.top img{height:46px;width:auto;border-radius:8px}
+.top .r{display:flex;align-items:center;gap:16px}
+.top .r span{color:var(--lichen);font-size:15px}
+.top .r b{font:700 17px var(--m);color:var(--lime);font-variant-numeric:tabular-nums}
+
+/* hero split */
+.hero{position:relative;padding-block:clamp(32px,5vw,72px) 0;background:radial-gradient(ellipse 60% 70% at 80% 40%,rgba(200,243,29,.16),transparent 65%)}
+.hero::after{content:"";position:absolute;inset:0;pointer-events:none;background-image:linear-gradient(rgba(200,243,29,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(200,243,29,.05) 1px,transparent 1px);background-size:56px 56px;-webkit-mask-image:radial-gradient(ellipse 75% 70% at 72% 40%,#000,transparent);mask-image:radial-gradient(ellipse 75% 70% at 72% 40%,#000,transparent)}
+.hero .w{position:relative;z-index:1;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(24px,4vw,64px);align-items:center}
+.eyebrow{color:var(--lime);font-weight:700;font-size:16px;margin-bottom:14px;display:flex;align-items:center;gap:10px}
+.eyebrow i{width:9px;height:9px;border-radius:50%;background:var(--lime);animation:blink 1.6s infinite}
+
+.hero .sub{margin:18px 0 24px}
+.price{display:flex;flex-wrap:wrap;align-items:flex-end;gap:8px 18px;margin-bottom:22px}
+.price .now{font:900 italic clamp(56px,6.4vw,80px)/.88 var(--d);color:var(--lime)}
+.price .was{font-family:var(--m);font-size:18px;color:var(--lichen);text-decoration:line-through;text-decoration-color:var(--alert);text-decoration-thickness:2px}
+.price .save{display:block;font-size:15px;color:var(--bone);margin-top:4px}
+.cd{display:flex;gap:6px;align-items:stretch;margin-bottom:24px;flex-wrap:wrap}
+.cd .lb{width:100%;font-weight:600;font-size:15px;color:var(--lichen);margin-bottom:2px}
+.cd div{min-width:68px;padding:10px 8px 8px;border:1px solid var(--line);border-radius:12px;background:var(--moss2);text-align:center}
+.cd b{display:block;font:700 clamp(26px,3vw,34px)/1 var(--m);font-variant-numeric:tabular-nums}
+.cd span{font-size:13px;color:var(--lichen)}
+.ctas{display:flex;flex-wrap:wrap;gap:12px 18px;align-items:center}
+.ctas small{color:var(--lichen);font-size:15px}
+.pack{position:relative;justify-self:center;width:min(100%,400px);padding-block:20px}
+.pack img{border-radius:22px;transform:rotate(3deg);box-shadow:0 40px 80px -30px #000}
+.tagl{position:absolute;display:flex;align-items:center;gap:8px;font:500 13px var(--m);color:var(--bone);background:rgba(6,20,12,.88);border:1px solid var(--line);padding:6px 10px;border-radius:8px;white-space:nowrap}
+.tagl::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--lime);flex:none}
+.tagl.a{left:-34px;top:22%}.tagl.b{right:-24px;top:52%}.tagl.c{left:-12px;bottom:12%}
+.facts{position:relative;z-index:1;margin-top:clamp(32px,5vw,64px);border-block:1px solid var(--line);background:var(--moss2)}
+.facts .w{display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}
+.facts div{padding:20px 16px;border-right:1px solid var(--line)}
+.facts div:last-child{border:0}
+.facts b{display:block;font:700 18px var(--m);color:var(--lime)}
+.facts span{font-size:15px;color:var(--lichen)}
+.mq{overflow:hidden;background:var(--lime);color:#0a1a05;padding:14px 0}
+.mqt{display:flex;width:max-content;animation:mq 40s linear infinite}
+.mqt span{display:flex;align-items:center;gap:22px;padding-right:22px;font:900 italic clamp(22px,2.6vw,30px)/1 var(--d);white-space:nowrap}
+.mqt svg{width:34px;height:20px;flex:none}
+
+
+/* problema split */
+.pain{background:linear-gradient(180deg,var(--bg),#120c07)}
+.split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,5vw,80px);align-items:center}
+.split .sub{margin-top:18px}
+.signs{display:grid;gap:12px}
+.sign{display:grid;grid-template-columns:52px minmax(0,1fr);gap:16px;align-items:start;padding:20px;border-radius:18px;background:rgba(255,255,255,.025);border:1px solid #3a2a1d}
+.sign .ico{width:44px;height:44px;color:#d9a46a}
+.sign b{display:block;font-size:19px}
+.sign span{color:var(--lichen);font-size:16px}
+
+/* mecanismo */
+.mech{background:#120c07}
+.head{max-width:780px;margin:0 auto clamp(28px,4vw,44px);text-align:center}
+.head .sub{margin:14px auto 0}
+.colony{background:linear-gradient(180deg,#183a22 0 16%,var(--soil2) 16%,var(--soil));border-radius:28px;overflow:hidden;border:1px solid #3a2a1d}
+.colony svg{width:100%;height:auto;display:block}
+.colony text{font:500 14px var(--m);fill:#f3ead9}
+.colony .tl{font:900 italic 21px var(--d);fill:var(--lime)}
+.glow{animation:glow 3s ease-in-out infinite}
+
+.bento{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:14px;margin-top:14px}
+.cell{border-radius:22px;padding:clamp(20px,2.4vw,30px);background:var(--moss);border:1px solid var(--line)}
+.cell .n{font:700 15px var(--m);color:var(--lime);display:block;margin-bottom:22px}
+.cell b{display:block;font-size:20px;margin-bottom:6px}
+.cell span{color:var(--lichen);font-size:16px}
+.mech .bento .cell:nth-child(1){grid-column:span 4;background:linear-gradient(135deg,#1a3a12,var(--moss))}
+.mech .bento .cell:nth-child(2){grid-column:span 2}
+.mech .bento .cell:nth-child(3){grid-column:span 2}
+.mech .bento .cell:nth-child(4){grid-column:span 4;background:linear-gradient(135deg,var(--moss),#2a3a08)}
+.mech .bento .cell:nth-child(1) b,.mech .bento .cell:nth-child(4) b{font-size:26px}
+
+/* beneficios bento */
+.bene .bento{grid-template-columns:repeat(12,minmax(0,1fr));grid-auto-rows:minmax(170px,auto);margin-top:0}
+.bene .cell{display:flex;flex-direction:column;justify-content:space-between;gap:18px}
+.bene .cell .ico{width:40px;height:40px;color:var(--lime)}
+.bene .cell h3{margin-bottom:8px}
+.bene .big{grid-column:span 7;grid-row:span 2;background:radial-gradient(circle at 85% 15%,rgba(200,243,29,.18),transparent 55%),var(--moss)}
+.bene .big h3{font-size:clamp(32px,3.6vw,48px)}
+.bene .med{grid-column:span 5}
+.bene .wide{grid-column:span 12;flex-direction:row;align-items:center}
+.depth{display:flex;align-items:flex-end;gap:8px;height:120px}
+.depth i{flex:1;border-radius:6px 6px 0 0;background:linear-gradient(180deg,var(--lime),rgba(200,243,29,.15))}
+.depth+.mono{color:var(--lichen);margin-top:6px}
+.species{display:flex;flex-wrap:wrap;gap:8px}
+.species em{font:500 14px var(--m);font-style:italic;padding:6px 10px;border-radius:8px;border:1px solid var(--line);background:var(--moss2)}
+
+/* aplicación split */
+.how .split{align-items:start;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr)}
+.how figure{margin:0;position:sticky;top:96px;border-radius:24px;overflow:hidden;border:1px solid var(--line)}
+.how figcaption{position:absolute;left:14px;bottom:14px;font:500 13px var(--m);background:rgba(6,20,12,.88);padding:6px 12px;border-radius:8px}
+.rules{display:grid;gap:12px;margin-top:26px;counter-reset:r}
+.rule{display:grid;grid-template-columns:52px minmax(0,1fr);gap:16px;padding:20px;border-radius:18px;background:var(--moss);border:1px solid var(--line)}
+.rule .ico{width:44px;height:44px;color:var(--lime)}
+.rule b{display:block;font-size:19px}
+.rule span{color:var(--lichen);font-size:16px}
+.rule .mono{color:var(--lime)}
+.rule.no{background:rgba(255,59,48,.08);border-color:rgba(255,59,48,.55)}
+.rule.no .ico{color:var(--alert)}
+
+/* prueba social (solo con material real) */
+.proof .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px}
+.proof figure{margin:0}
+.proof blockquote{margin:0 0 12px;font-size:18px}
+.proof cite{font:500 14px var(--m);color:var(--lichen);font-style:normal}
+
+/* oferta */
+.offer{background:radial-gradient(ellipse 60% 50% at 50% 0,rgba(200,243,29,.14),transparent 70%),var(--moss2);border-block:1px solid var(--line)}
+.plans{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.35fr) minmax(0,1fr);gap:16px;align-items:center}
+.plan{display:flex;flex-direction:column;gap:10px;border-radius:24px;padding:26px 22px;background:var(--moss);border:1.5px solid var(--line);cursor:pointer;transition:transform .5s var(--spring),border-color .2s}
+@media(hover:hover){.plan:hover{transform:translateY(-4px)}}
+.plan:active{transform:scale(.98)}
+.plan.on{border-color:var(--lime);box-shadow:0 0 0 4px rgba(200,243,29,.14)}
+.plan.big{padding:36px 30px;background:linear-gradient(160deg,#1c3d12,var(--moss) 65%)}
+.plan .badge{align-self:flex-start;background:var(--lime);color:#0a1a05;font-weight:700;font-size:14px;padding:5px 12px;border-radius:99px}
+.plan .p{font:900 italic 50px/1 var(--d);color:var(--lime)}
+.plan.big .p{font-size:66px}
+.plan .u{font:500 14px var(--m);color:var(--lichen)}
+.plan .s{align-self:flex-start;background:rgba(255,59,48,.14);color:#ff9a90;font-weight:700;font-size:15px;padding:4px 10px;border-radius:8px}
+.plan ul{margin:4px 0 0;padding:0;list-style:none;display:grid;gap:6px;font-size:16px}
+.plan li{display:flex;gap:8px;align-items:flex-start}
+.plan li .ico{width:20px;height:20px;color:var(--lime);margin-top:3px}
+.perks{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:22px}
+.perks div{display:grid;gap:6px;padding:18px;border-radius:18px;border:1px dashed var(--line);font-size:15px;color:var(--lichen)}
+.perks .ico{color:var(--lime)}
+.perks b{color:var(--bone);font-size:17px}
+.trust{display:flex;flex-wrap:wrap;justify-content:center;gap:10px 24px;margin-top:22px;color:var(--bone);font-weight:600}
+.trust span{display:flex;align-items:center;gap:8px}
+.trust .ico{color:var(--lime);width:22px;height:22px}
+
+/* formulario split */
+.join .split{align-items:center}
+.join .side img{margin-top:26px;border-radius:20px;max-width:340px;border:1px solid var(--line)}
+form{display:grid;gap:14px;padding:clamp(22px,3vw,36px);border-radius:28px;background:var(--moss);border:1.5px solid var(--lime);box-shadow:0 30px 80px -30px rgba(200,243,29,.35)}
+label{display:grid;gap:6px;font-weight:600;font-size:15px}
+input,select{width:100%;min-height:54px;border-radius:14px;border:1.5px solid var(--line);background:#071a0e;color:var(--bone);font:16px Barlow,sans-serif;padding:0 14px;transition:border-color .2s}
+input:hover,select:hover{border-color:#2f6b43}
+input::placeholder{color:#6f8d76}
+.row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}
+.chk{display:flex;gap:10px;align-items:flex-start;font-weight:400;font-size:14px;color:var(--lichen)}
+.chk input{width:22px;min-height:22px;height:22px;flex:none;margin-top:1px;accent-color:var(--lime)}
+.err{color:#ff9a90;font-size:15px;min-height:1.2em}
+form .btn{width:100%}
+.done{display:none;text-align:center;gap:14px;justify-items:center}
+.done .ok{width:84px;height:84px;border-radius:50%;background:var(--lime);display:grid;place-items:center;color:#0a1a05;animation:pop .6s var(--spring)}
+.done .ok .ico{width:44px;height:44px;stroke-width:2.5}
+
+form.sent>:not(.done){display:none}
+form.sent .done{display:grid}
+
+/* faq split */
+.faq .split{align-items:start;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr)}
+.faq .split>div:first-child{position:sticky;top:96px}
+details{border-bottom:1px solid var(--line)}
+summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:16px;align-items:center;padding:20px 0;font-weight:700;font-size:19px;min-height:44px}
+summary::-webkit-details-marker{display:none}
+summary .ico{color:var(--lime);transition:transform .45s var(--spring)}
+details[open] summary .ico{transform:rotate(45deg)}
+details p{padding:0 0 22px;color:var(--lichen);max-width:60ch}
+
+/* seguridad y cierre */
+.safe{background:#0a1a10;border-top:1px solid var(--line)}
+.safe .split{align-items:start;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr)}
+.safe ul{margin:0;padding:0;list-style:none;display:grid;gap:12px;color:var(--lichen)}
+.safe li{display:grid;grid-template-columns:28px minmax(0,1fr);gap:12px}
+.safe li .ico{color:var(--lime);width:24px;height:24px}
+.bandg{display:inline-block;margin-top:16px;background:var(--band);color:#fff;font-weight:700;padding:8px 14px;border-radius:8px}
+.final{text-align:center;background:radial-gradient(ellipse 70% 80% at 50% 100%,rgba(200,243,29,.2),transparent 70%),var(--bg)}
+.final h2{max-width:16ch;margin:0 auto 22px;font-size:clamp(40px,6vw,80px)}
+.final .cd{justify-content:center}
+footer{padding:36px 0 120px;border-top:1px solid var(--line);color:var(--lichen);font-size:15px}
+footer .w{display:flex;flex-wrap:wrap;gap:20px;justify-content:space-between;align-items:center}
+footer img{height:54px;width:auto;border-radius:8px}
+
+.sticky{position:fixed;inset:auto 0 0;z-index:45;display:none;align-items:center;justify-content:space-between;gap:12px;padding:10px 16px calc(10px + env(safe-area-inset-bottom,0px));background:rgba(6,20,12,.96);border-top:1px solid var(--line);transform:translateY(110%);transition:transform .5s var(--ez)}
+.sticky.show{transform:none}
+.sticky s{display:block;font:500 13px var(--m);color:var(--lichen)}
+.sticky b{font:900 italic 28px/1 var(--d);color:var(--lime)}
+.sticky .btn{flex:1;max-width:240px;min-height:52px;font-size:19px;padding:0 16px}
+
+@media(max-width:920px){
+ .hero .w,.split,.how .split,.faq .split,.safe .split{grid-template-columns:minmax(0,1fr)}
+ .hero>.w>div:first-child{display:contents}
+ .eyebrow{order:1;margin:0}.hero h1{order:2}.price{order:3;margin:0}.cd.h{order:4;margin:0}.ctas{order:5}.pack{order:6;width:min(78%,320px)}.hero .sub{order:7;margin:0}
+ .hero>.w{gap:16px}
+ .tagl.a{left:-14px}.tagl.b{right:-10px}
+ .facts .w{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .facts div:nth-child(2){border-right:0}.facts div:nth-child(-n+2){border-bottom:1px solid var(--line)}
+ .mech .bento .cell:nth-child(n){grid-column:span 3}
+ .mech .bento .cell:nth-child(1),.mech .bento .cell:nth-child(4){grid-column:span 6}
+ .bene .big,.bene .med,.bene .wide{grid-column:span 12;grid-row:auto}
+ .bene .wide{flex-direction:column;align-items:flex-start}
+ .faq .split>div:first-child{position:static}
+ .how figure{position:relative;top:0}
+ .how figure{max-width:360px}
+ .plans{grid-template-columns:minmax(0,1fr);max-width:480px;margin:0 auto}
+ .plan.big{order:-1}
+ .perks{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .sticky{display:flex}
+ .top .r span{display:none}
+}
+@media(max-width:540px){
+ .mech .bento .cell:nth-child(n){grid-column:span 6}
+ .perks,.row{grid-template-columns:minmax(0,1fr)}
+ .top .btn{display:none}
+ .cd div{min-width:0;flex:1}
+ .tagl{font-size:12px}
+ .btn{font-size:20px;padding:0 20px;gap:8px}
+ .colony text{font-size:24px}.colony .tl{font-size:32px}
+}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}&.js [data-r]>*{opacity:1;transform:none}.colony animateMotion{display:none}}
+
+}
+@keyframes blink{50%{opacity:.2}}
+@keyframes mq{to{transform:translateX(-50%)}}
+@keyframes glow{50%{opacity:.25}}
+@keyframes pop{from{transform:scale(.4);opacity:0}}
+.ax h1,.ax h2,.ax h3{color:var(--bone)}
+.ax .price .now,.ax .plan .p{color:var(--lime)}
+.ax .sticky{z-index:45}
+</style>
+<div class="ax">
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+ <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+ <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+ <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></symbol>
+ <symbol id="i-leaf" viewBox="0 0 48 48"><path d="M10 38C10 20 22 10 40 9c0 18-10 29-28 29"/><path d="M10 38l16-16"/><path d="M30 14l-3 3M35 19l-4 2M24 26l2 4" opacity=".6"/></symbol>
+ <symbol id="i-mound" viewBox="0 0 48 48"><path d="M4 36c6-12 14-18 20-18s14 6 20 18"/><ellipse cx="24" cy="30" rx="4" ry="2"/><path d="M4 40h40M14 30l-2 2M34 30l2 2"/><circle cx="17" cy="24" r=".8"/><circle cx="31" cy="25" r=".8"/></symbol>
+ <symbol id="i-drain" viewBox="0 0 48 48"><path d="M14 8h20l-3 10H17z"/><path d="M24 18v8"/><path d="M24 30c-3 4-3 6 0 7 3-1 3-3 0-7z"/><path d="M8 42h32"/><path d="M10 6l28 34" stroke-dasharray="3 3"/></symbol>
+ <symbol id="i-queen" viewBox="0 0 48 48"><ellipse cx="17" cy="28" rx="9" ry="7"/><circle cx="29" cy="28" r="4"/><circle cx="37" cy="27" r="4"/><path d="M12 21l-3-5M20 21l2-6M12 35l-3 5M20 35l2 5M37 23l3-5M40 25l5-2"/><path d="M14 10l3 4 3-5 3 5 3-4-1 6h-10z"/></symbol>
+ <symbol id="i-glove" viewBox="0 0 48 48"><path d="M16 42V22a3 3 0 016 0v-8a3 3 0 016 0v8-10a3 3 0 016 0v12-6a3 3 0 016 0v14c0 8-5 12-12 12h-6c-4 0-6-2-6-2z"/><path d="M16 36h18"/></symbol>
+ <symbol id="i-sunset" viewBox="0 0 48 48"><path d="M10 32a14 14 0 0128 0"/><path d="M4 32h40M10 38h28M16 44h16M24 8v6M9 15l4 4M39 15l-4 4"/></symbol>
+ <symbol id="i-trail" viewBox="0 0 48 48"><path d="M4 30c8-2 14 2 22 0s12-4 18-2" stroke-dasharray="2 4"/><rect x="12" y="18" width="5" height="4" rx="1"/><rect x="22" y="16" width="5" height="4" rx="1"/><rect x="32" y="18" width="5" height="4" rx="1"/><path d="M4 38h40M14 38v4M34 38v4" opacity=".6"/></symbol>
+ <symbol id="i-nohole" viewBox="0 0 48 48"><ellipse cx="24" cy="30" rx="13" ry="6"/><path d="M18 18l4 6M28 16l-2 8"/><circle cx="24" cy="24" r="20"/><path d="M10 10l28 28"/></symbol>
+ <symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 018 0v3"/></symbol>
+ <symbol id="i-truck" viewBox="0 0 24 24"><path d="M3 7h11v9H3zM14 10h4l3 3v3h-7"/><circle cx="7" cy="17.5" r="1.8"/><circle cx="17" cy="17.5" r="1.8"/></symbol>
+ <symbol id="i-chat" viewBox="0 0 24 24"><path d="M4 19l1.4-4A8 8 0 1112 20a8 8 0 01-4-1z"/><path d="M9 11h6M9 14h4"/></symbol>
+ <symbol id="i-ruler" viewBox="0 0 24 24"><rect x="3" y="8" width="18" height="8" rx="1.5"/><path d="M7 8v3M11 8v4M15 8v3M19 8v4"/></symbol>
+ <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3l7 3v6c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V6z"/><path d="M9 12l2 2 4-4"/></symbol>
+ <symbol id="i-dot" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3.5"/></symbol>
+</svg>
+
+<div class="strip">{{ section.settings.franja | escape }}</div>
+
+
+<div id="inicio">
+<section class="hero">
+ <div class="w">
+  <div>
+   <p class="eyebrow"><i></i>Cebo granulado contra la hormiga arriera</p>
+   <h1>{{ section.settings.titular | escape }}</h1>
+   <p class="sub">{{ section.settings.subtitulo | escape }}</p>
+   <div class="price">
+    <span class="now" id="heroPrice">$79.900</span>
+    <span><span class="was" id="heroWas">$119.000</span><span class="save" id="heroSave">precio de preventa · ahorras $39.100</span></span>
+   </div>
+   <div class="cd h" aria-live="off">
+    <p class="lb">La preventa abre en</p>
+    <div><b data-k="d">--</b><span>días</span></div>
+    <div><b data-k="h">--</b><span>horas</span></div>
+    <div><b data-k="m">--</b><span>min</span></div>
+    <div><b data-k="s">--</b><span>seg</span></div>
+   </div>
+   <div class="ctas">
+    <a class="btn" href="#lista">Apartar mi precio de preventa<svg class="ico"><use href="#i-arrow"/></svg></a>
+    <small>Inscribirte es gratis y no te compromete a comprar.</small>
+   </div>
+  </div>
+  <div class="pack">
+   {%- if section.settings.img_empaque != blank -%}{{ section.settings.img_empaque | image_url: width: 900 | image_tag: alt: "Empaque de ARRIERXTRA cebo granulado de Toro Verde, 250 g", widths: "360, 550, 800", sizes: "(min-width: 920px) 400px, 80vw", fetchpriority: "high", loading: "eager" }}{%- endif -%}
+   <span class="tagl a">250 g</span>
+   <span class="tagl b">Categoría tox. IV</span>
+   <span class="tagl c">Atta · Acromyrmex</span>
+  </div>
+ </div>
+ <div class="facts"><div class="w">
+  <div><b>20–50 cm</b><span>del camino, nunca en el hueco</span></div>
+  <div><b>Atardecer</b><span>cuando la arriera sale a forrajear</span></div>
+  <div><b>Hasta la reina</b><span>las obreras lo reparten adentro</span></div>
+  <div><b>250 g</b><span>cebo seco, listo para usar</span></div>
+ </div></div>
+</section>
+<div class="mq" aria-hidden="true"><div class="mqt" id="mq"></div></div>
+
+<section class="pain">
+ <div class="w split">
+  <div>
+   <h2>Te deja el árbol pelado en una noche. Y a la noche siguiente vuelve.</h2>
+   <p class="sub">La arriera no se come las hojas: las corta para alimentar el hongo que cultiva bajo tierra. Puedes matar cien en el camino y el nido sigue igual, porque la reina está metros abajo produciendo obreras nuevas.</p>
+   <p class="sub">Echar gasolina, agua hirviendo o polvo en la boca del hueco hace que la colonia abra otra salida unos metros más allá.</p>
+  </div>
+  <div class="signs" data-r>
+   <div class="sign spot"><svg class="ico"><use href="#i-leaf"/></svg><div><b>Frutales y cultivos pelados</b><span>Naranjos, café, rosales o pasto amanecen sin hojas.</span></div></div>
+   <div class="sign spot"><svg class="ico"><use href="#i-mound"/></svg><div><b>Montículos de tierra suelta que crecen</b><span>Bocas nuevas y caminos limpios entre la maleza.</span></div></div>
+   <div class="sign spot"><svg class="ico"><use href="#i-drain"/></svg><div><b>Plata gastada en venenos que no llegan</b><span>Lo que no entra al nido no toca a la reina.</span></div></div>
+  </div>
+ </div>
+</section>
+
+<section class="mech" id="como-funciona">
+ <div class="w">
+  <div class="head">
+   <h2>Efecto dominó: ellas hacen el trabajo</h2>
+   <p class="sub">El granulado tiene un atrayente cítrico y azucarado que la arriera recoge como si fuera comida. Actúa despacio a propósito: la obrera no da la alarma, lo mete al nido y lo pasa boca a boca a las demás.</p>
+  </div>
+  <div class="colony">
+   <svg viewBox="0 0 1200 520" role="img" aria-label="Corte de un hormiguero: las obreras cargan el cebo desde el camino de acarreo hasta la cámara del hongo y la cámara de la reina">
+    <defs>
+     <path id="t1" d="M140 84 C 260 84 330 84 420 84 C 470 84 480 140 470 200 C 455 280 380 300 330 360"/>
+     <path id="t2" d="M140 84 C 260 84 330 84 420 84 C 470 84 480 140 470 200 C 470 260 600 270 700 260 C 780 252 800 330 820 400"/>
+     <g id="ant"><ellipse cx="-9" cy="0" rx="7" ry="5" fill="#1a0d06"/><ellipse cx="2" cy="0" rx="4" ry="3.4" fill="#1a0d06"/><ellipse cx="10" cy="0" rx="4.6" ry="4" fill="#1a0d06"/><path d="M-4 0l-4 8M-4 0l-4-8M2 0l0 9M2 0l0-9M6 0l5 8M6 0l5-8" stroke="#1a0d06" stroke-width="1.6"/><rect x="12" y="-12" width="9" height="7" rx="2" fill="#c8f31d"/></g>
+    </defs>
+    <!-- superficie -->
+    <rect width="1200" height="84" fill="#1f4a2a"/>
+    <path d="M0 84h1200" stroke="#2e6b3c" stroke-width="4"/>
+    <path d="M60 84 q8-40 18 0M90 84q6-30 12 0M980 84q10-50 20 0M1020 84q6-30 12 0M1100 84q8-42 16 0" fill="#2f7a3f"/>
+    <path d="M430 84 q40-38 80 0z" fill="#6b4529"/>
+    <ellipse cx="470" cy="86" rx="12" ry="5" fill="#120c07"/>
+    <text x="40" y="40" class="tl">1. Pones el cebo al lado del camino</text>
+    <g fill="#c8f31d"><rect x="150" y="70" width="10" height="7" rx="2"/><rect x="172" y="66" width="9" height="7" rx="2"/><rect x="196" y="71" width="10" height="7" rx="2"/><rect x="220" y="67" width="9" height="7" rx="2"/><rect x="244" y="70" width="10" height="7" rx="2"/></g>
+    <text x="540" y="62">Boca del hormiguero</text>
+    <!-- túneles -->
+    <path d="M470 90 C 480 140 470 200 470 200 C 455 280 380 300 330 360 M470 200 C 470 260 600 270 700 260 C 780 252 800 330 820 400 M700 260 C 820 250 950 240 1010 200" stroke="#1a0f07" stroke-width="22" fill="none" stroke-linecap="round"/>
+    <!-- cámaras -->
+    <ellipse cx="300" cy="390" rx="120" ry="62" fill="#1a0f07"/>
+    <g class="glow"><ellipse cx="300" cy="396" rx="92" ry="40" fill="#c8f31d" opacity=".22"/></g>
+    <g fill="#d9cfb4" opacity=".9"><circle cx="250" cy="400" r="14"/><circle cx="276" cy="392" r="16"/><circle cx="306" cy="398" r="17"/><circle cx="336" cy="392" r="15"/><circle cx="356" cy="404" r="12"/><circle cx="290" cy="414" r="12"/><circle cx="322" cy="414" r="12"/></g>
+    <text x="210" y="480">Cámara del hongo</text>
+    <ellipse cx="840" cy="430" rx="110" ry="56" fill="#1a0f07"/>
+    <g class="glow" style="animation-delay:1.2s"><ellipse cx="840" cy="436" rx="80" ry="34" fill="#c8f31d" opacity=".22"/></g>
+    <g transform="translate(840 436)"><ellipse cx="-22" cy="0" rx="22" ry="13" fill="#3b1f0f"/><ellipse cx="6" cy="0" rx="9" ry="8" fill="#2a160a"/><ellipse cx="22" cy="0" rx="9" ry="8" fill="#2a160a"/><path d="M-30 -12l-8-10M-14-12l2-12M-30 12l-8 10M-14 12l2 12" stroke="#2a160a" stroke-width="2.4"/></g>
+    <text x="785" y="508">La reina</text>
+    <ellipse cx="1030" cy="190" rx="70" ry="38" fill="#1a0f07"/>
+    <g fill="#c8f31d" opacity=".5"><circle cx="1010" cy="194" r="4"/><circle cx="1030" cy="186" r="4"/><circle cx="1048" cy="198" r="4"/></g>
+    <text x="975" y="252">Crías y obreras</text>
+    <text x="520" y="330" class="tl">2. Lo reparten adentro</text>
+    <text x="560" y="470" class="tl">3. Llega a la reina</text>
+    <!-- hormigas en movimiento -->
+    <use href="#ant"><animateMotion dur="9s" repeatCount="indefinite" rotate="auto"><mpath href="#t1"/></animateMotion></use>
+    <use href="#ant"><animateMotion dur="9s" begin="3s" repeatCount="indefinite" rotate="auto"><mpath href="#t1"/></animateMotion></use>
+    <use href="#ant"><animateMotion dur="11s" begin="1.5s" repeatCount="indefinite" rotate="auto"><mpath href="#t2"/></animateMotion></use>
+    <use href="#ant"><animateMotion dur="11s" begin="6s" repeatCount="indefinite" rotate="auto"><mpath href="#t2"/></animateMotion></use>
+    <use href="#ant"><animateMotion dur="9s" begin="6s" repeatCount="indefinite" rotate="auto"><mpath href="#t1"/></animateMotion></use>
+   </svg>
+  </div>
+  <div class="bento" data-r>
+   <div class="cell spot"><span class="n">Paso 1</span><b>La obrera lo encuentra</b><span>Lo huele al lado de su camino y lo recoge como si fuera hoja.</span></div>
+   <div class="cell spot"><span class="n">Paso 2</span><b>Lo mete al nido</b><span>Como actúa despacio, entra completo.</span></div>
+   <div class="cell spot"><span class="n">Paso 3</span><b>Lo comparte</b><span>Pasa de hormiga en hormiga, incluido el hongo.</span></div>
+   <div class="cell spot"><span class="n">Paso 4</span><b>Cae la colonia</b><span>Sin hongo y sin reina, el nido deja de producir obreras.</span></div>
+  </div>
+ </div>
+</section>
+
+<section class="bene">
+ <div class="w">
+  <div class="bento" data-r id="bene">
+   <div class="cell spot big">
+    <svg class="ico"><use href="#i-queen"/></svg>
+    <div>
+     <h3>Llega a donde tú no puedes llegar</h3>
+     <span>La reina vive metros bajo tierra. Las obreras le llevan el cebo por los mismos túneles que usan todos los días.</span>
+     <div class="depth" aria-hidden="true"><i style="height:22%"></i><i style="height:38%"></i><i style="height:55%"></i><i style="height:74%"></i><i style="height:100%"></i></div>
+     <p class="mono">superficie → cámaras → reina</p>
+    </div>
+   </div>
+   <div class="cell spot med">
+    <svg class="ico"><use href="#i-glove"/></svg>
+    <div><h3>Se aplica en dos minutos con guantes</h3><span>Sin bomba, sin mezclar y sin cavar. Lo pones en franjas y listo.</span></div>
+   </div>
+   <div class="cell spot med">
+    <svg class="ico"><use href="#i-mound"/></svg>
+    <div><h3>Hecho para la arriera</h3>
+     <div class="species" style="margin-top:12px"><em>Atta cephalotes</em><em>Atta sexdens</em><em>Acromyrmex spp.</em></div>
+    </div>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section class="how" id="aplicacion">
+ <div class="w split">
+  <figure>
+   {%- if section.settings.img_real != blank -%}{{ section.settings.img_real | image_url: width: 900 | image_tag: alt: "Bolsa real de ARRIERXTRA de Toro Verde", widths: "360, 550, 800", sizes: "(min-width: 920px) 400px, 80vw", loading: "lazy" }}{%- endif -%}
+   <figcaption>Empaque real · 250 g</figcaption>
+  </figure>
+  <div>
+   <h2>Se aplica en dos minutos, sin herramientas</h2>
+   <div class="rules" data-r>
+    <div class="rule spot"><svg class="ico"><use href="#i-sunset"/></svg><div><b>1. Al atardecer y con el suelo seco</b><span>Es cuando la arriera sale a buscar comida. No lo apliques si va a llover.</span></div></div>
+    <div class="rule spot"><svg class="ico"><use href="#i-trail"/></svg><div><b>2. En franjas al lado del camino</b><span>A <span class="mono">20–50 cm</span> de las bocas activas, con la dosis de la etiqueta.</span></div></div>
+    <div class="rule spot"><svg class="ico"><use href="#i-glove"/></svg><div><b>3. Siempre con guantes</b><span>El olor del sudor o de la gasolina hace que la colonia rechace el cebo.</span></div></div>
+    <div class="rule spot no"><svg class="ico"><use href="#i-nohole"/></svg><div><b>4. Nunca dentro del hueco</b><span>Si lo empujas adentro, lo sacan como basura. Déjalo que ellas lo carguen.</span></div></div>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section class="proof" id="prueba" hidden>
+ <div class="w">
+  <div class="head"><h2>Lo probamos en fincas antes de venderlo</h2></div>
+  <div class="grid" id="proofGrid" data-r></div>
+ </div>
+</section>
+
+<section class="offer" id="oferta">
+ <div class="w">
+  <div class="head">
+   <h2>Precio de preventa, solo para la lista</h2>
+   <p class="sub">El 15 de enero abrimos ventas. Quien esté inscrito recibe el enlace primero y paga el precio de lanzamiento. Después vuelve a <span class="mono">$119.000</span>.</p>
+  </div>
+  <div class="plans" id="plans" role="radiogroup" aria-label="Elige tu paquete" data-r></div>
+  <div class="trust" id="trust"></div>
+  <div class="perks" data-r>
+   <div><svg class="ico"><use href="#i-lock"/></svg><b>Precio apartado</b>El de preventa, aunque compres el 15.</div>
+   <div><svg class="ico"><use href="#i-truck"/></svg><b>Despacho primero</b>Los pedidos de la lista salen antes.</div>
+   <div><svg class="ico"><use href="#i-chat"/></svg><b>Aviso por WhatsApp</b>Te escribimos el día que abre la venta.</div>
+   <div><svg class="ico"><use href="#i-ruler"/></svg><b>Asesoría de aplicación</b>Te decimos cuánto necesitas según tus hormigueros.</div>
+  </div>
+ </div>
+</section>
+
+<section class="join" id="lista">
+ <div class="w split">
+  <div class="side">
+   <h2>Entra hoy a la lista de espera</h2>
+   <p class="sub" style="margin-top:16px">Déjanos tu nombre y tu WhatsApp. El 15 de enero te llega el enlace con tu precio antes que a nadie.</p>
+   {%- if section.settings.img_reverso != blank -%}{{ section.settings.img_reverso | image_url: width: 900 | image_tag: alt: "Reverso del empaque ARRIERXTRA con modo de aplicación y precauciones", widths: "360, 550, 800", sizes: "(min-width: 920px) 400px, 80vw", loading: "lazy" }}{%- endif -%}
+  </div>
+  <!-- Los registros se envían a CONFIG.endpoint (ver script). Configúralo antes de pautar. -->
+  <form id="f" method="post" novalidate>
+   <h3>Aparta tu precio</h3>
+   <label for="fName">Nombre completo<input id="fName" name="nombre" autocomplete="name" placeholder="Ej. Carlos Gómez" required></label>
+   <label for="fPhone">WhatsApp<input id="fPhone" name="whatsapp" type="tel" inputmode="numeric" autocomplete="tel" placeholder="Ej. 300 123 4567" required></label>
+   <div class="row">
+    <label for="fCity">Municipio<input id="fCity" name="municipio" autocomplete="address-level2" placeholder="Ej. Rionegro" required></label>
+    <label for="fUse">Dónde tienes arriera
+     <select id="fUse" name="uso"><option>Finca o cultivo</option><option>Casa o jardín</option><option>Potrero</option><option>Conjunto o empresa</option></select>
+    </label>
+   </div>
+   <label for="fPlan">Paquete que te interesa<select id="fPlan" name="paquete"></select></label>
+   <label class="chk" for="fOk"><input id="fOk" type="checkbox" required> Acepto que Toro Verde me contacte por WhatsApp sobre esta preventa y trate mis datos para ese fin.</label>
+   <p class="err" id="fErr" role="alert"></p>
+   <button class="btn" type="submit" id="fBtn">Apartar mi precio de preventa<svg class="ico"><use href="#i-arrow"/></svg></button>
+   <div class="done" aria-live="polite">
+    <span class="ok"><svg class="ico"><use href="#i-check"/></svg></span>
+    <h3>¡Quedaste en la lista!</h3>
+    <p class="sub" id="fDoneTxt">El 15 de enero te escribimos al WhatsApp con tu precio de preventa.</p>
+    <a class="btn" id="fWa" href="#lista" target="_blank" rel="noopener" hidden>Confirmar por WhatsApp</a>
+   </div>
+  </form>
+ </div>
+</section>
+
+<section class="faq" id="preguntas">
+ <div class="w split">
+  <div><h2>Preguntas frecuentes</h2><p class="sub" style="margin-top:14px">¿No está tu pregunta? Escríbenos cuando te inscribas y te respondemos por WhatsApp.</p></div>
+  <div id="faq"></div>
+ </div>
+</section>
+
+<section class="safe" id="precauciones">
+ <div class="w split">
+  <div><h2>Uso responsable</h2><span class="bandg">Categoría toxicológica IV · Precaución</span></div>
+  <ul id="safe"></ul>
+ </div>
+</section>
+
+<section class="final">
+ <div class="w">
+  <h2>{{ section.settings.cierre | escape }}</h2>
+  <div class="cd" aria-live="off">
+   <div><b data-k="d">--</b><span>días</span></div>
+   <div><b data-k="h">--</b><span>horas</span></div>
+   <div><b data-k="m">--</b><span>min</span></div>
+   <div><b data-k="s">--</b><span>seg</span></div>
+  </div>
+  <a class="btn" href="#lista">Apartar mi precio de preventa<svg class="ico"><use href="#i-arrow"/></svg></a>
+ </div>
+</section>
+</div>
+
+
+<div class="sticky" id="sticky">
+ <div><s>$119.000</s><b id="stPrice">$79.900</b></div>
+ <a class="btn" href="#lista">Apartar precio</a>
+</div>
+
+<span id="miniCd" hidden></span>
+</div>
+<script>
+{
+/* ================= CONFIGURACIÓN =================
+   Cambia aquí fecha, precios, WhatsApp, destino de registros y prueba social. */
+const CONFIG = {
+  lanzamiento: {{ section.settings.lanzamiento | json }}, // apertura de ventas, hora Colombia
+  precioNormal: {{ section.settings.precio_normal | json }},
+  whatsapp: {{ section.settings.whatsapp | default: '' | json }},  // número de Toro Verde con indicativo y sin +, ej. 573001234567
+  endpoint: {{ section.settings.endpoint | default: '' | json }},  // URL que recibe los registros (Google Apps Script, Zapier, Make…)
+  garantia: {{ section.settings.garantia | default: '' | json }},  // ej. 'Garantía de satisfacción de 30 días'. Vacío = no se muestra
+  contraEntrega: {{ section.settings.contra_entrega | json }}, // true solo si está confirmado
+  envioGratis: {{ section.settings.envio_gratis | json }},   // true solo si está confirmado
+  rinde: {{ section.settings.rinde | default: '' | json }},     // ej. 'Una bolsa cubre hasta 12 m² de hormiguero'. Vacío = no se muestra
+  // Prueba social REAL: {texto, nombre, lugar}. Vacío = la sección queda oculta.
+  testimonios: [],
+  planes: [
+    {id:'1', nombre:'1 bolsa', bolsas:1, precio:{{ section.settings.precio_1 | json }}, items:['250 g de cebo granulado','Para hormigueros caseros']},
+    {id:'3', nombre:'Pack finca · 3 bolsas', bolsas:3, precio:{{ section.settings.precio_3 | json }}, badge:'Recomendado', items:['750 g de cebo granulado','Para varios hormigueros o fincas','Asesoría de aplicación por WhatsApp']},
+    {id:'6', nombre:'Pack productor · 6 bolsas', bolsas:6, precio:{{ section.settings.precio_6 | json }}, items:['1,5 kg de cebo granulado','Para cultivos y potreros','Despacho prioritario']}
+  ],
+  faq: [
+    ['¿Inscribirme me obliga a comprar?','No. La lista es gratis: apartas el precio y el 15 de enero decides.'],
+    ['¿Cuándo me llega?','Las ventas abren el 15 de enero y los pedidos de la lista salen primero.'],
+    ['¿Por qué no se mete dentro del hueco?','Porque la colonia saca todo lo que entra a la fuerza. Funciona cuando las obreras lo recogen del camino.'],
+    ['¿En cuánto tiempo veo resultados?','Actúa despacio para alcanzar a toda la colonia. Vas a ver menos actividad en los caminos los días siguientes; un hormiguero grande puede necesitar una segunda aplicación.'],
+    ['¿Cuánto necesito?','Depende del área de tierra suelta del hormiguero. Sigue la dosis de la etiqueta o escríbenos y te ayudamos a calcularlo.'],
+    ['¿Sirve para cualquier hormiga?','Está hecho para la arriera o cortadora de hojas (Atta cephalotes, Atta sexdens y Acromyrmex).'],
+    ['¿Es seguro con mis animales y mis hijos?','Es categoría toxicológica IV. Como todo producto para plagas, se guarda lejos de niños y animales y se aplica solo en el suelo, en los caminos de la hormiga.']
+  ],
+  seguridad: [
+    'Manténgase fuera del alcance de los niños, personas con discapacidad y animales domésticos.',
+    'Durante la aplicación use guantes, botas de caucho y ropa de manga larga. No coma, beba ni fume mientras lo manipula.',
+    'Aplíquelo solo en el suelo, junto a los caminos de las hormigas. Nunca sobre flores ni copas de árboles en floración, para proteger a las abejas.',
+    'No contamine ríos, quebradas ni canales de riego con el producto o con el lavado de utensilios.',
+    'Guárdelo en su empaque original, cerrado, en lugar fresco, seco y bajo techo, lejos del sol, de alimentos, medicinas y agua de consumo.'
+  ]
+};
+
+const $ = id => document.getElementById(id);
+const cop = n => '$' + n.toLocaleString('es-CO');
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const ico = (id, cls = 'ico') => `<svg class="${cls}"><use href="#i-${id}"/></svg>`;
+const before = p => CONFIG.precioNormal * p.bolsas;
+const pct = p => Math.round((1 - p.precio / before(p)) * 100);
+const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+/* precios */
+const base = CONFIG.planes[0];
+$('heroPrice').textContent = $('stPrice').textContent = cop(base.precio);
+$('heroWas').textContent = cop(CONFIG.precioNormal);
+$('heroSave').textContent = `precio de preventa · ahorras ${cop(CONFIG.precioNormal - base.precio)}`;
+
+/* paquetes */
+let sel = (CONFIG.planes.find(p => p.badge) || base).id;
+const plans = $('plans');
+plans.innerHTML = CONFIG.planes.map(p => `
+ <div class="plan spot${p.badge ? ' big' : ''}" role="radio" tabindex="0" data-id="${esc(p.id)}">
+  ${p.badge ? `<span class="badge">${esc(p.badge)}</span>` : ''}
+  <h3>${esc(p.nombre)}</h3>
+  <span class="p">${cop(p.precio)}</span>
+  <span class="u">${p.bolsas > 1 ? cop(Math.round(p.precio / p.bolsas)) + ' c/u · ' : ''}antes ${cop(before(p))}</span>
+  <span class="s">Ahorras ${cop(before(p) - p.precio)} (-${pct(p)} %)</span>
+  <ul>${p.items.map(i => `<li>${ico('check')}${esc(i)}</li>`).join('')}</ul>
+ </div>`).join('');
+$('fPlan').innerHTML = CONFIG.planes.map(p => `<option value="${esc(p.id)}">${esc(p.nombre)} · ${cop(p.precio)}</option>`).join('');
+function pick(id, go) {
+  sel = id;
+  for (const el of plans.children) { const on = el.dataset.id === id; el.classList.toggle('on', on); el.setAttribute('aria-checked', on); }
+  $('fPlan').value = id;
+  if (go) $('lista').scrollIntoView({behavior: reduced ? 'auto' : 'smooth'});
+}
+plans.addEventListener('click', e => { const c = e.target.closest('.plan'); if (c) pick(c.dataset.id, true); });
+plans.addEventListener('keydown', e => { const c = e.target.closest('.plan'); if (c && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); pick(c.dataset.id, true); } });
+$('fPlan').addEventListener('change', e => pick(e.target.value));
+pick(sel);
+
+/* confianza: solo lo confirmado */
+const trust = [CONFIG.contraEntrega && [ 'shield', 'Pago contra entrega'], CONFIG.envioGratis && ['truck', 'Envío gratis'], CONFIG.garantia && ['shield', CONFIG.garantia]].filter(Boolean);
+$('trust').innerHTML = trust.map(([i, t]) => `<span>${ico(i)}${esc(t)}</span>`).join('');
+if (CONFIG.rinde) $('bene').insertAdjacentHTML('beforeend', `<div class="cell spot wide">${ico('ruler')}<div><h3>${esc(CONFIG.rinde)}</h3></div></div>`);
+
+/* prueba social: solo material real */
+if (CONFIG.testimonios.length) {
+  $('proofGrid').innerHTML = CONFIG.testimonios.map(t => `<figure class="cell spot"><blockquote>${esc(t.texto)}</blockquote><cite>${esc(t.nombre)} · ${esc(t.lugar)}</cite></figure>`).join('');
+  $('prueba').hidden = false;
+}
+
+/* faq y seguridad */
+$('faq').innerHTML = CONFIG.faq.map(([q, a]) => `<details><summary>${esc(q)}${ico('plus')}</summary><p>${esc(a)}</p></details>`).join('');
+$('safe').innerHTML = CONFIG.seguridad.map(t => `<li>${ico('check')}<span>${esc(t)}</span></li>`).join('');
+
+/* cinta */
+const ant = '<svg viewBox="0 0 34 20" fill="#0a1a05"><ellipse cx="7" cy="10" rx="6" ry="4.5"/><ellipse cx="16" cy="10" rx="3.5" ry="3"/><ellipse cx="24" cy="10" rx="4.5" ry="4"/><path d="M12 10l-4 8M12 10l-4-8M16 10v9M16 10V1M20 10l4 8M20 10l4-8" stroke="#0a1a05" stroke-width="1.5"/></svg>';
+const run = ['La arriera lo carga', 'Llega hasta la reina', 'Al lado del camino', 'Nunca dentro del hueco', 'Preventa 15 de enero'].map(w => `<span>${esc(w)}${ant}</span>`).join('');
+$('mq').innerHTML = run + run;
+
+/* cuenta regresiva */
+const T = new Date(CONFIG.lanzamiento).getTime();
+const pad = n => String(n).padStart(2, '0');
+const cells = document.querySelectorAll('.cd b[data-k]');
+function tick() {
+  const s = Math.max(0, Math.floor((T - Date.now()) / 1000));
+  const v = {d: Math.floor(s / 86400), h: Math.floor(s % 86400 / 3600), m: Math.floor(s % 3600 / 60), s: s % 60};
+  cells.forEach(c => c.textContent = pad(v[c.dataset.k]));
+  $('miniCd').textContent = s ? `${v.d}d ${pad(v.h)}h ${pad(v.m)}m` : 'Abierta';
+  if (!s) { document.querySelectorAll('.cd .lb').forEach(l => l.textContent = 'La preventa está abierta'); clearInterval(timer); }
+}
+const timer = setInterval(tick, 1000); tick();
+
+/* reveal escalonado */
+document.querySelector('.ax').classList.add('js');
+const reveal = new IntersectionObserver(es => { for (const e of es) if (e.isIntersecting) { e.target.classList.add('in'); reveal.unobserve(e.target); } }, {rootMargin: '0px 0px -8% 0px'});
+document.querySelectorAll('[data-r]').forEach(el => reveal.observe(el));
+
+/* spotlight */
+addEventListener('pointermove', e => {
+  const c = e.target.closest && e.target.closest('.spot'); if (!c) return;
+  const b = c.getBoundingClientRect();
+  c.style.setProperty('--x', (e.clientX - b.left) + 'px'); c.style.setProperty('--y', (e.clientY - b.top) + 'px');
+}, {passive: true});
+
+/* barra fija en celular */
+const sticky = $('sticky'), seen = {};
+const stickyObs = new IntersectionObserver(es => {
+  for (const e of es) seen[e.target.id || 'hero'] = e.isIntersecting;
+  sticky.classList.toggle('show', !seen.hero && !seen.lista);
+}, {threshold: .05});
+stickyObs.observe(document.querySelector('.hero')); stickyObs.observe($('lista'));
+
+/* formulario */
+const f = $('f'), btn = $('fBtn'), btnHtml = btn.innerHTML;
+f.addEventListener('submit', async e => {
+  e.preventDefault();
+  const name = $('fName').value.trim(), phone = $('fPhone').value.replace(/\D/g, ''), city = $('fCity').value.trim();
+  const err = !name ? 'Escribe tu nombre.' : !/^(57)?3\d{9}$/.test(phone) ? 'Escribe un celular colombiano de 10 dígitos que empiece por 3.' : !city ? 'Escribe tu municipio.' : !$('fOk').checked ? 'Marca la autorización para que podamos escribirte.' : '';
+  $('fErr').textContent = err;
+  if (err) { f.animate && !reduced && f.animate([{transform:'translateX(0)'},{transform:'translateX(-6px)'},{transform:'translateX(6px)'},{transform:'translateX(0)'}], {duration: 300, easing: 'ease-out'}); return; }
+  const plan = CONFIG.planes.find(p => p.id === $('fPlan').value) || base;
+  const lead = {nombre: name, whatsapp: phone.slice(-10), municipio: city, uso: $('fUse').value, paquete: plan.nombre, precio: plan.precio, fecha: new Date().toString(), origen: location.href, producto: 'ARRIERXTRA'};
+  btn.disabled = true; btn.textContent = 'Guardando…';
+  try { const l = JSON.parse(localStorage.getItem('arrierxtra_leads') || '[]'); l.push(lead); localStorage.setItem('arrierxtra_leads', JSON.stringify(l)); } catch (_) {}
+  if (CONFIG.endpoint) { try { await fetch(CONFIG.endpoint, {method: 'POST', mode: 'no-cors', headers: {'Content-Type': 'text/plain'}, body: JSON.stringify(lead)}); } catch (_) {} }
+  try { window.fbq && fbq('track', 'Lead', {content_name: 'ARRIERXTRA preventa', value: plan.precio, currency: 'COP'}); } catch (_) {}
+  try { window.gtag && gtag('event', 'generate_lead', {value: plan.precio, currency: 'COP'}); } catch (_) {}
+  if (CONFIG.whatsapp) {
+    const msg = `Hola Toro Verde, soy ${name} de ${city}. Me inscribí a la preventa de ARRIERXTRA (${plan.nombre}, ${cop(plan.precio)}).`;
+    $('fWa').href = `https://wa.me/${CONFIG.whatsapp}?text=${encodeURIComponent(msg)}`; $('fWa').hidden = false;
+  }
+  $('fDoneTxt').textContent = `${name.split(' ')[0]}, el 15 de enero te escribimos al ${phone.slice(-10)} con tu precio de ${cop(plan.precio)}.`;
+  f.classList.add('sent'); f.reset(); pick(sel);
+  btn.disabled = false; btn.innerHTML = btnHtml;
+});
+}
+</script>
+{% schema %}
+{
+ "name": "ARRIERXTRA preventa",
+ "tag": "section",
+ "class": "ax-section",
+ "settings": [
+  {
+   "type": "header",
+   "content": "Textos principales"
+  },
+  {
+   "type": "text",
+   "id": "franja",
+   "label": "Franja superior",
+   "default": "Preventa solo para la lista de espera. Ventas desde el 15 de enero."
+  },
+  {
+   "type": "text",
+   "id": "titular",
+   "label": "Titular",
+   "default": "La arriera se lo lleva. La colonia entera cae."
+  },
+  {
+   "type": "textarea",
+   "id": "subtitulo",
+   "label": "Subtítulo",
+   "default": "Pones ARRIERXTRA al lado del camino de la hormiga al atardecer. Las obreras lo cargan hasta el fondo del nido y lo reparten hasta llegar a la reina."
+  },
+  {
+   "type": "text",
+   "id": "cierre",
+   "label": "Titular de cierre",
+   "default": "El 15 de enero la arriera sigue cortando. Tú ya vas a tener con qué."
+  },
+  {
+   "type": "header",
+   "content": "Imágenes"
+  },
+  {
+   "type": "image_picker",
+   "id": "img_empaque",
+   "label": "Empaque (frente)"
+  },
+  {
+   "type": "image_picker",
+   "id": "img_real",
+   "label": "Foto real del empaque"
+  },
+  {
+   "type": "image_picker",
+   "id": "img_reverso",
+   "label": "Empaque (reverso)"
+  },
+  {
+   "type": "header",
+   "content": "Preventa"
+  },
+  {
+   "type": "text",
+   "id": "lanzamiento",
+   "label": "Apertura de ventas",
+   "info": "Formato 2027-01-15T00:00:00-05:00 (hora Colombia)",
+   "default": "2027-01-15T00:00:00-05:00"
+  },
+  {
+   "type": "number",
+   "id": "precio_normal",
+   "label": "Precio normal por bolsa (COP)",
+   "default": 119000
+  },
+  {
+   "type": "number",
+   "id": "precio_1",
+   "label": "Preventa 1 bolsa (COP)",
+   "default": 79900
+  },
+  {
+   "type": "number",
+   "id": "precio_3",
+   "label": "Preventa 3 bolsas (COP)",
+   "default": 199900
+  },
+  {
+   "type": "number",
+   "id": "precio_6",
+   "label": "Preventa 6 bolsas (COP)",
+   "default": 359900
+  },
+  {
+   "type": "header",
+   "content": "Registros y confianza"
+  },
+  {
+   "type": "text",
+   "id": "whatsapp",
+   "label": "WhatsApp de Toro Verde",
+   "info": "Con indicativo y sin +, ej. 573001234567"
+  },
+  {
+   "type": "text",
+   "id": "endpoint",
+   "label": "URL que recibe los registros",
+   "info": "Google Apps Script, Zapier o Make"
+  },
+  {
+   "type": "checkbox",
+   "id": "contra_entrega",
+   "label": "Mostrar pago contra entrega",
+   "default": false
+  },
+  {
+   "type": "checkbox",
+   "id": "envio_gratis",
+   "label": "Mostrar envío gratis",
+   "default": false
+  },
+  {
+   "type": "text",
+   "id": "garantia",
+   "label": "Garantía (vacío = no se muestra)"
+  },
+  {
+   "type": "text",
+   "id": "rinde",
+   "label": "Rendimiento por bolsa (vacío = no se muestra)"
+  }
+ ],
+ "presets": [
+  {
+   "name": "ARRIERXTRA preventa"
+  }
+ ]
+}
+{% endschema %}
