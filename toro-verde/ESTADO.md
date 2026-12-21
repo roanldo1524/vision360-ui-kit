@@ -1694,3 +1694,5 @@ Carpeta Flujos / Recompra, 20 flujos, todos con Estado y Bandeja de Entrada ence
 - 21-12 QUEJAS: 82 puestas y 18 fallas (la mayoría «no hace falta»: caso ya cerrado o sin caso). En lo registrado del log: Envía 26 nuevas + 1 seguimiento, Interrapidísimo 7 nuevas + 2 seguimientos, Coordinadora 1. De 486 guías reclamadas antes, 396 ya no están quietas.
 
 - 21-12 REUNIÓN (lunes): cuello de botella = 174 paquetes en «RECLAME EN OFICINA» (~$29 M en riesgo). Compromisos: Karen oficina 174→<80 (23-12), Karen ticket devoluciones Tesalia+Buenos Aires (23-12), Ronald WhatsApp + regla oficina (22-12). Acta: datos/reuniones/semana-2026-12-21.md
+
+- 21-12 8:19 a. m.: 1 pedido con «Error al subir» corregido y subido a Lucid Sales (573132977108). Sin fichas con duda.
