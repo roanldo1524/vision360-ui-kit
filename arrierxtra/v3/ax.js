@@ -26,7 +26,24 @@
       '.ax .sticky{z-index:2147483000}' +
       '.ax .sticky .axPay{flex-direction:column;line-height:1.05;max-width:260px;min-height:60px;font-size:20px;animation:axGlow 2.6s ease-in-out infinite}' +
       '@keyframes axGlow{0%,100%{box-shadow:0 0 0 0 rgba(200,255,61,.55)}50%{box-shadow:0 0 0 8px rgba(200,255,61,0)}}' +
-      '@media (prefers-reduced-motion:reduce){.ax .sticky .axPay{animation:none}}';
+      '@media (prefers-reduced-motion:reduce){.ax .sticky .axPay{animation:none}}' +
+      '.ax section{padding-top:30px;padding-bottom:30px}' +
+      '.ax .hero{padding:0 0 4px}.ax .hero .bg{height:min(40svh,380px)}.ax .hero .w{margin-top:-48px}' +
+      '.ax .hero h1{font-size:clamp(36px,9.6vw,76px);margin:10px 0 8px;line-height:.95}.ax .hero .sub{order:0;margin:0 0 12px;font-size:16px}' +
+      '.ax .price{margin-bottom:8px}.ax .price .now{font-size:clamp(56px,14vw,88px)}' +
+      '.ax .hl{order:3;width:100%;display:flex;gap:8px;align-items:flex-start;margin:4px 0 14px;font-size:15px;line-height:1.35;color:var(--lichen)}.ax .hl b{color:#fff}.ax .hl .ico{flex:none;color:var(--lime);width:20px;height:20px;margin-top:1px}' +
+      '.ax h2{font-size:clamp(30px,7.4vw,54px);margin:0 0 14px}' +
+      '.ax .pls{display:grid;gap:10px;max-width:620px;margin:0 auto}' +
+      '.ax .pl{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 14px 14px 16px;border-radius:18px;background:var(--moss);border:1.5px solid var(--line);color:inherit;text-decoration:none;transition:transform .15s}' +
+      '.ax .pl:active{transform:scale(.98)}.ax .pl.big{border-color:var(--lime);background:linear-gradient(160deg,#1c3d12,var(--moss) 70%)}' +
+      '.ax .pl-l{display:grid;gap:2px;min-width:0}.ax .pl-l em{justify-self:start;font-style:normal;background:var(--lime);color:#0a1a05;font-weight:800;font-size:12px;padding:3px 9px;border-radius:99px;margin-bottom:3px}' +
+      '.ax .pl-l b{font:900 italic 26px/1 var(--d)}.ax .pl-l small{font-size:13px;color:var(--lichen)}.ax .pl-l .sv{color:#ff9a90;font-weight:700}' +
+      '.ax .pl-r{display:grid;justify-items:end;gap:6px;flex:none}.ax .pl-r strong{font:900 italic 32px/1 var(--d);color:var(--lime)}' +
+      '.ax .pl-r .go{display:inline-flex;align-items:center;gap:4px;background:var(--lime);color:#06140c;font-weight:800;font-size:15px;padding:8px 14px;border-radius:99px}.ax .pl-r .go .ico{width:16px;height:16px}' +
+      '.ax .note{display:flex;gap:8px;max-width:620px;margin:14px auto 0;font-size:14px;line-height:1.4;color:var(--lichen)}.ax .note .ico{flex:none;width:18px;height:18px;color:var(--lime);margin-top:1px}' +
+      '.ax .vip2 .w{max-width:620px}.ax .vip2 .sub{margin:0 0 14px;font-size:16px}.ax .vipf{margin-top:0}' +
+      '.ax .tr{order:5;width:100%;list-style:none;margin:14px 0 0;padding:12px 14px;display:grid;gap:8px;border:1px solid var(--line);border-radius:14px;background:rgba(255,255,255,.03)}.ax .tr li{display:flex;gap:8px;font-size:13.5px;line-height:1.35;color:var(--lichen)}.ax .tr b{color:var(--bone)}.ax .tr .ico{flex:none;width:17px;height:17px;color:var(--lime);margin-top:1px}' +
+      '.ax .faq .w{max-width:720px}.ax .faq details p{font-size:15px}.ax .legal{margin:18px 0 0;font-size:12.5px;line-height:1.45;color:var(--lichen);opacity:.85}';
     document.head.appendChild(st);
     function esSello(e) { var t = (e.textContent || '').replace(/\s+/g, ' ').trim(); return t.length < 40 && /instant/i.test(t) && /(built|made|hecho|creado|powered)/i.test(t); }
     function limpiar() {
@@ -93,83 +110,43 @@
     '</div>'; };
   var plans = CONFIG.planes.map(function (p) {
     var antes = CONFIG.precioNormal * p.bolsas;
-    return '<div class="plan spot' + (p.badge ? ' big' : '') + '">' +
-      (p.badge ? '<span class="badge">' + p.badge + '</span>' : '') +
-      '<h3>' + p.nombre + '</h3>' +
-      '<div class="row"><span class="p">' + cop(p.precio) + '</span><span class="u">' + (p.bolsas > 1 ? cop(Math.round(p.precio / p.bolsas)) + ' c/u<br>' : '') + 'antes ' + cop(antes) + '</span></div>' +
-      '<span class="s">Ahorra ' + cop(antes - p.precio) + '</span>' +
-      '<ul>' + p.items.map(function (i) { return '<li>' + ico('check') + i + '</li>'; }).join('') + '</ul>' +
-      '<a class="btn full" href="' + buy(p) + '">Pagar ' + cop(p.precio) + ico('arrow') + '</a>' +
-      '<p style="text-align:center;font-size:14px;color:var(--lichen);margin:2px 0 0">' + ico('truck') + ' Envío aparte: $10.000 a $18.000, lo paga al recibir</p></div>';
+    var det = p.bolsas > 1 ? cop(Math.round(p.precio / p.bolsas)) + ' c/u · un solo envío' : 'Antes ' + cop(antes);
+    return '<a class="pl' + (p.badge ? ' big' : '') + '" href="' + buy(p) + '">' +
+      '<span class="pl-l">' + (p.badge ? '<em>' + p.badge + '</em>' : '') + '<b>' + p.bolsas + (p.bolsas > 1 ? ' bolsas' : ' bolsa') + '</b><small>' + det + '</small><small class="sv">Ahorra ' + cop(antes - p.precio) + '</small></span>' +
+      '<span class="pl-r"><strong>' + cop(p.precio) + '</strong><span class="go">Pagar' + ico('arrow') + '</span></span></a>';
   }).join('');
 
   var faq = [
     ['¿Cuándo me llega?', 'Despachamos desde el 15 de enero, en el orden en que se pagaron los pedidos. El tiempo de entrega depende de la transportadora y de su municipio.'],
     ['¿Cuánto cuesta el envío?', 'Hoy solo paga la bolsa. El envío cuesta entre $10.000 y $18.000 según su municipio y lo paga usted al recibir, directo a la transportadora. Si lleva 2 o 3 bolsas, paga un solo envío. Al despachar le enviamos la guía.'],
     ['¿Es seguro pagar aquí?', 'Sí. El pago lo procesa Wompi, la pasarela de pagos de Bancolombia, dentro del checkout de Shopify. Toro Verde no ve los datos de su tarjeta ni de su cuenta. Apenas se aprueba, le llega la confirmación del pedido a su correo.'],
-    ['¿Qué tan grande es la bolsa?', 'Es una bolsa de 250 g que mide 13 × 22 cm, más o menos el largo de una mano. Trae el cebo granulado listo para aplicar.'],
-    ['¿Qué pasa si se acaba el primer lote?', 'El lote es de ' + CONFIG.lote.toLocaleString('es-CO') + ' bolsas. Cuando se vendan, la preventa se cierra y el precio sube.'],
     ['¿Es seguro con mis animales y mis hijos?', 'Es categoría toxicológica IV. Como todo producto para plagas, se guarda lejos de niños y animales y se aplica solo en el suelo, en los caminos de la hormiga.']
   ].map(function (q) { return '<details><summary>' + q[0] + ico('plus') + '</summary><p>' + q[1] + '</p></details>'; }).join('');
 
-  var safe = [
-    'Manténgase fuera del alcance de los niños, personas con discapacidad y animales domésticos.',
-    'Durante la aplicación use guantes, botas de caucho y ropa de manga larga. No coma, beba ni fume mientras lo manipula.',
-    'Aplíquelo solo en el suelo, junto a los caminos de las hormigas. Nunca sobre flores ni copas de árboles en floración, para proteger a las abejas.',
-    'No contamine ríos, quebradas ni canales de riego con el producto o con el lavado de utensilios.',
-    'Guárdelo en su empaque original, cerrado, en lugar fresco, seco y bajo techo, lejos de alimentos, medicinas y agua de consumo.'
-  ].map(function (t) { return '<li>' + ico('check') + '<span>' + t + '</span></li>'; }).join('');
-
-  var colony = '<svg viewBox="0 0 1200 520" role="img" aria-label="Corte de un hormiguero: las obreras cargan el cebo desde el camino hasta la cámara del hongo y la reina"><defs>' +
-    '<path id="t1" d="M140 84 C 260 84 330 84 420 84 C 470 84 480 140 470 200 C 455 280 380 300 330 360"/>' +
-    '<path id="t2" d="M140 84 C 260 84 330 84 420 84 C 470 84 480 140 470 200 C 470 260 600 270 700 260 C 780 252 800 330 820 400"/>' +
-    '<g id="ant"><ellipse cx="-9" cy="0" rx="7" ry="5" fill="#1a0d06"/><ellipse cx="2" cy="0" rx="4" ry="3.4" fill="#1a0d06"/><ellipse cx="10" cy="0" rx="4.6" ry="4" fill="#1a0d06"/><path d="M-4 0l-4 8M-4 0l-4-8M2 0l0 9M2 0l0-9M6 0l5 8M6 0l5-8" stroke="#1a0d06" stroke-width="1.6"/><rect x="12" y="-12" width="9" height="7" rx="2" fill="#c8f31d"/></g></defs>' +
-    '<rect width="1200" height="84" fill="#1f4a2a"/><path d="M430 84 q40-38 80 0z" fill="#6b4529"/><ellipse cx="470" cy="86" rx="12" ry="5" fill="#120c07"/>' +
-    '<text x="40" y="44" class="tl">1. El cebo, al lado del camino</text>' +
-    '<g fill="#c8f31d"><rect x="150" y="70" width="10" height="7" rx="2"/><rect x="172" y="66" width="9" height="7" rx="2"/><rect x="196" y="71" width="10" height="7" rx="2"/><rect x="220" y="67" width="9" height="7" rx="2"/></g>' +
-    '<path d="M470 90 C 480 140 470 200 470 200 C 455 280 380 300 330 360 M470 200 C 470 260 600 270 700 260 C 780 252 800 330 820 400 M700 260 C 820 250 950 240 1010 200" stroke="#1a0f07" stroke-width="22" fill="none" stroke-linecap="round"/>' +
-    '<ellipse cx="300" cy="390" rx="120" ry="62" fill="#1a0f07"/><g class="glow"><ellipse cx="300" cy="396" rx="92" ry="40" fill="#c8f31d" opacity=".22"/></g>' +
-    '<g fill="#d9cfb4" opacity=".9"><circle cx="250" cy="400" r="14"/><circle cx="276" cy="392" r="16"/><circle cx="306" cy="398" r="17"/><circle cx="336" cy="392" r="15"/><circle cx="356" cy="404" r="12"/><circle cx="290" cy="414" r="12"/><circle cx="322" cy="414" r="12"/></g>' +
-    '<text x="190" y="486">Cámara del hongo</text>' +
-    '<ellipse cx="840" cy="430" rx="110" ry="56" fill="#1a0f07"/><g class="glow" style="animation-delay:1.2s"><ellipse cx="840" cy="436" rx="80" ry="34" fill="#c8f31d" opacity=".22"/></g>' +
-    '<g transform="translate(840 436)"><ellipse cx="-22" cy="0" rx="22" ry="13" fill="#3b1f0f"/><ellipse cx="6" cy="0" rx="9" ry="8" fill="#2a160a"/><ellipse cx="22" cy="0" rx="9" ry="8" fill="#2a160a"/></g>' +
-    '<text x="790" y="510">La reina</text>' +
-    '<ellipse cx="1030" cy="190" rx="70" ry="38" fill="#1a0f07"/><text x="950" y="258">Crías</text>' +
-    '<text x="520" y="334" class="tl">2. Lo reparten adentro</text>' +
-    '<use href="#ant"><animateMotion dur="9s" repeatCount="indefinite" rotate="auto"><mpath href="#t1"/></animateMotion></use>' +
-    '<use href="#ant"><animateMotion dur="9s" begin="3s" repeatCount="indefinite" rotate="auto"><mpath href="#t1"/></animateMotion></use>' +
-    '<use href="#ant"><animateMotion dur="11s" begin="1.5s" repeatCount="indefinite" rotate="auto"><mpath href="#t2"/></animateMotion></use>' +
-    '<use href="#ant"><animateMotion dur="11s" begin="6s" repeatCount="indefinite" rotate="auto"><mpath href="#t2"/></animateMotion></use>' +
-    '</svg>';
 
   root.innerHTML = sprite +
   '<div class="tick" aria-hidden="true"><div>' + tick + tick + '</div></div>' +
 
   /* HERO */
-  '<section class="hero" id="inicio"><div class="bg">' + pic('lanzamiento', 'Bolsa de ARRIERXTRA de 250 g sobre un tronco en una finca al atardecer, junto a unos guantes y un pocillo', 1024, 1536, true, '(min-width: 900px) 55vw, 100vw') + '</div>' +
+  '<section class="hero" id="inicio"><div class="bg">' + pic('lanzamiento', 'Bolsa de ARRIERXTRA de 250 g sobre un tronco en una finca al atardecer', 1024, 1536, true, '(min-width: 900px) 55vw, 100vw') + '</div>' +
     '<div class="w"><div>' +
-      '<span class="chip"><i></i>Preventa exclusiva · primer lote</span>' +
-      '<h1>La arriera se lo lleva. La colonia entera cae.</h1>' +
-      '<p class="sub">ARRIERXTRA es un cebo granulado de Toro Verde. Usted lo pone al lado del camino y las mismas hormigas lo cargan hasta la reina.</p>' +
-      '<div class="price"><span class="now">' + cop(base.precio) + '</span><span class="meta"><span style="display:block;font:500 12px var(--m);color:var(--lichen)">Precio normal 1 bolsa</span><s>' + cop(CONFIG.precioNormal) + '</s><span class="off">-' + off + '%</span></span></div>' +
-      '<p style="order:3;width:100%;margin:10px 0 0;font-size:15px;color:var(--lichen)">' + ico('truck') + ' <b style="color:#fff">Envío no incluido:</b> entre $10.000 y $18.000 según su municipio. Lo paga al recibir, a la transportadora.</p>' +
-      cd('El precio de preventa se acaba en') +
-      '<div class="acts"><a class="btn" href="' + buy(base) + '">Pagar hoy ' + cop(base.precio) + ico('arrow') + '</a><a class="btn ghost" href="#lista-vip">Unirse a la lista VIP</a></div>' + payRow(4) +
+      '<span class="chip"><i></i>Preventa · primer lote</span>' +
+      '<h1>Acabe con el hormiguero de arriera.</h1>' +
+      '<p class="sub">Cebo granulado de 250 g. Las hormigas lo cargan hasta la reina.</p>' +
+      '<div class="price"><span class="now">' + cop(base.precio) + '</span><span class="meta"><span style="display:block;font:500 12px var(--m);color:var(--lichen)">Precio normal</span><s>' + cop(CONFIG.precioNormal) + '</s><span class="off">-' + off + '%</span></span></div>' +
+      '<p class="hl">' + ico('truck') + '<span>Despacho desde el <b>15 de enero</b>. Envío de $10.000 a $18.000, lo paga al recibir.</span></p>' +
+      '<div class="acts"><a class="btn" href="' + buy(base) + '">Pagar ' + cop(base.precio) + ico('arrow') + '</a></div>' + payRow(4) +
+      '<ul class="tr">' +
+        '<li>' + ico('lock') + '<span>Paga en el checkout de Shopify con <b>Wompi de Bancolombia</b>. No vemos los datos de su tarjeta.</span></li>' +
+        '<li>' + ico('check') + '<span>Apenas paga, le llega la <b>confirmación del pedido a su correo</b>, con su número de orden.</span></li>' +
+        '<li>' + ico('truck') + '<span>Al despachar le enviamos la <b>guía de la transportadora</b> para que siga su paquete.</span></li>' +
+      '</ul>' +
     '</div></div></section>' +
 
-  /* CONFIANZA */
-  '<section class="trustbar" style="padding:26px 0 6px"><div class="w"><div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:8px">' +
-    [['lock', 'Pago seguro', 'Con Wompi, la pasarela de Bancolombia. Toro Verde no ve los datos de su tarjeta.'],
-     ['check', 'Confirmación al instante', 'Apenas paga, le llega el pedido a su correo.'],
-     ['truck', 'Despacho desde el 15 de enero', 'En el orden en que se pagaron los pedidos. Le enviamos la guía.'],
-     ['card', 'Envío al recibir', 'Entre $10.000 y $18.000 según su municipio, pagado a la transportadora.']
-    ].map(function (t) { return '<div style="display:grid;grid-template-columns:auto 1fr;gap:4px 10px;align-items:start;padding:14px;border-radius:16px;border:1px solid var(--line);background:rgba(255,255,255,.02)">' + ico(t[0]) + '<b style="font-size:15px;line-height:1.25">' + t[1] + '</b><span style="grid-column:2;font-size:13.5px;line-height:1.4;color:var(--lichen)">' + t[2] + '</span></div>'; }).join('') +
-  '</div></div></section>' +
-
   /* VIDEO */
-  '<section class="vid" style="padding:34px 0 8px"><div class="w" style="display:grid;gap:14px;justify-items:center;text-align:center">' +
-    '<h2>Así es la bolsa, de cerca</h2><p class="sub" style="max-width:34ch">Esta es la bolsa que le llega: 250 g de cebo granulado, de 13 × 22 cm.</p>' +
-    '<div style="position:relative;width:min(100%,360px)">' +
+  '<section class="vid"><div class="w" style="display:grid;gap:10px;justify-items:center;text-align:center">' +
+    '<h2>Así es la bolsa</h2>' +
+    '<div style="position:relative;width:min(78%,300px)">' +
     '<video id="axVid" muted loop playsinline preload="metadata" poster="' + IMG + 'ax3-bolsa-poster.webp" style="display:block;width:100%;aspect-ratio:432/768;object-fit:cover;border-radius:24px;border:1px solid var(--line);background:#0b1f14;box-shadow:0 30px 60px -30px rgba(0,0,0,.7)"><source src="' + VID + '" type="video/mp4"></video>' +
     '<button type="button" id="axSnd" aria-label="Activar el sonido del video" style="position:absolute;left:50%;bottom:16px;transform:translateX(-50%);display:flex;align-items:center;gap:8px;min-height:44px;padding:0 18px;border-radius:999px;border:0;background:var(--lime);color:#06140c;font:800 15px Barlow,sans-serif;cursor:pointer;box-shadow:0 10px 24px -8px rgba(0,0,0,.6)"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H2v6h4l5 4V5z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M19 5a10 10 0 0 1 0 14"/></svg><span>Toque para escuchar</span></button>' +
     '</div>' +
@@ -177,33 +154,15 @@
 
   /* OFERTA */
   '<section class="offer" id="comprar"><div class="w">' +
-    '<div class="head"><h2>Escoja cuántas bolsas</h2><p class="sub">Entre más lleva, menos paga por bolsa y paga un solo envío. Precio de preventa solo para el primer lote; desde el 15 de enero la bolsa vuelve a ' + cop(CONFIG.precioNormal) + '.</p></div>' +
-    '<figure class="photo clip" style="max-width:1040px;margin:0 auto 18px;aspect-ratio:16/9">' + pic('mano', 'Mano de un campesino sosteniendo la bolsa de ARRIERXTRA de 13 × 22 cm', 1536, 1024, false, '(min-width: 1040px) 1040px, 100vw') + '<figcaption>Tamaño real: 250 g · 13 × 22 cm</figcaption></figure>' +
-    '<div class="plans" data-r>' + plans + '</div>' +
-    '<div style="display:flex;justify-content:center;margin:4px 0 18px">' + payRow() + '</div>' +
-      '<div class="terms">' +
-      '<div>' + ico('card') + '<span><b>Pago anticipado.</b> En línea con Wompi: Nequi, Bancolombia, PSE o tarjeta. La bolsa no se paga contra entrega.</span></div>' +
-      '<div>' + ico('truck') + '<span><b>Envío al recibir.</b> Entre $10.000 y $18.000 según su municipio. Lo paga a la transportadora cuando le llega.</span></div>' +
-      '<div>' + ico('lock') + '<span><b>Primer lote de ' + CONFIG.lote.toLocaleString('es-CO') + ' bolsas.</b> Cuando se acaben, se cierra la preventa.</span></div>' +
-    '</div></div></section>' +
-
-  /* MECANISMO */
-  '<section class="mech" id="como-funciona"><div class="w">' +
-    '<div class="stack rev"><figure class="photo clip">' + pic('cargan', 'Hormigas arrieras cargando el cebo granulado hacia la boca del hormiguero', 1536, 1024) + '</figure>' +
-    '<div data-r><h2>Ellas mismas lo llevan hasta la reina</h2><p class="sub" style="margin-top:14px">El granulado tiene un atrayente que la arriera recoge como si fuera comida. Actúa despacio a propósito: la obrera no da la alarma, lo mete al nido y lo reparte entre las demás.</p></div></div>' +
-    '<div class="colony">' + colony + '</div>' +
-    '<div class="rail" data-r>' +
-      '<div class="step spot"><span class="n">Paso 1</span><b>La obrera lo encuentra</b><span>Lo huele al lado de su camino y lo recoge.</span></div>' +
-      '<div class="step spot"><span class="n">Paso 2</span><b>Lo mete al nido</b><span>Como actúa despacio, entra completo.</span></div>' +
-      '<div class="step spot"><span class="n">Paso 3</span><b>Lo comparte</b><span>Pasa de hormiga en hormiga y llega al hongo.</span></div>' +
-      '<div class="step spot"><span class="n">Paso 4</span><b>Cae la colonia</b><span>Sin hongo y sin reina, el nido deja de sacar obreras.</span></div>' +
-    '</div><p class="hint">' + ico('swipe') + 'Deslice para ver los 4 pasos</p></div></section>' +
+    '<h2 style="text-align:center">Lleve más, pague menos</h2>' +
+    '<div class="pls">' + plans + '</div>' +
+    '<p class="note">' + ico('lock') + '<span>Pago seguro con Wompi (Bancolombia). El envío se paga aparte, al recibir. Primer lote de ' + CONFIG.lote.toLocaleString('es-CO') + ' bolsas.</span></p>' +
+  '</div></section>' +
 
   /* LISTA VIP */
-  '<section class="vip-s" id="lista-vip"><div class="w stack">' +
-    '<figure class="photo clip">' + pic('campesina', 'Campesina colombiana en su cultivo de naranjos con una bolsa de ARRIERXTRA en la mano', 1024, 1536) + '</figure>' +
-    '<div><span class="chip"><i></i>Lista VIP · gratis</span><h2 style="margin-top:14px">¿Todavía no quiere pagar? Aparte su cupo VIP.</h2>' +
-    '<p class="sub" style="margin-top:12px">Déjenos su nombre y su WhatsApp. El 15 de enero le escribimos primero, con la bolsa a ' + cop(CONFIG.precioVip) + ' en vez de ' + cop(CONFIG.precioNormal) + ', mientras queden bolsas del lote.</p>' +
+  '<section class="vip2" id="lista-vip"><div class="w">' +
+    '<h2>¿No quiere pagar todavía?</h2>' +
+    '<p class="sub">Aparte su cupo gratis en la lista VIP. El 15 de enero le ofrecemos la bolsa a ' + cop(CONFIG.precioVip) + ' en vez de ' + cop(CONFIG.precioNormal) + '. Hoy no paga nada.</p>' +
     '<form class="vipf" id="vipForm" novalidate>' +
       '<label>Nombre completo<input name="nombre" autocomplete="name" placeholder="Ej. Carlos Gómez" required></label>' +
       '<label>WhatsApp<input name="whatsapp" type="tel" inputmode="numeric" autocomplete="tel" placeholder="Ej. 300 123 4567" required></label>' +
@@ -214,13 +173,11 @@
       '<div class="done" aria-live="polite"><span class="ok">' + ico('check') + '</span><h3 class="doneT">Su cupo está casi listo</h3>' +
         '<p class="sub doneP"></p><a class="btn full grpBtn wagrp" target="_blank" rel="noopener" hidden>' + ico('wa') + 'Unirme al grupo VIP de WhatsApp</a>' +
         '<a class="waBtn" hidden></a></div>' +
-    '</form></div></div></section>' +
+    '</form>' +
+  '</div></section>' +
 
   /* FAQ */
-  '<section class="faq" id="preguntas"><div class="w faqg"><div><h2>Preguntas frecuentes</h2></div><div>' + faq + '</div></div></section>' +
-
-  /* SEGURIDAD */
-  '<section class="safe" id="precauciones"><div class="w"><h2>Uso responsable</h2><span class="bandg">Categoría toxicológica IV · Precaución</span><ul>' + safe + '</ul></div></section>' +
+  '<section class="faq" id="preguntas"><div class="w"><h2>Preguntas</h2>' + faq + '<p class="legal">Categoría toxicológica IV. Lea la etiqueta antes de usar. Manténgase fuera del alcance de niños y animales. Aplique solo en el suelo.</p></div></section>' +
 
   '<div class="sticky" id="axSticky"><div><s>' + cop(CONFIG.precioNormal) + '</s><b>' + cop(base.precio) + '</b><small style="display:block;font:500 11px var(--m);color:var(--lichen);margin-top:3px">+ envío al recibir</small></div><a class="btn axPay" href="' + buy(base) + '"><span style="display:flex;align-items:center;gap:8px"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>Pagar ahora</span><small style="display:block;font:600 normal 11.5px Barlow,sans-serif;white-space:nowrap;opacity:.85;margin-top:3px;letter-spacing:0">Nequi · PSE · Tarjeta</small></a></div>';
 
@@ -235,7 +192,7 @@
     });
   }
   if (axv && 'IntersectionObserver' in window) {
-    new IntersectionObserver(function (en) { en.forEach(function (x) { if (x.isIntersecting) { var pr = axv.play(); if (pr && pr.catch) pr.catch(function () {}); } else axv.pause(); }); }, { threshold: 0.35 }).observe(axv);
+    new IntersectionObserver(function (en) { en.forEach(function (x) { if (x.isIntersecting) { var pr = axv.play(); if (pr && pr.catch) pr.catch(function () {}); } else { axv.pause(); if (!axv.muted) { axv.muted = true; if (snd) { snd.querySelector('span').textContent = 'Toque para escuchar'; snd.setAttribute('aria-label', 'Activar el sonido del video'); } } } }); }, { threshold: 0.35 }).observe(axv);
   }
 
   /* cuenta regresiva */
