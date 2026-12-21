@@ -29,7 +29,7 @@
       '@media (prefers-reduced-motion:reduce){.ax .sticky .axPay{animation:none}}' +
       '.ax section{padding-top:30px;padding-bottom:30px}' +
       '.ax .hero{padding:0 0 4px}.ax .hero .bg{height:min(40svh,380px)}.ax .hero .w{margin-top:-48px}' +
-      '.ax .hero h1{font-size:clamp(36px,9.6vw,76px);margin:10px 0 8px;line-height:.95}.ax .hero .sub{order:0;margin:0 0 12px;font-size:16px}' +
+      '.ax .hero h1{font-size:clamp(42px,11.5vw,84px);margin:6px 0 10px;line-height:.92}.ax .hero .sub{order:0;margin:0 0 12px;font-size:16px}' +
       '.ax .price{margin-bottom:8px}.ax .price .now{font-size:clamp(56px,14vw,88px)}' +
       '.ax .hl{order:3;width:100%;display:flex;gap:8px;align-items:flex-start;margin:4px 0 14px;font-size:15px;line-height:1.35;color:var(--lichen)}.ax .hl b{color:#fff}.ax .hl .ico{flex:none;color:var(--lime);width:20px;height:20px;margin-top:1px}' +
       '.ax h2{font-size:clamp(30px,7.4vw,54px);margin:0 0 14px}' +
@@ -46,7 +46,7 @@
       '.ax .hero .cd{order:3;margin:6px 0 10px;gap:6px}.ax .hero .cd div{padding:7px 4px 5px}.ax .hero .cd b{font-size:clamp(22px,6vw,30px)}.ax .hero .cd .lb{font-size:13px;margin:0}' +
       '.ax .chip.pre{background:var(--lime);color:#06140c;border-color:var(--lime);font-size:15px;padding:8px 14px}.ax .chip.pre i{background:#06140c}' +
       '.ax .prl{order:3;margin:2px 0 4px;font:800 15px Barlow,sans-serif;color:var(--lime)}' +
-      '.ax .hit{order:0;display:flex;flex-wrap:wrap;gap:6px;margin:-4px 0 14px}.ax .hit span{display:inline-flex;align-items:center;gap:5px;padding:6px 11px;border-radius:10px;background:rgba(200,243,29,.12);border:1px solid rgba(200,243,29,.35);font-weight:800;font-size:14.5px;color:var(--bone)}.ax .hit .ico{width:16px;height:16px;color:var(--lime)}' +
+      '.ax .hit{order:0;display:flex;flex-wrap:wrap;gap:6px;margin:-4px 0 10px}.ax .hit span{display:inline-flex;align-items:center;gap:5px;padding:6px 11px;border-radius:10px;background:rgba(200,243,29,.12);border:1px solid rgba(200,243,29,.35);font-weight:800;font-size:14.5px;color:var(--bone)}.ax .hit .ico{width:16px;height:16px;color:var(--lime)}' +
       '.ax .vipl{text-align:center;font-size:14.5px;color:var(--lichen);text-decoration:none;padding:4px 0}.ax .vipl b{color:var(--lime);text-decoration:underline;text-underline-offset:3px}' +
       '.ax button.pl{width:100%;font:inherit;text-align:left;cursor:pointer;appearance:none}' +
       '.ax .pl .rd{flex:none;width:22px;height:22px;border-radius:50%;border:2px solid var(--lichen);margin-right:2px}.ax .pl.on{border-color:var(--lime);box-shadow:0 0 0 2px var(--lime) inset}.ax .pl.on .rd{border-color:var(--lime);background:radial-gradient(circle,var(--lime) 0 45%,transparent 50%)}' +
@@ -54,6 +54,15 @@
       '.ax .stp{display:flex;align-items:center;border:1.5px solid var(--line);border-radius:12px;overflow:hidden;flex:none}.ax .stp button{width:44px;height:44px;border:0;background:var(--moss);color:var(--bone);font:700 22px Barlow,sans-serif;cursor:pointer}.ax .stp output{min-width:40px;text-align:center;font:800 18px Barlow,sans-serif}' +
       '.ax .sum{max-width:620px;margin:14px auto 0;padding:14px;border-radius:18px;background:var(--moss);border:1.5px solid var(--lime);display:grid;gap:12px}.ax .sum>div{display:grid;gap:2px}.ax .sum small{font-size:13.5px;color:var(--lichen)}.ax .sum b{font:900 italic 40px/1 var(--d);color:var(--lime)}' +
       '.ax .ok-t{margin:8px 0 0;font-size:12px;line-height:1.4;color:var(--lichen);text-align:center}' +
+      '.ax .dif .w{max-width:720px}.ax .vs{display:grid;gap:10px}@media(min-width:700px){.ax .vs{grid-template-columns:1fr 1fr}}' +
+      '.ax .vs>div{padding:16px;border-radius:18px}.ax .vs b{display:block;font:900 italic 24px/1.05 var(--d);margin-bottom:10px}.ax .vs ul{list-style:none;margin:0;padding:0;display:grid;gap:8px;font-size:15px;line-height:1.35}' +
+      '.ax .vs-a{background:rgba(255,59,48,.07);border:1px solid rgba(255,59,48,.35);color:var(--lichen)}.ax .vs-a b{color:#ff9a90}.ax .vs-a li{padding-left:22px;position:relative}.ax .vs-a li:before{content:"✕";position:absolute;left:0;color:#ff6b61;font-weight:800}' +
+      '.ax .vs-b{background:linear-gradient(160deg,#1c3d12,var(--moss) 70%);border:1.5px solid var(--lime)}.ax .vs-b b{color:var(--lime)}.ax .vs-b li{display:flex;gap:8px}.ax .vs-b .ico{flex:none;width:18px;height:18px;color:var(--lime);margin-top:2px}' +
+      '.ax .use{margin-top:12px;padding:14px 16px;border-radius:16px;border:1px dashed var(--line);font-size:15px;line-height:1.4;color:var(--lichen)}.ax .use b{color:var(--bone)}.ax .rinde{margin:10px 0 0;font-size:13.5px;color:var(--lichen)}' +
+      '.ax .rnd{margin-top:12px;padding:16px;border-radius:18px;background:var(--moss);border:1px solid var(--line)}.ax .rnd>b{display:block;font:900 italic 22px/1.1 var(--d);color:var(--bone)}.ax .rnd p{margin:8px 0 0;font-size:15px;line-height:1.4;color:var(--lichen)}.ax .rnd p b{color:var(--lime)}' +
+      '.ax .rnd-g{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:10px}.ax .rnd-g span{display:grid;justify-items:center;text-align:center;gap:2px;padding:10px 4px;border-radius:12px;background:rgba(255,255,255,.03);border:1px solid var(--line);font-size:12.5px;font-weight:700;line-height:1.2}.ax .rnd-g strong{font:900 italic 34px/1 var(--d);color:var(--lime)}.ax .rnd-g small{font-weight:500;color:var(--lichen);font-size:11.5px}' +
+      '.ax .rnd1{order:0;margin:0 0 12px;padding:8px 12px;border-left:3px solid var(--lime);background:rgba(200,243,29,.08);font:700 16px Barlow,sans-serif;color:var(--bone)}.ax .rnd1 b{color:var(--lime)}' +
+      '.ax .pain{order:0;margin:12px 0 0;font:600 italic 17px/1.35 Barlow,sans-serif;color:#ffb4ad;text-shadow:0 2px 12px rgba(0,0,0,.6)}' +
       '.ax .faq .w{max-width:720px}.ax .faq details p{font-size:15px}.ax .legal{margin:18px 0 0;font-size:12.5px;line-height:1.45;color:var(--lichen);opacity:.85}';
     document.head.appendChild(st);
     function esSello(e) { var t = (e.textContent || '').replace(/\s+/g, ' ').trim(); return t.length < 40 && /instant/i.test(t) && /(built|made|hecho|creado|powered)/i.test(t); }
@@ -154,9 +163,11 @@
   '<section class="hero" id="inicio"><div class="bg">' + pic('lanzamiento', 'Bolsa de ARRIERXTRA de 250 g sobre un tronco en una finca al atardecer', 1024, 1536, true, '(min-width: 900px) 55vw, 100vw') + '</div>' +
     '<div class="w"><div>' +
       '<span class="chip pre"><i></i>Prelanzamiento · primer lote</span>' +
-      '<h1>Acabe con el hormiguero de arriera.</h1>' +
-      '<p class="sub">Cebo granulado de 250 g. Las mismas hormigas lo cargan adentro y cae toda la colonia:</p>' +
-      '<div class="hit"><span>' + ico('check') + 'El hongo</span><span>' + ico('check') + 'La reina</span><span>' + ico('check') + 'Las crías</span></div>' +
+      '<p class="pain">Le echó veneno, mató las de afuera… y a la semana el camino volvió a salir.</p>' +
+      '<h1>Ellas mismas acaban su colonia.</h1>' +
+      '<p class="sub">ARRIERXTRA huele a naranja. La arriera lo carga como comida, lo mete al nido y se lo pasan de boca en boca hasta llegar a:</p>' +
+            '<div class="hit"><span>' + ico('check') + 'Las obreras</span><span>' + ico('check') + 'La reina</span><span>' + ico('check') + 'El hongo</span></div>' +
+      '<p class="rnd1">1 bolsa rinde para <b>6 m² de hormiguero</b></p>' +
       '<p class="prl">Precio de prelanzamiento</p>' +
       '<div class="price"><span class="now">' + cop(base.precio) + '</span><span class="meta"><span style="display:block;font:500 12px var(--m);color:var(--lichen)">Precio normal</span><s>' + cop(CONFIG.precioNormal) + '</s><span class="off">-' + off + '%</span></span></div>' +
       cd('Faltan para el lanzamiento') +
@@ -168,6 +179,22 @@
         '<li>' + ico('truck') + '<span>Al despachar le enviamos la <b>guía de la transportadora</b> para que siga su paquete.</span></li>' +
       '</ul>' +
     '</div></div></section>' +
+
+  /* DIFERENCIA */
+  '<section class="dif" id="diferencia"><div class="w">' +
+    '<h2>Por qué esta vez la colonia sí cae</h2>' +
+    '<div class="vs">' +
+      '<div class="vs-a"><b>Veneno rápido o polvo</b><ul>' +
+        '<li>Mata solo las hormigas que toca afuera.</li>' +
+        '<li>La reina sigue adentro, poniendo.</li>' +
+        '<li>A las semanas, el camino vuelve a salir.</li></ul></div>' +
+      '<div class="vs-b"><b>ARRIERXTRA</b><ul>' +
+        '<li>' + ico('check') + '<span>Tiene olor a naranja y azúcar: la obrera lo recoge como comida.</span></li>' +
+        '<li>' + ico('check') + '<span>Actúa lento a propósito: entra al nido sin que la colonia se alarme.</span></li>' +
+        '<li>' + ico('check') + '<span>Adentro se lo pasan de boca en boca hasta la reina y el hongo.</span></li></ul></div>' +
+    '</div>' +
+    '<div class="use"><b>Así de fácil:</b> al atardecer, riéguelo al lado del camino, a 20–50 cm de la boca del hormiguero. Sin bomba y sin mezclar. Con guantes y sin meterlo al hueco.</div>' +
+  '</div></section>' +
 
   /* VIDEO */
   '<section class="vid"><div class="w" style="display:grid;gap:10px;justify-items:center;text-align:center">' +
