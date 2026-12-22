@@ -1715,3 +1715,4 @@ Carpeta Flujos / Recompra, 20 flujos, todos con Estado y Bandeja de Entrada ence
 - 22-12 1:43 p. m. Vigilancia: subido 573017149669 (faltaban campos). Reglas OK.
 - 22-12 9:41 a. m.: el servidor amaneció vacío (se borró /tmp). Robot montado de nuevo desde el repo con ARRANCAR.md: Dropi SESION_OK, bucle, vigía y WhatsApp (se reinstaló baileys en /tmp/wa). Garantías: 120 casos, 4 para llamar ya conocidos (Jorge, Eivar, Gilberto, Cesar, casos del 02 al 05-12), nada nuevo real.
 - 22-12 4:19 p. m.: 1 pedido con «Error al subir» corregido y subido a Lucid Sales (573215273934). Sin fichas con duda.
+- 22-12 5:23 p. m. CAS: 34 casos (escalar 16, espera 8, devolución 4, oficina 3, evidencia 1, entregado 1, otro 1); 18 mensajes al CAS; 0 clientes avisados.
