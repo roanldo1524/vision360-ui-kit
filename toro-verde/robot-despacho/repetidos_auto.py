@@ -5,6 +5,9 @@
 #   · valor distinto → se mira el ÚLTIMO resumen que aceptó en Lucid (campo 880500): queda el que coincide con ese valor y se cancela el otro.
 #     Si ninguno coincide, no se toca (revisión humana).
 # Cancela con cancelar_repetidos.js (etiqueta 44411 «CAN/PEDIDO REPETIDO»). Uso: python3 -I repetidos_auto.py [--enviar]
+import sys as _s
+# APAGADO 21-12 por Ronald: cancelaba la orden NUEVA que Dropi crea al editar un pedido («Esta orden reemplaza a la orden X»). No cancelar nada hasta tener la regla nueva.
+print('REPETIDOS_AUTO APAGADO'); _s.exit(0)
 import json, os, re, sys, subprocess, datetime, urllib.request
 ENVIAR = '--enviar' in sys.argv
 K = (open('/tmp/robot/lucidbot.key').read().strip() if os.path.exists('/tmp/robot/lucidbot.key') else 'x') or 'x'

@@ -62,7 +62,9 @@ python3 -I robot/aclarar.py
 ( python3 -I robot/pedir_anticipo.py > /tmp/dropi/anticipo.log 2>&1 & )
 # Ronald 3-12: repetidos del mismo celular se cancelan solos (queda el que coincide con el último resumen aceptado) y, si el flete es
 # demasiado alto, se le pide al cliente un abono de $10.000 (nosotros asumimos el resto del envío).
-python3 -I robot/repetidos_auto.py --enviar 2>/dev/null | grep -E '^(REPETIDO|REPETIDOS_AUTO)' | tee -a /tmp/dropi/repetidos_auto.log
+# APAGADO 21-12 (Ronald): cancelaba la orden NUEVA cuando Dropi reemplaza un pedido editado. NO reactivar sin la regla de «reemplaza a la orden».
+python3 -I robot/nombre_auto.py 2>/dev/null | grep -E "^(OK|FALLO|NOMBRE_)" | tee -a /tmp/dropi/nombre_auto.log  # Ronald 21-12: pedidos sin nombre no generan guía
+# python3 -I robot/repetidos_auto.py --enviar 2>/dev/null | grep -E '^(REPETIDO|REPETIDOS_AUTO)' | tee -a /tmp/dropi/repetidos_auto.log
 ( python3 -I robot/flete_abono.py --enviar >> /tmp/dropi/flete_abono.log 2>&1 & )  # foto + audio de anticipo APARTE: no frena la confirmación (Ronald 23-11)
 # Ronald 23-11: novedades de Dropi → fichas para que Claude las solucione (solucionar_nov.js). Si el cliente no ha respondido, se le pregunta una vez.
 # Ronald 23-11 (tarde): «novedades y todo eso lo resuelve el bot, no es tu función en este chat». Apagado.

@@ -27,7 +27,7 @@ def parse(res):
 NO = re.compile(r'\b(no tengo (ahora|plata|dinero)|ya no (lo )?(quiero|necesito)|cancel(a|e|ar|en) (el|mi) pedido|no lo (quiero|voy a recibir)|anul(a|e|ar)|no me lo (manden|envien|envíen)|mejor no|despu[eé]s le (escribo|aviso)|no estoy interesad)', re.I)
 # Solo cuenta lo que confirma el CLIENTE (nunca el aviso de Lucid «Tu pedido se ha subido», que en landing sale antes de que confirme)
 SI = re.compile(r'(gracias por confirmar tu pedido|procederemos a gestionar y subir tu pedido)', re.I)
-SI_CLIENTE = re.compile(r'^Usuario \([^)]*\):\s*(confirmar pedido|s[ií]\b|si,? es correcto|es correcto|correct[oa]s?|est[aá]n\.? correct[oa]s|confirmo|listo|ok\b|dale|de una|m[aá]nd(e|al)o)', re.I | re.M)
+SI_CLIENTE = re.compile(r'^Usuario \([^)]*\):\s*(confirmar pedido|(h?asta el momento )?(son|est[aá]n) correct[oa]s|s[ií]\b|si,? es correcto|es correcto|correct[oa]s?|est[aá]n\.? correct[oa]s|confirmo|listo|ok\b|dale|de una|m[aá]nd(e|al)o)', re.I | re.M)
 
 
 # Ronald 21-11 (no negociable): transportadora que pide el cliente, pedidos de Shopify y carritos recuperados.

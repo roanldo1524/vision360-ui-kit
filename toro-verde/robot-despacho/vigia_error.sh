@@ -24,6 +24,8 @@ P
       (cd /tmp/dropi && timeout 300 node hoy.js >/dev/null 2>&1; cp -f /tmp/dropi/hoy.json /tmp/dropi/hoy10.json 2>/dev/null)
       (cd "$S" && HORAS_ERR=72 flock -n /tmp/dropi/revisar.lock timeout 1200 bash revisar.sh 2>&1 | grep -vE '^RES ' >> /tmp/robot/vigia_error.log)
     fi
+    # Ronald 21-12 «no quiero más estos errores»: cada 10 min, pedidos sin guía con nombre vacío se llenan con el nombre de Lucid
+    (cd /tmp/dropi && DIAS=4 SALIDA=/tmp/dropi/hoy_nom.json timeout 300 node hoy.js >/dev/null 2>&1) && (cd "$S" && HOY=/tmp/dropi/hoy_nom.json timeout 900 python3 -I robot/nombre_auto.py 2>&1 | grep -E '^(OK|FALLO|NOMBRE_)' | sed "s/^/$(date -u +%FT%T) /" >> /tmp/dropi/nombre_auto.log)
   fi
   sleep 600
 done

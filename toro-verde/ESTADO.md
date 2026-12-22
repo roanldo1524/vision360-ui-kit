@@ -1683,3 +1683,32 @@ Carpeta Flujos / Recompra, 20 flujos, todos con Estado y Bandeja de Entrada ence
 
 - 20-12 5:23 p. m. CAS: 18 casos (oficina 4, espera 4, ya cerrados 6, devolución 2, entregado 1, otro 1); 4 mensajes al CAS (incluye respuesta a Coordinadora del pedido 100001269 pidiendo nueva fecha); 0 clientes avisados (chats cerrados).
 - 22-12 9:43 a. m. Vigilancia: subido 573235372230 (semilla como producto 2). Reglas OK.
+
+- 20-12 6:19 p. m.: 2 pedidos con «Error al subir» corregidos y subidos a Lucid Sales (573175238251 y 573234193729). Sin fichas con duda.
+
+- 20-12 8 p. m. MEDICIÓN: entraron 67, robot confirmó 45 (67 %), persona 0, sin confirmar 22, cancelados 0. Entrega resueltos: S50 robot 93 % / persona 93 %; S51 robot 99 % / persona 97 %. Frenos que luego aprobó una persona: «otro» 34, sin «confirmar» en chat 16, flete 9, forma de pago 9, recibe poco 8.
+
+- 20-12 9 p. m. REPORTE NOCHE (no salió por WhatsApp: sesión desvinculada): ventas chat 68 ($12,0 M), a Dropi 68 ($12,4 M), confirmados 71 (robot 64 de 68 = 94 %, equipo 7), novedades abiertas 3, REVISAR HUMANO 20 de 27 pendientes.
+
+- 20-12 9:43 p. m. DEVOLUCIONES: 2 injustificadas válidas (Inter, sin intento ni novedad): Tesalia 99589590 guía 240067648891 $34.145 (plazo 24-12) y Buenos Aires 99220110 guía 240067350187 $18.915 (plazo 23-12) = $53.060. Sabanalarga 99785068 descartada (oficina, cliente no reclamó). Ticket NO creado: el chat de soporte de Dropi no abre; Karen debe crearlo a mano.
+
+- 21-12 QUEJAS: 82 puestas y 18 fallas (la mayoría «no hace falta»: caso ya cerrado o sin caso). En lo registrado del log: Envía 26 nuevas + 1 seguimiento, Interrapidísimo 7 nuevas + 2 seguimientos, Coordinadora 1. De 486 guías reclamadas antes, 396 ya no están quietas.
+
+- 21-12 REUNIÓN (lunes): cuello de botella = 174 paquetes en «RECLAME EN OFICINA» (~$29 M en riesgo). Compromisos: Karen oficina 174→<80 (23-12), Karen ticket devoluciones Tesalia+Buenos Aires (23-12), Ronald WhatsApp + regla oficina (22-12). Acta: datos/reuniones/semana-2026-12-21.md
+
+- 21-12 8:19 a. m.: 1 pedido con «Error al subir» corregido y subido a Lucid Sales (573132977108). Sin fichas con duda.
+
+- 21-12 URGENTE: APAGADA la cancelación automática de «repetidos» (robot.sh línea comentada + repetidos_auto.py sale sin hacer nada). Error: cancelaba la orden NUEVA que Dropi crea al editar un pedido («reemplaza a la orden X») y dejaba la vieja que ya no existe. Regla: NUNCA cancelar como repetido. Revisión de las 22 cancelaciones: 6 ventas perdidas sin pedido vivo (Diego Palacios 3112904497 $169.000, Alexander Medina 3014226124 $99.000, Patricia 3014925609 $99.000, Ismael Villegas 3005358789 $99.000, Brayan de España 3115428427 $269.000, Iván Aristizabal 3164537302 $269.000). Dropi no deja reactivar canceladas; reenvío por Lucid Sales solo «actualiza», no crea pedido nuevo. Falta decisión de Ronald para recrearlos.
+
+- 21-12 11 a. m.: con permiso de Ronald («suba esos») se recrearon en Dropi los 4 pedidos que el robot canceló por error: Diego Palacios 101890088 ($169.000, Envía), Alexander Medina 101890118 ($99.000, Envía), Ismael Villegas 101890138 ($99.000, Envía oficina), Iván Aristizabal 101890230 ($269.000, Inter). Quedan en PENDIENTE CONFIRMACION para que el robot los confirme con su chat. Patricia y Brayan (06-12) no se recrearon.
+
+- 21-12: 13 pedidos confirmados no generaban guía (Inter/Envía: «NombreDestinatario obligatorio»): Lucid Sales los subió con el nombre vacío. Corregidos con nombre/apellido del resumen de Lucid (sin tildes). Nuevo nombre_auto.py en cada vuelta de robot.sh lo arregla solo.
+- 21-12: Ronald «no quiero más estos errores»: el vigía (vigia_error.sh) ahora revisa cada 10 min, de 5 a. m. a 9 p. m., los pedidos sin guía con nombre vacío y los corrige solo.
+- 21-12 Tecnología: innovación 1/3 de la semana = corrector automático de pedidos sin nombre ($3,27 M destrabados). Ver datos/innovaciones.md.
+- 21-12 4:19 p. m.: Mariana Quintero (317 571 5744, San Calixto) corregida: departamento Norte de Santander (alias agregado a fix2.py) y subida. A revisión humana: Gustavo Grijalba (319 573 1777, Inter Ibagué) y Fernando Cubillos (312 372 2234, Inter Barbosa): pedidos creados el 21-12 con resúmenes viejos; su «Sí» fue a un mensaje de remarketing.
+- 21-12 5:23 p. m. CAS: 59 casos (escalar 41, ya cerrados 12, oficina 2, espera 1, devolución 1, entregado 1, otro 1); 20 mensajes al CAS; 0 clientes avisados. Coordinadora 100001269 sin fecha nueva todavía (ya se le pidió el 20-12).
+- 21-12 8 p. m. MEDICIÓN: entraron 87, robot 35 (40 %), persona 37, sin confirmar 6, cancelados 9. Entrega resueltos S50 robot 92 % / persona 91 %; S51 robot 99 % / persona 96 %. Frenos que luego aprobó una persona: otro 36, sin «confirmar» 17, flete 10, forma de pago 10, recibe poco 10.
+- 21-12 9 p. m. REPORTE NOCHE (no salió por WhatsApp: sesión desvinculada): ventas chat 63 ($11,7 M), a Dropi 88 ($15,4 M), cancelados 9 (10 %), confirmados 99 (robot 40 de 88 = 45 %, equipo 59), novedades abiertas 2, 82 quejas CAS, REVISAR HUMANO 6 de 7.
+- 21-12 9:43 p. m. DEVOLUCIONES: mismos 2 casos válidos (Tesalia 99589590 $34.145, plazo 24-12; Buenos Aires 99220110 $18.915, plazo 23-12); Sabanalarga descartada. Ticket NO creado: el chat de soporte de Dropi sigue sin abrir. Karen debe crearlo a mano ANTES DEL 23-12.
+- 22-12 QUEJAS: 37 puestas, 7 fallas (casos ya cerrados o sin caso). De las guías reclamadas antes, ver resumen en la app.
+- 22-12 5:49 a. m.: Evangelista Huila (321 339 3867, Inter Silvia) confirmado tras revisar ficha. decidir.py ahora reconoce «(hasta el momento) son correctos» como sí.

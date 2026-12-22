@@ -11,12 +11,13 @@
  "Confirmador de pedidos": {
   "area": "Robot de confirmación",
   "voz": "glassy",
-  "nuevo": "17-12: entraron 86; robot 35 (40 %), persona 34. Confirmó también 5 dudas revisadas a mano.",
-  "mejoro": "Entrega robot sigue sobre persona: S49 91 % vs 87 %. Errores al subir se destraban en 10 min (vigilante).",
-  "problema": "El servidor se reinicia cada ~30 min y corta las vueltas del robot a la mitad: hoy confirmó menos.",
-  "solucion": "Cada despertada relanza el robot; la solución de fondo es un servidor propio siempre prendido (decisión de Ronald).",
+  "nuevo": "Lunes 21-12: entraron 87; robot 35 (40 %), equipo 37, cancelados 9, sin confirmar 6. Corrector de nombres vacíos y cancelación de «repetidos» apagada.",
+  "mejoro": "Entrega semana 51: robot 99 % vs persona 96 % (resueltos); semana 50: 92 % vs 91 %.",
+  "problema": "Con el equipo trabajando el lunes, la persona confirmó más que el robot (37 vs 35); el freno principal sigue siendo «otro» y «recibe poco».",
+  "solucion": "Revisar los motivos «otro» para convertirlos en reglas; regla de oficina pendiente de Ronald.",
   "mejoró": "Entrega del robot: 92-95 % (semanas 47-48). «Error al subir» se destraba solo en cada vuelta.",
-  "solución": "Cuando termine la migración, el robot vuelve a confirmar lo nuevo; medir aparte los pedidos migrados."
+  "solución": "Cuando termine la migración, el robot vuelve a confirmar lo nuevo; medir aparte los pedidos migrados.",
+  "fecha": "2026-12-21"
  },
  "Gestor de tickets y CAS": {
   "area": "Logística y CAS",
@@ -47,11 +48,11 @@
  "Líder de Tecnología": {
   "area": "Tecnología e innovación",
   "voz": "glassy",
-  "nuevo": "16-12: el robot entiende que «4 litros» es 1 galón. 9 de 11 galones frenados se confirmaron solos el día del stock (unos $2,4 M).",
-  "mejoro": "Menos pedidos de galón en revisión humana; la comparación ahora es por litros totales.",
-  "problema": "Quedan pedidos frenados por dirección incompleta, pedidos de la página sin «sí» y posibles pedidos dobles.",
-  "solucion": "Ya les llegó el mensaje de aclarar; cuando el cliente responde, se confirman solos.",
-  "fecha": "2026-12-07",
+  "nuevo": "Corrector automático de pedidos sin nombre (cada 10 min): 14 pedidos ($3,27 M) destrabados para generar guía.",
+  "mejoro": "Pedidos trancados por «NombreDestinatario» bajaron de 14 a 0; cancelaciones erróneas de «repetidos» = 0 (función apagada).",
+  "problema": "Lucid Sales sube algunos pedidos a Dropi con el nombre vacío; servidor se reinicia y WhatsApp sigue desvinculado.",
+  "solucion": "Corrector automático sin IA; reportar la falla a Lucid con ejemplos 101888963 y 101880734; servidor propio (VPS).",
+  "fecha": "2026-12-21",
   "mejoró": "Pedidos con doble error: de 2 horas de espera a la misma vuelta (probado con 1368042716389540).",
   "solución": "Esos los sube Karen a mano; se buscará el nombre que acepta Lucid Sales."
  },
