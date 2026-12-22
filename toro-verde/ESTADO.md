@@ -1712,3 +1712,4 @@ Carpeta Flujos / Recompra, 20 flujos, todos con Estado y Bandeja de Entrada ence
 - 21-12 9:43 p. m. DEVOLUCIONES: mismos 2 casos válidos (Tesalia 99589590 $34.145, plazo 24-12; Buenos Aires 99220110 $18.915, plazo 23-12); Sabanalarga descartada. Ticket NO creado: el chat de soporte de Dropi sigue sin abrir. Karen debe crearlo a mano ANTES DEL 23-12.
 - 22-12 QUEJAS: 37 puestas, 7 fallas (casos ya cerrados o sin caso). De las guías reclamadas antes, ver resumen en la app.
 - 22-12 5:49 a. m.: Evangelista Huila (321 339 3867, Inter Silvia) confirmado tras revisar ficha. decidir.py ahora reconoce «(hasta el momento) son correctos» como sí.
+- 22-12 1:43 p. m. Vigilancia: subido 573017149669 (faltaban campos). Reglas OK.
