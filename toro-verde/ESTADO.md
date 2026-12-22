@@ -1713,3 +1713,4 @@ Carpeta Flujos / Recompra, 20 flujos, todos con Estado y Bandeja de Entrada ence
 - 22-12 QUEJAS: 37 puestas, 7 fallas (casos ya cerrados o sin caso). De las guías reclamadas antes, ver resumen en la app.
 - 22-12 5:49 a. m.: Evangelista Huila (321 339 3867, Inter Silvia) confirmado tras revisar ficha. decidir.py ahora reconoce «(hasta el momento) son correctos» como sí.
 - 22-12 1:43 p. m. Vigilancia: subido 573017149669 (faltaban campos). Reglas OK.
+- 22-12 9:41 a. m.: el servidor amaneció vacío (se borró /tmp). Robot montado de nuevo desde el repo con ARRANCAR.md: Dropi SESION_OK, bucle, vigía y WhatsApp (se reinstaló baileys en /tmp/wa). Garantías: 120 casos, 4 para llamar ya conocidos (Jorge, Eivar, Gilberto, Cesar, casos del 02 al 05-12), nada nuevo real.
