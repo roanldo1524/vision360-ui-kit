@@ -1735,3 +1735,4 @@ Carpeta Flujos / Recompra, 20 flujos, todos con Estado y Bandeja de Entrada ence
 - 23-12 (Ronald): los pedidos de litro agendados se envían desde el **10 de enero** (antes decía 7). Cambiado en robot, hoja y textos del bot.
 - 23-12 (Ronald «como nota y etiqueta»): etiqueta Lucid LITRO AGENDADO 10 ENERO (id 288773). El robot pone esa etiqueta y la nota en Dropi «LITRO AGENDADO 10 ENERO…» a cada pedido de litro que frena. Etiquetado ya Alberto Sarmiento 3108653166.
 - 23-12 Tecnología (Santiago): innovación 2/3 de la semana = litro agotado sin perder ventas (innovaciones.md).
+- 23-12 5:23 p. m. CAS: 16 casos (10 ya cerrados), 2 mensajes al CAS (evidencia 99800485, espera 100195089), 0 clientes avisados (chats cerrados). Nada para Ronald.
