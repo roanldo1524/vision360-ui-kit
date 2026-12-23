@@ -1717,3 +1717,4 @@ Carpeta Flujos / Recompra, 20 flujos, todos con Estado y Bandeja de Entrada ence
 - 22-12 5:43 p. m. Vigilancia: subido 573183814913 (semilla). A mano en Sales: 573142087638 (faltan campos). Reglas OK.
 - 22-12 4:19 p. m.: 1 pedido con «Error al subir» corregido y subido a Lucid Sales (573215273934). Sin fichas con duda.
 - 22-12 5:23 p. m. CAS: 34 casos (escalar 16, espera 8, devolución 4, oficina 3, evidencia 1, entregado 1, otro 1); 18 mensajes al CAS; 0 clientes avisados.
+- 23-12 9:43 a. m. Vigilancia: subido 573208941132 (JSON inválido). A mano en Sales: 573142087638 (faltan campos). Reglas OK.
