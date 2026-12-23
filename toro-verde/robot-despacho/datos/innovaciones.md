@@ -101,3 +101,16 @@
 4. **Prueba**: 13 corregidos a mano con la herramienta; el mismo día el vigía corrigió solo el pedido 101903958 (Octavio Andrés Chaparro). 0 falsos positivos.
 5. **Resultado**: $3,27 M en pedidos destrabados y ya no se trancan más por esto.
 6. **Ese mismo día**: se apagó la cancelación automática de «repetidos» (cancelaba la orden nueva de un pedido editado). Se recrearon 4 ventas perdidas ($636.000) con permiso de Ronald.
+
+## Innovación 23-12 (Santiago): litro agotado sin perder ventas (2/3 de la semana 21-27 dic)
+1. **Dónde se pierde:** se agotó el herbicida de 1 litro, que es la puerta de entrada de la mayoría de clientes nuevos ($99.000). Sin control, el bot seguía vendiendo litro y el robot confirmaba pedidos que no se podían despachar, con riesgo de cancelaciones y clientes molestos. La otra opción era perder esas ventas.
+2. **Causa de raíz:** el stock no estaba conectado con lo que vende el bot (Lucid), lo que confirma el robot (Dropi) ni lo que muestra la tienda (Shopify). Cada uno vendía por su lado.
+3. **Cambio (código, sin IA):**
+   - Shopify: LITRO marcado como agotado en los 3 productos. Galón y poma siguen disponibles.
+   - `litro_espera.py` dentro de `conf_seguro.sh`: los pedidos de 1 o 2 litros no se confirman ni se cancelan. Quedan en REVISAR HUMANO con nota en Dropi y etiqueta en Lucid «LITRO AGENDADO 10 ENERO».
+   - `litro_lucid.py` dentro de `revisar.sh`: si el pedido de litro se queda en Lucid Sales, no se sube a Dropi; queda sin envío.
+   - Todo queda anotado en la hoja «Pedidos litro agendados enero 2027», para enviar desde el 10 de enero.
+   - Bot: regla nueva de Lucid Sales lista para pegar (`lucid-sales/PEGAR-litro-agotado.md`). Ya no ofrece litro, empuja galón y poma, y agenda el litro solo si el cliente insiste.
+4. **Prueba:** datos de prueba (1 L, 2 L, galón, 1 L sin presentación). Frena solo 1 L y 2 L; galón y cebo de hormiga pasan (se ajustó el rango de precio para no confundir el cebo de $109.900). Resumen real de Lucid (Alberto Sarmiento, 1 L) bien leído.
+5. **Resultado esperado:** 0 pedidos de litro despachados sin stock. Las ventas de litro quedan guardadas para enero en lugar de perderse. Cada cliente que llega por litro ve primero el galón ($269.000, 2,7 veces el ticket), lo que sube la conversión a ticket alto. Se medirá cuántos pasan de litro a galón cuando la regla esté pegada en Lucid.
+6. **Para el equipo:** la hoja de enero y la etiqueta LITRO AGENDADO 10 ENERO en Lucid. Para reactivar el litro: `touch /tmp/dropi/LITRO_HAY` y borrar la regla de Lucid Sales.
