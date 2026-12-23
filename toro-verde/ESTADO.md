@@ -1724,3 +1724,4 @@ Carpeta Flujos / Recompra, 20 flujos, todos con Estado y Bandeja de Entrada ence
 - 23-12 QUEJAS: 2 puestas (Envía: 1 nueva Risaralda + 1 seguimiento Medellín); 2 no hacían falta. De 522 guías reclamadas, 450 ya se movieron. Quedan 205 guías quietas, casi todas ya con queja.
 - 23-12 5:49 a. m.: Omar Laurido López (313 781 8826, Santander de Quilichao) a revisión: dirección solo «Vereda La Arrobleda», falta referencia u oficina.
 - 23-12 9:41 a. m. GARANTÍAS: 121 casos, sin casos nuevos reales; 2 para llamar ya conocidos (Eivar, Gilberto).
+- 23-12 1:42 p. m. Vigilancia: las reglas del bot habían vuelto a una versión vieja de 74 (sin 00I de la oferta, sin 00H ni las de cierre); se restauraron las 83. A mano en Sales: 573142087638 (faltan campos).
