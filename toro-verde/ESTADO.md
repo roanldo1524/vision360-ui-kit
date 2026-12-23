@@ -1718,3 +1718,9 @@ Carpeta Flujos / Recompra, 20 flujos, todos con Estado y Bandeja de Entrada ence
 - 22-12 4:19 p. m.: 1 pedido con «Error al subir» corregido y subido a Lucid Sales (573215273934). Sin fichas con duda.
 - 22-12 5:23 p. m. CAS: 34 casos (escalar 16, espera 8, devolución 4, oficina 3, evidencia 1, entregado 1, otro 1); 18 mensajes al CAS; 0 clientes avisados.
 - 23-12 9:43 a. m. Vigilancia: subido 573208941132 (JSON inválido). A mano en Sales: 573142087638 (faltan campos). Reglas OK.
+- 22-12 8 p. m. MEDICIÓN: entraron 68, robot 20 (29 %), persona 30, sin confirmar 13, cancelados 5. Entrega S51 robot 98 % / persona 97 %. 1 error al subir corregido (573192361749).
+- 22-12 9 p. m. REPORTE NOCHE (no salió por WhatsApp: sesión desvinculada): ventas chat 67 ($12,6 M), a Dropi 69 ($13,3 M), cancelados 5 (7 %), confirmados 61 (robot 24 de 69 = 35 %, equipo 37), novedades resueltas 4 / abiertas 4, 37 quejas CAS, REVISAR HUMANO 14 de 16.
+- 22-12 9:43 p. m. DEVOLUCIONES: 3 válidas sin ticket (chat de soporte de Dropi no abre): NUEVA Fresno 101256352 guía 240068680844 $24.795 (el cliente fue a la oficina Inter a reclamar y le dijeron que no estaba; plazo 29-12), Buenos Aires 99220110 $18.915 (vence HOY 23-12), Tesalia 99589590 $34.145 (vence 24-12). Total $77.855. Karen debe crear el ticket a mano.
+- 23-12 QUEJAS: 2 puestas (Envía: 1 nueva Risaralda + 1 seguimiento Medellín); 2 no hacían falta. De 522 guías reclamadas, 450 ya se movieron. Quedan 205 guías quietas, casi todas ya con queja.
+- 23-12 5:49 a. m.: Omar Laurido López (313 781 8826, Santander de Quilichao) a revisión: dirección solo «Vereda La Arrobleda», falta referencia u oficina.
+- 23-12 9:41 a. m. GARANTÍAS: 121 casos, sin casos nuevos reales; 2 para llamar ya conocidos (Eivar, Gilberto).
