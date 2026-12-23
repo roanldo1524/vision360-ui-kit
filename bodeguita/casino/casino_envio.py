@@ -167,6 +167,29 @@ def ultimo_producto(c, por_defecto):
     return por_defecto
 
 
+MARCAS = ('Casino La Bodeguita', 'casino-labodeguita', 'fuente-labodeguita', 'Fuente de los Deseos', 'BONO de $')
+
+
+def ya_recibio(c, dias=3):
+    """True si en el chat hay un mensaje nuestro del casino, la fuente o el bono de los últimos `dias` días.
+    Protege contra repetir envíos aunque se pierda enviados.json (el contenedor se renueva)."""
+    try:
+        m = get(f'/contacts/{c}/messages?limit=60'); m = m.get('data', m)
+        m = m if isinstance(m, str) else json.dumps(m, ensure_ascii=False)
+    except Exception:
+        return True  # si no se puede leer el chat, mejor no enviar
+    lim = datetime.datetime.now() - datetime.timedelta(days=dias, hours=-5)  # hora de Bogotá en el chat
+    for b in re.split(r'\n\n(?=(?:Usuario|Yo) \()', m):
+        if b.startswith('Yo') and any(k in b for k in MARCAS):
+            f = re.match(r'Yo \((\d+)-(\d+)-(\d+) (\d+):(\d+)(am|pm)\)', b)
+            if not f:
+                return True
+            y, mo, d, h, mi, ap = f.groups(); h = int(h) % 12 + (12 if ap == 'pm' else 0)
+            if datetime.datetime(int(y), int(mo), int(d), h, int(mi)) >= lim:
+                return True
+    return False
+
+
 BONO_DIR = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'bono')
 RAW = 'https://raw.githubusercontent.com/roanldo1524/vision360-ui-kit/claude/casino-bodeguita/bodeguita/bono/img/'
 MM = lambda x: '$' + f'{x:,}'.replace(',', '.')
@@ -284,6 +307,8 @@ for i, (c, nom, p) in enumerate(lista[:MAX]):
             if time.time() - float(info.get('last_interaction') or 0) / 1000 < 6 * 3600 or c in compraron:
                 continue
         except Exception:
+            continue
+        if ya_recibio(c):  # ya le llegó el juego en los últimos 3 días (aunque se haya perdido enviados.json)
             continue
     p = ultimo_producto(c, p)  # el premio va sobre el ÚLTIMO producto que preguntó
     modo = MODO if MODO != 'mitad' else ('fuente' if i % 2 == 0 else 'casino')  # prueba A/B: uno y uno
