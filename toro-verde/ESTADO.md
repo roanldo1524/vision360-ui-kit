@@ -1722,3 +1722,4 @@ Carpeta Flujos / Recompra, 20 flujos, todos con Estado y Bandeja de Entrada ence
 - 22-12 9:43 p. m. DEVOLUCIONES: 3 válidas sin ticket (chat de soporte de Dropi no abre): NUEVA Fresno 101256352 guía 240068680844 $24.795 (el cliente fue a la oficina Inter a reclamar y le dijeron que no estaba; plazo 29-12), Buenos Aires 99220110 $18.915 (vence HOY 23-12), Tesalia 99589590 $34.145 (vence 24-12). Total $77.855. Karen debe crear el ticket a mano.
 - 23-12 QUEJAS: 2 puestas (Envía: 1 nueva Risaralda + 1 seguimiento Medellín); 2 no hacían falta. De 522 guías reclamadas, 450 ya se movieron. Quedan 205 guías quietas, casi todas ya con queja.
 - 23-12 5:49 a. m.: Omar Laurido López (313 781 8826, Santander de Quilichao) a revisión: dirección solo «Vereda La Arrobleda», falta referencia u oficina.
+- 23-12 9:41 a. m. GARANTÍAS: 121 casos, sin casos nuevos reales; 2 para llamar ya conocidos (Eivar, Gilberto).
