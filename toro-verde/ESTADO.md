@@ -1734,3 +1734,4 @@ Carpeta Flujos / Recompra, 20 flujos, todos con Estado y Bandeja de Entrada ence
 - 23-12 (Ronald): pedidos de litro que se quedan en Lucid Sales («Error al subir») NO se suben a Dropi: revisar.sh los aparta (litro_lucid.py) y los anota en litro_enero.tsv → hoja de enero. Lucid Sales: dejar LITRO activo pero sin ofrecerlo; regla en lucid-sales/PEGAR-litro-agotado.md.
 - 23-12 (Ronald): los pedidos de litro agendados se envían desde el **10 de enero** (antes decía 7). Cambiado en robot, hoja y textos del bot.
 - 23-12 (Ronald «como nota y etiqueta»): etiqueta Lucid LITRO AGENDADO 10 ENERO (id 288773). El robot pone esa etiqueta y la nota en Dropi «LITRO AGENDADO 10 ENERO…» a cada pedido de litro que frena. Etiquetado ya Alberto Sarmiento 3108653166.
+- 23-12 Tecnología (Santiago): innovación 2/3 de la semana = litro agotado sin perder ventas (innovaciones.md).
