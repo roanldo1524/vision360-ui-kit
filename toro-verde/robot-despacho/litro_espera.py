@@ -25,8 +25,8 @@ for x in plan.get('confirmar', []):
     o = det.get(str(x['id']))
     items = (o or {}).get('items') or []
     pres = ' '.join(str(i.get('pres', '')) for i in items)
-    # sin presentación en Dropi: se reconoce el litro por el precio por unidad ($99.000; galón es $269.000)
-    sin_pres_litro = items and not pres.strip() and all(0 < float(i.get('precio') or 0) < 150000 for i in items)
+    # sin presentación en Dropi: se reconoce el litro por el precio por unidad ($99.000 por unidad; no confunde el cebo de hormiga de $59.900 ni $109.900)
+    sin_pres_litro = items and not pres.strip() and all(90000 <= float(i.get("precio") or 0) <= 100000 for i in items)
     if items and ((ES_LITRO.search(pres) and not NO_LITRO.search(pres)) or sin_pres_litro):
         frenados.append((x, o, items))
     else:
