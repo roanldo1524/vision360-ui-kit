@@ -30,7 +30,7 @@ Rinde más de 150 bombas de 20 litros. Es la opción para toda la temporada y la
 
 ## 2. Respuesta si el cliente escoge la oferta de 1 litro o 2 litros
 
-Idea de Ronald (23-12): decir que está agotado, ofrecer primero galón y poma, y si el cliente quiere esperar, dejarle el pedido agendado para enviarlo **a partir del 7 de enero**. Esos pedidos se anotan en la hoja «Pedidos litro agendados enero 2027 - Toro Verde» (Google Sheets).
+Idea de Ronald (23-12): decir que está agotado, ofrecer primero galón y poma, y si el cliente quiere esperar, dejarle el pedido agendado para enviarlo **a partir del 10 de enero**. Esos pedidos se anotan en la hoja «Pedidos litro agendados enero 2027 - Toro Verde» (Google Sheets).
 
 **2a. Mensaje cuando escoge 1 o 2 litros:**
 
@@ -39,7 +39,7 @@ Idea de Ronald (23-12): decir que está agotado, ofrecer primero galón y poma, 
 🟢 **GALÓN: $269.000.** Rinde unas 29 bombas de 20 litros.
 🟢 **POMA DE 20 LITROS: $995.000.** Rinde más de 150 bombas, para toda la temporada.
 
-Si prefiere esperar el litro, le dejamos su pedido agendado y se lo enviamos a partir del 7 de enero.
+Si prefiere esperar el litro, le dejamos su pedido agendado y se lo enviamos a partir del 10 de enero.
 
 📏 Recuerde: agite el envase y aplique mínimo 130 ml por bomba de 20 litros.
 
@@ -47,11 +47,11 @@ Si prefiere esperar el litro, le dejamos su pedido agendado y se lo enviamos a p
 
 **2b. Si toca «Agendar litro para enero»:**
 
-¡Listo, {nombre}! ✅ Su pedido de litro queda agendado. Se lo enviamos a partir del 7 de enero, con pago al recibir. Antes de despacharlo le escribimos para confirmar sus datos.
+¡Listo, {nombre}! ✅ Su pedido de litro queda agendado. Se lo enviamos a partir del 10 de enero, con pago al recibir. Antes de despacharlo le escribimos para confirmar sus datos.
 
 **Acciones del flujo en ese botón (en Lucid):**
 1. Poner la etiqueta **LITRO AGENDADO ENERO**.
-2. Agregar una fila en la hoja «Pedidos litro agendados enero 2027 - Toro Verde» con la acción de Google Sheets de Lucid, la misma que usa el flujo «Actualizar pedido Google Sheet». Columnas: fecha, nombre, apellido, teléfono, departamento, ciudad, dirección, presentación (1 o 2 litros), cantidad, valor, «7-ene», estado «AGENDADO».
+2. Agregar una fila en la hoja «Pedidos litro agendados enero 2027 - Toro Verde» con la acción de Google Sheets de Lucid, la misma que usa el flujo «Actualizar pedido Google Sheet». Columnas: fecha, nombre, apellido, teléfono, departamento, ciudad, dirección, presentación (1 o 2 litros), cantidad, valor, «10-ene», estado «AGENDADO».
 3. **NO** crear el pedido en Lucid Sales ni en Dropi ahora. Se crea en enero.
 
 ---

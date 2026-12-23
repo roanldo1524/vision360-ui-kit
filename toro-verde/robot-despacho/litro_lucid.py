@@ -15,5 +15,5 @@ if cl not in ya:
     with open(T, 'a') as t:
         t.write('\t'.join([cl, datetime.date.today().isoformat(), g('Nombre'), g('Apellido'), g('Número de teléfono').replace('+57', ''),
                            g('Ciudad') + ' (' + g('Departamento') + ')', g('Dirección'), f'{litros} litro(s)', str(litros), g('Valor total'),
-                           '7-ene-2027', 'AGENDADO (en Lucid Sales, sin subir)']) + '\n')
+                           '10-ene-2027', 'AGENDADO (en Lucid Sales, sin subir)']) + '\n')
 print('LITRO_ENERO', c, 'queda en Lucid Sales sin subir; anotado para enero')

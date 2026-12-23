@@ -1,5 +1,5 @@
 # Ronald 23-12: se agotó el herbicida de 1 litro. Los pedidos de 1 o 2 litros NO se confirman ni se cancelan:
-# se sacan de la lista de confirmar, quedan en REVISAR HUMANO (etiqueta) y se anotan para enviarlos desde el 7 de enero.
+# se sacan de la lista de confirmar, quedan en REVISAR HUMANO (etiqueta) y se anotan para enviarlos desde el 10 de enero.
 # Galón y poma siguen normal. Se corre justo antes de confirmar (conf_seguro.sh). Para apagarlo: crear /tmp/dropi/LITRO_HAY.
 import json, os, re, datetime
 D = '/tmp/dropi'
@@ -38,10 +38,10 @@ if frenados:
         for x, o, items in frenados:
             litros = sum(int(i.get('q') or 1) for i in items)
             if x['id'] not in et:
-                plan.setdefault('etiquetar', []).append({'id': x['id'], 'motivo': f'LITRO AGOTADO: agendar {litros} L para enviar desde el 7 de enero (Ronald 23-12). No cancelar.'})
+                plan.setdefault('etiquetar', []).append({'id': x['id'], 'motivo': f'LITRO AGOTADO: agendar {litros} L para enviar desde el 10 de enero (Ronald 23-12). No cancelar.'})
             if str(x['id']) not in ya:
                 t.write('\t'.join([str(x['id']), datetime.date.today().isoformat(), o.get('name') or '', o.get('surname') or '',
                                    str(o.get('phone') or ''), str(o.get('city') or ''), (o.get('dir') or '').replace('\t', ' '),
-                                   f'{litros} litro(s)', str(litros), str(o.get('total') or ''), '7-ene-2027', 'AGENDADO']) + '\n')
+                                   f'{litros} litro(s)', str(litros), str(o.get('total') or ''), '10-ene-2027', 'AGENDADO']) + '\n')
             print('LITRO_ESPERA', x['id'], x.get('n', ''), f'{litros} L')
     json.dump(plan, open(P, 'w'), ensure_ascii=False)
