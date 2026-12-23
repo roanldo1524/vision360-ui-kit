@@ -1724,3 +1724,5 @@ Carpeta Flujos / Recompra, 20 flujos, todos con Estado y Bandeja de Entrada ence
 - 23-12 QUEJAS: 2 puestas (Envía: 1 nueva Risaralda + 1 seguimiento Medellín); 2 no hacían falta. De 522 guías reclamadas, 450 ya se movieron. Quedan 205 guías quietas, casi todas ya con queja.
 - 23-12 5:49 a. m.: Omar Laurido López (313 781 8826, Santander de Quilichao) a revisión: dirección solo «Vereda La Arrobleda», falta referencia u oficina.
 - 23-12 9:41 a. m. GARANTÍAS: 121 casos, sin casos nuevos reales; 2 para llamar ya conocidos (Eivar, Gilberto).
+
+- 23-12 (Ronald): se agotó el herbicida x 1 litro. En Shopify la opción LITRO quedó AGOTADA (no se puede comprar) en «Herbicida Regenerativo Toro Verde ®» y en «Kit Parcela». Solo se venden GALÓN y POMA. Para volver a activarla: en la variante LITRO, apagar «seguir inventario». Pendiente decidir el producto suelto «Herbicidas Regenerativo Toro Verde» ($99.000, una sola opción).
