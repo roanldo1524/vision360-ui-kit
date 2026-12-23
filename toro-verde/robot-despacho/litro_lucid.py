@@ -17,3 +17,10 @@ if cl not in ya:
                            g('Ciudad') + ' (' + g('Departamento') + ')', g('Dirección'), f'{litros} litro(s)', str(litros), g('Valor total'),
                            '10-ene-2027', 'AGENDADO (en Lucid Sales, sin subir)']) + '\n')
 print('LITRO_ENERO', c, 'queda en Lucid Sales sin subir; anotado para enero')
+# Etiqueta LITRO AGENDADO 10 ENERO (288773) en el contacto de Lucid (Ronald 23-12 «como nota y etiqueta»)
+import urllib.request
+try:
+    K = open('/tmp/robot/lucidbot.key').read().strip()
+    urllib.request.urlopen(urllib.request.Request(f'https://panel.lucidbot.co/api/contacts/{c}/tags/288773', method='POST', headers={'X-ACCESS-TOKEN': K}), timeout=40).read()
+except Exception as e:
+    print('LITRO_ETIQUETA_FALLO', c, e)

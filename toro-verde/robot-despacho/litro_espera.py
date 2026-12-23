@@ -45,3 +45,20 @@ if frenados:
                                    f'{litros} litro(s)', str(litros), str(o.get('total') or ''), '10-ene-2027', 'AGENDADO']) + '\n')
             print('LITRO_ESPERA', x['id'], x.get('n', ''), f'{litros} L')
     json.dump(plan, open(P, 'w'), ensure_ascii=False)
+
+# Ronald 23-12 «como nota y etiqueta»: nota en Dropi + etiqueta LITRO AGENDADO 10 ENERO (288773) en el contacto de Lucid.
+if frenados:
+    import subprocess, urllib.request
+    notas = [{'id': x['id'], 'nota': 'LITRO AGENDADO 10 ENERO: litro agotado, enviar a partir del 10 de enero. No cancelar.'} for x, o, items in frenados]
+    json.dump(notas, open(f'{D}/litro_notas.json', 'w'), ensure_ascii=False)
+    try:
+        subprocess.run(['node', 'notas_lote.js', f'{D}/litro_notas.json'], cwd=D, timeout=300, capture_output=True)
+    except Exception as e:
+        print('LITRO_NOTA_FALLO', e)
+    K = open('/tmp/robot/lucidbot.key').read().strip()
+    for x, o, items in frenados:
+        c = o.get('chat') or ('57' + str(o.get('phone') or '')[-10:])
+        try:
+            urllib.request.urlopen(urllib.request.Request(f'https://panel.lucidbot.co/api/contacts/{c}/tags/288773', method='POST', headers={'X-ACCESS-TOKEN': K}), timeout=40).read()
+        except Exception as e:
+            print('LITRO_ETIQUETA_FALLO', c, e)
