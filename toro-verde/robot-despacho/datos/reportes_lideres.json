@@ -11,13 +11,13 @@
  "Confirmador de pedidos": {
   "area": "Robot de confirmación",
   "voz": "glassy",
-  "nuevo": "Lunes 21-12: entraron 87; robot 35 (40 %), equipo 37, cancelados 9, sin confirmar 6. Corrector de nombres vacíos y cancelación de «repetidos» apagada.",
-  "mejoro": "Entrega semana 51: robot 99 % vs persona 96 % (resueltos); semana 50: 92 % vs 91 %.",
-  "problema": "Con el equipo trabajando el lunes, la persona confirmó más que el robot (37 vs 35); el freno principal sigue siendo «otro» y «recibe poco».",
-  "solucion": "Revisar los motivos «otro» para convertirlos en reglas; regla de oficina pendiente de Ronald.",
+  "nuevo": "Martes 22-12: entraron 68; robot 20 (29 %), equipo 30, sin confirmar 13, cancelados 5. Robot vuelto a montar tras servidor vacío en la mañana.",
+  "mejoro": "Entrega semana 51: robot 98 % vs persona 97 % (resueltos).",
+  "problema": "Hoy el robot confirmó poco: el servidor amaneció vacío y la memoria de días anteriores se perdió; 8 pedidos quedaron sin «confirmar» en el chat.",
+  "solucion": "Mantener copia de datos en el repo en cada vuelta; servidor propio (VPS) para no perder el estado.",
   "mejoró": "Entrega del robot: 92-95 % (semanas 47-48). «Error al subir» se destraba solo en cada vuelta.",
   "solución": "Cuando termine la migración, el robot vuelve a confirmar lo nuevo; medir aparte los pedidos migrados.",
-  "fecha": "2026-12-21"
+  "fecha": "2026-12-22"
  },
  "Gestor de tickets y CAS": {
   "area": "Logística y CAS",
