@@ -5,7 +5,8 @@ Se agotó el herbicida de 1 litro. Si el cliente escoge 1 o 2 litros, el bot dic
 ## Paso 1. Toro Verde → Productos
 
 En el producto del herbicida:
-- Opción **LITRO** (y la oferta de **2 litros** o «2 unidades», si existe): **desactivarla** o poner el **stock en 0**. Así Lucid Sales no crea pedidos de litro ni los sube a Dropi.
+- Opción **LITRO**: **dejarla activa** (no borrarla). Así el bot puede tomar el pedido del cliente que quiere esperar; el sistema lo deja sin envío (ver abajo).
+- Ofertas de **1 litro** y **2 litros** en los mensajes de venta: quitarlas para que el bot no las ofrezca.
 - **GALÓN** ($269.000) y **POMA** ($995.000): dejarlos como están, activos.
 - Si hay una imagen del litro en las fotos de la oferta, quitarla y dejar solo las de galón y poma.
 
@@ -19,10 +20,15 @@ Pegarla tal cual, sin el número si Lucid Sales numera solo:
 2. Las presentaciones disponibles son: GALÓN $269.000 (rinde unas 29 bombas de 20 litros) y POMA DE 20 LITROS $995.000 (rinde más de 150 bombas, para toda la temporada). Envío gratis, pago al recibir.
 3. Si el cliente pide o escoge 1 litro o 2 litros, respóndele: "La presentación de litro se nos agotó por esta temporada 🙏. Lo que sí tenemos para enviarle ya mismo es el GALÓN ($269.000, rinde unas 29 bombas de 20 litros) o la POMA de 20 litros ($995.000, rinde más de 150 bombas). Si prefiere esperar el litro, le dejamos su pedido agendado y se lo enviamos a partir del 7 de enero. ¿Cuál prefiere?"
 4. Recomienda primero el GALÓN. Si el cliente duda por el precio, explícale el rendimiento por bomba. Nunca ofrezcas descuentos por tu cuenta.
-5. Si el cliente prefiere esperar el litro: toma sus datos completos (nombre, apellido, teléfono, departamento, ciudad, dirección, cantidad de litros), confirma que queda AGENDADO para enviar desde el 7 de enero con pago al recibir, y NO generes el pedido. Agrega la etiqueta LITRO AGENDADO ENERO.
+5. Si el cliente prefiere esperar el litro: toma sus datos completos (nombre, apellido, teléfono, departamento, ciudad, dirección, cantidad de litros), genera el pedido normal de LITRO con la nota "AGENDADO 7 ENERO" y dile que queda AGENDADO para enviar a partir del 7 de enero con pago al recibir. No le digas que sale hoy.
 6. Todo modo de uso dice: "agite el envase y aplique mínimo 130 ml por bomba de 20 litros".
 7. Nunca digas "orgánico", "ecológico", "natural", "sin veneno" ni "no tóxico".
 ```
+
+## Qué hace el sistema con esos pedidos (ya está programado)
+- Si el pedido de litro **se queda en Lucid Sales** (error al subir): el robot **no lo sube a Dropi**, lo deja ahí sin envío y lo anota en la hoja «Pedidos litro agendados enero 2027».
+- Si el pedido de litro **llega a Dropi**: el robot **no lo confirma ni lo cancela**. Lo deja en REVISAR HUMANO con el aviso «LITRO AGOTADO: agendar desde el 7 de enero» y lo anota en la misma hoja.
+- Galón y poma siguen normal.
 
 ## Paso 3. Probar
 

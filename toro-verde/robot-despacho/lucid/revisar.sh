@@ -48,6 +48,10 @@ for f in glob.glob('oh/*.json'):
   q=$(curl -s -H "X-ACCESS-TOKEN: $K" "https://panel.lucidbot.co/api/contacts/$c/messages" | python3 -I -W ignore cancela.py)
   case "$q" in CANCELA*) echo "CANCELA $c $q"; continue;; esac
   curl -s -H "X-ACCESS-TOKEN: $K" "https://panel.lucidbot.co/api/contacts/$c/custom_fields/880500" | python3 -c "import json,sys;d=json.load(sys.stdin);d=d.get('data',d);json.dump(d,open('regalo/$c.json','w'))"
+  # Ronald 23-12: litro agotado. Los pedidos de 1 o 2 litros se quedan en Lucid Sales SIN subir a Dropi (sin envío) y se anotan
+  # para la hoja de enero; cuando llegue stock se suben. Para apagarlo: touch /tmp/dropi/LITRO_HAY
+  if [ ! -f /tmp/dropi/LITRO_HAY ] && python3 -I -c "import json,re,sys;v=json.load(open('regalo/$c.json'))['value'];sys.exit(0 if re.search(r'(?i)variable: *(LITRO|[12] *LITROS?)\b',v) and not re.search(r'(?i)variable: *(GAL|POMA)',v) else 1)"; then
+    python3 -I /tmp/robot/robot/litro_lucid.py "$c" regalo/$c.json; continue; fi
   # Ronald 30-11: «si no hay stock no lo hagas tú; esos pedidos los subiré yo siempre manual». Nunca se resube un error de stock.
   case "$(echo "$v" | tr 'A-Z' 'a-z')" in *stock*|*inventario*|*agotad*|*existencia*) echo "SIN_STOCK $c (lo sube Ronald a mano)"; continue;; esac
   echo "ERR $c $v"; python3 -c "import json;print('RES', json.load(open('regalo/$c.json'))['value'])"
