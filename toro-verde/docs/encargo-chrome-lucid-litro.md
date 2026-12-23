@@ -22,8 +22,8 @@ Antes de cambiar nada, muéstrame qué vas a cambiar y espera mi visto bueno. No
    - Mensaje: «¡Listo, {nombre}! ✅ Su pedido de litro queda agendado. Se lo enviamos a partir del 10 de enero, con pago al recibir. Antes de despacharlo le escribimos para confirmar sus datos.»
    - Agrega la etiqueta LITRO AGENDADO ENERO (créala si no existe).
    - Agrega una fila en la hoja de Google «Pedidos litro agendados enero 2027 - Toro Verde» con la acción de Google Sheets de Lucid (la misma que usa el flujo «Actualizar pedido Google Sheet»): fecha, nombre, apellido, teléfono, departamento, ciudad, dirección, presentación (1 o 2 litros), cantidad, valor, «10-ene», «AGENDADO».
-   - NO crees el pedido en Lucid Sales ni en Dropi.
+   - Genera el pedido normal de LITRO con la nota «AGENDADO 10 ENERO». El robot lo deja sin envío y lo anota en la hoja; se envía desde el 10 de enero.
 4. Quita la imagen del litro de los mensajes de oferta, y deja solo las imágenes de galón y poma.
-5. En Lucid Sales, apaga el producto o la variante de 1 litro.
+5. En Lucid Sales, deja la opción LITRO activa (no la apagues), pero quita las ofertas de 1 y 2 litros. En Reglas adicionales pega al final la regla del archivo lucid-sales/PEGAR-litro-agotado.md.
 6. Reglas de marca: nunca escribas «orgánico», «ecológico», «natural», «sin veneno» ni «no tóxico». No ofrezcas descuentos.
 7. Al final, haz una prueba: escribe al bot desde un número de prueba, escoge 1 litro y confirma que responde el mensaje nuevo. Dime qué cambiaste en cada flujo.

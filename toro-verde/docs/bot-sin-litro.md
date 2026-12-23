@@ -52,7 +52,7 @@ Si prefiere esperar el litro, le dejamos su pedido agendado y se lo enviamos a p
 **Acciones del flujo en ese botón (en Lucid):**
 1. Poner la etiqueta **LITRO AGENDADO ENERO**.
 2. Agregar una fila en la hoja «Pedidos litro agendados enero 2027 - Toro Verde» con la acción de Google Sheets de Lucid, la misma que usa el flujo «Actualizar pedido Google Sheet». Columnas: fecha, nombre, apellido, teléfono, departamento, ciudad, dirección, presentación (1 o 2 litros), cantidad, valor, «10-ene», estado «AGENDADO».
-3. **NO** crear el pedido en Lucid Sales ni en Dropi ahora. Se crea en enero.
+3. Generar el pedido normal de LITRO con la nota «AGENDADO 10 ENERO». El robot lo deja sin envío (no lo confirma ni lo cancela) y lo anota en la hoja.
 
 ---
 
