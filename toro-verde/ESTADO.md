@@ -1726,3 +1726,4 @@ Carpeta Flujos / Recompra, 20 flujos, todos con Estado y Bandeja de Entrada ence
 - 23-12 9:41 a. m. GARANTÍAS: 121 casos, sin casos nuevos reales; 2 para llamar ya conocidos (Eivar, Gilberto).
 
 - 23-12 (Ronald): se agotó el herbicida x 1 litro. En Shopify la opción LITRO quedó AGOTADA (no se puede comprar) en «Herbicida Regenerativo Toro Verde ®» y en «Kit Parcela». Solo se venden GALÓN y POMA. Para volver a activarla: en la variante LITRO, apagar «seguir inventario». Pendiente decidir el producto suelto «Herbicidas Regenerativo Toro Verde» ($99.000, una sola opción).
+- 23-12 (Ronald «desactivar la variante de un litro y dos litros»): también quedó AGOTADO el producto suelto «Herbicidas Regenerativo Toro Verde» ($99.000, 1 L): se activó seguir inventario y la cantidad pasó de 18.684 a 0. En Shopify no existe una opción de 2 litros; como el litro está agotado, ya no se pueden comprar 2 litros. Para reactivar: apagar «seguir inventario».
