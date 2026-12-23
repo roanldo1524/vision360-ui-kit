@@ -1,29 +1,33 @@
-# Encargo para Claude en Chrome: dejar el bot de Lucid sin el litro
+Hola Claude. Trabajas en Lucid Bot y Lucid Sales de Toro Verde (panel.lucidbot.co, ya tengo la sesión abierta). Se agotó el herbicida de 1 litro. Ronald (23-12) pidió: «no ofrecer el litro; si alguien quiere de 1 o 2 litros, decir que está agotado y agendarlo; empezamos a enviar el 10 de enero; la idea es vender pomas y galones».
 
-Copie y pegue todo este texto en Claude dentro de Chrome, con el panel de Lucid abierto (panel.lucidbot.co, cuenta de Toro Verde) y la sesión iniciada.
+REGLAS PARA TI:
+- Antes de guardar cada cambio, muéstrame qué vas a cambiar y espera mi «sí».
+- No borres flujos, productos ni etiquetas. No toques el galón ni la poma.
+- Nunca escribas «orgánico», «ecológico», «natural», «sin veneno» ni «no tóxico». No ofrezcas descuentos.
 
----
+PASO 1. LUCID SALES → Toro Verde → Productos (herbicida)
+- Deja la opción LITRO ACTIVA (no la apagues ni la borres): se usa para los pedidos agendados.
+- Quita de las ofertas o mensajes de venta las opciones «1 litro / 1 unidad» y «2 litros / 2 unidades».
+- Quita la imagen del litro de la oferta y deja solo las de galón y poma.
 
-Hola Claude. Trabajas en el panel de Lucid Bot de Toro Verde (panel.lucidbot.co). Se agotó el herbicida de 1 litro. Ronald (23-12) pidió: «si escogen la oferta de 1 litro o 2 litros, decir que está agotado y agendarlos para enero, a partir del 10 de enero; registrar esos pedidos en un Excel; la idea es vender las pomas y los galones».
+PASO 2. LUCID SALES → Toro Verde → Reglas adicionales → agrega esta regla NUEVA AL FINAL (tal cual):
 
-Antes de cambiar nada, muéstrame qué vas a cambiar y espera mi visto bueno. No borres flujos ni etiquetas: solo cambia el texto y los botones. No toques el galón ni la poma.
+🚫 LITRO AGOTADO (prevalece sobre cualquier regla de ofertas o precios)
+1. La presentación de 1 litro está AGOTADA. No ofrezcas 1 litro, 2 litros, «1 unidad» ni «2 unidades» del litro.
+2. Las presentaciones disponibles son: GALÓN $269.000 (rinde unas 29 bombas de 20 litros) y POMA DE 20 LITROS $995.000 (rinde más de 150 bombas, para toda la temporada). Envío gratis, pago al recibir.
+3. Si el cliente pide o escoge 1 litro o 2 litros, respóndele: "La presentación de litro se nos agotó por esta temporada 🙏. Lo que sí tenemos para enviarle ya mismo es el GALÓN ($269.000, rinde unas 29 bombas de 20 litros) o la POMA de 20 litros ($995.000, rinde más de 150 bombas). Si prefiere esperar el litro, le dejamos su pedido agendado y se lo enviamos a partir del 10 de enero. ¿Cuál prefiere?"
+4. Recomienda primero el GALÓN. Si el cliente duda por el precio, explícale el rendimiento por bomba. Nunca ofrezcas descuentos por tu cuenta.
+5. Si el cliente prefiere esperar el litro: toma sus datos completos (nombre, apellido, teléfono, departamento, ciudad, dirección, cantidad de litros), genera el pedido normal de LITRO con la nota "AGENDADO 10 ENERO" y dile: "¡Listo! ✅ Su pedido de litro queda agendado. Se lo enviamos a partir del 10 de enero, con pago al recibir. Antes de despacharlo le escribimos para confirmar sus datos." No le digas que sale hoy.
+6. Todo modo de uso dice: "agite el envase y aplique mínimo 130 ml por bomba de 20 litros".
+7. Nunca digas "orgánico", "ecológico", "natural", "sin veneno" ni "no tóxico".
 
-1. Busca el flujo de ventas que atiende los anuncios (el agente que ofrece 1 litro, 2 litros, galón y poma). Revisa también los flujos «Oferta Ultimas Unidades 2026» y «RC R - Oferta precio cliente».
-2. Donde el cliente escoge 1 litro o 2 litros, cambia la respuesta por este mensaje:
+PASO 3. LUCID BOT → Flujos
+Revisa el flujo de ventas que atiende los anuncios y los flujos «Oferta Ultimas Unidades 2026» y «RC R - Oferta precio cliente». Donde aparezca un mensaje o botón que ofrezca 1 litro o 2 litros, o una imagen del litro, muéstramelo y propón dejar solo galón y poma (mismo texto de la regla, punto 3). No cambies nada sin mi «sí».
 
-   {nombre}, la presentación de litro se nos agotó por esta temporada 🙏. Lo que sí tenemos para enviarle ya mismo:
-   🟢 GALÓN: $269.000. Rinde unas 29 bombas de 20 litros.
-   🟢 POMA DE 20 LITROS: $995.000. Rinde más de 150 bombas, para toda la temporada.
-   Si prefiere esperar el litro, le dejamos su pedido agendado y se lo enviamos a partir del 10 de enero.
-   📏 Recuerde: agite el envase y aplique mínimo 130 ml por bomba de 20 litros.
+PASO 4. PRUEBA
+Desde un número de prueba, escríbele al bot:
+- «quiero 1 litro» → debe decir que está agotado y ofrecer galón, poma o agendar para el 10 de enero.
+- «quiero 2 litros» → igual.
+- «quiero el galón» → debe venderlo normal.
 
-   Botones: «Quiero el galón» (va al flujo del galón), «Quiero la poma» (va al flujo de la poma), «Agendar litro para enero».
-3. En el botón «Agendar litro para enero»:
-   - Mensaje: «¡Listo, {nombre}! ✅ Su pedido de litro queda agendado. Se lo enviamos a partir del 10 de enero, con pago al recibir. Antes de despacharlo le escribimos para confirmar sus datos.»
-   - Agrega la etiqueta LITRO AGENDADO ENERO (créala si no existe).
-   - Agrega una fila en la hoja de Google «Pedidos litro agendados enero 2027 - Toro Verde» con la acción de Google Sheets de Lucid (la misma que usa el flujo «Actualizar pedido Google Sheet»): fecha, nombre, apellido, teléfono, departamento, ciudad, dirección, presentación (1 o 2 litros), cantidad, valor, «10-ene», «AGENDADO».
-   - Genera el pedido normal de LITRO con la nota «AGENDADO 10 ENERO». El robot lo deja sin envío y lo anota en la hoja; se envía desde el 10 de enero.
-4. Quita la imagen del litro de los mensajes de oferta, y deja solo las imágenes de galón y poma.
-5. En Lucid Sales, deja la opción LITRO activa (no la apagues), pero quita las ofertas de 1 y 2 litros. En Reglas adicionales pega al final la regla del archivo lucid-sales/PEGAR-litro-agotado.md.
-6. Reglas de marca: nunca escribas «orgánico», «ecológico», «natural», «sin veneno» ni «no tóxico». No ofrezcas descuentos.
-7. Al final, haz una prueba: escribe al bot desde un número de prueba, escoge 1 litro y confirma que responde el mensaje nuevo. Dime qué cambiaste en cada flujo.
+Al final dime en una lista qué cambiaste en cada parte y el resultado de la prueba.
