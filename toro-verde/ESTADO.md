@@ -1737,3 +1737,4 @@ Carpeta Flujos / Recompra, 20 flujos, todos con Estado y Bandeja de Entrada ence
 - 23-12 5:43 p. m. Vigilancia: a mano en Sales 573169750734 (ciudad/departamento) y 573142087638 (faltan campos). Reglas OK (83).
 - 23-12 Tecnología (Santiago): innovación 2/3 de la semana = litro agotado sin perder ventas (innovaciones.md).
 - 23-12 5:23 p. m. CAS: 16 casos (10 ya cerrados), 2 mensajes al CAS (evidencia 99800485, espera 100195089), 0 clientes avisados (chats cerrados). Nada para Ronald.
+- 23-12 8 p. m. MEDICIÓN: entraron 15 pedidos; robot confirmó 7 (46 %), persona 6, sin confirmar 2, cancelados 0. Frenos que luego aprobó una persona: sin «confirmar» en el chat 11, recibe poco 3, flete sobre el tope 1. Entrega S51: robot 98 %, persona 97 %. Jeferson Moreno 3169750734 (galón, Arboleda→Berruecos, Nariño) subido a Lucid Sales (9237224).

@@ -11,13 +11,13 @@
  "Confirmador de pedidos": {
   "area": "Robot de confirmación",
   "voz": "glassy",
-  "nuevo": "Martes 22-12: entraron 68; robot 20 (29 %), equipo 30, sin confirmar 13, cancelados 5. Robot vuelto a montar tras servidor vacío en la mañana.",
+  "nuevo": "Pedidos de 1 y 2 litros quedan en espera para el 10 de enero (no se confirman ni cancelan). Arboleda (Nariño) se corrige solo a Berruecos.",
   "mejoro": "Entrega semana 51: robot 98 % vs persona 97 % (resueltos).",
-  "problema": "Hoy el robot confirmó poco: el servidor amaneció vacío y la memoria de días anteriores se perdió; 8 pedidos quedaron sin «confirmar» en el chat.",
+  "problema": "Día flojo de ventas (15 pedidos). El freno que más retiene es «sin confirmar en el chat» (11).",
   "solucion": "Mantener copia de datos en el repo en cada vuelta; servidor propio (VPS) para no perder el estado.",
-  "mejoró": "Entrega del robot: 92-95 % (semanas 47-48). «Error al subir» se destraba solo en cada vuelta.",
-  "solución": "Cuando termine la migración, el robot vuelve a confirmar lo nuevo; medir aparte los pedidos migrados.",
-  "fecha": "2026-12-22"
+  "mejoró": "Hoy el robot confirmó 7 de 15 (46 %), más que ayer (29 %). Entrega S51: robot 98 %.",
+  "solución": "Seguir midiendo; no se afloja la regla de confirmación sin el visto bueno de Ronald.",
+  "fecha": "2026-12-23"
  },
  "Gestor de tickets y CAS": {
   "area": "Logística y CAS",
