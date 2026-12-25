@@ -1747,3 +1747,4 @@ Carpeta Flujos / Recompra, 20 flujos, todos con Estado y Bandeja de Entrada ence
 - 24-12 8 p. m. MEDICIÓN (Nochebuena): entraron 3 pedidos; robot 0, persona 2, cancelado 1. Entrega S51: robot 97 %, persona 97 %.
 - 24-12 noche DEVOLUCIONES: 3 injustificadas ($121.985): Buenavista 101631246 (nueva, vence 31-12), Sabanalarga 99785068 (vence 27-12), Fresno 101256352 (vence 29-12). Ticket NO creado (Intercom no abre). Tesalia salió del plazo.
 - 25-12 5 a. m. OJO: el robot NO puede entrar a Dropi (LOGIN_FALLO). La página de login llama a api.dropi.co/api/captcha/required y el navegador la bloquea (CORS / 403 «Access denied» desde el servidor). No es la clave: el formulario ni siquiera envía el login. Vuelta de quejas no corrió. Se reintenta en cada vuelta.
+- 25-12 Garantías: nada nuevo real (110 casos, 1 mensaje de encuesta; llamar siguen Jorge y Eivar).
