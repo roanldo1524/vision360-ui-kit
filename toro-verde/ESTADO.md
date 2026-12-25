@@ -1744,3 +1744,4 @@ Carpeta Flujos / Recompra, 20 flujos, todos con Estado y Bandeja de Entrada ence
 - 24-12 REUNIÓN (Valentina): compromisos del lunes 0/3. Oficina subió a 223 (~$39,9 M) = cuello de botella. Estrategia: recordatorio automático de oficina por Lucid (días 1, 3 y 5). Acta en datos/reuniones/semana-2026-12-24.md.
 - 24-12 Garantías: nada nuevo real (117 casos, 0 mensajes; llamar siguen Jorge 3116362915 y Eivar 3022317385, ya conocidos).
 - 24-12 5:23 p. m. CAS: 14 casos (7 ya cerrados, 5 en espera), 0 mensajes nuevos al CAS; Norberto Hernández 100362619 (oficina) con chat cerrado. Nada para Ronald.
+- 24-12 8 p. m. MEDICIÓN (Nochebuena): entraron 3 pedidos; robot 0, persona 2, cancelado 1. Entrega S51: robot 97 %, persona 97 %.
