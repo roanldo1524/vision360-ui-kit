@@ -1750,3 +1750,4 @@ Carpeta Flujos / Recompra, 20 flujos, todos con Estado y Bandeja de Entrada ence
 - 25-12 Garantías: nada nuevo real (110 casos, 1 mensaje de encuesta; llamar siguen Jorge y Eivar).
 - 25-12 Tecnología: Dropi bloquea el login desde el servidor (403 en /api/login y /api/captcha/required; el resto de la API responde). Necesita a Ronald: soporte Dropi (token de integración) o servidor propio.
 - 25-12 8 p. m.: sin medición (Dropi sigue bloqueando el login del robot todo el día). Lucid sin errores al subir.
+- 26-12 Garantías: revisadas (sin casos nuevos reales que anotar).
