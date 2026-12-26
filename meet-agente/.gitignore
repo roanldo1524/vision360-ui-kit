@@ -1,0 +1,5 @@
+.venv/
+perfil_chrome/
+capturas/*.png
+__pycache__/
+respuesta.mp3
