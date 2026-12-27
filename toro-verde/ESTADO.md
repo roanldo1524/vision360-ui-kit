@@ -1752,3 +1752,4 @@ Carpeta Flujos / Recompra, 20 flujos, todos con Estado y Bandeja de Entrada ence
 - 25-12 8 p. m.: sin medición (Dropi sigue bloqueando el login del robot todo el día). Lucid sin errores al subir.
 - 26-12 Garantías: revisadas (sin casos nuevos reales que anotar).
 - 26-12 8 p. m.: sin medición, Dropi sigue bloqueando el login del robot (2.º día). Lucid revisado.
+- 27-12 Garantías: revisadas, nada nuevo real.
