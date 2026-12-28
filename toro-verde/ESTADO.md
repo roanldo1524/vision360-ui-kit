@@ -1743,3 +1743,4 @@ Carpeta Flujos / Recompra, 20 flujos, todos con Estado y Bandeja de Entrada ence
 - 24-12 QUEJAS CAS: 23 puestas (16 nuevas: Envía 11, Inter 3, Coordinadora 2; 7 seguimientos: Envía 6, Inter 1). 18 fallas (15 sin caso abierto = no hacía falta; 3 por tiempo de espera de la página). De 538 guías con queja, 480 ya se movieron y 58 siguen quietas.
 - 24-12 REUNIÓN (Valentina): compromisos del lunes 0/3. Oficina subió a 223 (~$39,9 M) = cuello de botella. Estrategia: recordatorio automático de oficina por Lucid (días 1, 3 y 5). Acta en datos/reuniones/semana-2026-12-24.md.
 - 24-12 Garantías: nada nuevo real (117 casos, 0 mensajes; llamar siguen Jorge 3116362915 y Eivar 3022317385, ya conocidos).
+- 28-12 9:43 a. m. Vigilancia: subido un pedido de Messenger (1383157037102130, semilla como producto 2). Reglas OK. Ventas siguen casi en cero desde el 23-12 (Meta sin conectar).
