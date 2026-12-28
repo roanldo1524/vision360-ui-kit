@@ -1757,3 +1757,4 @@ Carpeta Flujos / Recompra, 20 flujos, todos con Estado y Bandeja de Entrada ence
 - 27-12 8 p. m.: SIN medición ni cierre: Dropi sigue bloqueando el login del robot desde el 25-12 (403 desde el servidor). Lucid sin «Error al subir». Bucle se apaga y se re-enciende en cada vuelta. Esperando decisión de Ronald (soporte Dropi o computador propio).
 - 28-12 Reunión (Valentina): sin números de Dropi (bloqueado desde 25-12). Los 3 compromisos del 24-12 no se cumplieron. Estrategia: destrabar Dropi (A soporte, B computador propio). Acta: datos/reuniones/semana-2026-12-28.md
 - 28-12 Garantías: 101 casos por verificar, 0 mensajes, nada nuevo real para la hoja de Karen.
+- 28-12 Santiago: innovación ventas_lucid.py (ventas del día sin Dropi). Hoy 4 pedidos «Corregido - Por Subir» por $3,27 M; posible doble de Silvio Pineda 573046070228.

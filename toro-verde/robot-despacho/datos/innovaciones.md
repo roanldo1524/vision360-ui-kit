@@ -119,3 +119,10 @@
 1. **Dónde se pierde:** desde el 25-12 a las 5 a. m. el robot no puede iniciar sesión en Dropi. Sin sesión no confirma pedidos, no pone quejas al CAS, no reclama devoluciones y no corrige nombres. Todo eso vuelve a ser trabajo manual.
 2. **Causa de raíz (probada):** Dropi cambió su inicio de sesión. Ahora consulta `api.dropi.co/api/captcha/required`, y tanto esa consulta como `api.dropi.co/api/login` responden 403 «Access denied» a nuestro servidor. El resto de la API sí responde (401, token vencido), así que Dropi solo bloquea el inicio de sesión desde servidores. No es la clave.
 3. **Qué lo arregla:** necesita a Ronald. Opción A: pedirle a soporte de Dropi un token de integración o API, o que permita el inicio de sesión automático de la cuenta. Opción B: iniciar sesión desde un computador de la oficina y dejar ahí el robot (VPS propio o Remote Control). El robot ya reintenta solo en cada vuelta.
+
+## 28-12 — Ventas del día solo con Lucid (semana 1/3)
+- **Problema:** desde el 25-12 Dropi bloquea al robot. No sale el reporte de las 9 p. m. y nadie sabe cuántas ventas entraron ni cuáles faltan por subir.
+- **Causa:** todos los números del reporte salen de Dropi.
+- **Solución:** `lucid/ventas_lucid.py [días]` lee el embudo 705299 de Lucid, que sí responde. Da por día: pedidos, plata y etapa. Deja la lista para Karen en /tmp/dropi/ventas_lucid.md con hora, cliente, celular, valor y etapa. Solo lee; no escribe nada en Lucid.
+- **Prueba con datos reales (5 días):** 28-12: 8 tarjetas, $4.971.000. 27-12: 4, $536.000. 26-12: 7, $1.174.000. 25-12: 6, $1.614.000. 24-12: 8, $1.981.000.
+- **Resultado:** hoy aparecieron 4 pedidos en «Corregido - Por Subir» (no están en Dropi), por $3.269.000. Uno puede estar repetido: Silvio Pineda 573046070228 tiene dos pomas de $995.000. Así Karen sabe exactamente cuáles revisar.
