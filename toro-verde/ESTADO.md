@@ -1744,3 +1744,16 @@ Carpeta Flujos / Recompra, 20 flujos, todos con Estado y Bandeja de Entrada ence
 - 24-12 REUNIÓN (Valentina): compromisos del lunes 0/3. Oficina subió a 223 (~$39,9 M) = cuello de botella. Estrategia: recordatorio automático de oficina por Lucid (días 1, 3 y 5). Acta en datos/reuniones/semana-2026-12-24.md.
 - 24-12 Garantías: nada nuevo real (117 casos, 0 mensajes; llamar siguen Jorge 3116362915 y Eivar 3022317385, ya conocidos).
 - 28-12 9:43 a. m. Vigilancia: subido un pedido de Messenger (1383157037102130, semilla como producto 2). Reglas OK. Ventas siguen casi en cero desde el 23-12 (Meta sin conectar).
+- 24-12 5:23 p. m. CAS: 14 casos (7 ya cerrados, 5 en espera), 0 mensajes nuevos al CAS; Norberto Hernández 100362619 (oficina) con chat cerrado. Nada para Ronald.
+- 24-12 8 p. m. MEDICIÓN (Nochebuena): entraron 3 pedidos; robot 0, persona 2, cancelado 1. Entrega S51: robot 97 %, persona 97 %.
+- 24-12 noche DEVOLUCIONES: 3 injustificadas ($121.985): Buenavista 101631246 (nueva, vence 31-12), Sabanalarga 99785068 (vence 27-12), Fresno 101256352 (vence 29-12). Ticket NO creado (Intercom no abre). Tesalia salió del plazo.
+- 25-12 5 a. m. OJO: el robot NO puede entrar a Dropi (LOGIN_FALLO). La página de login llama a api.dropi.co/api/captcha/required y el navegador la bloquea (CORS / 403 «Access denied» desde el servidor). No es la clave: el formulario ni siquiera envía el login. Vuelta de quejas no corrió. Se reintenta en cada vuelta.
+- 25-12 Garantías: nada nuevo real (110 casos, 1 mensaje de encuesta; llamar siguen Jorge y Eivar).
+- 25-12 Tecnología: Dropi bloquea el login desde el servidor (403 en /api/login y /api/captcha/required; el resto de la API responde). Necesita a Ronald: soporte Dropi (token de integración) o servidor propio.
+- 25-12 8 p. m.: sin medición (Dropi sigue bloqueando el login del robot todo el día). Lucid sin errores al subir.
+- 26-12 Garantías: revisadas (sin casos nuevos reales que anotar).
+- 26-12 8 p. m.: sin medición, Dropi sigue bloqueando el login del robot (2.º día). Lucid revisado.
+- 27-12 Garantías: revisadas, nada nuevo real.
+- 27-12 8 p. m.: SIN medición ni cierre: Dropi sigue bloqueando el login del robot desde el 25-12 (403 desde el servidor). Lucid sin «Error al subir». Bucle se apaga y se re-enciende en cada vuelta. Esperando decisión de Ronald (soporte Dropi o computador propio).
+- 28-12 Reunión (Valentina): sin números de Dropi (bloqueado desde 25-12). Los 3 compromisos del 24-12 no se cumplieron. Estrategia: destrabar Dropi (A soporte, B computador propio). Acta: datos/reuniones/semana-2026-12-28.md
+- 28-12 Garantías: 101 casos por verificar, 0 mensajes, nada nuevo real para la hoja de Karen.
