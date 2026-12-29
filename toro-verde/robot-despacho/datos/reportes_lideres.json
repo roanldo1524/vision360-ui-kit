@@ -48,13 +48,13 @@
  "Líder de Tecnología": {
   "area": "Tecnología e innovación",
   "voz": "glassy",
-  "nuevo": "Litro agotado sin perder ventas: Shopify en agotado, el robot frena los pedidos de 1 y 2 litros (no los confirma ni los cancela), les pone nota y etiqueta, y los anota en la hoja de enero (envío desde el 10-ene). Regla de Lucid Sales lista para pegar.",
+  "nuevo": "28-12: ventas_lucid.py, que saca las ventas del día solo con Lucid porque Dropi está bloqueado",
   "mejoro": "Pedidos trancados por «NombreDestinatario» bajaron de 14 a 0; cancelaciones erróneas de «repetidos» = 0 (función apagada).",
-  "problema": "La regla del bot de Lucid Sales se pega a mano (la API no deja editar flujos). WhatsApp del equipo sigue desvinculado.",
+  "problema": "Dropi bloquea el login del robot desde el 25-12",
   "solucion": "Corrector automático sin IA; reportar la falla a Lucid con ejemplos 101888963 y 101880734; servidor propio (VPS).",
   "fecha": "2026-12-23",
-  "mejoró": "0 pedidos de litro despachados sin stock; cada cliente de litro ve primero el galón (69.000). Semana 2/3.",
-  "solución": "Encargo listo para Claude en Chrome; código nuevo de WhatsApp enviado a Ronald."
+  "mejoró": "Volvemos a ver las ventas del día (28-12: 8 tarjetas, $4,97 M) y 4 pedidos sin subir por $3,27 M",
+  "solución": "Ronald: soporte de Dropi (token) o robot en un computador propio"
  },
  "Casino y remarketing": {
   "area": "Marketing y remarketing",

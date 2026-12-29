@@ -1758,3 +1758,6 @@ Carpeta Flujos / Recompra, 20 flujos, todos con Estado y Bandeja de Entrada ence
 - 28-12 Reunión (Valentina): sin números de Dropi (bloqueado desde 25-12). Los 3 compromisos del 24-12 no se cumplieron. Estrategia: destrabar Dropi (A soporte, B computador propio). Acta: datos/reuniones/semana-2026-12-28.md
 - 28-12 Garantías: 101 casos por verificar, 0 mensajes, nada nuevo real para la hoja de Karen.
 - 29-12 9:43 a. m. Vigilancia: subido 573183984246 (semilla como producto 2). Reglas OK.
+- 28-12 Santiago: innovación ventas_lucid.py (ventas del día sin Dropi). Hoy 4 pedidos «Corregido - Por Subir» por $3,27 M; posible doble de Silvio Pineda 573046070228.
+- 28-12 8 p. m.: sin medición de Dropi (bloqueado). Por Lucid: 17 tarjetas, $7.779.550 (10 subidas a Dropi, 5 Corregido-Por Subir, 2 Pendiente).
+- 29-12 Garantías: 97 por verificar, 0 mensajes, nada nuevo real.
