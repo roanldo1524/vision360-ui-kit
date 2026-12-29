@@ -1759,3 +1759,4 @@ Carpeta Flujos / Recompra, 20 flujos, todos con Estado y Bandeja de Entrada ence
 - 28-12 Garantías: 101 casos por verificar, 0 mensajes, nada nuevo real para la hoja de Karen.
 - 28-12 Santiago: innovación ventas_lucid.py (ventas del día sin Dropi). Hoy 4 pedidos «Corregido - Por Subir» por $3,27 M; posible doble de Silvio Pineda 573046070228.
 - 28-12 8 p. m.: sin medición de Dropi (bloqueado). Por Lucid: 17 tarjetas, $7.779.550 (10 subidas a Dropi, 5 Corregido-Por Subir, 2 Pendiente).
+- 29-12 Garantías: 97 por verificar, 0 mensajes, nada nuevo real.
