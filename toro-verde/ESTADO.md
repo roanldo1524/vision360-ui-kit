@@ -1764,3 +1764,4 @@ Carpeta Flujos / Recompra, 20 flujos, todos con Estado y Bandeja de Entrada ence
 - 29-12 1:43 p. m. Vigilancia: subido 573208817105 (descuento vacío). Reglas OK.
 - 29-12 8 p. m.: Dropi bloqueado (5º día). Por Lucid: 12 tarjetas, $4.455.200 (10 subidas, 1 Corregido-Por Subir: Robert Bolaños 573172777669 poma).
 - 30-12 Garantías: revisadas, nada nuevo real.
+- 30-12 Santiago: diagnóstico de 7 días por Lucid (53 tarjetas, ~$16,3 M). 8 en «Corregido - Por Subir» sin verificar en Dropi. Semana 1/3.

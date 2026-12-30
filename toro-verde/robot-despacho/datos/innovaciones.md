@@ -126,3 +126,8 @@
 - **Solución:** `lucid/ventas_lucid.py [días]` lee el embudo 705299 de Lucid, que sí responde. Da por día: pedidos, plata y etapa. Deja la lista para Karen en /tmp/dropi/ventas_lucid.md con hora, cliente, celular, valor y etapa. Solo lee; no escribe nada en Lucid.
 - **Prueba con datos reales (5 días):** 28-12: 8 tarjetas, $4.971.000. 27-12: 4, $536.000. 26-12: 7, $1.174.000. 25-12: 6, $1.614.000. 24-12: 8, $1.981.000.
 - **Resultado:** hoy aparecieron 4 pedidos en «Corregido - Por Subir» (no están en Dropi), por $3.269.000. Uno puede estar repetido: Silvio Pineda 573046070228 tiene dos pomas de $995.000. Así Karen sabe exactamente cuáles revisar.
+
+## 30-12 — Diagnóstico (no cuenta como innovación)
+- Ventas de 7 días por Lucid (ventas_lucid.py 7): 53 tarjetas, unos $16,3 M. 28-12 fue el mejor día: 16 tarjetas, $7,5 M.
+- Hay 8 tarjetas en «Corregido - Por Subir» (del 28 al 30-12). Lucid dice «actualizado en Lucid sales correctamente», pero sin Dropi no se puede comprobar que hayan llegado. No se activó ninguna alerta para no dar falsos avisos; queda para revisarlo cuando Dropi vuelva.
+- Semana: 1 de 3 innovaciones. El bloqueo de Dropi frena casi todo lo demás.
