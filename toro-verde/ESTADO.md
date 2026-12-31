@@ -1232,3 +1232,8 @@ Carpeta Flujos / Recompra, 20 flujos, todos con Estado y Bandeja de Entrada ence
 - Regla 00I del bot verificada: aplica el precio de campaña a todo el que recibe el mensaje, haya comprado o no.
 - Límite: no hay cruce con lista de Dropi; se filtra por embudo, etiquetas, campos y chat de Lucid.
 - 2:25 p. m.: envío terminado. 644 personas (448 leads que nunca compraron + 196 clientes con entrega hace más de 30 días), 0 duplicados, 0 errores. De 1.471 clientes candidatos, 1.275 se saltaron (pedido o compra reciente en el chat, reclamo o NO, etiquetas, con asesora). Primer corte: 0 ventas todavía.
+- 2:45 p. m.: etiqueta nueva «OFERTA FIN DE AÑO» (id 138213) puesta a 639 de los 644 de hoy. Respondieron 22.
+- PROBLEMA encontrado: el bot no daba el precio de oferta. La plantilla no se ve en el historial del chat, así que la regla 00I no se activaba: a unos les arrancó el flujo de bienvenida de anuncios, a otros no les respondió el botón «Quiero mi oferta» y a 2 (…8551, …4504) les dio precio de catálogo.
+- Arreglo 1: regla 00I del bot (campo 456432) ajustada por orden de Ronald: ahora aplica también si el cliente escribe «Quiero mi oferta», menciona la oferta/fin de año o hay precios de oferta en el chat. Copia de la versión anterior en el scratchpad de la sesión. Avisar al chat LUCID BOT.
+- Arreglo 2: `fa_rescate.py` le manda una sola vez la oferta por chat a quien respondió y no la recibió (no a negocios con respuesta automática, reclamos ni chats con asesora).
+- Imagen `oferta_fin_de_ano_2026.png` creada. Instrucción para la extensión: `PROMPT-CLAUDE-CHROME-oferta-fin-de-ano.md` (crear plantilla `oferta_fin_de_ano` y flujo «Oferta Fin de Año»; sin difusiones).
