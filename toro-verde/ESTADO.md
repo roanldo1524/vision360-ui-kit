@@ -1238,3 +1238,4 @@ Carpeta Flujos / Recompra, 20 flujos, todos con Estado y Bandeja de Entrada ence
 - Arreglo 2: `fa_rescate.py` le manda una sola vez la oferta por chat a quien respondió y no la recibió (no a negocios con respuesta automática, reclamos ni chats con asesora).
 - Imagen `oferta_fin_de_ano_2026.png` creada. Instrucción para la extensión: `PROMPT-CLAUDE-CHROME-oferta-fin-de-ano.md` (crear plantilla `oferta_fin_de_ano` y flujo «Oferta Fin de Año»; sin difusiones).
 - Se retiró `PROMPT-CLAUDE-CHROME-oferta-fin-de-ano.md` por orden de Ronald (el archivo no existía antes; queda en el historial de git, commit 8bf2dd8).
+- 3:45 p. m.: primera venta de la oferta de fin de año: 1 galón (…6837). El pedido quedó en $269.000 (catálogo) y se le aclaró por chat que paga $239.900; falta corregir el valor en Dropi. Oferta por chat enviada a 17 que respondieron. Stock: 98 L / 45 galones / 17 pomas.
