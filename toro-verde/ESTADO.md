@@ -1223,3 +1223,11 @@ Carpeta Flujos / Recompra, 20 flujos, todos con Estado y Bandeja de Entrada ence
 - Total confirmado desde las 8:50 a. m.: 37 pedidos. Stock final: 145 L / 80 galones / 23 pomas. No se agotó; hoja de enero vacía.
 - La difusión del panel no salió. Aprendizajes en `docs/aprendizajes-ultimas-unidades-2026.md`.
 - Pendiente: corregir en Dropi …4977, …7319, …5812, …4973, …1875; reactivar casino (trig_01QeN6wWYF3BwxCqQSHJd1yd) cuando Ronald lo diga; decidir si se repite con difusión del panel.
+
+### 31-12 · Remarketing de fin de año (precios Black Friday, plantilla «Últimas unidades 2026»)
+- Ronald pidió vender hoy lo disponible en Dropi, a quien pueda comprar o recomprar.
+- Stock real Dropi 1:55 p. m.: 98 litros, 46 galones, 17 pomas (Lote 22: 98 L / 44 gal / 6 pomas; Lote 23: 0 L / 2 gal / 11 pomas).
+- Contenedor nuevo: se perdieron las listas locales; se reclasificó desde Lucid. Leads nuevos que nunca compraron: 534 (A 4, B 265, C 265). Clientes con entrega y más de 30 días sin actividad: 1.471 candidatos (`ul_clientes_armar.py`).
+- Nadie que ya recibió la oferta el 20-12 la vuelve a recibir (etiqueta OFERTA ULTIMAS UNIDADES 2026). Envío por API desde la 1:58 p. m., repartido con --parte, sin duplicados.
+- Regla 00I del bot verificada: aplica el precio de campaña a todo el que recibe el mensaje, haya comprado o no.
+- Límite: no hay cruce con lista de Dropi; se filtra por embudo, etiquetas, campos y chat de Lucid.
