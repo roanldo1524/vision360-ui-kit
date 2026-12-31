@@ -1231,3 +1231,4 @@ Carpeta Flujos / Recompra, 20 flujos, todos con Estado y Bandeja de Entrada ence
 - Nadie que ya recibió la oferta el 20-12 la vuelve a recibir (etiqueta OFERTA ULTIMAS UNIDADES 2026). Envío por API desde la 1:58 p. m., repartido con --parte, sin duplicados.
 - Regla 00I del bot verificada: aplica el precio de campaña a todo el que recibe el mensaje, haya comprado o no.
 - Límite: no hay cruce con lista de Dropi; se filtra por embudo, etiquetas, campos y chat de Lucid.
+- 2:25 p. m.: envío terminado. 644 personas (448 leads que nunca compraron + 196 clientes con entrega hace más de 30 días), 0 duplicados, 0 errores. De 1.471 clientes candidatos, 1.275 se saltaron (pedido o compra reciente en el chat, reclamo o NO, etiquetas, con asesora). Primer corte: 0 ventas todavía.
