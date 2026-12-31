@@ -1765,3 +1765,4 @@ Carpeta Flujos / Recompra, 20 flujos, todos con Estado y Bandeja de Entrada ence
 - 29-12 8 p. m.: Dropi bloqueado (5º día). Por Lucid: 12 tarjetas, $4.455.200 (10 subidas, 1 Corregido-Por Subir: Robert Bolaños 573172777669 poma).
 - 30-12 Garantías: revisadas, nada nuevo real.
 - 30-12 Santiago: diagnóstico de 7 días por Lucid (53 tarjetas, ~$16,3 M). 8 en «Corregido - Por Subir» sin verificar en Dropi. Semana 1/3.
+- 30-12 noche: Dropi bloqueado (6º día). Lucid: 8 tarjetas $1.212.300. 2 pedidos de LITRO (Fabián Vargas 573155713190 $99.000; Sandra Molina 573012549158 $108.300) en Corregido-Por Subir: etiquetados LITRO AGENDADO 10 ENERO (288773). Falta pasarlos a la hoja de litro (la escritura en la hoja quedó esperando aprobación). Buenavista (devolución) vence 31-12: Karen a mano.
