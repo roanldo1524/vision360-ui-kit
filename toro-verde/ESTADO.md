@@ -1768,3 +1768,4 @@ Carpeta Flujos / Recompra, 20 flujos, todos con Estado y Bandeja de Entrada ence
 - 30-12 noche: Dropi bloqueado (6º día). Lucid: 8 tarjetas $1.212.300. 2 pedidos de LITRO (Fabián Vargas 573155713190 $99.000; Sandra Molina 573012549158 $108.300) en Corregido-Por Subir: etiquetados LITRO AGENDADO 10 ENERO (288773). Falta pasarlos a la hoja de litro (la escritura en la hoja quedó esperando aprobación). Buenavista (devolución) vence 31-12: Karen a mano.
 - 31-12 Reunión (Valentina): 7º día con Dropi bloqueado. Ventas por Lucid del 24 al 30-12: unos 58 pedidos, $17,2 M. Acta: datos/reuniones/semana-2026-12-31.md
 - 31-12: Ronald preguntó por los agendados. Lucid tiene 37 pedidos de LITRO desde el 23-12 (48 L, ~$4,44 M): 26 ya en Dropi y 11 en Corregido-Por Subir. El bot de WhatsApp SIGUE vendiendo litro: la regla de Lucid Sales no se ha pegado. Lista: lucid-sales/litro-agendados-enero.md
+- 31-12 Garantías: revisadas, nada nuevo real.
