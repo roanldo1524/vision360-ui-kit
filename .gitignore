@@ -1,2 +1,4 @@
 *.key
 __pycache__/
+toro-verde/recompra/fa_respuestas.json
+toro-verde/recompra/fa_rescatados.txt
