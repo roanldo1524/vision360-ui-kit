@@ -1237,3 +1237,4 @@ Carpeta Flujos / Recompra, 20 flujos, todos con Estado y Bandeja de Entrada ence
 - Arreglo 1: regla 00I del bot (campo 456432) ajustada por orden de Ronald: ahora aplica también si el cliente escribe «Quiero mi oferta», menciona la oferta/fin de año o hay precios de oferta en el chat. Copia de la versión anterior en el scratchpad de la sesión. Avisar al chat LUCID BOT.
 - Arreglo 2: `fa_rescate.py` le manda una sola vez la oferta por chat a quien respondió y no la recibió (no a negocios con respuesta automática, reclamos ni chats con asesora).
 - Imagen `oferta_fin_de_ano_2026.png` creada. Instrucción para la extensión: `PROMPT-CLAUDE-CHROME-oferta-fin-de-ano.md` (crear plantilla `oferta_fin_de_ano` y flujo «Oferta Fin de Año»; sin difusiones).
+- Se retiró `PROMPT-CLAUDE-CHROME-oferta-fin-de-ano.md` por orden de Ronald (el archivo no existía antes; queda en el historial de git, commit 8bf2dd8).
