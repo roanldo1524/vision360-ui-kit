@@ -1239,3 +1239,11 @@ Carpeta Flujos / Recompra, 20 flujos, todos con Estado y Bandeja de Entrada ence
 - Imagen `oferta_fin_de_ano_2026.png` creada. Instrucción para la extensión: `PROMPT-CLAUDE-CHROME-oferta-fin-de-ano.md` (crear plantilla `oferta_fin_de_ano` y flujo «Oferta Fin de Año»; sin difusiones).
 - Se retiró `PROMPT-CLAUDE-CHROME-oferta-fin-de-ano.md` por orden de Ronald (el archivo no existía antes; queda en el historial de git, commit 8bf2dd8).
 - 3:45 p. m.: primera venta de la oferta de fin de año: 1 galón (…6837). El pedido quedó en $269.000 (catálogo) y se le aclaró por chat que paga $239.900; falta corregir el valor en Dropi. Oferta por chat enviada a 17 que respondieron. Stock: 98 L / 45 galones / 17 pomas.
+
+### Cierre 31-12, 6:03 p. m. — «Oferta de fin de año»
+- Enviados: 644 (448 que nunca habían comprado + 196 clientes con entrega de más de 30 días). Respondieron 28; a 26 se les dio la oferta por chat; 3 quedaron con asesora.
+- Ventas: 2 galones (…6837 y …3030) = $479.800 a precio de oferta. Los dos pedidos quedaron en $269.000 (catálogo); a ambos se les aclaró por chat que pagan $239.900. **Pendiente: corregir el valor en Dropi antes de despachar.**
+- Stock al cierre: 98 litros, 44 galones, 17 pomas.
+- Etiqueta «OFERTA FIN DE AÑO» (138213): verificada en los 644.
+- El vigilante de respuestas se detuvo a las 4:45 p. m. por límite de tiempo y se reinició a las 4:47 p. m.; terminó a las 6:00 p. m. Sin envíos después de las 6.
+- Sigue pendiente: casino desactivado desde el 20-12 (reactivar cuando Ronald diga); correcciones de precio en Dropi del 20-12.
