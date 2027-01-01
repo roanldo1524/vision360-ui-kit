@@ -170,6 +170,43 @@ def emotiva():  # piano + cuerdas que crecen (I-V-vi-IV, 72 bpm): emocional, par
     L = int(1.8 * SR); ir = rng.normal(0, 1, L) * np.exp(-np.arange(L) / SR * 3.2); ir[0] = 6
     N = 1 << int(np.ceil(np.log2(n + L))); wet = np.fft.irfft(np.fft.rfft(mus, N) * np.fft.rfft(ir, N), N)[:n]
     mus = mus + wet / (np.max(np.abs(wet)) + 1e-9) * np.max(np.abs(mus)) * .5
+def elegante():  # piano de concierto + cuerdas + celesta (Cmaj7-Am7-Fmaj7-Gsus, 66 bpm), sala grande; crece en las líneas de "crece"
+    global mus
+    bpm = 66; b = 60 / bpm; bar = 4 * b
+    prog = [[130.8, 164.8, 196, 246.9], [110, 130.8, 164.8, 196], [87.3, 110, 130.8, 164.8], [98, 130.8, 146.8, 196]]
+    mel = [[659.3, 587.3, 523.3, 493.9], [523.3, 493.9, 440, 392], [440, 523.3, 587.3, 523.3], [587.3, 523.3, 493.9, 392]]
+    cr = cfg.get('crece', [3, 13]); c1 = ST[cr[0]] if len(ST) > cr[0] else D * .3; c2 = ST[cr[1]] if len(ST) > cr[1] else D * .65
+    def piano(f, dur, vol, bri=1.0):
+        L = int(dur * SR); tt = np.arange(L) / SR
+        x = sum(h * bri ** k * np.sin(2 * np.pi * f * (k + 1) * 1.0005 ** k * tt) * np.exp(-tt * (1.1 + k * .8)) for k, h in enumerate((1, .5, .25, .12, .06)))
+        return x * env(.012, .6, L) * vol
+    def celesta(f, dur, vol):
+        L = int(dur * SR); tt = np.arange(L) / SR
+        return (np.sin(2 * np.pi * f * tt) + .3 * np.sin(2 * np.pi * f * 4 * tt) * np.exp(-tt * 6)) * np.exp(-tt * 2.5) * env(.004, .5, L) * vol
+    def cuerdas(fs, dur, vol):
+        L = int(dur * SR); tt = np.arange(L) / SR; x = np.zeros(L)
+        for f in fs:
+            for d in (1, 1.003, .997, 1.006):
+                ph = 2 * np.pi * f * d * tt + 5 * d; x += np.sin(ph) + .35 * np.sin(2 * ph) + .15 * np.sin(3 * ph)
+        x = np.convolve(x, np.ones(12) / 12, 'same')
+        return x / (len(fs) * 4) * (1 + .05 * np.sin(2 * np.pi * 5.2 * tt)) * env(1.8, 1.6, L) * vol
+    pos = 0; c = 0
+    while pos < D:
+        ch = prog[c % 4]; st = 2 if pos >= c2 - .1 else 1 if pos >= c1 - .1 else 0
+        add(mus, piano(ch[0] / 2, bar + 1.5, .15, .8), pos)
+        for k, i in enumerate([0, 2, 3, 1, 2, 3, 1, 2]):
+            add(mus, piano(ch[i] * 2, 2.2, .045 + .01 * (k == 0), .9), pos + k * b / 2)
+        if st >= 1:
+            add(mus, cuerdas([f * 2 for f in ch[1:]], bar + 1.8, .05 if st == 1 else .075), pos)
+            for k, f in enumerate(mel[c % 4]):
+                if st == 2 or k % 2 == 0: add(mus, celesta(f * (2 if st == 2 else 1), 2.0, .035), pos + k * b)
+        if st == 2:
+            add(mus, cuerdas([ch[0], ch[0] * 1.5], bar + 1.8, .06), pos)
+            add(mus, piano(mel[c % 4][0] * 2, 2.5, .03), pos + .02)
+        pos += bar; c += 1
+    L = int(2.8 * SR); ir = rng.normal(0, 1, L) * np.exp(-np.arange(L) / SR * 2.2); ir[:int(.02 * SR)] *= .2; ir[0] = 8
+    N = 1 << int(np.ceil(np.log2(n + L))); wet = np.fft.irfft(np.fft.rfft(mus, N) * np.fft.rfft(ir, N), N)[:n]
+    mus = mus * .8 + wet / (np.max(np.abs(wet)) + 1e-9) * np.max(np.abs(mus)) * .6
 def cancion(path):  # canción que pone Ronald en musica/ (se repite si es corta)
     global mus
     import subprocess, tempfile
@@ -184,6 +221,7 @@ if cfg.get('musica') == 'ciencia': ciencia()
 if cfg.get('musica') == 'pop': pop_beat()
 if cfg.get('musica') == 'dopamina': dopamina(cfg.get('semilla', 7))
 if cfg.get('musica') == 'emotiva': emotiva()
+if cfg.get('musica') == 'elegante': elegante()
 if cfg.get('musica', '').endswith(('.mp3', '.wav', '.m4a')): cancion(os.path.join(P, cfg['musica']) if not os.path.isabs(cfg['musica']) else cfg['musica'])
 def whoosh(at, dur=.5, vol=.5):
     L = int(dur * SR); x = np.convolve(rng.normal(0, 1, L), np.ones(30) / 30, 'same'); add(sfx, x * np.sin(np.linspace(0, np.pi, L)) ** 2 * vol, at)
@@ -191,9 +229,9 @@ def pop(at, f=900, vol=.12):
     L = int(.12 * SR); tt = np.arange(L) / SR; add(sfx, np.sin(2 * np.pi * (f + 600 * np.exp(-tt * 40)) * tt) * np.exp(-tt * 35) * vol, at)
 def chime(at):
     for f, d in ((784, 0), (988, .2), (1175, .4)): add(sfx, note(f, 1.5, .08), at + d)
-for a in ST[1:]: whoosh(a - .15, .5, .25 if cfg.get('musica') == 'dopamina' else .1 if cfg.get('musica') == 'emotiva' else .5)
+for a in ST[1:]: whoosh(a - .15, .5, .25 if cfg.get('musica') == 'dopamina' else .1 if cfg.get('musica') == 'emotiva' else 0 if cfg.get('musica') == 'elegante' else .5)
 cj = os.path.join(OUT, 'chunks.json')
-if os.path.exists(cj) and cfg.get('musica') != 'emotiva':
+if os.path.exists(cj) and cfg.get('musica') not in ('emotiva', 'elegante'):
     for c in json.load(open(cj))[1:]: pop(c['t0'], 1400, .035)
 chime(END + .2)
 extra = os.path.join(P, 'sonidos.json')
