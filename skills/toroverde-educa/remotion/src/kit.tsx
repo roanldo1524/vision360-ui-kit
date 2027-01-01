@@ -80,7 +80,7 @@ export const frases = (tl: Timeline): Frase[] => {
   return out;
 };
 
-export const Subtitulos: React.FC<{tl: Timeline; y?: number}> = ({tl, y = 250}) => {
+export const Subtitulos: React.FC<{tl: Timeline; y?: number; col?: string}> = ({tl, y = 250, col = MARCA.lima}) => {
   const t = useT();
   const fr = frases(tl).find((f) => t >= f.t0 - .05 && t < f.t1);
   if (!fr || t > tl.end) return null;
@@ -98,9 +98,9 @@ export const Subtitulos: React.FC<{tl: Timeline; y?: number}> = ({tl, y = 250}) 
           if (w.k) {
             const bp = P(t, w.t, w.t + .22);
             return (
-              <span key={i} style={{position: "relative", display: "inline-block", scale: String(sc), color: MARCA.lima, padding: "0 12px"}}>
-                <span style={{position: "absolute", inset: "4px -2px", border: `5px solid ${MARCA.lima}`, background: "rgba(185,214,63,.16)", borderRadius: 10,
-                  clipPath: `inset(0 ${100 - bp * 100}% 0 0)`, boxShadow: `0 0 30px rgba(185,214,63,.45)`}} />
+              <span key={i} style={{position: "relative", display: "inline-block", scale: String(sc), color: col, padding: "0 12px"}}>
+                <span style={{position: "absolute", inset: "4px -2px", border: `5px solid ${col}`, background: `${col}29`, borderRadius: 10,
+                  clipPath: `inset(0 ${100 - bp * 100}% 0 0)`, boxShadow: `0 0 30px ${col}73`}} />
                 {[[0, 0], [1, 0], [0, 1], [1, 1]].map(([a, b], j) => (
                   <span key={j} style={{position: "absolute", width: 12, height: 12, background: MARCA.papel, borderRadius: 2, left: a ? undefined : -8, right: a ? -8 : undefined,
                     top: b ? undefined : -2, bottom: b ? -2 : undefined, opacity: bp}} />
