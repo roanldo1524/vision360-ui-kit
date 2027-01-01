@@ -1,11 +1,15 @@
 [
  {
-  "voz": "Se acabó el dos mil veintiséis. Y antes de empezar este año nuevo, su jefe quiere decirles algo, desde el corazón.",
-  "sub": "Se acabó el *2026.* Y antes de empezar este año nuevo, su *jefe* quiere decirles algo, desde el *corazón.*"
+  "voz": "Se acabó el dos mil veintiséis. Y antes de empezar este año, su jefe quiere decirles algo, desde el corazón.",
+  "sub": "Se acabó el *2026.* Y antes de empezar este año, su *jefe* quiere decirles algo, desde el *corazón.*"
  },
  {
-  "voz": "Sé que no siempre fue fácil. Pero cada pedido que salió bien tuvo la mano de ustedes detrás.",
-  "sub": "Sé que no siempre fue *fácil.* Pero cada *pedido* que salió bien tuvo la *mano de ustedes* detrás."
+  "voz": "Sé que no siempre fue fácil. Hubo días largos, cansancio, y momentos en que provocaba tirar la toalla.",
+  "sub": "Sé que no siempre fue *fácil.* Hubo días *largos,* cansancio, y momentos en que provocaba *tirar la toalla.*"
+ },
+ {
+  "voz": "Pero ustedes no se rindieron. Y cada pedido que salió bien tuvo la mano de ustedes detrás.",
+  "sub": "Pero ustedes *no se rindieron.* Y cada *pedido* que salió bien tuvo la *mano de ustedes* detrás."
  },
  {
   "voz": "Por su compromiso, su buena energía y sus ganas, aun en los días más locos.",
@@ -56,11 +60,31 @@
   "sub": "*Gracias* por hacer que trabajar juntos se sienta como en *familia.*"
  },
  {
+  "voz": "Y para este año, quiero que recuerden algo.",
+  "sub": "Y para este año, quiero que *recuerden* algo."
+ },
+ {
+  "voz": "Todo lo grande empieza en la mente. Lo que creemos, lo construimos.",
+  "sub": "Todo lo grande empieza en la *mente.* Lo que *creemos,* lo *construimos.*"
+ },
+ {
+  "voz": "Cada día es una nueva oportunidad para ser mejores que ayer.",
+  "sub": "Cada día es una *nueva oportunidad* para ser *mejores que ayer.*"
+ },
+ {
+  "voz": "Y si caemos, nos levantamos más fuertes. Porque juntos, nadie nos para.",
+  "sub": "Y si caemos, nos *levantamos más fuertes.* Porque *juntos,* nadie nos para."
+ },
+ {
   "voz": "Que este año nuevo les llegue con salud, alegría y mucho amor en casa.",
   "sub": "Que este año nuevo les llegue con *salud,* *alegría* y mucho *amor* en casa."
  },
  {
-  "voz": "Feliz año nuevo, equipo. Gracias por todo. Con ustedes, vamos con toda.",
-  "sub": "Feliz año nuevo, *equipo.* *Gracias* por todo. Con ustedes, vamos *con toda.*"
+  "voz": "Gracias, de corazón, por creer en este sueño conmigo.",
+  "sub": "*Gracias,* de *corazón,* por creer en este *sueño* conmigo."
+ },
+ {
+  "voz": "Feliz año nuevo, equipo. Lo mejor está por venir.",
+  "sub": "Feliz año nuevo, *equipo.* Lo mejor está *por venir.*"
  }
 ]

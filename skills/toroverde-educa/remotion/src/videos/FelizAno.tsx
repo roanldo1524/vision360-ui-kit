@@ -4,12 +4,12 @@ import React from "react";
 import {AbsoluteFill, random} from "remotion";
 import {Camara, Escenas, Estela, Grano, P, Subtitulos, Timeline, Vineta, clamp01, ease, glow, lerp, sp, useT, FONT} from "../kit";
 
-const ORO = "#F5C542", ORO2 = "#FFE7A0", NOCHE = "#0B0A24";
-const COLS = ["#FF5A8A", "#4FE3FF", "#9B7BFF", "#5BD46A", "#FFB03A", "#FF6F4F", "#3FD0C9", "#E86BFF", ORO];
-const NOMBRES = ["Sandra", "Juan", "Luisa", "Samanta", "Karen", "Juliet", "José", "Carolina", "Leidy"];
+export const ORO = "#F5C542", ORO2 = "#FFE7A0", NOCHE = "#0B0A24";
+export const COLS = ["#FF5A8A", "#4FE3FF", "#9B7BFF", "#5BD46A", "#FFB03A", "#FF6F4F", "#3FD0C9", "#E86BFF", ORO];
+export const NOMBRES = ["Sandra", "Juan", "Luisa", "Samanta", "Karen", "Juliet", "José", "Carolina", "Leidy"];
 
 /* fondo de noche con bokeh dorado */
-const Noche: React.FC<{tint?: string; seed?: number}> = ({tint = "#3A1E6A", seed = 1}) => {
+export const Noche: React.FC<{tint?: string; seed?: number}> = ({tint = "#3A1E6A", seed = 1}) => {
   const t = useT();
   return (
     <AbsoluteFill style={{background: `radial-gradient(120% 80% at 50% 40%, ${tint} 0%, ${NOCHE} 70%)`}}>
@@ -21,7 +21,7 @@ const Noche: React.FC<{tint?: string; seed?: number}> = ({tint = "#3A1E6A", seed
   );
 };
 /* fuego artificial: partículas que salen en círculo y caen con gravedad */
-const Fuego: React.FC<{x: number; y: number; t0: number; col: string; n?: number; v?: number}> = ({x, y, t0, col, n = 44, v = 520}) => {
+export const Fuego: React.FC<{x: number; y: number; t0: number; col: string; n?: number; v?: number}> = ({x, y, t0, col, n = 44, v = 520}) => {
   const t = useT(), d = t - t0;
   if (d < 0 || d > 2.2) return null;
   const f = 1 - P(d, 1.2, 2.2);
@@ -35,7 +35,7 @@ const Fuego: React.FC<{x: number; y: number; t0: number; col: string; n?: number
   );
 };
 /* confeti que cae girando */
-const Confeti: React.FC<{t0: number; n?: number; seed?: string}> = ({t0, n = 90, seed = "c"}) => {
+export const Confeti: React.FC<{t0: number; n?: number; seed?: string}> = ({t0, n = 90, seed = "c"}) => {
   const t = useT(), d = t - t0;
   if (d < 0) return null;
   return (
@@ -47,7 +47,7 @@ const Confeti: React.FC<{t0: number; n?: number; seed?: string}> = ({t0, n = 90,
     </svg>
   );
 };
-const Corona: React.FC<{x: number; y: number; s?: number}> = ({x, y, s = 1}) => (
+export const Corona: React.FC<{x: number; y: number; s?: number}> = ({x, y, s = 1}) => (
   <g transform={`translate(${x},${y}) scale(${s})`}>
     <path d="M-120,60 L-140,-70 L-70,-10 L0,-100 L70,-10 L140,-70 L120,60Z" fill={ORO} stroke="#B8860B" strokeWidth={8} strokeLinejoin="round" style={{filter: glow(ORO, 24)}} />
     <rect x={-120} y={50} width={240} height={36} rx={8} fill={ORO2} stroke="#B8860B" strokeWidth={6} />
@@ -55,13 +55,13 @@ const Corona: React.FC<{x: number; y: number; s?: number}> = ({x, y, s = 1}) => 
     {[-60, 0, 60].map((cx) => <circle key={cx} cx={cx} cy={68} r={9} fill="#4FE3FF" />)}
   </g>
 );
-const Texto2027: React.FC<{x: number; y: number; s?: number}> = ({x, y, s = 1}) => (
+export const Texto2027: React.FC<{x: number; y: number; s?: number}> = ({x, y, s = 1}) => (
   <text x={x} y={y} fontFamily={FONT} fontWeight={900} fontSize={300 * s} textAnchor="middle" fill={ORO} stroke="#FFF6D0" strokeWidth={6 * s}
     style={{filter: `${glow(ORO, 40)} drop-shadow(0 16px 20px rgba(0,0,0,.5))`}}>2027</text>
 );
 
 /* S0 · reloj que llega a las 12 → boom, fuegos y 2027 */
-const S0: React.FC = () => {
+export const S0: React.FC = () => {
   const t = useT();
   const u = ease(P(t, .1, 1.9)), boom = 2.0;
   const ang = lerp(-50, 0, u);
@@ -92,7 +92,7 @@ const S0: React.FC = () => {
   );
 };
 /* S1 · cajitas que vuelan (estela) y llegan a las casas con corazón */
-const S1: React.FC<{a: number; b: number}> = ({a}) => {
+export const S1: React.FC<{a: number; b: number}> = ({a}) => {
   const t = useT(), lt = t - a;
   const casas = [[200, 1500], [540, 1560], [880, 1500]];
   return (
@@ -116,7 +116,7 @@ const S1: React.FC<{a: number; b: number}> = ({a}) => {
   );
 };
 /* S2 · compromiso, buena energía y ganas: se encienden al oírlas */
-const S2: React.FC<{a: number; b: number; tl: Timeline}> = ({a, b, tl}) => {
+export const S2: React.FC<{a: number; b: number; tl: Timeline}> = ({a, b, tl}) => {
   const t = useT();
   const w = (re: RegExp) => tl.words.find((x) => x.t >= a - .1 && x.t < b && re.test(x.w))?.t ?? a;
   const items = [["💪", "compromiso", w(/compromiso/i), "#FF5A8A"], ["⚡", "buena energía", w(/energía/i), "#4FE3FF"], ["🔥", "ganas", w(/ganas/i), "#FFB03A"]] as const;
@@ -132,9 +132,9 @@ const S2: React.FC<{a: number; b: number; tl: Timeline}> = ({a, b, tl}) => {
 };
 /* S3 · los 9 nombres: cada uno sale gigante en el centro con su fuego y vuela a su puesto */
 const SLOTS = [[210, 860], [540, 860], [870, 860], [210, 1130], [540, 1130], [870, 1130], [185, 1400], [895, 1400], [540, 1430]];
-const Nombres: React.FC<{tl: Timeline; a: number}> = ({tl}) => {
+export const Nombres: React.FC<{tl: Timeline; a: number; off?: number}> = ({tl, off = 3}) => {
   const t = useT();
-  const ts = NOMBRES.map((_, i) => tl.ST[3 + i]);
+  const ts = NOMBRES.map((_, i) => tl.ST[off + i]);
   return (
     <AbsoluteFill>
       <Noche tint="#3A1E6A" seed={4} />
@@ -160,7 +160,7 @@ const Nombres: React.FC<{tl: Timeline; a: number}> = ({tl}) => {
   );
 };
 /* S4 · la corona baja sobre «EQUIPO»: lo mejor de la empresa */
-const S4: React.FC<{a: number; b: number}> = ({a}) => {
+export const S4: React.FC<{a: number; b: number}> = ({a}) => {
   const t = useT(), lt = t - a;
   const baja = sp(t, a + .8, 9, 120);
   return (
@@ -179,7 +179,7 @@ const S4: React.FC<{a: number; b: number}> = ({a}) => {
   );
 };
 /* S5 · los 9 nombres forman un corazón: familia */
-const S5: React.FC<{a: number; b: number}> = ({a}) => {
+export const S5: React.FC<{a: number; b: number}> = ({a}) => {
   const t = useT(), lt = t - a;
   const late = 1 + .04 * Math.max(0, Math.sin(lt * 7));
   const heart = (u: number) => {const th = u * Math.PI * 2; return [16 * Math.sin(th) ** 3, -(13 * Math.cos(th) - 5 * Math.cos(2 * th) - 2 * Math.cos(3 * th) - Math.cos(4 * th))];};
@@ -200,7 +200,7 @@ const S5: React.FC<{a: number; b: number}> = ({a}) => {
   );
 };
 /* S6 · 2027 gigante + salud, alegría, amor en casa */
-const S6: React.FC<{a: number; b: number; tl: Timeline}> = ({a, b, tl}) => {
+export const S6: React.FC<{a: number; b: number; tl: Timeline}> = ({a, b, tl}) => {
   const t = useT();
   const w = (re: RegExp) => tl.words.find((x) => x.t >= a - .1 && x.t < b && re.test(x.w))?.t ?? a;
   const items = [["💚", "salud", w(/salud/i)], ["😄", "alegría", w(/alegría/i)], ["🏡", "amor en casa", w(/amor/i)]] as const;
@@ -219,7 +219,7 @@ const S6: React.FC<{a: number; b: number; tl: Timeline}> = ({a, b, tl}) => {
   );
 };
 /* S7 · final: ¡Feliz Año Nuevo! con fuegos, confeti y la firma del jefe */
-const S7: React.FC<{a: number}> = ({a}) => {
+export const S7: React.FC<{a: number}> = ({a}) => {
   const t = useT(), lt = t - a;
   return (
     <AbsoluteFill>
