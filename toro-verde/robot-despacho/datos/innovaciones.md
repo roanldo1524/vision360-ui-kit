@@ -131,3 +131,11 @@
 - Ventas de 7 días por Lucid (ventas_lucid.py 7): 53 tarjetas, unos $16,3 M. 28-12 fue el mejor día: 16 tarjetas, $7,5 M.
 - Hay 8 tarjetas en «Corregido - Por Subir» (del 28 al 30-12). Lucid dice «actualizado en Lucid sales correctamente», pero sin Dropi no se puede comprobar que hayan llegado. No se activó ninguna alerta para no dar falsos avisos; queda para revisarlo cuando Dropi vuelva.
 - Semana: 1 de 3 innovaciones. El bloqueo de Dropi frena casi todo lo demás.
+
+## 1-1 — Semáforo de llaves en salud.py (semana 29-12 a 4-1: 2/3)
+1. **Dónde se pierde:** desde el 31-12 en la tarde el robot no confirma nada, aunque la sesión de Dropi sí entra. El monitor de salud marcaba «Sesión de Dropi ✅», o sea que no daba la alarma. Además, desde el 1-1 a las 9:41 a. m., Lucid rechaza la llave. Cada hora caído son pedidos sin confirmar y trabajo a mano para Karen.
+2. **Causa de raíz:** salud.py solo miraba si los archivos se movían y nunca probaba si Lucid y Dropi aceptaban la llave. La falla real era la llave, no la sesión.
+3. **Cambio (código, sin IA):** salud.py hace en cada vuelta una consulta real a Lucid y a Dropi. Si falla, marca ⚠️ con el código, **desde cuándo** está caído (guardado en /tmp/dropi/llaves_caida.json) y **qué tocar** para arreglarlo. Cuando vuelve a funcionar, borra la marca sola.
+4. **Prueba con datos reales (1-1, 2:15 p. m.):** «Llave de Lucid · responde 401 desde 01-01 09:41 AM» y «Llave de Dropi · responde 401 desde 31-12 tarde», cada una con su arreglo. 0 falsos positivos: las dos fallas son reales.
+5. **Resultado:** el panel y el reporte muestran ahora la causa exacta y cuánto tiempo lleva caído. Así se acorta el tiempo hasta que Ronald lo arregla.
+6. **Para el equipo:** en la pantalla de salud del panel salen las líneas «Llave de Lucid» y «Llave de Dropi». Si salen en ⚠️, hay que hacer lo que dice «ARREGLO».

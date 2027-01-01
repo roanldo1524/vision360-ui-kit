@@ -60,10 +60,53 @@ try:
 except Exception as ex:
     R.append(dict(agente='Guardián de datos (repositorio al día)', estado='falla', ultima=str(ex)[:60]))
 
+# Llaves (Santiago 1-1): prueba de verdad que Lucid y Dropi acepten la llave, dice desde cuándo fallan y qué hacer.
+LLAVES = os.path.join(D, 'llaves_caida.json')
+
+
+def probar(url, encabezado):
+    try:
+        return subprocess.run(['curl', '-s', '-o', '/dev/null', '-m', '20', '-w', '%{http_code}', '-H', encabezado, url],
+                              capture_output=True, text=True, timeout=30).stdout.strip()
+    except Exception:
+        return 'sin_red'
+
+
+def token_dropi():
+    try:
+        for o in json.load(open(os.path.join(D, 'estado.json'))).get('origins', []):
+            for i in o.get('localStorage', []):
+                if i['name'] == 'DROPI_token':
+                    return i['value'].strip('"')
+    except Exception:
+        pass
+    return ''
+
+
+try:
+    caida = json.load(open(LLAVES))
+except Exception:
+    caida = {}
+pruebas = {
+    'Lucid': (probar('https://panel.lucidbot.co/api/accounts/tags', 'X-ACCESS-TOKEN: x'),
+              'Editar → Network secrets → poner la llave nueva en «Llave de Lucid Bot»'),
+    'Dropi': (probar('https://api.dropi.co/api/orders/myorders?result_number=1&start=0', 'X-Authorization: Bearer ' + token_dropi()),
+              'Editar → Network secrets → borrar «Dropi token de sesión (DROPI_token)»; el robot entra solo'),
+}
+for nombre, (codigo, arreglo) in pruebas.items():
+    if codigo == '200':
+        caida.pop(nombre, None)
+        R.append(dict(agente=f'Llave de {nombre}', estado='ok', ultima='acepta la llave'))
+    else:
+        desde = caida.setdefault(nombre, bog.strftime('%d-%m %I:%M %p'))
+        R.append(dict(agente=f'Llave de {nombre}', estado='falla', ultima=f'responde {codigo} desde {desde}', arreglo=arreglo))
+json.dump(caida, open(LLAVES, 'w'), ensure_ascii=False)
+
 activos = [r for r in R if r['estado'] in ('ok', 'falla')]
 res = dict(hora=bog.strftime('%I:%M %p'), revisados=len(activos), ok=sum(r['estado'] == 'ok' for r in activos), descanso=len(R) - len(activos),
            fallas=[r for r in R if r['estado'] == 'falla'], detalle=R)
 json.dump(res, open(os.path.join(D, 'salud.json'), 'w'), ensure_ascii=False, indent=1)
 for r in R:
-    print(('✅' if r['estado'] == 'ok' else '⚠️' if r['estado'] == 'falla' else '💤'), r['agente'], '·', r['ultima'], '·', r['estado'])
+    print(('✅' if r['estado'] == 'ok' else '⚠️' if r['estado'] == 'falla' else '💤'), r['agente'], '·', r['ultima'], '·', r['estado'],
+          ('· ARREGLO: ' + r['arreglo']) if r.get('arreglo') else '')
 print('SALUD', res['ok'], 'ok de', res['revisados'], '· FALLAS', len(res['fallas']))

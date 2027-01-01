@@ -1772,3 +1772,4 @@ Carpeta Flujos / Recompra, 20 flujos, todos con Estado y Bandeja de Entrada ence
 - 31-12: revisados 22 litros por confirmar en Dropi (vía MCP de solo lectura + Lucid). 21 OK; 1 para revisar (Diego Castro 102890914). 13 litros de Lucid no están en Dropi. Lista: lucid-sales/confirmar-litro-31-12.md
 - 31-12 8 p. m.: Dropi ya deja entrar al robot (login OK), pero la clave guardada de api.dropi.co (network secret «Dropi token de sesión») reemplaza su sesión y Dropi la rechaza. Falta que Ronald la borre. Sin medición hoy.
 - 1-1 Garantías: revisadas, nada nuevo real.
+- 1-1 2:15 p. m. (Tecnología): salud.py ahora prueba las llaves de Lucid y Dropi, y dice desde cuándo fallan y qué arreglar. Innovación 2/3 de la semana.
