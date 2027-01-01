@@ -1770,3 +1770,4 @@ Carpeta Flujos / Recompra, 20 flujos, todos con Estado y Bandeja de Entrada ence
 - 31-12: Ronald preguntó por los agendados. Lucid tiene 37 pedidos de LITRO desde el 23-12 (48 L, ~$4,44 M): 26 ya en Dropi y 11 en Corregido-Por Subir. El bot de WhatsApp SIGUE vendiendo litro: la regla de Lucid Sales no se ha pegado. Lista: lucid-sales/litro-agendados-enero.md
 - 31-12 Garantías: revisadas, nada nuevo real.
 - 31-12: revisados 22 litros por confirmar en Dropi (vía MCP de solo lectura + Lucid). 21 OK; 1 para revisar (Diego Castro 102890914). 13 litros de Lucid no están en Dropi. Lista: lucid-sales/confirmar-litro-31-12.md
+- 31-12 8 p. m.: Dropi ya deja entrar al robot (login OK), pero la clave guardada de api.dropi.co (network secret «Dropi token de sesión») reemplaza su sesión y Dropi la rechaza. Falta que Ronald la borre. Sin medición hoy.
