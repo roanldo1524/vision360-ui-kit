@@ -138,6 +138,38 @@ def dopamina(seed):  # canción enérgica que cambia en cada video (semilla) y v
     riser(drop, 2 * b, .1); impacto(drop, .55)
     for a in ST[2:]: riser(a, .7, .06); impacto(a, .3)
     mus *= side
+def emotiva():  # piano + cuerdas que crecen (I-V-vi-IV, 72 bpm): emocional, para mensajes de gratitud. Entra fuerte en las líneas marcadas con "crece"
+    global mus
+    bpm = 72; b = 60 / bpm; bar = 4 * b
+    prog = [[261.6, 329.6, 392], [196, 246.9, 293.7], [220, 261.6, 329.6], [174.6, 220, 261.6]]
+    c1 = ST[cfg.get('crece', [3, 13])[0]] if len(ST) > 3 else D * .3; c2 = ST[cfg.get('crece', [3, 13])[1]] if len(ST) > 13 else D * .65
+    def piano(f, dur, vol):
+        L = int(dur * SR); tt = np.arange(L) / SR
+        x = sum(h * np.sin(2 * np.pi * f * (k + 1) * 1.0006 ** k * tt) * np.exp(-tt * (1.4 + k * .9)) for k, h in enumerate((1, .45, .22, .1, .05)))
+        return x * env(.006, .4, L) * vol
+    def pad(fs, dur, vol):
+        L = int(dur * SR); tt = np.arange(L) / SR
+        x = sum(np.sin(2 * np.pi * f * d * tt + d) * (1 / (h + 1)) for f in fs for d in (1, 1.004, .996) for h in range(1) )
+        x += sum(.3 * np.sin(2 * np.pi * f * 2 * tt) for f in fs)
+        return x * (1 + .08 * np.sin(2 * np.pi * 5 * tt)) * env(1.4, 1.4, L) * vol
+    pos = 0; c = 0
+    while pos < D:
+        ch = prog[c % 4]; st = 2 if pos >= c2 - .1 else 1 if pos >= c1 - .1 else 0
+        add(mus, piano(ch[0] / 2, bar + 1, .16), pos)
+        for k, i in enumerate([0, 1, 2, 1, 0, 1, 2, 1]):
+            add(mus, piano(ch[i] * 2, 1.6, .05 if st == 0 else .06), pos + k * b / 2)
+        if st >= 1:
+            add(mus, pad([f for f in ch], bar + 1.2, .035 if st == 1 else .055), pos)
+            add(mus, piano(ch[2] * 4 if c % 2 else ch[1] * 4, 2.2, .045), pos)
+            if c % 2: add(mus, piano(ch[0] * 4, 1.8, .04), pos + 2 * b)
+        if st == 2:
+            add(mus, pad([f * 2 for f in ch], bar + 1.2, .03), pos)
+            add(mus, note(ch[0] / 4, bar, .12, harm=(1, .3)), pos)
+        pos += bar; c += 1
+    # un poco de sala (reverb)
+    L = int(1.8 * SR); ir = rng.normal(0, 1, L) * np.exp(-np.arange(L) / SR * 3.2); ir[0] = 6
+    N = 1 << int(np.ceil(np.log2(n + L))); wet = np.fft.irfft(np.fft.rfft(mus, N) * np.fft.rfft(ir, N), N)[:n]
+    mus = mus + wet / (np.max(np.abs(wet)) + 1e-9) * np.max(np.abs(mus)) * .5
 def cancion(path):  # canción que pone Ronald en musica/ (se repite si es corta)
     global mus
     import subprocess, tempfile
@@ -151,6 +183,7 @@ while cfg.get('musica', 'guitarra') == 'guitarra' and pos < D:
 if cfg.get('musica') == 'ciencia': ciencia()
 if cfg.get('musica') == 'pop': pop_beat()
 if cfg.get('musica') == 'dopamina': dopamina(cfg.get('semilla', 7))
+if cfg.get('musica') == 'emotiva': emotiva()
 if cfg.get('musica', '').endswith(('.mp3', '.wav', '.m4a')): cancion(os.path.join(P, cfg['musica']) if not os.path.isabs(cfg['musica']) else cfg['musica'])
 def whoosh(at, dur=.5, vol=.5):
     L = int(dur * SR); x = np.convolve(rng.normal(0, 1, L), np.ones(30) / 30, 'same'); add(sfx, x * np.sin(np.linspace(0, np.pi, L)) ** 2 * vol, at)
@@ -158,9 +191,9 @@ def pop(at, f=900, vol=.12):
     L = int(.12 * SR); tt = np.arange(L) / SR; add(sfx, np.sin(2 * np.pi * (f + 600 * np.exp(-tt * 40)) * tt) * np.exp(-tt * 35) * vol, at)
 def chime(at):
     for f, d in ((784, 0), (988, .2), (1175, .4)): add(sfx, note(f, 1.5, .08), at + d)
-for a in ST[1:]: whoosh(a - .15, .5, .25 if cfg.get('musica') == 'dopamina' else .5)
+for a in ST[1:]: whoosh(a - .15, .5, .25 if cfg.get('musica') == 'dopamina' else .1 if cfg.get('musica') == 'emotiva' else .5)
 cj = os.path.join(OUT, 'chunks.json')
-if os.path.exists(cj):
+if os.path.exists(cj) and cfg.get('musica') != 'emotiva':
     for c in json.load(open(cj))[1:]: pop(c['t0'], 1400, .035)
 chime(END + .2)
 extra = os.path.join(P, 'sonidos.json')

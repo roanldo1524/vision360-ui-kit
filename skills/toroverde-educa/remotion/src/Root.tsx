@@ -43,6 +43,7 @@ const VIDEOS: {id: string; C: React.FC<{tl: Timeline}>}[] = [
   {id: "2026-12-13-2", C: NodulosFrijol},
   {id: "2026-12-13-3", C: HuevoColor},
   {id: "feliz-2027", C: FelizAno2027},
+  {id: "feliz-2027-emotivo", C: FelizAno2027},
 ];
 
 export const RemotionRoot: React.FC = () => (
