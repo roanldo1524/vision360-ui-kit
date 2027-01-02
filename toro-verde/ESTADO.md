@@ -1773,3 +1773,4 @@ Carpeta Flujos / Recompra, 20 flujos, todos con Estado y Bandeja de Entrada ence
 - 31-12 8 p. m.: Dropi ya deja entrar al robot (login OK), pero la clave guardada de api.dropi.co (network secret «Dropi token de sesión») reemplaza su sesión y Dropi la rechaza. Falta que Ronald la borre. Sin medición hoy.
 - 1-1 Garantías: revisadas, nada nuevo real.
 - 1-1 2:15 p. m. (Tecnología): salud.py ahora prueba las llaves de Lucid y Dropi, y dice desde cuándo fallan y qué arreglar. Innovación 2/3 de la semana.
+- 1-1 8:19 p. m.: sin medición del día; Lucid 401 desde 9:41 a. m. y Dropi 401 desde 31-12 (llave vieja en Network secrets). 0 pedidos confirmados por el robot hoy.
