@@ -1,0 +1,9 @@
+# Agente de reuniones Google Meet — 100 % gratis y local (Ronald 8-12-2026)
+playwright==1.49.1        # navegador Chrome con perfil persistente + capturas de pantalla
+faster-whisper==1.1.1     # oído: voz a texto local (sin API)
+sounddevice==0.5.1        # leer y reproducir audio por el cable virtual
+numpy==2.2.1
+webrtcvad-wheels==2.0.14  # VAD: detecta cuándo terminaste de hablar
+edge-tts==7.0.0           # voz natural gratis (voces de Microsoft Edge)
+miniaudio==1.61           # decodifica el mp3 de edge-tts sin ffmpeg
+requests>=2.31            # lo necesita faster-whisper para bajar el modelo

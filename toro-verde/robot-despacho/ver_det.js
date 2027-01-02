@@ -1,0 +1,6 @@
+const {chromium}=require('playwright');(async()=>{const b=await chromium.launch();const c=await b.newContext({storageState:'/tmp/dropi/estado.json',locale:'es-CO',userAgent:'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36'});const p=await c.newPage();let auth=null;p.on('request',r=>{const h=r.headers();if(!auth&&h['x-authorization'])auth=h['x-authorization']});
+await p.goto('https://app.dropi.co/dashboard/orders',{waitUntil:'networkidle',timeout:60000});
+const call=(m,u)=>p.evaluate(async([m,u,a])=>{const r=await fetch('https://api.dropi.co/api'+u,{method:m,headers:{'x-authorization':a,'accept':'application/json'}});return await r.json()},[m,u,auth]);
+for(const id of process.argv.slice(2)){const o=(await call('GET','/orders/myorders/'+id)).objects||{};
+ console.log(JSON.stringify({id,name:o.name,surname:o.surname,phone:o.phone,dir:o.dir,city:o.city,state:o.state,colonia:o.colonia,notes:o.notes,total:o.total_order,rate:o.rate_type,dc:o.distribution_company&&o.distribution_company.name,dc_id:o.distribution_company_id,shipping_company:o.shipping_company,supplier:o.supplier_id,warehouse:o.warehouse_id,items:(o.orderdetails||[]).map(d=>({product_id:d.product_id||(d.product&&d.product.id),variation_id:d.variation_id,qty:d.quantity,price:d.price,name:d.product&&d.product.name}))}))}
+await b.close()})();

@@ -1,0 +1,100 @@
+{
+ "id": "R-20261201",
+ "fecha": "2026-12-01",
+ "titulo": "Reunión operativa diaria",
+ "convoca": "Líder de Logística (coordinadora)",
+ "participantes": [
+  "Confirmador de pedidos",
+  "Gestor de tickets y CAS",
+  "Líder de Logística",
+  "Líder de Tecnología",
+  "Monitor de fallas",
+  "Rastreador de oficinas"
+ ],
+ "agenda": [
+  "Indicadores contra la meta",
+  "Confirmación y frenados",
+  "CAS y paquetes en oficina",
+  "Salud del sistema",
+  "Tareas y aprobaciones"
+ ],
+ "intervenciones": [
+  {
+   "quien": "Líder de Logística",
+   "dice": "Últimos 30 días: entrega 0 % (meta 90), devolución 0 % (meta 3), cancelación 0 % (meta 7)."
+  },
+  {
+   "quien": "Confirmador de pedidos",
+   "dice": "Hoy confirmé 10 pedidos con chat leído y frené 3 con motivo. Quedan 15 en revisión de Karen."
+  },
+  {
+   "quien": "Gestor de tickets y CAS",
+   "dice": "Hoy puse 24 quejas al CAS; 1 guías aparecen disponibles en oficina según los asesores."
+  },
+  {
+   "quien": "Rastreador de oficinas",
+   "dice": "Hay 0 paquetes en «Reclame en oficina» en los últimos 30 días; es la fuga más grande de la entrega."
+  },
+  {
+   "quien": "Monitor de fallas",
+   "dice": "6 de 7 agentes al día: fallas en Reclamador de fletes (12:43)"
+  },
+  {
+   "quien": "Líder de Tecnología",
+   "dice": "Propuesta: construir la lista diaria del Rastreador antes que cualquier otra mejora; es lo que más sube la entrega."
+  }
+ ],
+ "conclusiones": [
+  "La meta que más se aleja es la entrega.",
+  "Las decisiones de dinero (anticipos, descuentos, topes de flete) las aprueba una persona.",
+  "5 tareas asignadas con responsable y fecha."
+ ],
+ "tareas": [
+  {
+   "id": "T-20261201-01",
+   "titulo": "Lista diaria de paquetes en oficina (0) con días en oficina y aviso al cliente",
+   "responsable": "Rastreador de oficinas",
+   "fecha": "2026-12-03",
+   "estado": "abierta",
+   "aprobacion_humana": false,
+   "proceso": "Rastreo de oficinas"
+  },
+  {
+   "id": "T-20261201-02",
+   "titulo": "Relanzar y corregir: Reclamador de fletes (12:43)",
+   "responsable": "Monitor de fallas",
+   "fecha": "2026-12-01",
+   "estado": "abierta",
+   "aprobacion_humana": false,
+   "proceso": "Tecnología"
+  },
+  {
+   "id": "T-20261201-03",
+   "titulo": "Revisar 15 pedidos frenados por el robot (llamar o confirmar)",
+   "responsable": "Karen (humana)",
+   "fecha": "2026-12-01",
+   "estado": "requiere aprobación humana",
+   "aprobacion_humana": true,
+   "proceso": "Confirmación"
+  },
+  {
+   "id": "T-20261201-04",
+   "titulo": "Construir el monitor de stock (Jefe de inventarios)",
+   "responsable": "Líder de Tecnología",
+   "fecha": "2026-12-08",
+   "estado": "abierta",
+   "aprobacion_humana": false,
+   "proceso": "Inventarios"
+  },
+  {
+   "id": "T-20261201-05",
+   "titulo": "Cualquier anticipo, descuento o cambio de tope de flete",
+   "responsable": "Ronald (humano)",
+   "fecha": "2026-12-01",
+   "estado": "requiere aprobación humana",
+   "aprobacion_humana": true,
+   "proceso": "Dinero"
+  }
+ ],
+ "nota": "Armada con reglas a partir de los datos reales del día; cada intervención cita un número del sistema."
+}

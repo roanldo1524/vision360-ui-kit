@@ -1,0 +1,5 @@
+// Solo mira: forma de pago (rate_type) y campos de recaudo de un pedido. Uso: node ver_pago.js <id>
+const {chromium}=require('playwright');(async()=>{const b=await chromium.launch();const c=await b.newContext({storageState:'/tmp/dropi/estado.json',locale:'es-CO',userAgent:'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36'});const p=await c.newPage();let auth=null;p.on('request',r=>{const h=r.headers();if(!auth&&h['x-authorization'])auth=h['x-authorization']});
+await p.goto('https://app.dropi.co/dashboard/orders',{waitUntil:'networkidle',timeout:60000});
+const g=await p.evaluate(async([u,a])=>{const r=await fetch("https://api.dropi.co/api"+u,{method:"GET",headers:{"x-authorization":a,"accept":"application/json","content-type":"application/json"}});return r.json()},["/orders/myorders/"+process.argv[2],auth]);if(!g.objects)console.log(JSON.stringify(g).slice(0,300));const o=g.objects||{};
+const k={};for(const [x,v] of Object.entries(o)){if(/rate|recaud|pay|cod|cash|collect/i.test(x))k[x]=v}console.log(JSON.stringify({id:o.id,status:o.status,total:o.total_order,...k}));await b.close()})();
